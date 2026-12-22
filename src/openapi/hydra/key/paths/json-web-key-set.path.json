@@ -1,0 +1,60 @@
+{
+    "parameters": [
+        {
+            "name": "set",
+            "in": "path",
+            "required": true,
+            "schema": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._-]{1,100}$"
+            }
+        }
+    ],
+    "post": {
+        "tags": ["JSON Web Keys"],
+        "operationId": "createJsonWebKey",
+        "summary": "Generate a new key in a set. The older ones are kept until they are deleted",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "requestBody": {
+            "required": true,
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "../requests/json-web-key-create.request.json"
+                    }
+                }
+            }
+        },
+        "responses": {
+            "201": {
+                "description": "Public part of the new key",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/json-web-key.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "409": {
+                "$ref": "../../../common/responses/conflict-error.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

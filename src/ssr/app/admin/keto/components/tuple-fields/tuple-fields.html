@@ -1,0 +1,88 @@
+@let tuple = draft();
+@let relationOptions = relations(tuple.namespace);
+
+<div class="tuple-fields">
+    <s84-form-field>
+        <s84-label>{{ 'admin.keto.tuple.namespace' | transloco }}</s84-label>
+        @if (namespaces().length) {
+            <s84-select name="namespace" [(ngModel)]="tuple.namespace">
+                @for (namespace of namespaces(); track namespace) {
+                    <s84-option [value]="namespace">{{ namespace }}</s84-option>
+                }
+            </s84-select>
+        } @else {
+            <input s84Input name="namespace" required [(ngModel)]="tuple.namespace" />
+        }
+    </s84-form-field>
+    <s84-form-field>
+        <s84-label>{{ 'admin.keto.tuple.object' | transloco }}</s84-label>
+        <input s84Input name="object" required autocomplete="off" [(ngModel)]="tuple.object" />
+    </s84-form-field>
+    <s84-form-field>
+        <s84-label>{{
+            (permissions() ? 'admin.keto.tuple.relation_or_permission' : 'admin.keto.tuple.relation') | transloco
+        }}</s84-label>
+        @if (relationOptions.length) {
+            <s84-select name="relation" [(ngModel)]="tuple.relation">
+                @for (relation of relationOptions; track relation) {
+                    <s84-option [value]="relation">{{ relation }}</s84-option>
+                }
+            </s84-select>
+        } @else {
+            <input s84Input name="relation" required autocomplete="off" [(ngModel)]="tuple.relation" />
+        }
+    </s84-form-field>
+</div>
+
+@if (!fixedSubject()) {
+    <fieldset class="tuple-fields__subject">
+        <legend>{{ 'admin.keto.tuple.subject' | transloco }}</legend>
+        <s84-button-toggle-group name="subjectMode" [(ngModel)]="tuple.subjectMode">
+            <s84-button-toggle value="id">{{ 'admin.keto.tuple.subject_id' | transloco }}</s84-button-toggle>
+            <s84-button-toggle value="set">{{ 'admin.keto.tuple.subject_set' | transloco }}</s84-button-toggle>
+        </s84-button-toggle-group>
+        @if (tuple.subjectMode === 'id') {
+            <s84-form-field>
+                <s84-label>{{ 'admin.keto.tuple.subject_id' | transloco }}</s84-label>
+                <input s84Input name="subjectId" required autocomplete="off" [(ngModel)]="tuple.subjectId" />
+                <s84-hint>{{ 'admin.keto.tuple.subject_id_hint' | transloco }}</s84-hint>
+            </s84-form-field>
+        } @else {
+            @let setNamespaces = subjectNamespaces(tuple.namespace, tuple.relation);
+            <div class="tuple-fields">
+                <s84-form-field>
+                    <s84-label>{{ 'admin.keto.tuple.namespace' | transloco }}</s84-label>
+                    @if (setNamespaces.length) {
+                        <s84-select name="subjectSetNamespace" [(ngModel)]="tuple.subjectSetNamespace">
+                            @for (namespace of setNamespaces; track namespace) {
+                                <s84-option [value]="namespace">{{ namespace }}</s84-option>
+                            }
+                        </s84-select>
+                    } @else {
+                        <input s84Input name="subjectSetNamespace" required [(ngModel)]="tuple.subjectSetNamespace" />
+                    }
+                </s84-form-field>
+                <s84-form-field>
+                    <s84-label>{{ 'admin.keto.tuple.object' | transloco }}</s84-label>
+                    <input
+                        s84Input
+                        name="subjectSetObject"
+                        required
+                        autocomplete="off"
+                        [(ngModel)]="tuple.subjectSetObject"
+                    />
+                </s84-form-field>
+                <s84-form-field>
+                    <s84-label>{{ 'admin.keto.tuple.relation' | transloco }}</s84-label>
+                    <input
+                        s84Input
+                        name="subjectSetRelation"
+                        autocomplete="off"
+                        [(ngModel)]="tuple.subjectSetRelation"
+                    />
+                    <s84-hint>{{ 'admin.keto.tuple.subject_set_hint' | transloco }}</s84-hint>
+                </s84-form-field>
+            </div>
+        }
+    </fieldset>
+}

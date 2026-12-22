@@ -1,0 +1,65 @@
+@let namespaces = ketoNamespacesService.namespaces();
+
+<div class="app-page">
+    <header class="app-page-header">
+        <h1>{{ 'admin.keto.namespaces.title' | transloco }}</h1>
+    </header>
+    <p class="app-muted">{{ 'admin.keto.namespaces.hint' | transloco }}</p>
+
+    @if (ketoNamespacesService.resource.error()) {
+        <p role="alert">
+            {{ 'common.load_error' | transloco }}
+            <button s84-button (click)="ketoNamespacesService.resource.reload()">
+                {{ 'common.retry' | transloco }}
+            </button>
+        </p>
+    } @else if (ketoNamespacesService.resource.isLoading()) {
+        <p>{{ 'common.loading' | transloco }}</p>
+    } @else if (!namespaces.length) {
+        <p class="app-message">{{ 'admin.keto.namespaces.empty' | transloco }}</p>
+    } @else {
+        <div class="namespace-list">
+            @for (namespace of namespaces; track namespace.name) {
+                <s84-card>
+<s84-card-content>
+                    <section class="app-section">
+                        <h2>{{ namespace.name }}</h2>
+                        @if (namespace.relations.length) {
+                            <dl class="app-details">
+                                @for (relation of namespace.relations; track relation.name) {
+                                    <dt class="app-code">{{ relation.name }}</dt>
+                                    <dd>
+                                        <div class="app-badges">
+                                            @for (subject of relation.subjects; track $index) {
+                                                <s84-badge color="neutral">{{
+                                                    subject.relation
+                                                        ? subject.namespace + '#' + subject.relation
+                                                        : subject.namespace
+                                                }}</s84-badge>
+                                            }
+                                        </div>
+                                    </dd>
+                                }
+                            </dl>
+                        } @else {
+                            <p class="app-muted">{{ 'admin.keto.namespaces.no_relations' | transloco }}</p>
+                        }
+                        @if (namespace.permissions.length) {
+                            <div>
+                                <h3 class="namespace-list__title">
+                                    {{ 'admin.keto.namespaces.permissions' | transloco }}
+                                </h3>
+                                <div class="app-badges">
+                                    @for (permission of namespace.permissions; track permission) {
+                                        <s84-badge color="secondary">{{ permission }}</s84-badge>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </section>
+                </s84-card-content>
+</s84-card>
+            }
+        </div>
+    }
+</div>

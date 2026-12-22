@@ -1,0 +1,133 @@
+{
+    "parameters": [
+        {
+            "name": "identityId",
+            "in": "path",
+            "required": true,
+            "schema": {
+                "type": "string",
+                "format": "uuid"
+            }
+        }
+    ],
+    "get": {
+        "tags": ["Identities"],
+        "operationId": "getIdentity",
+        "summary": "Get an identity",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Identity",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/identity.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "404": {
+                "$ref": "../../../common/responses/not-found.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    },
+    "put": {
+        "tags": ["Identities"],
+        "operationId": "updateIdentity",
+        "summary": "Update traits and state of an identity",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "requestBody": {
+            "required": true,
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "../requests/identity-update.request.json"
+                    }
+                }
+            }
+        },
+        "responses": {
+            "200": {
+                "description": "Updated identity",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/identity.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "404": {
+                "$ref": "../../../common/responses/not-found.response.json"
+            },
+            "409": {
+                "$ref": "../../../common/responses/conflict-error.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    },
+    "delete": {
+        "tags": ["Identities"],
+        "operationId": "deleteIdentity",
+        "summary": "Delete an identity permanently",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "responses": {
+            "204": {
+                "description": "Deleted"
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "404": {
+                "$ref": "../../../common/responses/not-found.response.json"
+            },
+            "409": {
+                "$ref": "../../../common/responses/conflict-error.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

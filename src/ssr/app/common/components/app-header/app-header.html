@@ -1,0 +1,19 @@
+<s84-toolbar [maxWidth]="maxWidth()">
+    <a s84ToolbarBrand class="bia-brand" href="/"><span class="bia-logo" aria-hidden="true">B</span> Bia</a>
+    <span class="s84-label-mono bia-muted app-header__system">{{ system() }}</span>
+    <span s84ToolbarSpacer></span>
+
+    <ng-content />
+
+    @if (name(); as name) {
+        <s84-badge color="primary" class="app-header__name">{{ name }}</s84-badge>
+    }
+    <app-language-switch />
+    <app-theme-toggle />
+    @if (signOut()) {
+        <a s84-button="text" size="sm" mono href="/logout" [attr.aria-label]="'header.logout' | transloco">
+            <s84-icon [size]="18">logout</s84-icon>
+            <span class="bia-wide-only">{{ 'header.logout' | transloco }}</span>
+        </a>
+    }
+</s84-toolbar>

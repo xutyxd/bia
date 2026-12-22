@@ -1,0 +1,19 @@
+@for (field of fields(); track field.key) {
+    @let control = form().controls[field.key];
+
+    @if (field.type === 'checkbox') {
+        <s84-checkbox [formControl]="control">{{ label(field) }}</s84-checkbox>
+    } @else {
+        <s84-form-field>
+            <s84-label>{{ label(field) }}</s84-label>
+            @if (field.type === 'number') {
+                <input s84Input type="number" [formControl]="control" />
+            } @else {
+                <input s84Input [type]="field.type" [formControl]="control" autocomplete="off" />
+            }
+            <s84-error>
+                {{ (control.hasError('required') ? 'kratos.4000002' : 'admin.identity.invalid') | transloco }}
+            </s84-error>
+        </s84-form-field>
+    }
+}

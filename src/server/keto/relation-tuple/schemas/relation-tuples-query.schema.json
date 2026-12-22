@@ -1,0 +1,37 @@
+{
+    "type": "object",
+    "properties": {
+        "namespace": {
+            "type": "string",
+            "maxLength": 200
+        },
+        "object": {
+            "type": "string",
+            "maxLength": 200
+        },
+        "relation": {
+            "type": "string",
+            "maxLength": 200
+        },
+        "subjectId": {
+            "type": "string",
+            "maxLength": 200
+        },
+        "subjectSetNamespace": {
+            "type": "string",
+            "maxLength": 200
+        },
+        "subjectSetObject": {
+            "type": "string",
+            "maxLength": 200
+        },
+        "subjectSetRelation": {
+            "type": "string",
+            "maxLength": 200
+        },
+        "pageToken": {
+            "type": "string"
+        }
+    },
+    "additionalProperties": false
+}

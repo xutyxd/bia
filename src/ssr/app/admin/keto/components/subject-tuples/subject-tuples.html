@@ -1,0 +1,64 @@
+<div class="app-section">
+    <header class="app-page-header">
+        <p class="app-muted">{{ 'admin.keto.tuples.direct_hint' | transloco }}</p>
+        <button s84-button="outlined" (click)="create()">
+            <s84-icon>add</s84-icon>
+            {{ 'admin.keto.tuples.grant' | transloco }}
+        </button>
+    </header>
+
+    @if (error(); as error) {
+        <p class="app-message app-message--error" role="alert">{{ error }}</p>
+    }
+
+    @if (tuples.error()) {
+        <p role="alert">{{ 'common.load_error' | transloco }}</p>
+    } @else if (page(); as page) {
+        @if (page.data.length) {
+            <div class="app-table-wrapper">
+                <table class="app-table">
+                    <thead>
+                        <tr>
+                            <th>{{ 'admin.keto.tuple.namespace' | transloco }}</th>
+                            <th>{{ 'admin.keto.tuple.object' | transloco }}</th>
+                            <th>{{ 'admin.keto.tuple.relation' | transloco }}</th>
+                            <th>
+                                <span class="app-visually-hidden">{{ 'common.actions' | transloco }}</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (tuple of page.data; track $index) {
+                            <tr>
+                                <td>{{ tuple.namespace }}</td>
+                                <td class="app-code">{{ tuple.object }}</td>
+                                <td>
+                                    <a
+                                        class="app-code"
+                                        routerLink="/admin/keto/expand"
+                                        [queryParams]="{
+                                            namespace: tuple.namespace,
+                                            object: tuple.object,
+                                            relation: tuple.relation,
+                                        }"
+                                        >{{ tuple.relation }}</a
+                                    >
+                                </td>
+                                <td>
+                                    <button s84-button="text" [disabled]="busy()" (click)="revoke(tuple)">
+                                        {{ 'admin.keto.tuples.revoke' | transloco }}
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        } @else {
+            <p>{{ 'admin.keto.tuples.direct_empty' | transloco }}</p>
+        }
+        <app-pager [(token)]="pageToken" [nextToken]="page.nextPageToken" />
+    } @else {
+        <p>{{ 'common.loading' | transloco }}</p>
+    }
+</div>

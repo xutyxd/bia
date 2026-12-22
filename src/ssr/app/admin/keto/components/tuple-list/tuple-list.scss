@@ -1,0 +1,12 @@
+.tuple-list {
+    &__subject {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: calc(var(--s84-space-xs) * 3);
+    }
+
+    &__legend {
+        font-weight: 700;
+    }
+}

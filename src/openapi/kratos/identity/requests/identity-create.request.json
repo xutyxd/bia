@@ -1,0 +1,14 @@
+{
+    "type": "object",
+    "required": ["schemaId", "traits"],
+    "properties": {
+        "schemaId": {
+            "type": "string"
+        },
+        "traits": {
+            "type": "object",
+            "additionalProperties": true
+        }
+    },
+    "additionalProperties": false
+}

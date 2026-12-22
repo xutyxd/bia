@@ -1,0 +1,36 @@
+{
+    "get": {
+        "tags": ["Schemas"],
+        "operationId": "listSchemas",
+        "summary": "List identity schemas configured in Kratos",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Identity schemas",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "../models/identity-schema.model.json"
+                            }
+                        }
+                    }
+                }
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

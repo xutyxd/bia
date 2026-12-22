@@ -1,0 +1,55 @@
+{
+    "get": {
+        "tags": ["Self service"],
+        "operationId": "getFlow",
+        "summary": "Self service flow started by Kratos, ready to be rendered",
+        "security": [],
+        "parameters": [
+            {
+                "name": "type",
+                "in": "path",
+                "required": true,
+                "schema": {
+                    "type": "string",
+                    "enum": ["login", "registration", "recovery", "verification", "settings"]
+                }
+            },
+            {
+                "name": "flowId",
+                "in": "path",
+                "required": true,
+                "schema": {
+                    "type": "string",
+                    "format": "uuid"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Flow",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/flow.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "404": {
+                "$ref": "../../../common/responses/not-found.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

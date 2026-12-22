@@ -1,0 +1,92 @@
+<div class="app-page">
+    <header class="app-page-header">
+        <h1>{{ 'admin.hydra.clients.title' | transloco }}</h1>
+        <a s84-button="filled" routerLink="new">{{ 'admin.hydra.clients.create' | transloco }}</a>
+    </header>
+
+    <s84-card>
+<s84-card-content>
+        <div class="app-section">
+            <form class="app-filters" (submit)="apply($event)">
+                <s84-form-field>
+                    <s84-label>{{ 'admin.hydra.clients.name' | transloco }}</s84-label>
+                    <input s84Input name="clientName" [(ngModel)]="draft.clientName" />
+                </s84-form-field>
+                <s84-form-field>
+                    <s84-label>{{ 'admin.hydra.clients.client_id' | transloco }}</s84-label>
+                    <input s84Input name="clientId" [(ngModel)]="draft.clientId" />
+                </s84-form-field>
+                <s84-form-field>
+                    <s84-label>{{ 'admin.hydra.clients.owner' | transloco }}</s84-label>
+                    <input s84Input name="owner" [(ngModel)]="draft.owner" />
+                </s84-form-field>
+                <div class="app-actions">
+                    <button s84-button="outlined" type="submit">{{ 'common.filter' | transloco }}</button>
+                    @if (filtered()) {
+                        <button s84-button="text" type="button" (click)="clear()">
+                            {{ 'common.clear' | transloco }}
+                        </button>
+                    }
+                </div>
+            </form>
+            <p class="app-muted">{{ 'admin.hydra.clients.filters_hint' | transloco }}</p>
+
+            @if (clients.error()) {
+                <p role="alert">
+                    {{ 'common.load_error' | transloco }}
+                    <button s84-button (click)="clients.reload()">{{ 'common.retry' | transloco }}</button>
+                </p>
+            } @else if (page(); as page) {
+                @if (page.data.length) {
+                    <div class="app-table-wrapper">
+                        <table class="app-table">
+                            <thead>
+                                <tr>
+                                    <th>{{ 'admin.hydra.clients.columns.client' | transloco }}</th>
+                                    <th>{{ 'admin.hydra.clients.owner' | transloco }}</th>
+                                    <th>{{ 'admin.hydra.clients.columns.grants' | transloco }}</th>
+                                    <th>{{ 'admin.hydra.clients.columns.auth' | transloco }}</th>
+                                    <th>{{ 'admin.hydra.clients.columns.created' | transloco }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (client of page.data; track client.clientId) {
+                                    <tr>
+                                        <td>
+                                            <a [routerLink]="client.clientId">{{
+                                                client.clientName || ('admin.hydra.clients.unnamed' | transloco)
+                                            }}</a>
+                                            <div class="app-muted app-code">{{ client.clientId }}</div>
+                                        </td>
+                                        <td>{{ client.owner || ('common.never' | transloco) }}</td>
+                                        <td>
+                                            <div class="app-badges">
+                                                @for (grant of client.grantTypes; track grant) {
+                                                    <s84-badge color="neutral">{{
+                                                        'admin.hydra.grants.' + grant | transloco
+                                                    }}</s84-badge>
+                                                }
+                                            </div>
+                                        </td>
+                                        <td class="app-code">{{ client.tokenEndpointAuthMethod }}</td>
+                                        <td class="app-nowrap">{{ client.createdAt | date: 'mediumDate' }}</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                } @else {
+                    <p>
+                        {{
+                            (filtered() ? 'admin.hydra.clients.empty_search' : 'admin.hydra.clients.empty') | transloco
+                        }}
+                    </p>
+                }
+                <app-pager [(token)]="pageToken" [nextToken]="page.nextPageToken" />
+            } @else {
+                <p>{{ 'common.loading' | transloco }}</p>
+            }
+        </div>
+    </s84-card-content>
+</s84-card>
+</div>

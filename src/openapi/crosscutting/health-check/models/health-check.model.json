@@ -1,0 +1,15 @@
+{
+    "type": "object",
+    "required": ["code", "timestamp", "uptime"],
+    "properties": {
+        "code": {
+            "type": "number"
+        },
+        "timestamp": {
+            "type": "string"
+        },
+        "uptime": {
+            "type": "number"
+        }
+    }
+}

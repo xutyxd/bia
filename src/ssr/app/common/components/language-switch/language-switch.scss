@@ -1,0 +1,31 @@
+.language-switch {
+    display: flex;
+    gap: var(--s84-space-xs);
+
+    a {
+        padding: 2px var(--s84-space-xs);
+        border-radius: var(--s84-radius-xs);
+        color: var(--s84-on-surface-variant);
+        font: var(--s84-type-label-mono);
+        letter-spacing: var(--s84-type-label-mono-tracking);
+        text-decoration: none;
+        text-transform: uppercase;
+
+        &:hover {
+            color: var(--s84-on-surface);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--s84-focus);
+            outline-offset: 2px;
+        }
+
+        &[aria-current] {
+            color: var(--s84-on-surface);
+            text-decoration: underline;
+            text-decoration-color: var(--s84-primary);
+            text-decoration-thickness: 2px;
+            text-underline-offset: 6px;
+        }
+    }
+}

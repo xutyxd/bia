@@ -1,0 +1,15 @@
+{
+    "type": "object",
+    "required": ["data"],
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "$ref": "trusted-jwt-issuer.model.json"
+            }
+        },
+        "nextPageToken": {
+            "type": "string"
+        }
+    }
+}

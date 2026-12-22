@@ -1,0 +1,90 @@
+<s84-card>
+    <s84-card-header>
+        <span>SES-03 // {{ 'account.sessions.title' | transloco }}</span>
+        <span class="bia-spacer"></span>
+        @if (rows().length > 1) {
+            <button s84-button="tonal" color="error" size="sm" [disabled]="busy()" (click)="revokeOthers()">
+                {{ 'account.sessions.revoke_others' | transloco }}
+            </button>
+        }
+    </s84-card-header>
+
+    @if (error(); as error) {
+        <s84-card-content>
+            <s84-alert color="error">{{ error }}</s84-alert>
+        </s84-card-content>
+    }
+
+    @if (!sessions()) {
+        <s84-card-content>
+            <p class="account-sessions__empty">
+                {{ 'common.load_error' | transloco }}
+                <button s84-button size="sm" [disabled]="busy()" (click)="reload()">
+                    {{ 'common.retry' | transloco }}
+                </button>
+            </p>
+        </s84-card-content>
+    } @else {
+        <div class="s84-table-container">
+            <table s84-table [dataSource]="rows()">
+                <ng-container s84ColumnDef="id">
+                    <th s84-header-cell *s84HeaderCellDef>{{ 'account.sessions.columns.id' | transloco }}</th>
+                    <td s84-cell *s84CellDef="let row" class="s84-cell--mono">{{ row.code }}</td>
+                </ng-container>
+                <ng-container s84ColumnDef="device">
+                    <th s84-header-cell *s84HeaderCellDef>{{ 'account.sessions.columns.device' | transloco }}</th>
+                    <td s84-cell *s84CellDef="let row">
+                        <span class="account-sessions__device">
+                            <s84-icon [size]="18">{{ row.device.mobile ? 'smartphone' : 'computer' }}</s84-icon>
+                            @if (row.device.browser && row.device.system) {
+                                {{ 'account.sessions.device' | transloco: row.device }}
+                            } @else {
+                                {{ row.device.browser ?? row.device.system ?? ('account.sessions.unknown_device' | transloco) }}
+                            }
+                        </span>
+                        @if (row.place) {
+                            <span class="s84-code-sm bia-muted">{{ row.place }}</span>
+                        }
+                    </td>
+                </ng-container>
+                <ng-container s84ColumnDef="issued">
+                    <th s84-header-cell *s84HeaderCellDef>{{ 'account.sessions.columns.issued' | transloco }}</th>
+                    <td s84-cell *s84CellDef="let row" class="s84-cell--mono s84-cell--muted">
+                        {{ row.authenticatedAt | date: 'yyyy-MM-dd HH:mm' }}
+                    </td>
+                </ng-container>
+                <ng-container s84ColumnDef="status">
+                    <th s84-header-cell *s84HeaderCellDef>{{ 'account.sessions.columns.status' | transloco }}</th>
+                    <td s84-cell *s84CellDef="let row">
+                        <s84-badge [color]="row.current ? 'primary' : 'secondary'">{{
+                            (row.current ? 'account.sessions.current' : 'account.sessions.active') | transloco
+                        }}</s84-badge>
+                    </td>
+                </ng-container>
+                <ng-container s84ColumnDef="action">
+                    <th s84-header-cell *s84HeaderCellDef class="s84-cell--end">
+                        {{ 'account.sessions.columns.action' | transloco }}
+                    </th>
+                    <td s84-cell *s84CellDef="let row" class="s84-cell--end">
+                        @if (row.current) {
+                            <span class="s84-label-mono bia-muted">{{ 'account.sessions.this_deck' | transloco }}</span>
+                        } @else {
+                            <button
+                                s84-button="tonal"
+                                color="error"
+                                size="sm"
+                                mono
+                                [disabled]="busy()"
+                                (click)="revoke(row.id)"
+                            >
+                                {{ 'account.sessions.revoke' | transloco }}
+                            </button>
+                        }
+                    </td>
+                </ng-container>
+                <tr s84-header-row *s84HeaderRowDef="columns"></tr>
+                <tr s84-row *s84RowDef="let row; columns: columns"></tr>
+            </table>
+        </div>
+    }
+</s84-card>

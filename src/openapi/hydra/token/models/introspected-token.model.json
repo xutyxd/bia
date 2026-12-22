@@ -1,0 +1,56 @@
+{
+    "type": "object",
+    "required": ["active"],
+    "properties": {
+        "active": {
+            "type": "boolean",
+            "description": "False when it is expired, revoked or unknown"
+        },
+        "subject": {
+            "type": "string"
+        },
+        "clientId": {
+            "type": "string"
+        },
+        "scope": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "audience": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "issuer": {
+            "type": "string"
+        },
+        "tokenType": {
+            "type": "string"
+        },
+        "tokenUse": {
+            "type": "string"
+        },
+        "username": {
+            "type": "string"
+        },
+        "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "issuedAt": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "notBefore": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "ext": {
+            "type": "object",
+            "additionalProperties": true
+        }
+    }
+}

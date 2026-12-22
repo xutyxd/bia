@@ -1,0 +1,34 @@
+{
+    "type": "object",
+    "required": ["id", "schemaId", "state", "traits", "addresses"],
+    "properties": {
+        "id": {
+            "type": "string",
+            "format": "uuid"
+        },
+        "schemaId": {
+            "type": "string"
+        },
+        "state": {
+            "$ref": "identity-state.model.json"
+        },
+        "traits": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "addresses": {
+            "type": "array",
+            "items": {
+                "$ref": "identity-address.model.json"
+            }
+        },
+        "createdAt": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+        }
+    }
+}

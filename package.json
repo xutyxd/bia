@@ -1,0 +1,71 @@
+{
+    "name": "bia",
+    "version": "0.0.0-development",
+    "private": true,
+    "description": "Self-service UI and BFF of the Ory suite (Kratos, Hydra, Keto) served at https://auth.xuty.dev",
+    "scripts": {
+        "prestart": "npm run openapi:build",
+        "start": "set -a && . ./.env && ng serve",
+        "prebuild": "npm run openapi:build",
+        "build": "ng build && npm run package:build",
+        "start:prod": "node --env-file=.env dist/bia/server/server.mjs",
+        "package:build": "node scripts/build-package.mjs",
+        "openapi:bundle": "redocly bundle src/openapi/definition.json --output src/openapi/specification.json",
+        "openapi:test": "redocly lint src/openapi/specification.json",
+        "openapi:types": "openapi-typescript src/openapi/specification.json -o src/openapi/specification.d.ts",
+        "openapi:docs": "redocly build-docs src/openapi/specification.json --output docs/index.html",
+        "openapi:build": "npm run openapi:bundle && npm run openapi:test && npm run openapi:types && npm run openapi:docs",
+        "test": "npm run test:server && npm run test:web",
+        "test:server": "vitest run --config vitest.config.mts",
+        "test:web": "ng test",
+        "test:coverage": "npm run test:server -- --coverage && npm run test:web -- --configuration=coverage",
+        "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.spec.json --noEmit && tsc -p tsconfig.package.json --noEmit --emitDeclarationOnly false",
+        "docker:build": "node scripts/docker-build.mjs bia",
+        "docker:build:docs": "node scripts/docker-build.mjs bia-docs",
+        "ory:up": "docker compose up -d",
+        "ory:down": "docker compose down",
+        "ory:grant-admin": "node scripts/grant-admin.mjs"
+    },
+    "dependencies": {
+        "@angular/cdk": "^22.3.3",
+        "@angular/common": "^22.3.3",
+        "@angular/compiler": "^22.3.3",
+        "@angular/core": "^22.3.3",
+        "@angular/forms": "^22.3.3",
+        "@angular/platform-browser": "^22.3.3",
+        "@angular/platform-server": "^22.3.3",
+        "@angular/router": "^22.3.3",
+        "@angular/ssr": "^22.3.1",
+        "@jsverse/transloco": "^8.4.1",
+        "@ory/hydra-client-fetch": "~26.2.0",
+        "@ory/keto-client-fetch": "~26.2.0",
+        "@ory/kratos-client-fetch": "~26.2.0",
+        "@xutyxd/shell-84": "^1.0.0",
+        "ajv": "^8.20.0",
+        "express": "^5.1.0",
+        "inversify": "^8.1.0",
+        "openapi-fetch": "^0.17.0",
+        "reflect-metadata": "^0.2.2",
+        "rxjs": "~7.8.0",
+        "tslib": "^2.9.1"
+    },
+    "devDependencies": {
+        "@angular/build": "^22.3.1",
+        "@angular/cli": "^22.3.1",
+        "@angular/compiler-cli": "^22.3.3",
+        "@redocly/cli": "^2.25.3",
+        "@types/express": "^5.0.6",
+        "@types/node": "^24.19.5",
+        "@vitest/coverage-v8": "^4.1.12",
+        "esbuild": "^0.28.2",
+        "jsdom": "^28.1.0",
+        "openapi-typescript": "^7.13.0",
+        "typescript": "~6.0.0",
+        "vitest": "^4.1.12"
+    },
+    "overrides": {
+        "openapi-typescript": {
+            "typescript": "$typescript"
+        }
+    }
+}

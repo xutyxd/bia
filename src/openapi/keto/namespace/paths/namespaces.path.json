@@ -1,0 +1,36 @@
+{
+    "get": {
+        "tags": ["Permissions"],
+        "operationId": "listNamespaces",
+        "summary": "Namespaces of the Ory Permission Language file, with their relations and permissions",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Namespaces",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "../models/namespace.model.json"
+                            }
+                        }
+                    }
+                }
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

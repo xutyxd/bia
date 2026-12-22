@@ -1,0 +1,32 @@
+@if (address(); as address) {
+    <s84-card appearance="well" class="account-summary">
+        <s84-card-content>
+            <div class="account-summary__item">
+                <span class="s84-label-mono bia-muted">{{ 'account.summary.email' | transloco }}</span>
+                <span class="account-summary__value">
+                    <s84-badge [color]="address.verified ? 'primary' : 'tertiary'">{{
+                        'account.summary.' + (address.verified ? 'verified' : 'unverified') | transloco
+                    }}</s84-badge>
+                    <span class="s84-code-sm">{{ address.value }}</span>
+                </span>
+                @if (!address.verified) {
+                    <a s84-button="text" size="sm" href="/verification">{{ 'account.summary.verify' | transloco }}</a>
+                }
+            </div>
+
+            @if (sessions(); as sessions) {
+                <div class="account-summary__item">
+                    <span class="s84-label-mono bia-muted">{{ 'account.summary.last_login' | transloco }}</span>
+                    <span class="s84-code-sm s84-tabular">{{
+                        sessions.current.authenticatedAt | date: 'yyyy-MM-dd HH:mm'
+                    }}</span>
+                </div>
+            }
+
+            <div class="account-summary__item">
+                <span class="s84-label-mono bia-muted">{{ 'account.summary.member_since_label' | transloco }}</span>
+                <span class="s84-code-sm s84-tabular">{{ me().createdAt | date: 'yyyy-MM-dd' }}</span>
+            </div>
+        </s84-card-content>
+    </s84-card>
+}

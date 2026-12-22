@@ -1,0 +1,63 @@
+{
+    "type": "object",
+    "required": [
+        "id",
+        "active",
+        "methods",
+        "devices"
+    ],
+    "properties": {
+        "id": {
+            "type": "string",
+            "format": "uuid"
+        },
+        "active": {
+            "type": "boolean"
+        },
+        "identity": {
+            "$ref": "../../identity/models/identity.model.json"
+        },
+        "methods": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "aal": {
+            "type": "string",
+            "enum": [
+                "aal0",
+                "aal1",
+                "aal2",
+                "aal3"
+            ],
+            "description": "Authenticator assurance level: aal2 when a second factor was used"
+        },
+        "devices": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [],
+                "properties": {
+                    "ipAddress": {
+                        "type": "string"
+                    },
+                    "location": {
+                        "type": "string"
+                    },
+                    "userAgent": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "authenticatedAt": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+        }
+    }
+}

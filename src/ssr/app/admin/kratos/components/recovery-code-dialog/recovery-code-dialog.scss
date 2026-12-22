@@ -1,0 +1,20 @@
+.recovery-code {
+    margin: 0;
+
+    dt {
+        color: var(--s84-on-surface-variant);
+        font-size: 12px;
+    }
+
+    dd {
+        margin: 0 0 calc(var(--s84-space-xs) * 3);
+        overflow-wrap: anywhere;
+        user-select: all;
+    }
+
+    &__code {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+    }
+}

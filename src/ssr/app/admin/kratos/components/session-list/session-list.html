@@ -1,0 +1,23 @@
+<h1 class="session-list__title">{{ 'admin.sessions.title' | transloco }}</h1>
+
+<s84-card>
+<s84-card-content>
+    <s84-button-toggle-group [(value)]="filter" [attr.aria-label]="'admin.sessions.columns.state' | transloco">
+        @for (option of ['active', 'all']; track option) {
+            <s84-button-toggle [value]="option">{{ 'admin.sessions.filter.' + option | transloco }}</s84-button-toggle>
+        }
+    </s84-button-toggle-group>
+
+    @if (sessions.error()) {
+        <p role="alert">
+            {{ 'common.load_error' | transloco }}
+            <button s84-button (click)="sessions.reload()">{{ 'common.retry' | transloco }}</button>
+        </p>
+    } @else if (page(); as page) {
+        <app-session-table [withIdentity]="true" [sessions]="page.data" (revoked)="sessions.reload()" />
+        <app-pager [(token)]="pageToken" [nextToken]="page.nextPageToken" />
+    } @else {
+        <p>{{ 'common.loading' | transloco }}</p>
+    }
+</s84-card-content>
+</s84-card>

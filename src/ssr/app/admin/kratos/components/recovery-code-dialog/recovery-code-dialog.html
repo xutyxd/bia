@@ -1,0 +1,18 @@
+<s84-dialog-header><span s84DialogTitle>{{ 'admin.recovery.title' | transloco }}</span></s84-dialog-header>
+<s84-dialog-content>
+    <p>{{ 'admin.recovery.description' | transloco }}</p>
+    <dl class="recovery-code">
+        <dt>{{ 'admin.recovery.code' | transloco }}</dt>
+        <dd class="recovery-code__code">{{ recovery.code }}</dd>
+        <dt>{{ 'admin.recovery.link' | transloco }}</dt>
+        <dd>{{ recovery.link }}</dd>
+    </dl>
+    @if (recovery.expiresAt) {
+        <p class="app-muted">
+            {{ 'admin.recovery.expires' | transloco: { date: (recovery.expiresAt | date: 'medium') } }}
+        </p>
+    }
+</s84-dialog-content>
+<s84-dialog-actions>
+    <button s84-button="filled" s84DialogClose>{{ 'common.close' | transloco }}</button>
+</s84-dialog-actions>

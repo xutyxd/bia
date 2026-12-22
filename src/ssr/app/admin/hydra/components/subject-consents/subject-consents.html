@@ -1,0 +1,96 @@
+<div class="app-section">
+    <header class="app-page-header">
+        <p class="app-muted">{{ 'admin.hydra.consents.hint' | transloco }}</p>
+        <div class="app-actions">
+            <button s84-button="outlined" [disabled]="busy()" (click)="revokeLogin()">
+                {{ 'admin.hydra.consents.logout' | transloco }}
+            </button>
+            @if (page()?.data?.length) {
+                <button s84-button="tonal" color="error" [disabled]="busy()" (click)="revokeAll()">
+                    {{ 'admin.hydra.consents.revoke_all' | transloco }}
+                </button>
+            }
+        </div>
+    </header>
+
+    @if (error(); as error) {
+        <p class="app-message app-message--error" role="alert">{{ error }}</p>
+    }
+    @if (done(); as done) {
+        <p class="app-message app-message--success" role="status">{{ done }}</p>
+    }
+
+    @if (consents.error()) {
+        <p role="alert">{{ 'common.load_error' | transloco }}</p>
+    } @else if (page(); as page) {
+        @if (page.data.length) {
+            <div class="app-table-wrapper">
+                <table class="app-table">
+                    <thead>
+                        <tr>
+                            <th>{{ 'admin.hydra.consents.columns.app' | transloco }}</th>
+                            <th>{{ 'admin.hydra.consents.columns.scopes' | transloco }}</th>
+                            <th>{{ 'admin.hydra.consents.columns.granted' | transloco }}</th>
+                            <th>{{ 'admin.hydra.consents.columns.remember' | transloco }}</th>
+                            <th>
+                                <span class="app-visually-hidden">{{ 'common.actions' | transloco }}</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (consent of page.data; track consent.clientId) {
+                            <tr>
+                                <td>
+                                    <div class="subject-consents__app">
+                                        @if (consent.logoUri) {
+                                            <img [src]="consent.logoUri" alt="" width="24" height="24" />
+                                        }
+                                        <div>
+                                            <a [routerLink]="['/admin/hydra/clients', consent.clientId]">{{
+                                                consent.clientName || consent.clientId
+                                            }}</a>
+                                            <div class="app-muted app-code">{{ consent.clientId }}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="app-badges">
+                                        @for (scope of consent.grantedScopes; track scope) {
+                                            <s84-badge color="neutral">{{ scope }}</s84-badge>
+                                        }
+                                        @for (audience of consent.grantedAudience; track audience) {
+                                            <s84-badge color="secondary">{{ audience }}</s84-badge>
+                                        }
+                                    </div>
+                                </td>
+                                <td class="app-nowrap">{{ consent.handledAt | date: 'medium' }}</td>
+                                <td>
+                                    @if (!consent.remember) {
+                                        {{ 'admin.hydra.consents.remember_no' | transloco }}
+                                    } @else if (consent.rememberFor) {
+                                        {{
+                                            'admin.hydra.consents.remember_for'
+                                                | transloco: { hours: consent.rememberFor / 3600 }
+                                        }}
+                                    } @else {
+                                        {{ 'admin.hydra.consents.remember_forever' | transloco }}
+                                    }
+                                </td>
+                                <td>
+                                    <button s84-button="text" [disabled]="busy()" (click)="revoke(consent)">
+                                        {{ 'admin.hydra.consents.revoke' | transloco }}
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        } @else {
+            <p>{{ 'admin.hydra.consents.empty' | transloco }}</p>
+        }
+        <app-pager [(token)]="pageToken" [nextToken]="page.nextPageToken" />
+    } @else {
+        <p>{{ 'common.loading' | transloco }}</p>
+    }
+</div>

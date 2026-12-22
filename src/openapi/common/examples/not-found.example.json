@@ -1,0 +1,5 @@
+{
+    "message": "Not found",
+    "code": "NOT_FOUND",
+    "reason": "Unable to locate the resource"
+}

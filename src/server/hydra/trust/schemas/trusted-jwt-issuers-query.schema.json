@@ -1,0 +1,13 @@
+{
+    "type": "object",
+    "properties": {
+        "issuer": {
+            "type": "string",
+            "maxLength": 500
+        },
+        "pageToken": {
+            "type": "string"
+        }
+    },
+    "additionalProperties": false
+}

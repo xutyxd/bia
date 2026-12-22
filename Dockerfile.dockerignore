@@ -1,0 +1,4 @@
+# The BFF image only takes the build of the application (see Dockerfile)
+*
+!healthcheck.mjs
+!dist/bia

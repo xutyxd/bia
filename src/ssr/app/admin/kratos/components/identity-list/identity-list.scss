@@ -1,0 +1,18 @@
+.identity-list__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--s84-space-xs) * 3);
+    margin-bottom: var(--s84-space-md);
+
+    h1 {
+        margin: 0;
+        font-size: 24px;
+    }
+}
+
+app-search-field {
+    width: min(100%, 360px);
+    margin-bottom: calc(var(--s84-space-xs) * 3);
+}

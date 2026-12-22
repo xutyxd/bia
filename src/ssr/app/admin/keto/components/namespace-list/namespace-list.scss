@@ -1,0 +1,12 @@
+.namespace-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    align-items: start;
+    gap: var(--s84-space-md);
+
+    &__title {
+        margin-bottom: var(--s84-space-sm);
+        color: var(--s84-on-surface-variant);
+        font-size: 12px;
+    }
+}

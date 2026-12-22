@@ -1,0 +1,111 @@
+{
+    "get": {
+        "tags": ["OAuth2 clients"],
+        "operationId": "listOAuth2Clients",
+        "summary": "List the OAuth2 clients",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "parameters": [
+            {
+                "name": "clientName",
+                "in": "query",
+                "required": false,
+                "schema": {
+                    "type": "string",
+                    "maxLength": 200
+                }
+            },
+            {
+                "name": "owner",
+                "in": "query",
+                "required": false,
+                "schema": {
+                    "type": "string",
+                    "maxLength": 200
+                }
+            },
+            {
+                "name": "pageToken",
+                "in": "query",
+                "required": false,
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Page of clients",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/oauth2-client-page.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    },
+    "post": {
+        "tags": ["OAuth2 clients"],
+        "operationId": "createOAuth2Client",
+        "summary": "Create an OAuth2 client",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "requestBody": {
+            "required": true,
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "../requests/oauth2-client-input.request.json"
+                    }
+                }
+            }
+        },
+        "responses": {
+            "201": {
+                "description": "Client and its secret",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/oauth2-client-created.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "409": {
+                "$ref": "../../../common/responses/conflict-error.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

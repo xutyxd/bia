@@ -1,0 +1,14 @@
+{
+    "type": "object",
+    "properties": {
+        "traits": {
+            "type": "object"
+        },
+        "state": {
+            "type": "string",
+            "enum": ["active", "inactive"]
+        }
+    },
+    "required": ["traits", "state"],
+    "additionalProperties": false
+}

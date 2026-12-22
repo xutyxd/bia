@@ -1,0 +1,15 @@
+{
+    "type": "object",
+    "required": ["current", "others"],
+    "properties": {
+        "current": {
+            "$ref": "../../kratos/session/models/session.model.json"
+        },
+        "others": {
+            "type": "array",
+            "items": {
+                "$ref": "../../kratos/session/models/session.model.json"
+            }
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "type": "object",
+    "properties": {
+        "subject": {
+            "type": "string",
+            "pattern": "^[^/]{1,200}$"
+        }
+    },
+    "required": ["subject"],
+    "additionalProperties": false
+}

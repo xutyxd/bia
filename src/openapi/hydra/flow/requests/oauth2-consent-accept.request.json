@@ -1,0 +1,28 @@
+{
+    "type": "object",
+    "required": ["challenge", "grantScope", "remember"],
+    "properties": {
+        "challenge": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "description": "Challenge Hydra sent in the url of the screen"
+        },
+        "grantScope": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 100,
+            "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+            },
+            "description": "Scopes the user grants: only the requested ones count"
+        },
+        "remember": {
+            "type": "boolean",
+            "description": "Do not ask again for this application"
+        }
+    },
+    "additionalProperties": false
+}

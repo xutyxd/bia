@@ -1,0 +1,675 @@
+{
+    "common": {
+        "cancel": "Cancel",
+        "close": "Close",
+        "save": "Save",
+        "retry": "Retry",
+        "next": "Next",
+        "previous": "Previous",
+        "loading": "Loading…",
+        "load_error": "The data could not be loaded.",
+        "action_error": "The action could not be completed.",
+        "conflict_error": "Another item with the same data already exists.",
+        "never": "—",
+        "add": "Add",
+        "remove_item": "Remove {{ item }}",
+        "copy": "Copy",
+        "copied": "Copied",
+        "filter": "Filter",
+        "clear": "Clear",
+        "all": "All",
+        "change": "Change",
+        "actions": "Actions",
+        "confirm_label": "CONFIRM // ACTION"
+    },
+    "traits": {
+        "email": "Email",
+        "username": "Username",
+        "name": {
+            "first": "First name",
+            "last": "Last name"
+        }
+    },
+    "flow": {
+        "login": {
+            "default": {
+                "title": "Sign in",
+                "text": "Use your email or username."
+            },
+            "aal2": {
+                "title": "Second factor",
+                "text": "Confirm it is you with another method to continue."
+            },
+            "refresh": {
+                "title": "Confirm it is you",
+                "text": "Sign in again to make sensitive changes."
+            }
+        },
+        "registration": {
+            "default": {
+                "title": "Create account",
+                "text": "One identity for every application."
+            },
+            "sent": {
+                "title": "Check your email",
+                "text": "Enter the code we sent you."
+            }
+        },
+        "recovery": {
+            "default": {
+                "title": "Recover account",
+                "text": "We will send you a code to get back in."
+            },
+            "sent": {
+                "title": "Check your email",
+                "text": "Enter the recovery code."
+            }
+        },
+        "verification": {
+            "default": {
+                "title": "Verify email",
+                "text": "We will send you a code to confirm the address."
+            },
+            "sent": {
+                "title": "Check your email",
+                "text": "Enter the verification code."
+            },
+            "passed_challenge": {
+                "title": "Email verified",
+                "text": "You can use your account now."
+            }
+        },
+        "group": {
+            "profile": "Personal data",
+            "password": "Password",
+            "code": "Code",
+            "totp": "Authenticator app",
+            "lookup_secret": "Backup codes",
+            "oidc": "Linked accounts",
+            "webauthn": "Security keys",
+            "passkey": "Passkeys",
+            "default": "General"
+        },
+        "links": {
+            "registration": "Create an account",
+            "recovery": "Forgot password",
+            "login": "Sign in",
+            "logout": "Sign out",
+            "registration_lead": "No account yet?",
+            "login_lead": "Already have an account?",
+            "another_account_lead": "Not your account?"
+        },
+        "expired": {
+            "title": "This form is no longer valid",
+            "description": "It expired or was opened in another browser. Start again to continue.",
+            "action": "Start again"
+        },
+        "error": {
+            "title": "Something went wrong",
+            "description": "The operation could not be completed. Try again.",
+            "action": "Go to sign in"
+        },
+        "forbidden": {
+            "title": "No access",
+            "description": "Your account is not allowed to administrate identities. Ask an administrator.",
+            "account": "Go to my account"
+        },
+        "nav": "Access",
+        "or": "or",
+        "time_left": "Time left to fill the form",
+        "step": "STEP {{value}} OF {{total}}",
+        "step_label": {
+            "registration": "Registration",
+            "recovery": "Recovery",
+            "verification": "Verification"
+        },
+        "tabs": {
+            "login": "Sign in",
+            "registration": "Register",
+            "recovery": "Recover"
+        }
+    },
+    "oauth2": {
+        "consent": {
+            "title": "{{ client }} wants to access your account",
+            "description": "If you allow it, the application will be able to:",
+            "no_scopes": "The application asks for no permission, only to know that you signed in.",
+            "remember": "Remember my decision for this application",
+            "accept": "Allow",
+            "reject": "Deny",
+            "client_uri": "Application site",
+            "policy_uri": "Privacy policy",
+            "tos_uri": "Terms of service",
+            "lead": "ACCESS REQUEST"
+        },
+        "scopes": {
+            "openid": {
+                "label": "Know who you are",
+                "description": "Your user id. It is needed to sign in."
+            },
+            "offline": {
+                "label": "Keep access",
+                "description": "Stay connected to your account while you are not using the application."
+            },
+            "offline_access": {
+                "label": "Keep access",
+                "description": "Stay connected to your account while you are not using the application."
+            },
+            "email": {
+                "label": "See your email",
+                "description": "And whether it is verified."
+            },
+            "profile": {
+                "label": "See your profile",
+                "description": "Your name and your username."
+            }
+        },
+        "logout": {
+            "title": "Sign out?",
+            "description": "You will sign out in this browser and in the applications that use it.",
+            "description_client": "{{ client }} wants to sign you out. You will sign out in this browser and in the applications that use it.",
+            "accept": "Sign out",
+            "reject": "Stay signed in"
+        },
+        "failure": {
+            "expired": {
+                "title": "This request is no longer valid",
+                "description": "It expired or was already used. Go back to the application and start again."
+            },
+            "forbidden": {
+                "title": "This request belongs to another account",
+                "description": "You signed in with a different account than the one that started the access. Go back to the application and start again."
+            },
+            "error": {
+                "title": "Something went wrong",
+                "description": "The access could not be completed. Try again in a moment."
+            }
+        }
+    },
+    "header": {
+        "theme": "Toggle theme",
+        "logout": "Sign out",
+        "language": "Language",
+        "languages": {
+            "es": "Español",
+            "en": "English"
+        }
+    },
+    "account": {
+        "title": "My account",
+        "greeting": "Hello, {{name}}",
+        "admin": "Administration",
+        "role_admin": "Administrator",
+        "summary": {
+            "email": "Email",
+            "verified": "Verified",
+            "unverified": "Not verified",
+            "verify": "Verify now",
+            "sessions": "Open sessions",
+            "other_devices": "This one and others you can close",
+            "only_this_device": "Only on this device",
+            "last_login": "Last sign in",
+            "member_since": "Account created on {{date}}",
+            "member_since_label": "Joined"
+        },
+        "sessions": {
+            "title": "Where you are signed in",
+            "device": "{{browser}} on {{system}}",
+            "unknown_device": "Unknown device",
+            "current": "This device",
+            "revoke": "Close",
+            "revoke_others": "Close the others",
+            "revoke_others_confirm": "You will be signed out on every device but this one.",
+            "active": "ACTIVE",
+            "this_deck": "THIS SESSION",
+            "columns": {
+                "id": "Session",
+                "device": "Device",
+                "issued": "Started",
+                "status": "Status",
+                "action": "Action"
+            }
+        },
+        "label": "CONSOLE // IDENTITY",
+        "sections": "Account sections",
+        "aal": "{{aal}} VERIFIED",
+        "tabs": {
+            "number": "{{number}}",
+            "security": "Security & sessions",
+            "profile": "Profile data",
+            "passkeys": "Passkeys ({{count}})"
+        },
+        "state": {
+            "armed": "ARMED",
+            "off": "OFF",
+            "keys": "{{count}} REGISTERED",
+            "linked": "{{count}} LINKED"
+        },
+        "descriptions": {
+            "profile": "Your contact data and how applications call you.",
+            "password": "Change it any time. Open sessions stay active.",
+            "totp": "6 digit codes from an app such as Aegis or Google Authenticator.",
+            "lookup_secret": "One-time codes for when your other factor is not at hand.",
+            "webauthn": "Hardware keys (FIDO2) as a second factor.",
+            "passkey": "Sign in without a password using the fingerprint, face or PIN of your device.",
+            "oidc": "Accounts of other providers you can sign in with.",
+            "code": "One-time codes sent to your email.",
+            "default": ""
+        }
+    },
+    "admin": {
+        "menu": {
+            "title": "Administration",
+            "account": "My account",
+            "groups": {
+                "kratos": "Users",
+                "hydra": "OAuth2",
+                "keto": "Permissions"
+            },
+            "items": {
+                "identities": "Identities",
+                "sessions": "Sessions",
+                "messages": "Messages",
+                "clients": "Clients",
+                "consents": "Consents",
+                "keys": "Signing keys",
+                "trusted_issuers": "Trusted issuers",
+                "tokens": "Tokens",
+                "relation_tuples": "Tuples",
+                "check": "Check permission",
+                "expand": "Permission tree",
+                "namespaces": "Namespaces"
+            }
+        },
+        "identities": {
+            "title": "Identities",
+            "create": "Create identity",
+            "search": "Search by email or username",
+            "empty": "There are no identities.",
+            "empty_search": "No identity matches the search.",
+            "columns": {
+                "identity": "Identity",
+                "state": "State",
+                "verified": "Email",
+                "created": "Created"
+            },
+            "state": {
+                "active": "Active",
+                "inactive": "Inactive"
+            },
+            "verified": "Verified",
+            "unverified": "Not verified"
+        },
+        "identity": {
+            "back": "Identities",
+            "profile": "Data",
+            "state": "Active identity",
+            "state_hint": "An inactive identity can not sign in.",
+            "saved": "Changes saved.",
+            "access": "Access",
+            "recovery": "Create recovery code",
+            "recovery_hint": "Creates a one-time code so the user can choose a new password.",
+            "sessions": "Sessions",
+            "revoke_all": "Close all",
+            "revoke_all_confirm": "Every session of {{name}} will be closed. They will have to sign in again.",
+            "danger": "Delete identity",
+            "danger_hint": "Its data, credentials and sessions are erased. It can not be undone.",
+            "delete": "Delete",
+            "delete_confirm": "{{name}} will be deleted with its credentials and sessions. It can not be undone.",
+            "self_hint": "It is your own identity: you can not deactivate or delete it.",
+            "invalid": "The value is not valid.",
+            "tabs": {
+                "account": "Account",
+                "apps": "Connected applications",
+                "permissions": "Direct permissions"
+            }
+        },
+        "create": {
+            "title": "Create identity",
+            "schema": "Schema",
+            "submit": "Create identity",
+            "hint": "It is created without a password. Then create a recovery code so the user chooses their own."
+        },
+        "recovery": {
+            "title": "Recovery code",
+            "description": "Send the link and the code to the user. They will not be shown again.",
+            "code": "Code",
+            "link": "Link",
+            "expires": "Expires on {{date}}"
+        },
+        "sessions": {
+            "title": "Sessions",
+            "empty": "There are no sessions.",
+            "filter": {
+                "active": "Active",
+                "all": "All"
+            },
+            "columns": {
+                "identity": "Identity",
+                "device": "Device",
+                "methods": "Method",
+                "authenticated": "Started",
+                "expires": "Expires",
+                "state": "State"
+            },
+            "state": {
+                "active": "Active",
+                "inactive": "Closed"
+            },
+            "revoke": "Close session",
+            "revoke_confirm": "This session will be closed. The user will have to sign in again on that device."
+        },
+        "messages": {
+            "title": "Messages",
+            "empty": "There are no messages.",
+            "filter": {
+                "all": "All",
+                "sent": "Sent",
+                "queued": "Queued",
+                "abandoned": "Failed"
+            },
+            "columns": {
+                "recipient": "Recipient",
+                "subject": "Subject",
+                "status": "Status",
+                "attempts": "Attempts",
+                "created": "Date"
+            },
+            "status": {
+                "queued": "Queued",
+                "processing": "Sending",
+                "sent": "Sent",
+                "abandoned": "Failed"
+            }
+        },
+        "hydra": {
+            "grants": {
+                "authorization_code": "Authorization code",
+                "refresh_token": "Refresh token",
+                "client_credentials": "Client credentials",
+                "implicit": "Implicit (deprecated)",
+                "urn:ietf:params:oauth:grant-type:jwt-bearer": "JWT bearer (RFC 7523)"
+            },
+            "auth_methods": {
+                "client_secret_basic": "Secret in header (client_secret_basic)",
+                "client_secret_post": "Secret in body (client_secret_post)",
+                "private_key_jwt": "JWT signed with its key (private_key_jwt)",
+                "none": "None: public client (SPA, mobile)"
+            },
+            "clients": {
+                "title": "OAuth2 clients",
+                "create": "New client",
+                "name": "Name",
+                "client_id": "client_id",
+                "owner": "Owner",
+                "filters_hint": "Hydra filters by exact name and owner; the client_id is looked up as it is.",
+                "unnamed": "Unnamed",
+                "empty": "There are no clients yet.",
+                "empty_search": "No client matches the filter.",
+                "columns": {
+                    "client": "Client",
+                    "grants": "Flows",
+                    "auth": "Authentication",
+                    "created": "Created"
+                }
+            },
+            "client": {
+                "back": "Clients",
+                "new": "New client",
+                "sections": "Client settings",
+                "create": "Create client",
+                "saved": "Changes saved.",
+                "updated": "Updated on {{ date }}",
+                "tabs": {
+                    "identity": "Identity",
+                    "flows": "Flows & scopes",
+                    "urls": "URLs",
+                    "advanced": "Advanced"
+                },
+                "id_auto": "Automatic client_id",
+                "id_manual": "Own client_id",
+                "id_hint": "Letters, numbers and . _ ~ -. It can not be changed later.",
+                "logo_uri": "Logo URL",
+                "client_uri": "Application site",
+                "policy_uri": "Privacy policy",
+                "tos_uri": "Terms of service",
+                "secret_hint": "If the client uses a secret, it is shown only once when it is created.",
+                "grant_types": "Allowed flows (grant_types)",
+                "response_types": "response_types",
+                "auth_method": "Authentication at /oauth2/token",
+                "skip_consent": "Skip consent",
+                "skip_consent_hint": "Only for first-party applications: the user will not have to accept the permissions.",
+                "scope": "Scopes it can ask for",
+                "audience": "Audiences (audience)",
+                "tags_hint": "Enter, comma or space to add.",
+                "audience_hint": "APIs it can ask tokens for.",
+                "redirect_uris": "Redirect URLs",
+                "post_logout_redirect_uris": "URLs after sign out",
+                "allowed_cors_origins": "Allowed CORS origins",
+                "cors_hint": "Origins from which the browser can call /oauth2/token.",
+                "token_strategy": "Access token format",
+                "strategy_default": "Server default",
+                "strategy_opaque": "Opaque",
+                "jwks_uri": "URL of its public keys (jwks_uri)",
+                "jwks_hint": "For private_key_jwt: either a URL or keys.",
+                "jwks": "Public keys (JWKS)",
+                "backchannel_logout_uri": "Back-channel logout",
+                "frontchannel_logout_uri": "Front-channel logout",
+                "metadata": "Metadata",
+                "metadata_hint": "Free JSON object: Hydra stores it and returns it as it is.",
+                "invalid_json": "The keys or the metadata are not a valid JSON object.",
+                "rotate": "Rotate secret",
+                "rotate_confirm": "A new secret will be created and the current one stops working right away. Applications that use it will have to update it.",
+                "revoke_tokens": "Revoke its tokens",
+                "revoke_tokens_confirm": "Every access and refresh token issued to this client will be revoked. Its users will have to authorize it again.",
+                "delete": "Delete client",
+                "delete_confirm": "{{ name }} will be deleted. Its tokens stop working and it can not be undone.",
+                "delete_hint": "If hydra-maester manages it (OAuth2Client CRD of the cluster), it will be created again: delete it from its manifest.",
+                "danger": "Delete client"
+            },
+            "secret": {
+                "title": "Client secret",
+                "secret": "client_secret",
+                "once": "Copy it now: Hydra only keeps a hash and it can not be seen again.",
+                "saved": "I saved it"
+            },
+            "consents": {
+                "title": "Consents",
+                "pick": "Look up the user to see the applications they gave access to.",
+                "hint": "Applications the user gave access to. Revoking also invalidates their tokens.",
+                "empty": "They gave access to no application.",
+                "columns": {
+                    "app": "Application",
+                    "scopes": "Granted permissions",
+                    "granted": "Granted",
+                    "remember": "Remembered"
+                },
+                "remember_no": "No",
+                "remember_forever": "Always",
+                "remember_for": "{{ hours }} h",
+                "revoke": "Revoke",
+                "revoke_confirm": "{{ name }} will lose access and its tokens will stop working.",
+                "revoke_all": "Revoke all",
+                "revoke_all_confirm": "Every application will lose access and their tokens will stop working.",
+                "revoked": "Access revoked.",
+                "logout": "Close their OAuth2 session",
+                "logout_confirm": "Next time an application sends them to sign in, Hydra will not remember them. Their Kratos session does not change.",
+                "logged_out": "OAuth2 session closed."
+            },
+            "keys": {
+                "title": "Signing keys",
+                "hint": "Hydra signs with the newest key of each set (the first one); the others keep verifying the tokens they signed until they are deleted. Only the public part is shown.",
+                "alg": "Algorithm of the new key",
+                "rotate": "Rotate",
+                "rotate_confirm": "A {{ alg }} key will be added to {{ set }} and Hydra will sign with it from now on.",
+                "rotated": "Key created: Hydra signs with it now.",
+                "signing": "Signing",
+                "public": "Public",
+                "delete": "Delete",
+                "delete_confirm": "Tokens signed with {{ kid }} will no longer verify.",
+                "delete_last_confirm": "{{ kid }} is the only key of the set: Hydra will create another one next time it needs it and current tokens will no longer verify.",
+                "deleted": "Key deleted.",
+                "empty": "No keys: Hydra creates them when it needs them."
+            },
+            "trust": {
+                "title": "Trusted issuers",
+                "create": "Trust an issuer",
+                "submit": "Trust",
+                "hint": "JWTs of these issuers can be exchanged for Hydra tokens (jwt-bearer grant, RFC 7523).",
+                "issuer": "Issuer (iss)",
+                "subject": "Subject (sub)",
+                "subject_hint": "Usually the id of an identity.",
+                "one": "One subject",
+                "any": "Any subject",
+                "any_hint": "The issuer will be able to get tokens on behalf of any user.",
+                "scope": "Scopes",
+                "key": "Key",
+                "expires": "Expires",
+                "jwk": "Public key (JWK)",
+                "jwk_hint": "Asymmetric keys only (RSA, EC, OKP). If you paste a private one, only its public part is sent.",
+                "invalid_key": "The key is not a valid JSON object.",
+                "empty": "There are no trusted issuers.",
+                "delete": "Stop trusting",
+                "delete_confirm": "JWTs of {{ issuer }} will no longer be accepted."
+            },
+            "tokens": {
+                "title": "Inspect token",
+                "token": "Access or refresh token",
+                "token_hint": "It is sent in the body of the request and it is not stored.",
+                "scope": "Scopes it must have",
+                "scope_hint": "Optional, separated by spaces.",
+                "submit": "Inspect",
+                "result": "Result",
+                "active": "Active",
+                "inactive": "Not active",
+                "inactive_hint": "It expired, was revoked, was not issued by Hydra or lacks those scopes.",
+                "subject": "User",
+                "client": "Client",
+                "scopes": "Scopes",
+                "audience": "Audience",
+                "type": "Type",
+                "issuer": "Issuer",
+                "issued": "Issued",
+                "expires": "Expires",
+                "ext": "Extra",
+                "revoke_hint": "To revoke it: from the client (all its tokens) or from the consents of the user."
+            }
+        },
+        "keto": {
+            "max_depth": "Maximum depth",
+            "max_depth_hint": "Optional: the server default when empty.",
+            "tuple": {
+                "namespace": "Namespace",
+                "object": "Object",
+                "relation": "Relation",
+                "relation_or_permission": "Relation or permission",
+                "subject": "Subject",
+                "subject_id": "Id",
+                "subject_set": "Set (subject set)",
+                "subject_id_hint": "The id of an identity or another subject.",
+                "subject_set_hint": "Empty: the members of the object."
+            },
+            "tuples": {
+                "title": "Relation tuples",
+                "create": "New tuple",
+                "created": "Tuple created: {{ tuple }}",
+                "empty": "There are no tuples.",
+                "empty_search": "No tuple matches the filter.",
+                "select_all": "Select all",
+                "selected": "{{ count }} selected",
+                "delete_selected": "Delete selected",
+                "delete": "Delete tuple",
+                "delete_confirm": "{{ tuple }} will be deleted.",
+                "delete_many_confirm": "{{ count }} tuples will be deleted at once.",
+                "deleted": "Tuples deleted.",
+                "grant": "Grant permission",
+                "revoke": "Remove",
+                "direct_hint": "Tuples whose subject is this identity. It does not include what it gets through its groups or roles: see it in «Check permission».",
+                "direct_empty": "It has no direct permissions.",
+                "grant_to": "For"
+            },
+            "batch": {
+                "title": "Batch changes",
+                "changes": "One tuple per line",
+                "placeholder": "+ Group:devs#members_user@<id>\n- Resource:doc#viewers_group@Group:devs",
+                "hint": "+ adds, - deletes. Keto notation: namespace:object#relation@subject, and the subject can be namespace:object#relation. All of them are applied or none.",
+                "insert": "Add",
+                "delete": "Delete",
+                "line": "Line {{ line }}",
+                "invalid": "Some lines are not tuples.",
+                "apply": "Apply {{ count }}",
+                "applied": "Changes applied."
+            },
+            "check": {
+                "title": "Check permission",
+                "hint": "The same question an application asks: does this subject have this relation or permission on the object?",
+                "submit": "Check",
+                "allowed": "ALLOWED",
+                "denied": "DENIED",
+                "took": "{{ ms }} ms",
+                "history": "Latest checks"
+            },
+            "expand": {
+                "title": "Permission tree",
+                "hint": "Who has the relation and through which tuples. Sets can be expanded by clicking on them.",
+                "submit": "Expand",
+                "empty": "Nobody has this relation.",
+                "types": {
+                    "union": "Union",
+                    "intersection": "Intersection",
+                    "exclusion": "Exclusion",
+                    "not": "Negation",
+                    "leaf": "Subject",
+                    "tuple_to_subject_set": "By relation",
+                    "computed_subject_set": "Computed",
+                    "unspecified": "No type"
+                }
+            },
+            "namespaces": {
+                "title": "Namespaces",
+                "hint": "The permission model (Ory Permission Language) Keto loads: what each relation accepts and which permissions it computes.",
+                "empty": "The model is unknown: set KETO_NAMESPACES_FILE to the OPL file Keto loads. Meanwhile, the forms ask for the names by hand.",
+                "no_relations": "No relations: it is only used as a subject.",
+                "permissions": "Permissions"
+            }
+        }
+    },
+    "footer": {
+        "product": "BIA // ORY SELF-SERVICE"
+    },
+    "s84": {
+        "close": "Close",
+        "dismiss": "Dismiss",
+        "copy": "Copy",
+        "copied": "Copied",
+        "showPassword": "Show password",
+        "hidePassword": "Hide password",
+        "removeChip": "Remove",
+        "required": "Required",
+        "optional": "Optional",
+        "loading": "Loading",
+        "otpDigitLabel": "Digit {{index}} of {{length}}",
+        "itemsPerPage": "Items per page",
+        "firstPage": "First page",
+        "previousPage": "Previous page",
+        "nextPage": "Next page",
+        "lastPage": "Last page",
+        "rangeLabel": "{{start}}–{{end}} of {{length}}",
+        "sortAscending": "Sorted ascending",
+        "sortDescending": "Sorted descending",
+        "openCalendar": "Open calendar",
+        "calendarLabel": "Calendar",
+        "previousMonth": "Previous month",
+        "nextMonth": "Next month",
+        "previousYear": "Previous year",
+        "nextYear": "Next year",
+        "previousYears": "Previous years",
+        "nextYears": "Next years",
+        "switchToMonthView": "Choose month",
+        "switchToYearView": "Choose year",
+        "today": "Today",
+        "stepOptional": "Optional",
+        "stepCompleted": "Completed",
+        "stepError": "Error"
+    }
+}

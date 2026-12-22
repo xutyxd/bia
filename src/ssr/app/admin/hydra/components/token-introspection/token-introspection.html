@@ -1,0 +1,91 @@
+<div class="app-page">
+    <header class="app-page-header">
+        <h1>{{ 'admin.hydra.tokens.title' | transloco }}</h1>
+    </header>
+
+    <s84-card>
+<s84-card-content>
+        <form class="app-section" novalidate (submit)="introspect($event)">
+            <s84-form-field>
+                <s84-label>{{ 'admin.hydra.tokens.token' | transloco }}</s84-label>
+                <textarea s84Input class="app-textarea" name="token" required [(ngModel)]="draft.token"></textarea>
+                <s84-hint>{{ 'admin.hydra.tokens.token_hint' | transloco }}</s84-hint>
+            </s84-form-field>
+            <s84-form-field>
+                <s84-label>{{ 'admin.hydra.tokens.scope' | transloco }}</s84-label>
+                <input s84Input name="scope" [(ngModel)]="draft.scope" />
+                <s84-hint>{{ 'admin.hydra.tokens.scope_hint' | transloco }}</s84-hint>
+            </s84-form-field>
+            <div class="app-actions">
+                <button s84-button="filled" type="submit" [disabled]="busy()">
+                    {{ 'admin.hydra.tokens.submit' | transloco }}
+                </button>
+            </div>
+        </form>
+    </s84-card-content>
+</s84-card>
+
+    @if (error(); as error) {
+        <p class="app-message app-message--error" role="alert">{{ error }}</p>
+    }
+
+    @if (result(); as token) {
+        <s84-card>
+<s84-card-content>
+            <section class="app-section">
+                <div class="app-actions">
+                    <h2>{{ 'admin.hydra.tokens.result' | transloco }}</h2>
+                    <s84-badge [color]="token.active ? 'primary' : 'error'">
+                        {{ (token.active ? 'admin.hydra.tokens.active' : 'admin.hydra.tokens.inactive') | transloco }}
+                    </s84-badge>
+                </div>
+                @if (token.active) {
+                    <dl class="app-details">
+                        <dt>{{ 'admin.hydra.tokens.subject' | transloco }}</dt>
+                        <dd>
+                            @if (token.subject) {
+                                <app-identity-ref [id]="token.subject" />
+                            }
+                        </dd>
+                        <dt>{{ 'admin.hydra.tokens.client' | transloco }}</dt>
+                        <dd>
+                            <a class="app-code" [routerLink]="['/admin/hydra/clients', token.clientId]">{{
+                                token.clientId
+                            }}</a>
+                        </dd>
+                        <dt>{{ 'admin.hydra.tokens.scopes' | transloco }}</dt>
+                        <dd>
+                            <div class="app-badges">
+                                @for (scope of token.scope; track scope) {
+                                    <s84-badge color="neutral">{{ scope }}</s84-badge>
+                                }
+                            </div>
+                        </dd>
+                        @if (token.audience?.length) {
+                            <dt>{{ 'admin.hydra.tokens.audience' | transloco }}</dt>
+                            <dd>{{ token.audience?.join(', ') }}</dd>
+                        }
+                        <dt>{{ 'admin.hydra.tokens.type' | transloco }}</dt>
+                        <dd>{{ token.tokenUse }} {{ token.tokenType }}</dd>
+                        <dt>{{ 'admin.hydra.tokens.issuer' | transloco }}</dt>
+                        <dd class="app-code">{{ token.issuer }}</dd>
+                        <dt>{{ 'admin.hydra.tokens.issued' | transloco }}</dt>
+                        <dd>{{ token.issuedAt | date: 'medium' }}</dd>
+                        <dt>{{ 'admin.hydra.tokens.expires' | transloco }}</dt>
+                        <dd>{{ token.expiresAt | date: 'medium' }}</dd>
+                        @if (token.ext) {
+                            <dt>{{ 'admin.hydra.tokens.ext' | transloco }}</dt>
+                            <dd>
+                                <pre class="app-code">{{ token.ext | json }}</pre>
+                            </dd>
+                        }
+                    </dl>
+                    <p class="app-muted">{{ 'admin.hydra.tokens.revoke_hint' | transloco }}</p>
+                } @else {
+                    <p class="app-muted">{{ 'admin.hydra.tokens.inactive_hint' | transloco }}</p>
+                }
+            </section>
+        </s84-card-content>
+</s84-card>
+    }
+</div>

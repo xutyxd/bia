@@ -1,0 +1,15 @@
+{
+    "type": "object",
+    "properties": {
+        "type": {
+            "type": "string",
+            "enum": ["login", "registration", "recovery", "verification", "settings"]
+        },
+        "flowId": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F-]{36}$"
+        }
+    },
+    "required": ["type", "flowId"],
+    "additionalProperties": false
+}

@@ -1,0 +1,15 @@
+{
+    "type": "object",
+    "required": ["value", "via", "verified"],
+    "properties": {
+        "value": {
+            "type": "string"
+        },
+        "via": {
+            "type": "string"
+        },
+        "verified": {
+            "type": "boolean"
+        }
+    }
+}

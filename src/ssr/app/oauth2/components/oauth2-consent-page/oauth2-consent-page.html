@@ -1,0 +1,79 @@
+@if (client(); as client) {
+    <app-deck
+        [code]="code()"
+        led="tertiary"
+        [heading]="'oauth2.consent.title' | transloco: { client: client.name }"
+        [text]="(scopes().length ? 'oauth2.consent.description' : 'oauth2.consent.no_scopes') | transloco"
+        [actions]="!!(client.clientUri || client.policyUri || client.tosUri)"
+    >
+        <div deckLead class="oauth2__client">
+            @if (client.logoUri) {
+                <img class="oauth2__logo" [src]="client.logoUri" alt="" width="48" height="48" />
+            }
+            <span class="s84-label-mono bia-muted">{{ 'oauth2.consent.lead' | transloco }}</span>
+        </div>
+
+        @if (scopes().length) {
+            <ul class="oauth2__scopes">
+                @for (item of scopes(); track item.scope) {
+                    <li>
+                        <s84-checkbox
+                            [checked]="granted().includes(item.scope)"
+                            [disabled]="item.required || busy()"
+                            (checkedChange)="toggle(item.scope, $event)"
+                        >
+                            <span class="oauth2__scope">
+                                <span>
+                                    {{ item.known ? ('oauth2.scopes.' + item.scope + '.label' | transloco) : item.scope }}
+                                    <code class="s84-code-sm bia-muted">{{ item.scope }}</code>
+                                </span>
+                                @if (item.known) {
+                                    <span class="s84-body-sm bia-muted">{{
+                                        'oauth2.scopes.' + item.scope + '.description' | transloco
+                                    }}</span>
+                                }
+                            </span>
+                        </s84-checkbox>
+                    </li>
+                }
+            </ul>
+        }
+
+        <s84-checkbox [(checked)]="remember" [disabled]="busy()">
+            {{ 'oauth2.consent.remember' | transloco }}
+        </s84-checkbox>
+
+        @if (error(); as error) {
+            <s84-alert color="error">{{ error }}</s84-alert>
+        }
+
+        <div class="oauth2__actions">
+            <button s84-button="outlined" size="lg" [disabled]="busy()" (click)="reject()">
+                {{ 'oauth2.consent.reject' | transloco }}
+            </button>
+            <button s84-button="filled" size="lg" [disabled]="busy()" (click)="accept()">
+                {{ 'oauth2.consent.accept' | transloco }}
+            </button>
+        </div>
+
+        <ng-container deckActions>
+            @if (client.clientUri) {
+                <a s84-button="text" size="sm" [href]="client.clientUri" target="_blank" rel="noopener noreferrer">
+                    {{ 'oauth2.consent.client_uri' | transloco }}
+                </a>
+            }
+            @if (client.policyUri) {
+                <a s84-button="text" size="sm" [href]="client.policyUri" target="_blank" rel="noopener noreferrer">
+                    {{ 'oauth2.consent.policy_uri' | transloco }}
+                </a>
+            }
+            @if (client.tosUri) {
+                <a s84-button="text" size="sm" [href]="client.tosUri" target="_blank" rel="noopener noreferrer">
+                    {{ 'oauth2.consent.tos_uri' | transloco }}
+                </a>
+            }
+        </ng-container>
+    </app-deck>
+} @else {
+    <app-oauth2-failure [status]="status()" />
+}

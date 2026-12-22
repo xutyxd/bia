@@ -1,0 +1,33 @@
+{
+    "type": "object",
+    "description": "Who has the relation, and through which chain of relations",
+    "required": ["type"],
+    "properties": {
+        "type": {
+            "type": "string",
+            "enum": [
+                "union",
+                "exclusion",
+                "intersection",
+                "leaf",
+                "tuple_to_subject_set",
+                "computed_subject_set",
+                "not",
+                "unspecified"
+            ]
+        },
+        "subjectId": {
+            "type": "string",
+            "description": "Subject of the node: an identity or any other id"
+        },
+        "subjectSet": {
+            "$ref": "../../relation-tuple/models/subject-set.model.json"
+        },
+        "children": {
+            "type": "array",
+            "items": {
+                "$ref": "expand-tree.model.json"
+            }
+        }
+    }
+}

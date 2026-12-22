@@ -1,0 +1,15 @@
+@let node = this.node();
+
+<div class="expand-node">
+    <s84-badge [color]="tone(node.type)">{{ 'admin.keto.expand.types.' + node.type | transloco }}</s84-badge>
+    @if (node.subjectId || node.subjectSet) {
+        <app-tuple-subject [subject]="node" />
+    }
+</div>
+@if (node.children?.length) {
+    <ul class="expand-node__children">
+        @for (child of node.children; track $index) {
+            <li><app-expand-node [node]="child" /></li>
+        }
+    </ul>
+}

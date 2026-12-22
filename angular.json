@@ -1,0 +1,135 @@
+{
+    "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+    "version": 1,
+    "cli": {
+        "packageManager": "npm",
+        "analytics": false
+    },
+    "newProjectRoot": "projects",
+    "projects": {
+        "bia": {
+            "projectType": "application",
+            "schematics": {
+                "@schematics/angular:component": {
+                    "path": "src/ssr",
+                    "style": "scss"
+                }
+            },
+            "root": "",
+            "sourceRoot": "src",
+            "prefix": "app",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:application",
+                    "options": {
+                        "browser": "src/ssr/main.ts",
+                        "index": "src/index.html",
+                        "tsConfig": "tsconfig.app.json",
+                        "inlineStyleLanguage": "scss",
+                        "assets": [
+                            {
+                                "glob": "**/*",
+                                "input": "public"
+                            }
+                        ],
+                        "styles": [
+                            "node_modules/@xutyxd/shell-84/theme.css",
+                            "node_modules/@xutyxd/shell-84/fonts/fonts.css",
+                            "src/styles.scss"
+                        ],
+                        "server": "src/server/main.server.ts",
+                        "outputMode": "server",
+                        "security": {
+                            "allowedHosts": [
+                                "localhost",
+                                "auth.xuty.dev"
+                            ]
+                        },
+                        "ssr": {
+                            "entry": "src/server/server.ts"
+                        }
+                    },
+                    "configurations": {
+                        "production": {
+                            "budgets": [
+                                {
+                                    "type": "initial",
+                                    "maximumWarning": "500kB",
+                                    "maximumError": "1MB"
+                                },
+                                {
+                                    "type": "anyComponentStyle",
+                                    "maximumWarning": "4kB",
+                                    "maximumError": "8kB"
+                                }
+                            ],
+                            "outputHashing": "all"
+                        },
+                        "development": {
+                            "optimization": false,
+                            "extractLicenses": false,
+                            "sourceMap": true
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "serve": {
+                    "builder": "@angular/build:dev-server",
+                    "configurations": {
+                        "production": {
+                            "buildTarget": "bia:build:production"
+                        },
+                        "development": {
+                            "buildTarget": "bia:build:development"
+                        }
+                    },
+                    "defaultConfiguration": "development"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "runner": "vitest",
+                        "buildTarget": "bia:build:development",
+                        "tsConfig": "tsconfig.spec.json",
+                        "include": [
+                            "src/ssr/**/*.spec.ts"
+                        ],
+                        "setupFiles": [
+                            "angular-vitest-setup.ts"
+                        ],
+                        "watch": false
+                    },
+                    "configurations": {
+                        "coverage": {
+                            "coverage": true,
+                            "coverageThresholds": {
+                                "lines": 80,
+                                "functions": 80,
+                                "branches": 80,
+                                "statements": 80
+                            },
+                            "coverageExclude": [
+                                "src/ssr/main.ts",
+                                "src/ssr/app/app.config.ts",
+                                "src/ssr/app/app.config.server.ts",
+                                "src/ssr/app/**/*.routes.ts",
+                                "src/ssr/app/app.routes.server.ts",
+                                "src/ssr/app/transloco-loader.ts",
+                                "src/ssr/**/*.html",
+                                "src/ssr/**/*.scss",
+                                "src/ssr/**/*.spec.ts",
+                                "src/ssr/**/*.interface.ts",
+                                "src/ssr/**/*.const.ts",
+                                "src/ssr/**/*.tokens.ts",
+                                "src/ssr/**/*.type.ts",
+                                "src/ssr/**/index.ts",
+                                "mocks/**",
+                                "@xutyxd/shell-84/**"
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

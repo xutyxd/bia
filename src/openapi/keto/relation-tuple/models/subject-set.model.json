@@ -1,0 +1,22 @@
+{
+    "type": "object",
+    "required": ["namespace", "object", "relation"],
+    "properties": {
+        "namespace": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+        },
+        "object": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+        },
+        "relation": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Empty: the object itself"
+        }
+    },
+    "additionalProperties": false
+}

@@ -1,0 +1,66 @@
+{
+    "type": "object",
+    "properties": {
+        "issuer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+        },
+        "subject": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+        },
+        "allowAnySubject": {
+            "type": "boolean"
+        },
+        "scope": {
+            "type": "array",
+            "maxItems": 100,
+            "uniqueItems": true,
+            "items": {
+                "type": "string",
+                "pattern": "^[^\\s]{1,200}$"
+            }
+        },
+        "expiresAt": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d(\\.\\d+)?)?(Z|[+-]([01]\\d|2[0-3]):[0-5]\\d)$"
+        },
+        "jwk": {
+            "type": "object",
+            "properties": {
+                "kty": {
+                    "type": "string",
+                    "enum": ["RSA", "EC", "OKP"]
+                },
+                "kid": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "alg": {
+                    "type": "string"
+                },
+                "use": {
+                    "type": "string"
+                }
+            },
+            "required": ["kty", "kid", "alg", "use"]
+        }
+    },
+    "required": ["issuer", "scope", "expiresAt", "jwk"],
+    "anyOf": [
+        {
+            "required": ["subject"]
+        },
+        {
+            "properties": {
+                "allowAnySubject": {
+                    "const": true
+                }
+            },
+            "required": ["allowAnySubject"]
+        }
+    ],
+    "additionalProperties": false
+}

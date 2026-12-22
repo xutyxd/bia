@@ -1,0 +1,31 @@
+.check-page {
+    &__depth {
+        max-width: 200px;
+    }
+
+    &__result {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: calc(var(--s84-space-xs) * 3);
+        padding: var(--s84-space-md);
+        border-radius: var(--radius-lg, var(--s84-radius-md));
+        background: var(--s84-error-container);
+        color: var(--s84-error);
+
+        strong {
+            font-size: 24px;
+            letter-spacing: 0.05em;
+        }
+
+        &--allowed {
+            background: var(--s84-primary-container);
+            color: var(--s84-primary);
+        }
+    }
+
+    &__took {
+        margin-inline-start: auto;
+        font-size: 12px;
+    }
+}

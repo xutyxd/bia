@@ -1,0 +1,80 @@
+{
+    "parameters": [
+        {
+            "name": "issuerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+                "type": "string",
+                "minLength": 1
+            }
+        }
+    ],
+    "get": {
+        "tags": ["Trusted JWT issuers"],
+        "operationId": "getTrustedJwtIssuer",
+        "summary": "Get a trusted issuer",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Trusted issuer",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/trusted-jwt-issuer.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "404": {
+                "$ref": "../../../common/responses/not-found.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    },
+    "delete": {
+        "tags": ["Trusted JWT issuers"],
+        "operationId": "deleteTrustedJwtIssuer",
+        "summary": "Stop trusting an issuer",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "responses": {
+            "204": {
+                "description": "Deleted"
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "404": {
+                "$ref": "../../../common/responses/not-found.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

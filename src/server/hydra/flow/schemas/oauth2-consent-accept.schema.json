@@ -1,0 +1,25 @@
+{
+    "type": "object",
+    "properties": {
+        "challenge": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+        },
+        "grantScope": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 100,
+            "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+            }
+        },
+        "remember": {
+            "type": "boolean"
+        }
+    },
+    "required": ["challenge", "grantScope", "remember"],
+    "additionalProperties": false
+}

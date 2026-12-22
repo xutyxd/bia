@@ -1,0 +1,43 @@
+{
+    "get": {
+        "tags": ["Self service"],
+        "operationId": "getFlowError",
+        "summary": "Error Kratos redirected the browser with",
+        "security": [],
+        "parameters": [
+            {
+                "name": "errorId",
+                "in": "path",
+                "required": true,
+                "schema": {
+                    "type": "string",
+                    "format": "uuid"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Flow error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/flow-error.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "404": {
+                "$ref": "../../../common/responses/not-found.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

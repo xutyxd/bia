@@ -1,0 +1,11 @@
+{
+    "type": "object",
+    "properties": {
+        "set": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]{1,100}$"
+        }
+    },
+    "required": ["set"],
+    "additionalProperties": false
+}

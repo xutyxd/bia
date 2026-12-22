@@ -1,0 +1,54 @@
+{
+    "type": "object",
+    "required": ["issuer", "scope", "expiresAt", "jwk"],
+    "properties": {
+        "issuer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+        },
+        "subject": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "Required unless allowAnySubject"
+        },
+        "allowAnySubject": {
+            "type": "boolean"
+        },
+        "scope": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "uniqueItems": true
+        },
+        "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "jwk": {
+            "type": "object",
+            "description": "Public key the issuer signs with",
+            "required": ["kty", "kid", "alg", "use"],
+            "properties": {
+                "kty": {
+                    "type": "string",
+                    "enum": ["RSA", "EC", "OKP"],
+                    "description": "Asymmetric keys only: Hydra keeps the public part"
+                },
+                "kid": {
+                    "type": "string"
+                },
+                "alg": {
+                    "type": "string"
+                },
+                "use": {
+                    "type": "string"
+                }
+            },
+            "additionalProperties": true
+        }
+    },
+    "additionalProperties": false
+}

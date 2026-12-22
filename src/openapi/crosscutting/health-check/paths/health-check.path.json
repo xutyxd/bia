@@ -1,0 +1,23 @@
+{
+    "get": {
+        "tags": ["Crosscutting"],
+        "operationId": "getHealthCheck",
+        "security": [],
+        "summary": "Health check endpoint",
+        "responses": {
+            "200": {
+                "description": "Correct response indicating that the server is alive",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/health-check.model.json"
+                        },
+                        "example": {
+                            "$ref": "../examples/health-check.example.json"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

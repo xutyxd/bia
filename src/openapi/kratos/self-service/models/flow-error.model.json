@@ -1,0 +1,19 @@
+{
+    "type": "object",
+    "required": ["id", "message"],
+    "properties": {
+        "id": {
+            "type": "string",
+            "format": "uuid"
+        },
+        "code": {
+            "type": "number"
+        },
+        "message": {
+            "type": "string"
+        },
+        "reason": {
+            "type": "string"
+        }
+    }
+}

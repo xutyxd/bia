@@ -1,0 +1,276 @@
+<div class="app-page">
+    <a class="client-form__back" routerLink="/admin/hydra/clients">
+        <s84-icon>chevron_left</s84-icon>
+        {{ 'admin.hydra.client.back' | transloco }}
+    </a>
+
+    @if (clientResource.error()) {
+        <p role="alert">{{ 'common.load_error' | transloco }}</p>
+    } @else if (isNew() || client()) {
+        @let client = draft();
+
+        <header class="app-page-header">
+            <div>
+                <h1>
+                    {{
+                        isNew()
+                            ? ('admin.hydra.client.new' | transloco)
+                            : client.clientName || ('admin.hydra.clients.unnamed' | transloco)
+                    }}
+                </h1>
+                @if (!isNew()) {
+                    <p class="app-muted app-code">{{ client.clientId }}</p>
+                }
+            </div>
+            @if (!isNew()) {
+                <div class="app-actions">
+                    @if (client.tokenEndpointAuthMethod !== 'none') {
+                        <button s84-button="outlined" [disabled]="busy()" (click)="rotateSecret()">
+                            <s84-icon>refresh</s84-icon>
+                            {{ 'admin.hydra.client.rotate' | transloco }}
+                        </button>
+                    }
+                    <button s84-button="outlined" [disabled]="busy()" (click)="revokeTokens()">
+                        {{ 'admin.hydra.client.revoke_tokens' | transloco }}
+                    </button>
+                </div>
+            }
+        </header>
+
+        @if (error(); as error) {
+            <p class="app-message app-message--error" role="alert">{{ error }}</p>
+        }
+        @if (saved()) {
+            <p class="app-message app-message--success" role="status">{{ 'admin.hydra.client.saved' | transloco }}</p>
+        }
+
+        <form class="app-section" novalidate (submit)="save($event)">
+            <s84-tab-group [aria-label]="'admin.hydra.client.sections' | transloco">
+                <s84-tab [label]="'admin.hydra.client.tabs.identity' | transloco">
+                    <div class="client-form__grid">
+                        @if (isNew()) {
+                            <div class="client-form__wide">
+                                <s84-button-toggle-group name="clientIdMode" [(ngModel)]="client.clientIdMode">
+                                    <s84-button-toggle value="auto">{{
+                                        'admin.hydra.client.id_auto' | transloco
+                                    }}</s84-button-toggle>
+                                    <s84-button-toggle value="manual">{{
+                                        'admin.hydra.client.id_manual' | transloco
+                                    }}</s84-button-toggle>
+                                </s84-button-toggle-group>
+                            </div>
+                            @if (client.clientIdMode === 'manual') {
+                                <s84-form-field>
+                                    <s84-label>{{ 'admin.hydra.clients.client_id' | transloco }}</s84-label>
+                                    <input s84Input name="clientId" autocomplete="off" [(ngModel)]="client.clientId" />
+                                    <s84-hint>{{ 'admin.hydra.client.id_hint' | transloco }}</s84-hint>
+                                </s84-form-field>
+                            }
+                        }
+                        <s84-form-field>
+                            <s84-label>{{ 'admin.hydra.clients.name' | transloco }}</s84-label>
+                            <input s84Input name="clientName" [(ngModel)]="client.clientName" />
+                        </s84-form-field>
+                        <s84-form-field>
+                            <s84-label>{{ 'admin.hydra.clients.owner' | transloco }}</s84-label>
+                            <input s84Input name="owner" [(ngModel)]="client.owner" />
+                        </s84-form-field>
+                        <s84-form-field>
+                            <s84-label>{{ 'admin.hydra.client.logo_uri' | transloco }}</s84-label>
+                            <input s84Input type="url" name="logoUri" [(ngModel)]="client.logoUri" />
+                        </s84-form-field>
+                        <s84-form-field>
+                            <s84-label>{{ 'admin.hydra.client.client_uri' | transloco }}</s84-label>
+                            <input s84Input type="url" name="clientUri" [(ngModel)]="client.clientUri" />
+                        </s84-form-field>
+                        <s84-form-field>
+                            <s84-label>{{ 'admin.hydra.client.policy_uri' | transloco }}</s84-label>
+                            <input s84Input type="url" name="policyUri" [(ngModel)]="client.policyUri" />
+                        </s84-form-field>
+                        <s84-form-field>
+                            <s84-label>{{ 'admin.hydra.client.tos_uri' | transloco }}</s84-label>
+                            <input s84Input type="url" name="tosUri" [(ngModel)]="client.tosUri" />
+                        </s84-form-field>
+                        @if (isNew()) {
+                            <p class="app-muted client-form__wide">
+                                {{ 'admin.hydra.client.secret_hint' | transloco }}
+                            </p>
+                        }
+                    </div>
+                </s84-tab>
+
+                <s84-tab [label]="'admin.hydra.client.tabs.flows' | transloco">
+                    <div class="client-form__grid">
+                        <fieldset class="client-form__options">
+                            <legend>{{ 'admin.hydra.client.grant_types' | transloco }}</legend>
+                            @for (grant of grantTypes; track grant) {
+                                <s84-checkbox
+                                    [checked]="client.grantTypes.includes(grant)"
+                                    (checkedChange)="toggle(client.grantTypes, grant, $event)"
+                                >
+                                    {{ 'admin.hydra.grants.' + grant | transloco }}
+                                </s84-checkbox>
+                            }
+                        </fieldset>
+                        <div class="app-section">
+                            <fieldset class="client-form__options">
+                                <legend>{{ 'admin.hydra.client.response_types' | transloco }}</legend>
+                                @for (type of responseTypes; track type) {
+                                    <s84-checkbox
+                                        [checked]="client.responseTypes.includes(type)"
+                                        (checkedChange)="toggle(client.responseTypes, type, $event)"
+                                    >
+                                        <span class="app-code">{{ type }}</span>
+                                    </s84-checkbox>
+                                }
+                            </fieldset>
+                            <s84-form-field>
+                                <s84-label>{{ 'admin.hydra.client.auth_method' | transloco }}</s84-label>
+                                <s84-select name="tokenEndpointAuthMethod" [(ngModel)]="client.tokenEndpointAuthMethod">
+                                    @for (method of authMethods; track method) {
+                                        <s84-option [value]="method">{{
+                                            'admin.hydra.auth_methods.' + method | transloco
+                                        }}</s84-option>
+                                    }
+                                </s84-select>
+                            </s84-form-field>
+                            <s84-slide-toggle name="skipConsent" [(ngModel)]="client.skipConsent">
+                                {{ 'admin.hydra.client.skip_consent' | transloco }}
+                            </s84-slide-toggle>
+                            <p class="app-muted">{{ 'admin.hydra.client.skip_consent_hint' | transloco }}</p>
+                        </div>
+                        <app-tag-input
+                            class="client-form__wide"
+                            [label]="'admin.hydra.client.scope' | transloco"
+                            [hint]="'admin.hydra.client.tags_hint' | transloco"
+                            [suggestions]="usualScopes"
+                            [(value)]="client.scope"
+                        />
+                        <app-tag-input
+                            class="client-form__wide"
+                            [label]="'admin.hydra.client.audience' | transloco"
+                            [hint]="'admin.hydra.client.audience_hint' | transloco"
+                            [(value)]="client.audience"
+                        />
+                    </div>
+                </s84-tab>
+
+                <s84-tab [label]="'admin.hydra.client.tabs.urls' | transloco">
+                    <div class="app-section">
+                        <app-list-input
+                            [label]="'admin.hydra.client.redirect_uris' | transloco"
+                            placeholder="https://app.example.com/callback"
+                            [(value)]="client.redirectUris"
+                        />
+                        <app-list-input
+                            [label]="'admin.hydra.client.post_logout_redirect_uris' | transloco"
+                            placeholder="https://app.example.com/"
+                            [(value)]="client.postLogoutRedirectUris"
+                        />
+                        <app-list-input
+                            [label]="'admin.hydra.client.allowed_cors_origins' | transloco"
+                            [hint]="'admin.hydra.client.cors_hint' | transloco"
+                            placeholder="https://app.example.com"
+                            [(value)]="client.allowedCorsOrigins"
+                        />
+                    </div>
+                </s84-tab>
+
+                <s84-tab [label]="'admin.hydra.client.tabs.advanced' | transloco">
+                    <div class="client-form__grid">
+                        <div class="app-section">
+                            <span class="client-form__legend">{{
+                                'admin.hydra.client.token_strategy' | transloco
+                            }}</span>
+                            <s84-button-toggle-group name="accessTokenStrategy" [(ngModel)]="client.accessTokenStrategy">
+                                <s84-button-toggle value="">{{
+                                    'admin.hydra.client.strategy_default' | transloco
+                                }}</s84-button-toggle>
+                                <s84-button-toggle value="opaque">{{
+                                    'admin.hydra.client.strategy_opaque' | transloco
+                                }}</s84-button-toggle>
+                                <s84-button-toggle value="jwt">JWT</s84-button-toggle>
+                            </s84-button-toggle-group>
+                        </div>
+                        <s84-form-field>
+                            <s84-label>{{ 'admin.hydra.client.jwks_uri' | transloco }}</s84-label>
+                            <input s84Input type="url" name="jwksUri" [(ngModel)]="client.jwksUri" />
+                            <s84-hint>{{ 'admin.hydra.client.jwks_hint' | transloco }}</s84-hint>
+                        </s84-form-field>
+                        <s84-form-field>
+                            <s84-label>{{ 'admin.hydra.client.backchannel_logout_uri' | transloco }}</s84-label>
+                            <input
+                                s84Input
+                                type="url"
+                                name="backchannelLogoutUri"
+                                [(ngModel)]="client.backchannelLogoutUri"
+                            />
+                        </s84-form-field>
+                        <s84-form-field>
+                            <s84-label>{{ 'admin.hydra.client.frontchannel_logout_uri' | transloco }}</s84-label>
+                            <input
+                                s84Input
+                                type="url"
+                                name="frontchannelLogoutUri"
+                                [(ngModel)]="client.frontchannelLogoutUri"
+                            />
+                        </s84-form-field>
+                        <s84-form-field class="client-form__wide" appearance="stacked">
+                            <s84-label>{{ 'admin.hydra.client.jwks' | transloco }}</s84-label>
+                            <textarea
+                                s84Input
+                                class="app-textarea"
+                                name="jwks"
+                                placeholder='{ "keys": [] }'
+                                [(ngModel)]="client.jwks"
+                            ></textarea>
+                        </s84-form-field>
+                        <s84-form-field class="client-form__wide" appearance="stacked">
+                            <s84-label>{{ 'admin.hydra.client.metadata' | transloco }}</s84-label>
+                            <textarea
+                                s84Input
+                                class="app-textarea"
+                                name="metadata"
+                                placeholder='{ "team": "energy" }'
+                                [(ngModel)]="client.metadata"
+                            ></textarea>
+                            <s84-hint>{{ 'admin.hydra.client.metadata_hint' | transloco }}</s84-hint>
+                        </s84-form-field>
+                    </div>
+                </s84-tab>
+            </s84-tab-group>
+
+            <div class="app-actions">
+                <button s84-button="filled" type="submit" [disabled]="busy()">
+                    {{ (isNew() ? 'admin.hydra.client.create' : 'common.save') | transloco }}
+                </button>
+                @if (!isNew()) {
+                    <span class="app-muted">
+                        {{
+                            'admin.hydra.client.updated'
+                                | transloco: { date: (this.client()?.updatedAt | date: 'medium') }
+                        }}
+                    </span>
+                }
+            </div>
+        </form>
+
+        @if (!isNew()) {
+            <s84-card>
+<s84-card-content>
+                <section class="app-section">
+                    <h2>{{ 'admin.hydra.client.danger' | transloco }}</h2>
+                    <p class="app-muted">{{ 'admin.hydra.client.delete_hint' | transloco }}</p>
+                    <div class="app-actions">
+                        <button s84-button="tonal" color="error" [disabled]="busy()" (click)="delete()">
+                            {{ 'admin.hydra.client.delete' | transloco }}
+                        </button>
+                    </div>
+                </section>
+            </s84-card-content>
+</s84-card>
+        }
+    } @else {
+        <p>{{ 'common.loading' | transloco }}</p>
+    }
+</div>

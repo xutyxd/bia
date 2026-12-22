@@ -1,0 +1,19 @@
+{
+    "type": "object",
+    "required": ["challenge", "rpInitiated"],
+    "properties": {
+        "challenge": {
+            "type": "string"
+        },
+        "client": {
+            "$ref": "oauth2-flow-client.model.json"
+        },
+        "subject": {
+            "type": "string"
+        },
+        "rpInitiated": {
+            "type": "boolean",
+            "description": "An application asked for it, not the user"
+        }
+    }
+}

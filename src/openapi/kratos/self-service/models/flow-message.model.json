@@ -1,0 +1,20 @@
+{
+    "type": "object",
+    "required": ["id", "type", "text"],
+    "properties": {
+        "id": {
+            "type": "number"
+        },
+        "type": {
+            "type": "string",
+            "enum": ["info", "error", "success"]
+        },
+        "text": {
+            "type": "string"
+        },
+        "context": {
+            "type": "object",
+            "additionalProperties": true
+        }
+    }
+}

@@ -1,0 +1,44 @@
+# Ory suite to develop against, with the versions of the cluster. Data lives in memory: `ory:down` erases it
+name: bia
+
+services:
+    kratos:
+        image: oryd/kratos:v26.2.0
+        command: serve --config /etc/ory/kratos.yml --dev --watch-courier
+        environment:
+            SQA_OPT_OUT: 'true'
+        ports:
+            - '127.0.0.1:4433:4433'
+            - '127.0.0.1:4434:4434'
+        volumes:
+            - ./ory:/etc/ory:ro
+        depends_on:
+            - mailpit
+
+    keto:
+        image: oryd/keto:v26.2.0
+        command: serve --config /etc/ory/keto.yml
+        environment:
+            SQA_OPT_OUT: 'true'
+        ports:
+            - '127.0.0.1:4466:4466'
+            - '127.0.0.1:4467:4467'
+        volumes:
+            - ./ory:/etc/ory:ro
+
+    hydra:
+        image: oryd/hydra:v26.2.0
+        command: serve all --config /etc/ory/hydra.yml --dev
+        environment:
+            SQA_OPT_OUT: 'true'
+        ports:
+            - '127.0.0.1:4444:4444'
+            - '127.0.0.1:4445:4445'
+        volumes:
+            - ./ory:/etc/ory:ro
+
+    # Mailbox of every message Kratos sends: http://localhost:8025
+    mailpit:
+        image: axllent/mailpit:v1.27
+        ports:
+            - '127.0.0.1:8025:8025'

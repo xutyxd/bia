@@ -1,0 +1,14 @@
+{
+    "type": "object",
+    "required": ["traits", "state"],
+    "properties": {
+        "traits": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "state": {
+            "$ref": "../models/identity-state.model.json"
+        }
+    },
+    "additionalProperties": false
+}

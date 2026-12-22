@@ -1,0 +1,15 @@
+{
+    "type": "object",
+    "required": ["set", "keys"],
+    "properties": {
+        "set": {
+            "type": "string"
+        },
+        "keys": {
+            "type": "array",
+            "items": {
+                "$ref": "json-web-key.model.json"
+            }
+        }
+    }
+}

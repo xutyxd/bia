@@ -1,0 +1,26 @@
+.account-summary {
+    s84-card-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+        gap: var(--s84-space-md);
+    }
+
+    &__item {
+        display: grid;
+        align-content: start;
+        justify-items: start;
+        gap: var(--s84-space-xs);
+
+        > span:first-child {
+            text-transform: uppercase;
+        }
+    }
+
+    &__value {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--s84-space-sm);
+        overflow-wrap: anywhere;
+    }
+}

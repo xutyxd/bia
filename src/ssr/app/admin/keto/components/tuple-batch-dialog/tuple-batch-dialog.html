@@ -1,0 +1,55 @@
+<form novalidate (submit)="apply($event)">
+    <s84-dialog-header><span s84DialogTitle>{{ 'admin.keto.batch.title' | transloco }}</span></s84-dialog-header>
+    <s84-dialog-content>
+        <div class="tuple-batch">
+            <s84-form-field>
+                <s84-label>{{ 'admin.keto.batch.changes' | transloco }}</s84-label>
+                <textarea
+                    s84Input
+                    class="app-textarea tuple-batch__text"
+                    spellcheck="false"
+                    [placeholder]="'admin.keto.batch.placeholder' | transloco"
+                    [value]="text()"
+                    (input)="text.set($any($event.target).value)"
+                ></textarea>
+                <s84-hint>{{ 'admin.keto.batch.hint' | transloco }}</s84-hint>
+            </s84-form-field>
+
+            @if (lines().length) {
+                <ul class="tuple-batch__preview">
+                    @for (line of lines(); track line.line) {
+                        <li>
+                            @if (line.change; as change) {
+                                <s84-badge [color]="change.action === 'insert' ? 'primary' : 'error'">
+                                    {{ 'admin.keto.batch.' + change.action | transloco }}
+                                </s84-badge>
+                                <span class="app-code">{{ tupleText(change.tuple) }}</span>
+                            } @else {
+                                <s84-badge color="tertiary">{{
+                                    'admin.keto.batch.line' | transloco: { line: line.line }
+                                }}</s84-badge>
+                                <span class="app-code">{{ line.text }}</span>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+            @if (invalid().length) {
+                <p class="app-message app-message--error" role="alert">{{ 'admin.keto.batch.invalid' | transloco }}</p>
+            }
+            @if (error(); as error) {
+                <p class="app-message app-message--error" role="alert">{{ error }}</p>
+            }
+        </div>
+    </s84-dialog-content>
+    <s84-dialog-actions>
+        <button s84-button type="button" s84DialogClose>{{ 'common.cancel' | transloco }}</button>
+        <button
+            s84-button="filled"
+            type="submit"
+            [disabled]="saving() || !lines().length || invalid().length > 0"
+        >
+            {{ 'admin.keto.batch.apply' | transloco: { count: lines().length } }}
+        </button>
+    </s84-dialog-actions>
+</form>

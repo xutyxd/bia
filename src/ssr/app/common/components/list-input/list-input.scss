@@ -1,0 +1,27 @@
+.list-input {
+    display: grid;
+    gap: var(--s84-space-sm);
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    &__label {
+        padding: 0;
+        margin-bottom: var(--s84-space-xs);
+        font-weight: 700;
+    }
+
+    &__row {
+        display: flex;
+        align-items: center;
+        gap: var(--s84-space-sm);
+
+        s84-form-field {
+            flex: 1;
+        }
+    }
+
+    > button {
+        justify-self: start;
+    }
+}

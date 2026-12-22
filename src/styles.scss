@@ -1,0 +1,320 @@
+/* Tokens, fonts and base styles come from @xutyxd/shell-84 (angular.json > styles) */
+
+a {
+    color: var(--s84-primary);
+}
+
+/* Chassis of every screen: top bar, centered content, footer (the Bia reference screens) */
+.bia-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.bia-main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--s84-space-2xl) var(--s84-space-md);
+
+    &--wide {
+        display: block;
+        max-width: var(--s84-width-console, 1040px);
+        margin: 0 auto;
+    }
+}
+
+/* Text of buttons that are only an icon on phones (keep an aria-label on the button) */
+@media (max-width: 599px) {
+    .bia-wide-only {
+        display: none;
+    }
+}
+
+/* Focused auth deck */
+.bia-deck {
+    width: 100%;
+    max-width: var(--s84-width-deck, 520px);
+    margin-inline: auto;
+}
+
+.bia-logo {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--s84-radius-sm);
+    background: var(--s84-primary);
+    color: var(--s84-on-primary);
+    font: var(--s84-type-label-mono);
+}
+
+.bia-brand {
+    color: inherit;
+    text-decoration: none;
+}
+
+.bia-title {
+    margin: 0;
+    color: var(--s84-on-surface);
+}
+
+.bia-muted {
+    margin: 0;
+    color: var(--s84-on-surface-variant);
+}
+
+.bia-spacer {
+    flex: 1;
+}
+
+.bia-form,
+.bia-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s84-space-md);
+}
+
+.bia-stack {
+    gap: var(--s84-space-lg);
+}
+
+.bia-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s84-space-sm);
+
+    &--fill > * {
+        flex: 1;
+    }
+}
+
+.bia-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    align-items: start;
+    gap: var(--s84-space-lg);
+}
+
+/* Silkscreen label with an "or" between the methods of a form */
+.bia-divider {
+    display: flex;
+    align-items: center;
+    gap: var(--s84-space-sm);
+    color: var(--s84-on-surface-variant);
+    font: var(--s84-type-label-mono);
+    letter-spacing: var(--s84-type-label-mono-tracking);
+    text-transform: uppercase;
+
+    &::before,
+    &::after {
+        content: '';
+        flex: 1;
+        border-top: 1px solid var(--s84-outline);
+    }
+}
+
+/* Recessed well with one-time codes (backup codes, recovery codes) */
+.bia-codes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: var(--s84-space-sm);
+    margin: 0;
+    padding: var(--s84-space-md);
+    border: 1px solid var(--s84-outline);
+    border-radius: var(--s84-radius-sm);
+    background: var(--s84-surface-container-low);
+    box-shadow: var(--s84-elevation-well);
+    list-style: none;
+    text-align: center;
+
+    del {
+        color: var(--s84-on-surface-variant);
+    }
+}
+
+/* Tables of the administration screens: the look of s84-table on plain tables */
+.app-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--s84-outline-variant);
+    border-radius: var(--s84-radius-sm);
+    background: var(--s84-surface-container-low);
+}
+
+.app-table {
+    width: 100%;
+    border-collapse: collapse;
+    font: var(--s84-type-body-md);
+
+    th,
+    td {
+        padding: var(--s84-space-sm) var(--s84-space-md);
+        border-bottom: 1px solid var(--s84-outline-variant);
+        text-align: start;
+        vertical-align: middle;
+    }
+
+    th {
+        background: var(--s84-surface-container);
+        color: var(--s84-on-surface-variant);
+        font: var(--s84-type-label-mono);
+        letter-spacing: var(--s84-type-label-mono-tracking);
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    tbody tr:hover {
+        background: var(--s84-surface-container);
+    }
+
+    tbody tr:last-child td {
+        border-bottom: 0;
+    }
+}
+
+.app-muted {
+    color: var(--s84-on-surface-variant);
+    font: var(--s84-type-body-sm);
+}
+
+.app-nowrap {
+    white-space: nowrap;
+}
+
+.app-ellipsis {
+    max-width: 220px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Result of an action, inside the page: a small s84-alert */
+.app-message {
+    margin: 0;
+    padding: var(--s84-space-sm) var(--s84-space-md);
+    border: 1px solid var(--s84-outline-variant);
+    border-inline-start: 4px solid var(--s84-secondary);
+    border-radius: var(--s84-radius-sm);
+    background: var(--s84-surface-container-low);
+    font: var(--s84-type-body-md);
+
+    &--error {
+        border-color: var(--s84-error);
+        background: var(--s84-error-container);
+        color: var(--s84-on-error-container, var(--s84-error));
+    }
+
+    &--success {
+        border-color: var(--s84-primary);
+        background: var(--s84-primary-container);
+        color: var(--s84-on-primary-container, var(--s84-primary));
+    }
+}
+
+/* Layout of the administration screens */
+.app-page {
+    display: grid;
+    gap: var(--s84-space-lg);
+
+    h1,
+    h2,
+    h3,
+    p {
+        margin: 0;
+    }
+
+    h1 {
+        font: var(--s84-type-headline-lg);
+        letter-spacing: var(--s84-type-headline-lg-tracking);
+    }
+
+    h2 {
+        font: var(--s84-type-title-md);
+        letter-spacing: var(--s84-type-title-md-tracking);
+    }
+}
+
+.app-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--s84-space-md);
+    padding-bottom: var(--s84-space-md);
+    border-bottom: 1px solid var(--s84-outline-variant);
+}
+
+.app-section {
+    display: grid;
+    gap: var(--s84-space-md);
+}
+
+.app-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s84-space-sm);
+}
+
+.app-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+    align-items: end;
+    gap: var(--s84-space-sm) var(--s84-space-md);
+}
+
+.app-code {
+    font: var(--s84-type-code-sm);
+    letter-spacing: var(--s84-type-code-sm-tracking);
+    overflow-wrap: anywhere;
+}
+
+.app-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s84-space-xs);
+}
+
+.app-textarea {
+    min-height: 120px;
+    font: var(--s84-type-code-sm);
+    resize: vertical;
+}
+
+/* Pairs of name and value */
+.app-details {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: var(--s84-space-sm) var(--s84-space-md);
+    margin: 0;
+
+    dt {
+        color: var(--s84-on-surface-variant);
+        font: var(--s84-type-label-mono);
+        letter-spacing: var(--s84-type-label-mono-tracking);
+        text-transform: uppercase;
+    }
+
+    dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    pre {
+        margin: 0;
+        font: var(--s84-type-code-sm);
+        white-space: pre-wrap;
+    }
+}
+
+.app-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}

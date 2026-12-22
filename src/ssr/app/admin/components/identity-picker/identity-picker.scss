@@ -1,0 +1,36 @@
+:host {
+    display: grid;
+    gap: var(--s84-space-sm);
+}
+
+app-search-field {
+    width: min(100%, 360px);
+}
+
+.identity-picker {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    button {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: var(--s84-space-sm);
+        width: 100%;
+        padding: var(--s84-space-sm) calc(var(--s84-space-xs) * 3);
+        border: 0;
+        border-bottom: 1px solid var(--s84-outline-variant);
+        background: none;
+        color: var(--s84-on-surface);
+        font: inherit;
+        text-align: start;
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+            background: var(--s84-surface-container-low);
+        }
+    }
+}

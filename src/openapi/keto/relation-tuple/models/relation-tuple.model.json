@@ -1,0 +1,39 @@
+{
+    "type": "object",
+    "description": "namespace:object#relation@subject. The subject is an id or a subject set, never both",
+    "required": ["namespace", "object", "relation"],
+    "properties": {
+        "namespace": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+        },
+        "object": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+        },
+        "relation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+        },
+        "subjectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+        },
+        "subjectSet": {
+            "$ref": "subject-set.model.json"
+        }
+    },
+    "oneOf": [
+        {
+            "required": ["subjectId"]
+        },
+        {
+            "required": ["subjectSet"]
+        }
+    ],
+    "additionalProperties": false
+}

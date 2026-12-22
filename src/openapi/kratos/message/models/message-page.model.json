@@ -1,0 +1,15 @@
+{
+    "type": "object",
+    "required": ["data"],
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "$ref": "message.model.json"
+            }
+        },
+        "nextPageToken": {
+            "type": "string"
+        }
+    }
+}

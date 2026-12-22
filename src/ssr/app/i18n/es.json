@@ -1,0 +1,805 @@
+{
+    "common": {
+        "cancel": "Cancelar",
+        "close": "Cerrar",
+        "save": "Guardar",
+        "retry": "Reintentar",
+        "next": "Siguiente",
+        "previous": "Anterior",
+        "loading": "Cargando…",
+        "load_error": "No se han podido cargar los datos.",
+        "action_error": "No se ha podido completar la acción.",
+        "conflict_error": "Ya existe otro elemento con esos datos.",
+        "never": "—",
+        "add": "Añadir",
+        "remove_item": "Quitar {{ item }}",
+        "copy": "Copiar",
+        "copied": "Copiado",
+        "filter": "Filtrar",
+        "clear": "Limpiar",
+        "all": "Todos",
+        "change": "Cambiar",
+        "actions": "Acciones",
+        "confirm_label": "CONFIRM // ACCIÓN"
+    },
+    "traits": {
+        "email": "Correo electrónico",
+        "username": "Usuario",
+        "name": {
+            "first": "Nombre",
+            "last": "Apellidos"
+        }
+    },
+    "flow": {
+        "login": {
+            "default": {
+                "title": "Iniciar sesión",
+                "text": "Accede con tu correo o usuario."
+            },
+            "aal2": {
+                "title": "Segundo factor",
+                "text": "Confirma que eres tú con otro método para continuar."
+            },
+            "refresh": {
+                "title": "Confirma que eres tú",
+                "text": "Vuelve a identificarte para hacer cambios delicados."
+            }
+        },
+        "registration": {
+            "default": {
+                "title": "Crear cuenta",
+                "text": "Una identidad para todas las aplicaciones."
+            },
+            "sent": {
+                "title": "Revisa tu correo",
+                "text": "Introduce el código que te hemos enviado."
+            }
+        },
+        "recovery": {
+            "default": {
+                "title": "Recuperar cuenta",
+                "text": "Te enviaremos un código para volver a entrar."
+            },
+            "sent": {
+                "title": "Revisa tu correo",
+                "text": "Introduce el código de recuperación."
+            }
+        },
+        "verification": {
+            "default": {
+                "title": "Verificar correo",
+                "text": "Te enviaremos un código para confirmar la dirección."
+            },
+            "sent": {
+                "title": "Revisa tu correo",
+                "text": "Introduce el código de verificación."
+            },
+            "passed_challenge": {
+                "title": "Correo verificado",
+                "text": "Ya puedes usar tu cuenta."
+            }
+        },
+        "group": {
+            "profile": "Datos personales",
+            "password": "Contraseña",
+            "code": "Código",
+            "totp": "Aplicación de autenticación",
+            "lookup_secret": "Códigos de respaldo",
+            "oidc": "Cuentas vinculadas",
+            "webauthn": "Llaves de seguridad",
+            "passkey": "Passkeys",
+            "default": "General"
+        },
+        "links": {
+            "registration": "Crear una cuenta",
+            "recovery": "He olvidado la contraseña",
+            "login": "Iniciar sesión",
+            "logout": "Cerrar sesión",
+            "registration_lead": "¿No tienes cuenta?",
+            "login_lead": "¿Ya tienes cuenta?",
+            "another_account_lead": "¿No es tu cuenta?"
+        },
+        "expired": {
+            "title": "Este formulario ya no es válido",
+            "description": "Ha caducado o se abrió en otro navegador. Empieza de nuevo para continuar.",
+            "action": "Empezar de nuevo"
+        },
+        "error": {
+            "title": "Algo ha ido mal",
+            "description": "No se ha podido completar la operación. Vuelve a intentarlo.",
+            "action": "Ir al inicio de sesión"
+        },
+        "forbidden": {
+            "title": "No tienes acceso",
+            "description": "Tu cuenta no tiene permiso para administrar identidades. Pídeselo a un administrador.",
+            "account": "Ir a mi cuenta"
+        },
+        "nav": "Accesos",
+        "or": "o",
+        "time_left": "Tiempo restante del formulario",
+        "step": "PASO {{value}} DE {{total}}",
+        "step_label": {
+            "registration": "Registro",
+            "recovery": "Recuperación",
+            "verification": "Verificación"
+        },
+        "tabs": {
+            "login": "Entrar",
+            "registration": "Registro",
+            "recovery": "Recuperar"
+        }
+    },
+    "oauth2": {
+        "consent": {
+            "title": "{{ client }} quiere acceder a tu cuenta",
+            "description": "Si lo permites, la aplicación podrá:",
+            "no_scopes": "La aplicación no pide ningún permiso, solo saber que has iniciado sesión.",
+            "remember": "Recordar mi decisión para esta aplicación",
+            "accept": "Permitir",
+            "reject": "Denegar",
+            "client_uri": "Sitio de la aplicación",
+            "policy_uri": "Política de privacidad",
+            "tos_uri": "Condiciones de uso",
+            "lead": "SOLICITUD DE ACCESO"
+        },
+        "scopes": {
+            "openid": {
+                "label": "Saber quién eres",
+                "description": "Tu identificador de usuario. Es necesario para iniciar sesión."
+            },
+            "offline": {
+                "label": "Mantener el acceso",
+                "description": "Seguir conectada a tu cuenta aunque no estés usando la aplicación."
+            },
+            "offline_access": {
+                "label": "Mantener el acceso",
+                "description": "Seguir conectada a tu cuenta aunque no estés usando la aplicación."
+            },
+            "email": {
+                "label": "Ver tu correo electrónico",
+                "description": "Y si está verificado."
+            },
+            "profile": {
+                "label": "Ver tu perfil",
+                "description": "Tu nombre y tu nombre de usuario."
+            }
+        },
+        "logout": {
+            "title": "¿Cerrar sesión?",
+            "description": "Cerrarás tu sesión en este navegador y en las aplicaciones que la usan.",
+            "description_client": "{{ client }} quiere cerrar tu sesión. Se cerrará en este navegador y en las aplicaciones que la usan.",
+            "accept": "Cerrar sesión",
+            "reject": "No cerrar sesión"
+        },
+        "failure": {
+            "expired": {
+                "title": "Esta solicitud ya no es válida",
+                "description": "Ha caducado o ya se usó. Vuelve a la aplicación y empieza de nuevo."
+            },
+            "forbidden": {
+                "title": "Esta solicitud es de otra cuenta",
+                "description": "Has iniciado sesión con una cuenta distinta a la que empezó el acceso. Vuelve a la aplicación y empieza de nuevo."
+            },
+            "error": {
+                "title": "Algo ha ido mal",
+                "description": "No se ha podido completar el acceso. Vuelve a intentarlo en unos momentos."
+            }
+        }
+    },
+    "header": {
+        "theme": "Cambiar tema",
+        "logout": "Cerrar sesión",
+        "language": "Idioma",
+        "languages": {
+            "es": "Español",
+            "en": "English"
+        }
+    },
+    "account": {
+        "title": "Mi cuenta",
+        "greeting": "Hola, {{name}}",
+        "admin": "Administración",
+        "role_admin": "Administrador",
+        "summary": {
+            "email": "Correo electrónico",
+            "verified": "Verificado",
+            "unverified": "Sin verificar",
+            "verify": "Verificar ahora",
+            "sessions": "Sesiones abiertas",
+            "other_devices": "Esta y otras que puedes cerrar",
+            "only_this_device": "Solo en este dispositivo",
+            "last_login": "Último acceso",
+            "member_since": "Cuenta creada el {{date}}",
+            "member_since_label": "Alta"
+        },
+        "sessions": {
+            "title": "Dónde has iniciado sesión",
+            "device": "{{browser}} en {{system}}",
+            "unknown_device": "Dispositivo desconocido",
+            "current": "Este dispositivo",
+            "revoke": "Cerrar",
+            "revoke_others": "Cerrar las demás",
+            "revoke_others_confirm": "Se cerrará la sesión en todos los dispositivos menos en este.",
+            "active": "ACTIVA",
+            "this_deck": "ESTA SESIÓN",
+            "columns": {
+                "id": "Sesión",
+                "device": "Dispositivo",
+                "issued": "Inicio",
+                "status": "Estado",
+                "action": "Acción"
+            }
+        },
+        "label": "CONSOLA // IDENTIDAD",
+        "sections": "Secciones de la cuenta",
+        "aal": "{{aal}} VERIFICADO",
+        "tabs": {
+            "number": "{{number}}",
+            "security": "Seguridad y sesiones",
+            "profile": "Datos de perfil",
+            "passkeys": "Passkeys ({{count}})"
+        },
+        "state": {
+            "armed": "ACTIVO",
+            "off": "INACTIVO",
+            "keys": "{{count}} REGISTRADAS",
+            "linked": "{{count}} VINCULADAS"
+        },
+        "descriptions": {
+            "profile": "Tus datos de contacto y cómo te llaman las aplicaciones.",
+            "password": "Cámbiala cuando quieras. Las sesiones abiertas siguen activas.",
+            "totp": "Códigos de 6 dígitos de una aplicación como Aegis o Google Authenticator.",
+            "lookup_secret": "Códigos de un solo uso para cuando no tengas tu otro factor.",
+            "webauthn": "Llaves físicas (FIDO2) como segundo factor.",
+            "passkey": "Inicia sesión sin contraseña con la huella, la cara o el PIN del dispositivo.",
+            "oidc": "Cuentas de otros proveedores con las que puedes iniciar sesión.",
+            "code": "Códigos de un solo uso enviados a tu correo.",
+            "default": ""
+        }
+    },
+    "admin": {
+        "menu": {
+            "title": "Administración",
+            "account": "Mi cuenta",
+            "groups": {
+                "kratos": "Usuarios",
+                "hydra": "OAuth2",
+                "keto": "Permisos"
+            },
+            "items": {
+                "identities": "Identidades",
+                "sessions": "Sesiones",
+                "messages": "Mensajes",
+                "clients": "Clientes",
+                "consents": "Consentimientos",
+                "keys": "Claves de firma",
+                "trusted_issuers": "Emisores de confianza",
+                "tokens": "Tokens",
+                "relation_tuples": "Tuplas",
+                "check": "Comprobar permiso",
+                "expand": "Árbol de permisos",
+                "namespaces": "Namespaces"
+            }
+        },
+        "identities": {
+            "title": "Identidades",
+            "create": "Crear identidad",
+            "search": "Buscar por correo o usuario",
+            "empty": "No hay identidades.",
+            "empty_search": "Ninguna identidad coincide con la búsqueda.",
+            "columns": {
+                "identity": "Identidad",
+                "state": "Estado",
+                "verified": "Correo",
+                "created": "Creada"
+            },
+            "state": {
+                "active": "Activa",
+                "inactive": "Inactiva"
+            },
+            "verified": "Verificado",
+            "unverified": "Sin verificar"
+        },
+        "identity": {
+            "back": "Identidades",
+            "profile": "Datos",
+            "state": "Identidad activa",
+            "state_hint": "Una identidad inactiva no puede iniciar sesión.",
+            "saved": "Cambios guardados.",
+            "access": "Acceso",
+            "recovery": "Generar código de recuperación",
+            "recovery_hint": "Crea un código de un solo uso para que el usuario elija una contraseña nueva.",
+            "sessions": "Sesiones",
+            "revoke_all": "Cerrar todas",
+            "revoke_all_confirm": "Se cerrarán todas las sesiones de {{name}}. Tendrá que volver a iniciar sesión.",
+            "danger": "Eliminar identidad",
+            "danger_hint": "Se borran sus datos, credenciales y sesiones. No se puede deshacer.",
+            "delete": "Eliminar",
+            "delete_confirm": "Se eliminará {{name}} con sus credenciales y sesiones. No se puede deshacer.",
+            "self_hint": "Es tu propia identidad: no puedes desactivarla ni eliminarla.",
+            "invalid": "El valor no es válido.",
+            "tabs": {
+                "account": "Cuenta",
+                "apps": "Aplicaciones conectadas",
+                "permissions": "Permisos directos"
+            }
+        },
+        "create": {
+            "title": "Crear identidad",
+            "schema": "Esquema",
+            "submit": "Crear identidad",
+            "hint": "Se crea sin contraseña. Genera después un código de recuperación para que el usuario elija la suya."
+        },
+        "recovery": {
+            "title": "Código de recuperación",
+            "description": "Envía al usuario el enlace y el código. No se volverán a mostrar.",
+            "code": "Código",
+            "link": "Enlace",
+            "expires": "Caduca el {{date}}"
+        },
+        "sessions": {
+            "title": "Sesiones",
+            "empty": "No hay sesiones.",
+            "filter": {
+                "active": "Activas",
+                "all": "Todas"
+            },
+            "columns": {
+                "identity": "Identidad",
+                "device": "Dispositivo",
+                "methods": "Método",
+                "authenticated": "Inicio",
+                "expires": "Caducidad",
+                "state": "Estado"
+            },
+            "state": {
+                "active": "Activa",
+                "inactive": "Cerrada"
+            },
+            "revoke": "Cerrar sesión",
+            "revoke_confirm": "Se cerrará esta sesión. El usuario tendrá que volver a iniciar sesión en ese dispositivo."
+        },
+        "messages": {
+            "title": "Mensajes",
+            "empty": "No hay mensajes.",
+            "filter": {
+                "all": "Todos",
+                "sent": "Enviados",
+                "queued": "En cola",
+                "abandoned": "Fallidos"
+            },
+            "columns": {
+                "recipient": "Destinatario",
+                "subject": "Asunto",
+                "status": "Estado",
+                "attempts": "Intentos",
+                "created": "Fecha"
+            },
+            "status": {
+                "queued": "En cola",
+                "processing": "Enviando",
+                "sent": "Enviado",
+                "abandoned": "Fallido"
+            }
+        },
+        "hydra": {
+            "grants": {
+                "authorization_code": "Código de autorización",
+                "refresh_token": "Refresh token",
+                "client_credentials": "Credenciales de cliente",
+                "implicit": "Implícito (obsoleto)",
+                "urn:ietf:params:oauth:grant-type:jwt-bearer": "JWT bearer (RFC 7523)"
+            },
+            "auth_methods": {
+                "client_secret_basic": "Secreto en cabecera (client_secret_basic)",
+                "client_secret_post": "Secreto en el cuerpo (client_secret_post)",
+                "private_key_jwt": "JWT firmado con su clave (private_key_jwt)",
+                "none": "Ninguno: cliente público (SPA, móvil)"
+            },
+            "clients": {
+                "title": "Clientes OAuth2",
+                "create": "Nuevo cliente",
+                "name": "Nombre",
+                "client_id": "client_id",
+                "owner": "Propietario",
+                "filters_hint": "Hydra filtra por nombre y propietario exactos; el client_id se busca tal cual.",
+                "unnamed": "Sin nombre",
+                "empty": "Todavía no hay clientes.",
+                "empty_search": "Ningún cliente coincide con el filtro.",
+                "columns": {
+                    "client": "Cliente",
+                    "grants": "Flujos",
+                    "auth": "Autenticación",
+                    "created": "Creado"
+                }
+            },
+            "client": {
+                "back": "Clientes",
+                "new": "Nuevo cliente",
+                "sections": "Configuración del cliente",
+                "create": "Crear cliente",
+                "saved": "Cambios guardados.",
+                "updated": "Actualizado el {{ date }}",
+                "tabs": {
+                    "identity": "Identidad",
+                    "flows": "Flujos y scopes",
+                    "urls": "URLs",
+                    "advanced": "Avanzado"
+                },
+                "id_auto": "client_id automático",
+                "id_manual": "client_id propio",
+                "id_hint": "Letras, números y . _ ~ -. No se puede cambiar después.",
+                "logo_uri": "URL del logo",
+                "client_uri": "Web de la aplicación",
+                "policy_uri": "Política de privacidad",
+                "tos_uri": "Términos de servicio",
+                "secret_hint": "Si el cliente usa secreto, se mostrará una sola vez al crearlo.",
+                "grant_types": "Flujos permitidos (grant_types)",
+                "response_types": "response_types",
+                "auth_method": "Autenticación en /oauth2/token",
+                "skip_consent": "Saltar el consentimiento",
+                "skip_consent_hint": "Solo para aplicaciones propias: el usuario no tendrá que aceptar los permisos.",
+                "scope": "Scopes que puede pedir",
+                "audience": "Audiencias (audience)",
+                "tags_hint": "Intro, coma o espacio para añadir.",
+                "audience_hint": "APIs para las que puede pedir tokens.",
+                "redirect_uris": "URLs de redirección",
+                "post_logout_redirect_uris": "URLs tras cerrar sesión",
+                "allowed_cors_origins": "Orígenes CORS permitidos",
+                "cors_hint": "Orígenes desde los que el navegador puede llamar a /oauth2/token.",
+                "token_strategy": "Formato del access token",
+                "strategy_default": "El del servidor",
+                "strategy_opaque": "Opaco",
+                "jwks_uri": "URL de sus claves públicas (jwks_uri)",
+                "jwks_hint": "Para private_key_jwt: o URL o claves.",
+                "jwks": "Claves públicas (JWKS)",
+                "backchannel_logout_uri": "Logout back-channel",
+                "frontchannel_logout_uri": "Logout front-channel",
+                "metadata": "Metadatos",
+                "metadata_hint": "Objeto JSON libre: Hydra lo guarda y lo devuelve tal cual.",
+                "invalid_json": "Las claves o los metadatos no son un objeto JSON válido.",
+                "rotate": "Rotar secreto",
+                "rotate_confirm": "Se generará un secreto nuevo y el actual dejará de funcionar en ese momento. Las aplicaciones que lo usen tendrán que actualizarlo.",
+                "revoke_tokens": "Revocar sus tokens",
+                "revoke_tokens_confirm": "Se revocarán todos los access y refresh tokens emitidos a este cliente. Sus usuarios tendrán que volver a autorizarlo.",
+                "delete": "Borrar cliente",
+                "delete_confirm": "Se borrará {{ name }}. Sus tokens dejarán de funcionar y no se puede deshacer.",
+                "delete_hint": "Si lo gestiona hydra-maester (CRD OAuth2Client del clúster), se volverá a crear: bórralo desde su manifiesto.",
+                "danger": "Eliminar cliente"
+            },
+            "secret": {
+                "title": "Secreto del cliente",
+                "secret": "client_secret",
+                "once": "Cópialo ahora: Hydra solo guarda un hash y no se podrá volver a ver.",
+                "saved": "Ya lo he guardado"
+            },
+            "consents": {
+                "title": "Consentimientos",
+                "pick": "Busca al usuario para ver las aplicaciones a las que ha dado acceso.",
+                "hint": "Aplicaciones a las que el usuario ha dado acceso. Revocar también invalida sus tokens.",
+                "empty": "No ha dado acceso a ninguna aplicación.",
+                "columns": {
+                    "app": "Aplicación",
+                    "scopes": "Permisos concedidos",
+                    "granted": "Concedido",
+                    "remember": "Recordado"
+                },
+                "remember_no": "No",
+                "remember_forever": "Siempre",
+                "remember_for": "{{ hours }} h",
+                "revoke": "Revocar",
+                "revoke_confirm": "{{ name }} dejará de tener acceso y sus tokens dejarán de funcionar.",
+                "revoke_all": "Revocar todas",
+                "revoke_all_confirm": "Todas las aplicaciones perderán el acceso y sus tokens dejarán de funcionar.",
+                "revoked": "Acceso revocado.",
+                "logout": "Cerrar su sesión OAuth2",
+                "logout_confirm": "La próxima vez que una aplicación lo envíe a iniciar sesión, Hydra no lo recordará. Su sesión de Kratos no cambia.",
+                "logged_out": "Sesión de OAuth2 cerrada."
+            },
+            "keys": {
+                "title": "Claves de firma",
+                "hint": "Hydra firma con la clave más reciente de cada set (la primera); las demás siguen verificando los tokens que firmaron hasta que se borran. Solo se muestra la parte pública.",
+                "alg": "Algoritmo de la nueva clave",
+                "rotate": "Rotar",
+                "rotate_confirm": "Se añadirá una clave {{ alg }} a {{ set }} y Hydra firmará con ella a partir de ahora.",
+                "rotated": "Clave creada: Hydra ya firma con ella.",
+                "signing": "Firma",
+                "public": "Pública",
+                "delete": "Borrar",
+                "delete_confirm": "Los tokens firmados con {{ kid }} dejarán de verificarse.",
+                "delete_last_confirm": "{{ kid }} es la única clave del set: Hydra generará otra la próxima vez que la necesite y los tokens actuales dejarán de verificarse.",
+                "deleted": "Clave borrada.",
+                "empty": "Sin claves: Hydra las crea cuando las necesita."
+            },
+            "trust": {
+                "title": "Emisores de confianza",
+                "create": "Confiar en un emisor",
+                "submit": "Confiar",
+                "hint": "JWTs de estos emisores se pueden canjear por tokens de Hydra (grant jwt-bearer, RFC 7523).",
+                "issuer": "Emisor (iss)",
+                "subject": "Sujeto (sub)",
+                "subject_hint": "Normalmente el id de una identidad.",
+                "one": "Un sujeto",
+                "any": "Cualquier sujeto",
+                "any_hint": "El emisor podrá obtener tokens en nombre de cualquier usuario.",
+                "scope": "Scopes",
+                "key": "Clave",
+                "expires": "Caduca",
+                "jwk": "Clave pública (JWK)",
+                "jwk_hint": "Solo claves asimétricas (RSA, EC, OKP). Si pegas una privada, solo se envía su parte pública.",
+                "invalid_key": "La clave no es un objeto JSON válido.",
+                "empty": "No hay emisores de confianza.",
+                "delete": "Dejar de confiar",
+                "delete_confirm": "Los JWTs de {{ issuer }} dejarán de aceptarse."
+            },
+            "tokens": {
+                "title": "Inspeccionar token",
+                "token": "Access o refresh token",
+                "token_hint": "Se envía en el cuerpo de la petición y no se guarda.",
+                "scope": "Scopes que debe tener",
+                "scope_hint": "Opcional, separados por espacios.",
+                "submit": "Inspeccionar",
+                "result": "Resultado",
+                "active": "Activo",
+                "inactive": "No activo",
+                "inactive_hint": "Ha caducado, se ha revocado, no lo emitió Hydra o no tiene esos scopes.",
+                "subject": "Usuario",
+                "client": "Cliente",
+                "scopes": "Scopes",
+                "audience": "Audiencia",
+                "type": "Tipo",
+                "issuer": "Emisor",
+                "issued": "Emitido",
+                "expires": "Caduca",
+                "ext": "Extra",
+                "revoke_hint": "Para revocarlo: desde el cliente (todos sus tokens) o desde los consentimientos del usuario."
+            }
+        },
+        "keto": {
+            "max_depth": "Profundidad máxima",
+            "max_depth_hint": "Opcional: la del servidor si se deja vacía.",
+            "tuple": {
+                "namespace": "Namespace",
+                "object": "Objeto",
+                "relation": "Relación",
+                "relation_or_permission": "Relación o permiso",
+                "subject": "Sujeto",
+                "subject_id": "Id",
+                "subject_set": "Conjunto (subject set)",
+                "subject_id_hint": "El id de una identidad u otro sujeto.",
+                "subject_set_hint": "Vacía: los miembros del objeto."
+            },
+            "tuples": {
+                "title": "Tuplas de relación",
+                "create": "Nueva tupla",
+                "created": "Tupla creada: {{ tuple }}",
+                "empty": "No hay tuplas.",
+                "empty_search": "Ninguna tupla coincide con el filtro.",
+                "select_all": "Seleccionar todas",
+                "selected": "{{ count }} seleccionadas",
+                "delete_selected": "Borrar seleccionadas",
+                "delete": "Borrar tupla",
+                "delete_confirm": "Se borrará {{ tuple }}.",
+                "delete_many_confirm": "Se borrarán {{ count }} tuplas a la vez.",
+                "deleted": "Tuplas borradas.",
+                "grant": "Dar permiso",
+                "revoke": "Quitar",
+                "direct_hint": "Tuplas cuyo sujeto es esta identidad. No incluye lo que recibe por sus grupos o roles: compruébalo en «Comprobar permiso».",
+                "direct_empty": "No tiene permisos directos.",
+                "grant_to": "Para"
+            },
+            "batch": {
+                "title": "Cambios en lote",
+                "changes": "Una tupla por línea",
+                "placeholder": "+ Group:devs#members_user@<id>\n- Resource:doc#viewers_group@Group:devs",
+                "hint": "+ añade, - borra. Notación de Keto: namespace:objeto#relación@sujeto, y el sujeto puede ser namespace:objeto#relación. Se aplican todos o ninguno.",
+                "insert": "Añadir",
+                "delete": "Borrar",
+                "line": "Línea {{ line }}",
+                "invalid": "Hay líneas que no son tuplas.",
+                "apply": "Aplicar {{ count }}",
+                "applied": "Cambios aplicados."
+            },
+            "check": {
+                "title": "Comprobar permiso",
+                "hint": "La misma pregunta que hace una aplicación: ¿tiene este sujeto esta relación o permiso sobre el objeto?",
+                "submit": "Comprobar",
+                "allowed": "PERMITIDO",
+                "denied": "DENEGADO",
+                "took": "{{ ms }} ms",
+                "history": "Últimas comprobaciones"
+            },
+            "expand": {
+                "title": "Árbol de permisos",
+                "hint": "Quién tiene la relación y a través de qué tuplas. Los conjuntos se pueden expandir pulsando en ellos.",
+                "submit": "Expandir",
+                "empty": "Nadie tiene esta relación.",
+                "types": {
+                    "union": "Unión",
+                    "intersection": "Intersección",
+                    "exclusion": "Exclusión",
+                    "not": "Negación",
+                    "leaf": "Sujeto",
+                    "tuple_to_subject_set": "Por relación",
+                    "computed_subject_set": "Calculado",
+                    "unspecified": "Sin tipo"
+                }
+            },
+            "namespaces": {
+                "title": "Namespaces",
+                "hint": "El modelo de permisos (Ory Permission Language) que carga Keto: qué acepta cada relación y qué permisos calcula.",
+                "empty": "No se conoce el modelo: define KETO_NAMESPACES_FILE con el fichero OPL que carga Keto. Mientras tanto, los formularios piden los nombres a mano.",
+                "no_relations": "Sin relaciones: solo se usa como sujeto.",
+                "permissions": "Permisos"
+            }
+        }
+    },
+    "kratos": {
+        "1010000": "Iniciar sesión",
+        "1010001": "Iniciar sesión",
+        "1010002": "Iniciar sesión con {{provider}}",
+        "1010003": "Confirma que eres tú para continuar.",
+        "1010004": "Completa el segundo factor de autenticación.",
+        "1010005": "Verificar",
+        "1010008": "Iniciar sesión con llave de seguridad",
+        "1010009": "Usar aplicación de autenticación",
+        "1010010": "Usar código de respaldo",
+        "1010011": "Iniciar sesión con llave de seguridad",
+        "1010013": "Continuar",
+        "1010014": "Te hemos enviado un código. Si no lo recibes, revisa el correo no deseado y que la dirección sea correcta.",
+        "1010015": "Enviarme un código",
+        "1010017": "Iniciar sesión y vincular",
+        "1010018": "Confirmar con {{provider}}",
+        "1010021": "Iniciar sesión con passkey",
+        "1010022": "Iniciar sesión con contraseña",
+        "1040001": "Crear cuenta",
+        "1040002": "Crear cuenta con {{provider}}",
+        "1040003": "Continuar",
+        "1040004": "Crear cuenta con llave de seguridad",
+        "1040005": "Te hemos enviado un código para terminar el registro.",
+        "1040006": "Enviarme un código",
+        "1040007": "Crear cuenta con passkey",
+        "1040008": "Volver",
+        "1040009": "Elige cómo quieres identificarte.",
+        "1050001": "Cambios guardados.",
+        "1050002": "Vincular {{provider}}",
+        "1050003": "Desvincular {{provider}}",
+        "1050004": "Desactivar la aplicación de autenticación",
+        "1050005": "Código QR de la aplicación de autenticación",
+        "1050007": "Mostrar los códigos de respaldo",
+        "1050008": "Generar códigos nuevos",
+        "1050010": "Estos son tus códigos de respaldo. Guárdalos en un lugar seguro.",
+        "1050011": "Confirmar los códigos",
+        "1050012": "Añadir llave de seguridad",
+        "1050013": "Nombre de la llave",
+        "1050014": "Usado el {{used_at}}",
+        "1050016": "Desactivar este método",
+        "1050017": "Clave secreta, por si no puedes escanear el código QR.",
+        "1050018": "Quitar la llave «{{display_name}}»",
+        "1050019": "Añadir passkey",
+        "1050020": "Quitar la passkey «{{display_name}}»",
+        "1060001": "Has recuperado tu cuenta. Cambia la contraseña en los próximos minutos para no perder el acceso.",
+        "1060002": "Si la cuenta existe, recibirás un correo con un enlace de recuperación.",
+        "1060003": "Si la cuenta existe, recibirás un correo con un código de recuperación.",
+        "1070001": "Contraseña",
+        "1070003": "Guardar",
+        "1070004": "Correo o usuario",
+        "1070005": "Enviar",
+        "1070006": "Verificar código",
+        "1070007": "Correo electrónico",
+        "1070008": "Reenviar código",
+        "1070009": "Continuar",
+        "1070010": "Código de recuperación",
+        "1070011": "Código de verificación",
+        "1070012": "Código de registro",
+        "1070013": "Código de acceso",
+        "1070014": "Iniciar sesión y vincular",
+        "1070015": "Completa el captcha para continuar.",
+        "1070016": "Dirección de recuperación",
+        "1070017": "Teléfono",
+        "1080001": "Te hemos enviado un enlace de verificación.",
+        "1080002": "Correo verificado.",
+        "1080003": "Te hemos enviado un código de verificación. Si no lo recibes, revisa el correo no deseado y que la dirección sea correcta.",
+        "4000002": "Este campo es obligatorio.",
+        "4000003": "Debe tener al menos {{min_length}} caracteres.",
+        "4000004": "No tiene el formato esperado.",
+        "4000005": "No puedes usar esta contraseña: {{reason}}",
+        "4000006": "Los datos de acceso no son correctos.",
+        "4000007": "Ya existe una cuenta con ese correo o usuario.",
+        "4000008": "El código no es correcto. Inténtalo de nuevo.",
+        "4000009": "No encontramos ningún identificador para iniciar sesión.",
+        "4000010": "La cuenta no está activa todavía. Verifica tu correo electrónico.",
+        "4000011": "No tienes ninguna aplicación de autenticación configurada.",
+        "4000012": "Este código de respaldo ya se ha usado.",
+        "4000013": "No tienes ninguna llave de seguridad configurada.",
+        "4000014": "No tienes códigos de respaldo configurados.",
+        "4000015": "Esta cuenta no existe o no tiene llaves de seguridad.",
+        "4000016": "El código de respaldo no es válido.",
+        "4000017": "Debe tener como máximo {{max_length}} caracteres.",
+        "4000018": "Debe ser como mínimo {{minimum}}.",
+        "4000019": "Debe ser mayor que {{minimum}}.",
+        "4000020": "Debe ser como máximo {{maximum}}.",
+        "4000021": "Debe ser menor que {{maximum}}.",
+        "4000022": "Debe ser múltiplo de {{base}}.",
+        "4000023": "Como máximo {{max_items}} elementos.",
+        "4000024": "Como mínimo {{min_items}} elementos.",
+        "4000025": "Hay elementos repetidos.",
+        "4000026": "El valor no tiene el tipo esperado.",
+        "4000027": "Ya existe una cuenta con ese identificador.",
+        "4000028": "Ya existe una cuenta con ese correo o usuario.",
+        "4000029": "El valor no es el esperado.",
+        "4000030": "El valor no es el esperado.",
+        "4000031": "La contraseña se parece demasiado a tu correo o usuario.",
+        "4000032": "La contraseña debe tener al menos {{min_length}} caracteres.",
+        "4000033": "La contraseña debe tener como máximo {{max_length}} caracteres.",
+        "4000034": "Esta contraseña ha aparecido en filtraciones de datos. Elige otra.",
+        "4000035": "Esta cuenta no existe o no puede usar un código.",
+        "4000036": "Los datos no coinciden con los del inicio del formulario.",
+        "4000037": "Esta cuenta no existe o no tiene método de acceso.",
+        "4000038": "No se ha podido comprobar el captcha. Inténtalo de nuevo.",
+        "4000039": "La contraseña nueva debe ser distinta de la actual.",
+        "4000040": "Introduce un correo electrónico válido.",
+        "4000041": "Introduce un teléfono válido.",
+        "4010001": "El formulario ha caducado. Inténtalo de nuevo.",
+        "4010002": "No hay ningún método para iniciar sesión con esos datos. Revisa el formulario.",
+        "4010003": "No hay ningún método para crear la cuenta con esos datos. Revisa el formulario.",
+        "4010004": "No hay ningún método para guardar esos cambios. Revisa el formulario.",
+        "4010005": "No hay ningún método para recuperar la cuenta con esos datos. Revisa el formulario.",
+        "4010006": "No hay ningún método para verificar la cuenta con esos datos. Revisa el formulario.",
+        "4010008": "El código no es válido o ya se ha usado.",
+        "4010009": "Las credenciales vinculadas no coinciden.",
+        "4010010": "La dirección no coincide con ninguna de tu cuenta.",
+        "4040001": "El formulario ha caducado. Inténtalo de nuevo.",
+        "4040003": "El código no es válido o ya se ha usado.",
+        "4050001": "El formulario ha caducado. Inténtalo de nuevo.",
+        "4060001": "Esta recuperación ya se ha completado.",
+        "4060002": "La recuperación ha fallado. Empieza de nuevo.",
+        "4060004": "El enlace no es válido o ya se ha usado.",
+        "4060005": "La recuperación ha caducado. Inténtalo de nuevo.",
+        "4060006": "El código no es válido o ya se ha usado.",
+        "4070001": "El enlace no es válido o ya se ha usado.",
+        "4070002": "Esta solicitud ya se completó y no se puede repetir.",
+        "4070003": "La verificación ha fallado. Empieza de nuevo.",
+        "4070005": "La verificación ha caducado. Inténtalo de nuevo.",
+        "4070006": "El código no es válido o ya se ha usado.",
+        "5000002": "No hay ningún método de acceso disponible. Contacta con el administrador."
+    },
+    "footer": {
+        "product": "BIA // ORY SELF-SERVICE"
+    },
+    "s84": {
+        "close": "Cerrar",
+        "dismiss": "Descartar",
+        "copy": "Copiar",
+        "copied": "Copiado",
+        "showPassword": "Mostrar contraseña",
+        "hidePassword": "Ocultar contraseña",
+        "removeChip": "Quitar",
+        "required": "Obligatorio",
+        "optional": "Opcional",
+        "loading": "Cargando",
+        "otpDigitLabel": "Dígito {{index}} de {{length}}",
+        "itemsPerPage": "Por página",
+        "firstPage": "Primera página",
+        "previousPage": "Página anterior",
+        "nextPage": "Página siguiente",
+        "lastPage": "Última página",
+        "rangeLabel": "{{start}}–{{end}} de {{length}}",
+        "sortAscending": "Orden ascendente",
+        "sortDescending": "Orden descendente",
+        "openCalendar": "Abrir calendario",
+        "calendarLabel": "Calendario",
+        "previousMonth": "Mes anterior",
+        "nextMonth": "Mes siguiente",
+        "previousYear": "Año anterior",
+        "nextYear": "Año siguiente",
+        "previousYears": "Años anteriores",
+        "nextYears": "Años siguientes",
+        "switchToMonthView": "Ver meses",
+        "switchToYearView": "Ver años",
+        "today": "Hoy",
+        "stepOptional": "Opcional",
+        "stepCompleted": "Completado",
+        "stepError": "Error"
+    }
+}

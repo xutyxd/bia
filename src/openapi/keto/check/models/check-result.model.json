@@ -1,0 +1,13 @@
+{
+    "type": "object",
+    "required": ["allowed", "took"],
+    "properties": {
+        "allowed": {
+            "type": "boolean"
+        },
+        "took": {
+            "type": "number",
+            "description": "Milliseconds Keto needed to answer"
+        }
+    }
+}

@@ -1,0 +1,104 @@
+{
+    "type": "object",
+    "required": [
+        "type",
+        "group",
+        "messages"
+    ],
+    "properties": {
+        "type": {
+            "type": "string",
+            "enum": [
+                "input",
+                "text",
+                "img",
+                "a",
+                "script",
+                "div"
+            ],
+            "description": "Kind of node rendered by the form"
+        },
+        "group": {
+            "type": "string"
+        },
+        "id": {
+            "type": "string",
+            "description": "Id of text, img, a and script nodes (totp_qr, lookup_secret_codes...)"
+        },
+        "name": {
+            "type": "string"
+        },
+        "inputType": {
+            "type": "string",
+            "description": "Native input type, only for type input"
+        },
+        "value": {
+            "description": "Value of the input",
+            "type": [
+                "string",
+                "number",
+                "boolean"
+            ]
+        },
+        "required": {
+            "type": "boolean"
+        },
+        "disabled": {
+            "type": "boolean"
+        },
+        "autocomplete": {
+            "type": "string"
+        },
+        "maxLength": {
+            "type": "number"
+        },
+        "pattern": {
+            "type": "string"
+        },
+        "onclickTrigger": {
+            "type": "string",
+            "description": "Function of the script of Kratos to call on click (oryPasskeyLogin, oryWebAuthnRegistration...)"
+        },
+        "onloadTrigger": {
+            "type": "string",
+            "description": "Function of the script of Kratos to call once it is loaded"
+        },
+        "href": {
+            "type": "string"
+        },
+        "src": {
+            "type": "string"
+        },
+        "integrity": {
+            "type": "string",
+            "description": "Subresource integrity of a script node"
+        },
+        "crossorigin": {
+            "type": "string"
+        },
+        "referrerpolicy": {
+            "type": "string"
+        },
+        "nonce": {
+            "type": "string"
+        },
+        "width": {
+            "type": "number"
+        },
+        "height": {
+            "type": "number"
+        },
+        "text": {
+            "$ref": "flow-message.model.json"
+        },
+        "label": {
+            "$ref": "flow-message.model.json"
+        },
+        "messages": {
+            "type": "array",
+            "items": {
+                "$ref": "flow-message.model.json"
+            }
+        }
+    }
+}

@@ -1,0 +1,98 @@
+<form class="bia-form flow-form" [action]="action()" [method]="method()">
+    @for (node of form().fields; track $index) {
+        <app-flow-field [node]="node" [aside]="asides()[node.name ?? '']" />
+    }
+
+    @for (node of form().primary; track $index) {
+        <button
+            s84-button="filled"
+            size="lg"
+            block
+            type="submit"
+            [color]="isDestructive(node) ? 'error' : 'primary'"
+            [disabled]="!!node.disabled"
+            [attr.name]="node.name"
+            [attr.value]="node.value"
+        >
+            {{ node.label | kratosText }}
+        </button>
+    }
+
+    @if (hasMore() && form().primary.length) {
+        <p class="bia-divider" aria-hidden="true">{{ 'flow.or' | transloco }}</p>
+    }
+
+    @for (node of form().alternatives; track $index) {
+        @if (node.onclickTrigger) {
+            <button
+                s84-button="tonal"
+                color="secondary"
+                block
+                type="button"
+                [disabled]="!!node.disabled"
+                [attr.name]="node.name"
+                [attr.value]="node.value"
+                (click)="trigger(node)"
+            >
+                @if (icon(node); as icon) {
+                    <s84-icon>{{ icon }}</s84-icon>
+                }
+                {{ node.label | kratosText }}
+            </button>
+        } @else {
+            <button
+                s84-button="tonal"
+                color="secondary"
+                block
+                type="submit"
+                formnovalidate
+                [disabled]="!!node.disabled"
+                [attr.name]="node.name"
+                [attr.value]="node.value"
+            >
+                @if (icon(node); as icon) {
+                    <s84-icon>{{ icon }}</s84-icon>
+                }
+                {{ node.label | kratosText }}
+            </button>
+        }
+    }
+
+    @if (form().providers.length) {
+        <div class="bia-row bia-row--fill">
+            @for (node of form().providers; track $index) {
+                <button
+                    s84-button
+                    mono
+                    type="submit"
+                    formnovalidate
+                    [disabled]="!!node.disabled"
+                    [attr.name]="node.name"
+                    [attr.value]="node.value"
+                    [attr.aria-label]="node.label | kratosText"
+                >
+                    {{ node.value }}
+                </button>
+            }
+        </div>
+    }
+
+    @if (form().secondary.length) {
+        <div class="bia-row flow-form__secondary">
+            @for (node of form().secondary; track $index) {
+                <button
+                    s84-button="text"
+                    size="sm"
+                    type="submit"
+                    formnovalidate
+                    [color]="isDestructive(node) ? 'error' : 'primary'"
+                    [disabled]="!!node.disabled"
+                    [attr.name]="node.name"
+                    [attr.value]="node.value"
+                >
+                    {{ node.label | kratosText }}
+                </button>
+            }
+        </div>
+    }
+</form>

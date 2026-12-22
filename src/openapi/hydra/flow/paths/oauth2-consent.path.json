@@ -1,0 +1,52 @@
+{
+    "get": {
+        "tags": ["OAuth2 flows"],
+        "operationId": "getOAuth2ConsentRequest",
+        "summary": "Consent request of Hydra: the application and the scopes it asks for. Only for the user it belongs to",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "parameters": [
+            {
+                "name": "challenge",
+                "in": "query",
+                "required": true,
+                "schema": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096,
+                    "description": "Challenge Hydra sent in the url of the screen"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Consent request",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/oauth2-consent-request.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "404": {
+                "$ref": "../../../common/responses/not-found.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

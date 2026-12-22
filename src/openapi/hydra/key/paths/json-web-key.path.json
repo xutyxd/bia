@@ -1,0 +1,52 @@
+{
+    "parameters": [
+        {
+            "name": "set",
+            "in": "path",
+            "required": true,
+            "schema": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._-]{1,100}$"
+            }
+        },
+        {
+            "name": "kid",
+            "in": "path",
+            "required": true,
+            "schema": {
+                "type": "string",
+                "minLength": 1
+            }
+        }
+    ],
+    "delete": {
+        "tags": ["JSON Web Keys"],
+        "operationId": "deleteJsonWebKey",
+        "summary": "Delete a key. Tokens signed with it can not be verified anymore",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "responses": {
+            "204": {
+                "description": "Deleted"
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "404": {
+                "$ref": "../../../common/responses/not-found.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

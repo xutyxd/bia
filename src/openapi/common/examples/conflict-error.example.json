@@ -1,0 +1,5 @@
+{
+    "message": "Conflict ocurred",
+    "code": "CONFLICT",
+    "reason": "This identity conflicts with another identity that already exists."
+}

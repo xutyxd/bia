@@ -1,0 +1,43 @@
+{
+    "type": "object",
+    "required": ["id", "issuer", "allowAnySubject", "scope"],
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "issuer": {
+            "type": "string"
+        },
+        "subject": {
+            "type": "string"
+        },
+        "allowAnySubject": {
+            "type": "boolean"
+        },
+        "scope": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "createdAt": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "publicKey": {
+            "type": "object",
+            "properties": {
+                "set": {
+                    "type": "string"
+                },
+                "kid": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

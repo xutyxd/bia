@@ -1,0 +1,5 @@
+{
+    "message": "An error occurred",
+    "code": "INTERNAL_SERVER_ERROR",
+    "reason": "An unexpected error occurred."
+}

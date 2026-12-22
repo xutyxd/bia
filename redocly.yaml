@@ -1,0 +1,10 @@
+extends:
+    - recommended
+
+rules:
+    # Internal API, no public license
+    info-license: off
+    # Local server is documented on purpose
+    no-server-example.com: off
+    # Health check has no client errors
+    operation-4xx-response: off

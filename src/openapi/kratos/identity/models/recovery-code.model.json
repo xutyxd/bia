@@ -1,0 +1,16 @@
+{
+    "type": "object",
+    "required": ["code", "link"],
+    "properties": {
+        "code": {
+            "type": "string"
+        },
+        "link": {
+            "type": "string"
+        },
+        "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+        }
+    }
+}

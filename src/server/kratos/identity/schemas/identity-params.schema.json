@@ -1,0 +1,11 @@
+{
+    "type": "object",
+    "properties": {
+        "identityId": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F-]{36}$"
+        }
+    },
+    "required": ["identityId"],
+    "additionalProperties": false
+}

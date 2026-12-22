@@ -1,0 +1,117 @@
+@let field = node();
+
+@switch (kind()) {
+    @case ('hidden') {
+        @if (field.name) {
+            <input type="hidden" [name]="field.name" [value]="field.value ?? ''" />
+        }
+    }
+    @case ('checkbox') {
+        <s84-checkbox
+            value="true"
+            [name]="field.name ?? null"
+            [checked]="field.value === true"
+            [required]="!!field.required"
+            [disabled]="!!field.disabled"
+        >
+            {{ field.label | kratosText: field.name }}
+        </s84-checkbox>
+    }
+    @case ('input') {
+        <s84-form-field>
+            <s84-label>{{ field.label | kratosText: field.name }}</s84-label>
+            @if (aside(); as aside) {
+                <a s84LabelAside class="flow-field__aside" [href]="aside.href">{{ aside.label }}</a>
+            }
+            <input
+                #control
+                s84Input
+                [mono]="field.inputType === 'password'"
+                [type]="field.inputType ?? 'text'"
+                [name]="field.name ?? ''"
+                [value]="field.value ?? ''"
+                [required]="!!field.required"
+                [disabled]="!!field.disabled"
+                [attr.maxlength]="field.maxLength"
+                [attr.pattern]="field.pattern"
+                [attr.autocomplete]="field.autocomplete"
+            />
+            @if (field.inputType === 'password') {
+                <button s84PasswordToggle s84FieldAction [for]="control"></button>
+            }
+        </s84-form-field>
+    }
+    @case ('code') {
+        <s84-form-field>
+            <s84-label>{{ field.label | kratosText: field.name }}</s84-label>
+            <input
+                s84Input
+                mono
+                class="flow-field__code"
+                [type]="field.inputType ?? 'text'"
+                [name]="field.name ?? ''"
+                [value]="field.value ?? ''"
+                [required]="!!field.required"
+                [disabled]="!!field.disabled"
+                [attr.maxlength]="field.maxLength"
+                [attr.pattern]="field.pattern"
+                [attr.inputmode]="field.name === 'lookup_secret' ? 'text' : 'numeric'"
+                autocomplete="one-time-code"
+                spellcheck="false"
+            />
+        </s84-form-field>
+    }
+    @case ('secret') {
+        <s84-form-field>
+            <s84-label>{{ field.label | kratosText }}</s84-label>
+            <input #secretField s84Input mono readonly type="password" [value]="secret()" />
+            <button s84PasswordToggle s84FieldAction [for]="secretField"></button>
+            <button s84FieldAction type="button" [s84CopyButton]="secret()"></button>
+        </s84-form-field>
+    }
+    @case ('codes') {
+        <div class="flow-field__codes">
+            <p class="s84-body-sm bia-muted">{{ field.label | kratosText }}</p>
+            <ul class="bia-codes">
+                @for (code of codes(); track $index) {
+                    <li class="s84-code-sm">
+                        @if (code.used) {
+                            <del [title]="code | kratosText">{{ code.text }}</del>
+                        } @else {
+                            {{ code.text }}
+                        }
+                    </li>
+                }
+            </ul>
+            <button type="button" [s84CopyButton]="allCodes()" appearance="tonal" color="secondary">
+                {{ 'common.copy' | transloco }}
+            </button>
+        </div>
+    }
+    @case ('text') {
+        <p class="flow-field__text s84-body-md">{{ field.text | kratosText }}</p>
+    }
+    @case ('img') {
+        <figure class="flow-field__image">
+            <img
+                [src]="field.src"
+                [attr.width]="field.width"
+                [attr.height]="field.height"
+                [alt]="field.label | kratosText"
+            />
+        </figure>
+    }
+    @case ('a') {
+        <a [href]="field.href">{{ field.text | kratosText }}</a>
+    }
+}
+
+@for (message of field.messages; track message.id) {
+    <p
+        class="flow-field__message s84-body-sm"
+        [class.flow-field__message--error]="message.type === 'error'"
+        [attr.role]="message.type === 'error' ? 'alert' : null"
+    >
+        {{ message | kratosText }}
+    </p>
+}

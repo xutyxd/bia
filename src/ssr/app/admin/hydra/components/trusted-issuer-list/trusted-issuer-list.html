@@ -1,0 +1,89 @@
+<div class="app-page">
+    <header class="app-page-header">
+        <h1>{{ 'admin.hydra.trust.title' | transloco }}</h1>
+        <button s84-button="filled" (click)="create()">{{ 'admin.hydra.trust.create' | transloco }}</button>
+    </header>
+    <p class="app-muted">{{ 'admin.hydra.trust.hint' | transloco }}</p>
+
+    @if (error(); as error) {
+        <p class="app-message app-message--error" role="alert">{{ error }}</p>
+    }
+
+    <s84-card>
+<s84-card-content>
+        <div class="app-section">
+            <form class="app-filters" (submit)="filter($event)">
+                <s84-form-field>
+                    <s84-label>{{ 'admin.hydra.trust.issuer' | transloco }}</s84-label>
+                    <input s84Input name="issuer" [(ngModel)]="issuerDraft" />
+                </s84-form-field>
+                <div class="app-actions">
+                    <button s84-button="outlined" type="submit">{{ 'common.filter' | transloco }}</button>
+                </div>
+            </form>
+
+            @if (issuers.error()) {
+                <p role="alert">{{ 'common.load_error' | transloco }}</p>
+            } @else if (page(); as page) {
+                @if (page.data.length) {
+                    <div class="app-table-wrapper">
+                        <table class="app-table">
+                            <thead>
+                                <tr>
+                                    <th>{{ 'admin.hydra.trust.issuer' | transloco }}</th>
+                                    <th>{{ 'admin.hydra.trust.subject' | transloco }}</th>
+                                    <th>{{ 'admin.hydra.trust.scope' | transloco }}</th>
+                                    <th>{{ 'admin.hydra.trust.key' | transloco }}</th>
+                                    <th>{{ 'admin.hydra.trust.expires' | transloco }}</th>
+                                    <th>
+                                        <span class="app-visually-hidden">{{ 'common.actions' | transloco }}</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (trusted of page.data; track trusted.id) {
+                                    <tr>
+                                        <td class="app-code">{{ trusted.issuer }}</td>
+                                        <td>
+                                            @if (trusted.allowAnySubject) {
+                                                <s84-badge color="tertiary">{{
+                                                    'admin.hydra.trust.any' | transloco
+                                                }}</s84-badge>
+                                            } @else if (trusted.subject) {
+                                                <app-identity-ref [id]="trusted.subject" />
+                                            }
+                                        </td>
+                                        <td>
+                                            <div class="app-badges">
+                                                @for (scope of trusted.scope; track scope) {
+                                                    <s84-badge color="neutral">{{ scope }}</s84-badge>
+                                                }
+                                            </div>
+                                        </td>
+                                        <td class="app-code">{{ trusted.publicKey?.kid }}</td>
+                                        <td class="app-nowrap">{{ trusted.expiresAt | date: 'mediumDate' }}</td>
+                                        <td>
+                                            <button
+                                                s84-button="text"
+                                                [disabled]="busy()"
+                                                (click)="delete(trusted)"
+                                            >
+                                                {{ 'admin.hydra.trust.delete' | transloco }}
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                } @else {
+                    <p>{{ 'admin.hydra.trust.empty' | transloco }}</p>
+                }
+                <app-pager [(token)]="pageToken" [nextToken]="page.nextPageToken" />
+            } @else {
+                <p>{{ 'common.loading' | transloco }}</p>
+            }
+        </div>
+    </s84-card-content>
+</s84-card>
+</div>

@@ -1,0 +1,50 @@
+{
+    "parameters": [
+        {
+            "name": "identityId",
+            "in": "path",
+            "required": true,
+            "schema": {
+                "type": "string",
+                "format": "uuid"
+            }
+        }
+    ],
+    "post": {
+        "tags": ["Identities"],
+        "operationId": "createRecoveryCode",
+        "summary": "Create a one-time code so the user can set new credentials",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "responses": {
+            "201": {
+                "description": "Recovery code",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/recovery-code.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "404": {
+                "$ref": "../../../common/responses/not-found.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

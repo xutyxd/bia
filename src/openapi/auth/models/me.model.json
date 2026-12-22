@@ -1,0 +1,28 @@
+{
+    "type": "object",
+    "required": ["id", "traits", "addresses", "admin"],
+    "properties": {
+        "id": {
+            "type": "string",
+            "format": "uuid"
+        },
+        "traits": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "addresses": {
+            "type": "array",
+            "items": {
+                "$ref": "../../kratos/identity/models/identity-address.model.json"
+            }
+        },
+        "createdAt": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "admin": {
+            "type": "boolean",
+            "description": "Whether it can use the administration API"
+        }
+    }
+}

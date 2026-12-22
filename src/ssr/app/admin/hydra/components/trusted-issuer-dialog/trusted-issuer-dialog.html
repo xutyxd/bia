@@ -1,0 +1,56 @@
+<form novalidate (submit)="save($event)">
+    <s84-dialog-header><span s84DialogTitle>{{ 'admin.hydra.trust.create' | transloco }}</span></s84-dialog-header>
+    <s84-dialog-content>
+        <div class="trusted-issuer">
+            <s84-form-field>
+                <s84-label>{{ 'admin.hydra.trust.issuer' | transloco }}</s84-label>
+                <input
+                    s84Input
+                    name="issuer"
+                    required
+                    placeholder="https://idp.example.com"
+                    [(ngModel)]="draft.issuer"
+                />
+            </s84-form-field>
+            <s84-button-toggle-group name="subjectMode" [(ngModel)]="draft.subjectMode">
+                <s84-button-toggle value="one">{{ 'admin.hydra.trust.one' | transloco }}</s84-button-toggle>
+                <s84-button-toggle value="any">{{ 'admin.hydra.trust.any' | transloco }}</s84-button-toggle>
+            </s84-button-toggle-group>
+            @if (draft.subjectMode === 'one') {
+                <s84-form-field>
+                    <s84-label>{{ 'admin.hydra.trust.subject' | transloco }}</s84-label>
+                    <input s84Input name="subject" required [(ngModel)]="draft.subject" />
+                    <s84-hint>{{ 'admin.hydra.trust.subject_hint' | transloco }}</s84-hint>
+                </s84-form-field>
+            } @else {
+                <p class="app-message">{{ 'admin.hydra.trust.any_hint' | transloco }}</p>
+            }
+            <app-tag-input [label]="'admin.hydra.trust.scope' | transloco" [(value)]="draft.scope" />
+            <s84-form-field>
+                <s84-label>{{ 'admin.hydra.trust.expires' | transloco }}</s84-label>
+                <input s84Input type="datetime-local" name="expiresAt" required [(ngModel)]="draft.expiresAt" />
+            </s84-form-field>
+            <s84-form-field>
+                <s84-label>{{ 'admin.hydra.trust.jwk' | transloco }}</s84-label>
+                <textarea
+                    s84Input
+                    class="app-textarea"
+                    name="jwk"
+                    required
+                    placeholder='{ "kty": "RSA", "kid": "…", "alg": "RS256", "use": "sig", "n": "…", "e": "AQAB" }'
+                    [(ngModel)]="draft.jwk"
+                ></textarea>
+                <s84-hint>{{ 'admin.hydra.trust.jwk_hint' | transloco }}</s84-hint>
+            </s84-form-field>
+            @if (error(); as error) {
+                <p class="app-message app-message--error" role="alert">{{ error }}</p>
+            }
+        </div>
+    </s84-dialog-content>
+    <s84-dialog-actions>
+        <button s84-button type="button" s84DialogClose>{{ 'common.cancel' | transloco }}</button>
+        <button s84-button="filled" type="submit" [disabled]="saving()">
+            {{ 'admin.hydra.trust.submit' | transloco }}
+        </button>
+    </s84-dialog-actions>
+</form>

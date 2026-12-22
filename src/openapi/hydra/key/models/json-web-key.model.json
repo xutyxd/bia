@@ -1,0 +1,40 @@
+{
+    "type": "object",
+    "description": "Public part of a key: private parts are never sent",
+    "required": ["kid", "alg", "use", "kty"],
+    "properties": {
+        "kid": {
+            "type": "string"
+        },
+        "alg": {
+            "type": "string"
+        },
+        "use": {
+            "type": "string"
+        },
+        "kty": {
+            "type": "string"
+        },
+        "crv": {
+            "type": "string"
+        },
+        "n": {
+            "type": "string"
+        },
+        "e": {
+            "type": "string"
+        },
+        "x": {
+            "type": "string"
+        },
+        "y": {
+            "type": "string"
+        },
+        "x5c": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        }
+    }
+}

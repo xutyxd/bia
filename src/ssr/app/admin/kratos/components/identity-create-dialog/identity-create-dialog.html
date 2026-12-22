@@ -1,0 +1,31 @@
+<form novalidate (submit)="save($event)">
+    <s84-dialog-header><span s84DialogTitle>{{ 'admin.create.title' | transloco }}</span></s84-dialog-header>
+    <s84-dialog-content>
+        <div class="identity-create">
+            @if (loadError()) {
+                <p class="identity-create__error" role="alert">{{ 'common.load_error' | transloco }}</p>
+            }
+            @if (schemas().length > 1) {
+                <s84-form-field>
+                    <s84-label>{{ 'admin.create.schema' | transloco }}</s84-label>
+                    <s84-select [(value)]="schemaId">
+                        @for (schema of schemas(); track schema.id) {
+                            <s84-option [value]="schema.id">{{ schema.id }}</s84-option>
+                        }
+                    </s84-select>
+                </s84-form-field>
+            }
+            <app-identity-fields [fields]="fields()" [form]="form()" />
+            <p class="app-muted">{{ 'admin.create.hint' | transloco }}</p>
+            @if (error(); as error) {
+                <p class="identity-create__error" role="alert">{{ error }}</p>
+            }
+        </div>
+    </s84-dialog-content>
+    <s84-dialog-actions>
+        <button s84-button s84DialogClose>{{ 'common.cancel' | transloco }}</button>
+        <button s84-button="filled" type="submit" [disabled]="saving() || !fields().length">
+            {{ 'admin.create.submit' | transloco }}
+        </button>
+    </s84-dialog-actions>
+</form>

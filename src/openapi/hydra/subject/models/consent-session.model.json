@@ -1,0 +1,39 @@
+{
+    "type": "object",
+    "required": ["clientId", "grantedScopes", "grantedAudience", "remember"],
+    "properties": {
+        "clientId": {
+            "type": "string"
+        },
+        "clientName": {
+            "type": "string"
+        },
+        "logoUri": {
+            "type": "string"
+        },
+        "grantedScopes": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "grantedAudience": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "handledAt": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "remember": {
+            "type": "boolean",
+            "description": "The user is not asked again"
+        },
+        "rememberFor": {
+            "type": "integer",
+            "description": "Seconds it is remembered. 0 is forever"
+        }
+    }
+}

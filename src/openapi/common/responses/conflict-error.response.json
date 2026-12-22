@@ -1,0 +1,13 @@
+{
+    "description": "Conflict error",
+    "content": {
+        "application/json": {
+            "schema": {
+                "$ref": "../models/error-response.model.json"
+            },
+            "example": {
+                "$ref": "../examples/conflict-error.example.json"
+            }
+        }
+    }
+}

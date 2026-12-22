@@ -1,0 +1,68 @@
+:host {
+    display: grid;
+    gap: var(--s84-space-md);
+
+    h2,
+    p {
+        margin: 0;
+    }
+
+    h2 {
+        font-size: 16px;
+    }
+}
+
+.identity-detail {
+    &__back {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--s84-space-xs);
+        justify-self: start;
+    }
+
+    &__title {
+        margin: 0;
+        overflow-wrap: anywhere;
+        font-size: 24px;
+    }
+
+    &__message {
+        padding: calc(var(--s84-space-xs) * 3);
+        border-radius: var(--s84-radius-md);
+        background: var(--s84-primary-container);
+        color: var(--s84-primary);
+
+        &--error {
+            background: var(--s84-error-container);
+            color: var(--s84-error);
+        }
+    }
+
+    &__tab {
+        display: grid;
+        gap: var(--s84-space-md);
+    }
+
+    &__columns {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        align-items: start;
+        gap: var(--s84-space-md);
+    }
+
+    &__section {
+        display: grid;
+        gap: var(--s84-space-md);
+
+        > button {
+            justify-self: start;
+        }
+    }
+
+    &__sessions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(var(--s84-space-xs) * 3);
+    }
+}

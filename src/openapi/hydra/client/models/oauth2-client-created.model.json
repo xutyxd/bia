@@ -1,0 +1,13 @@
+{
+    "type": "object",
+    "required": ["client"],
+    "properties": {
+        "client": {
+            "$ref": "oauth2-client.model.json"
+        },
+        "clientSecret": {
+            "type": "string",
+            "description": "Only for clients that authenticate with a secret. Shown only once"
+        }
+    }
+}

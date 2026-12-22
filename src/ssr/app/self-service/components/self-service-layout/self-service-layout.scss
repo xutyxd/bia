@@ -1,0 +1,31 @@
+.self-service__flows {
+    display: flex;
+    gap: var(--s84-space-md);
+    margin-inline-end: var(--s84-space-sm);
+
+    a {
+        color: var(--s84-on-surface-variant);
+        font: var(--s84-type-label-mono);
+        letter-spacing: var(--s84-type-label-mono-tracking);
+        text-decoration: none;
+        text-transform: uppercase;
+
+        &:hover {
+            color: var(--s84-on-surface);
+        }
+
+        &[aria-current] {
+            color: var(--s84-on-surface);
+            text-decoration: underline;
+            text-decoration-color: var(--s84-primary);
+            text-decoration-thickness: 2px;
+            text-underline-offset: 6px;
+        }
+    }
+}
+
+@media (max-width: 599px) {
+    .self-service__flows {
+        display: none;
+    }
+}

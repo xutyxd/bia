@@ -1,0 +1,44 @@
+.oauth2 {
+    &__client {
+        display: flex;
+        align-items: center;
+        gap: var(--s84-space-md);
+
+        span {
+            text-transform: uppercase;
+        }
+    }
+
+    &__logo {
+        flex: none;
+        border-radius: var(--s84-radius-md);
+        object-fit: contain;
+    }
+
+    &__scopes {
+        display: grid;
+        gap: var(--s84-space-sm);
+        margin: 0;
+        padding: var(--s84-space-md);
+        border: 1px solid var(--s84-outline-variant);
+        border-radius: var(--s84-radius-sm);
+        background: var(--s84-surface-container-low);
+        box-shadow: var(--s84-elevation-well);
+        list-style: none;
+
+        code {
+            margin-inline-start: var(--s84-space-xs);
+        }
+    }
+
+    &__scope {
+        display: grid;
+        gap: 2px;
+    }
+
+    &__actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--s84-space-sm);
+    }
+}

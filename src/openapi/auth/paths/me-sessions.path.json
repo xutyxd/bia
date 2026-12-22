@@ -1,0 +1,54 @@
+{
+    "get": {
+        "tags": ["Auth"],
+        "operationId": "listMySessions",
+        "summary": "Active sessions of the current identity",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Session of the request and the rest of them",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/me-sessions.model.json"
+                        }
+                    }
+                }
+            },
+            "401": {
+                "$ref": "../../common/responses/unauthorized.response.json"
+            },
+            "500": {
+                "$ref": "../../common/responses/internal-server-error.response.json"
+            }
+        }
+    },
+    "delete": {
+        "tags": ["Auth"],
+        "operationId": "revokeMyOtherSessions",
+        "summary": "Revoke every session of the current identity but the one of the request",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "responses": {
+            "204": {
+                "description": "Revoked"
+            },
+            "401": {
+                "$ref": "../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../common/responses/forbidden.response.json"
+            },
+            "500": {
+                "$ref": "../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

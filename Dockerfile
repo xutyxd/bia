@@ -1,0 +1,33 @@
+# Bia (@xutyxd/bia): BFF of the Ory suite, Angular SSR served by Express.
+#
+# Built from artifacts: the context is this repository and only holds what `Dockerfile.dockerignore` lets in.
+#   npm run build && npm run docker:build           builds the application, then the image (and pushes it)
+#   PUSH=false npm run docker:build                 same, without pushing (only for this machine)
+#
+# What it runs comes from `npm run build`: dist/bia (browser + server). The server bundle carries its
+# dependencies and has no native modules, so node_modules is not needed and it runs on any arch.
+FROM node:24-alpine
+
+ARG VERSION=0.0.0
+LABEL org.opencontainers.image.title="bia" \
+      org.opencontainers.image.description="Self-service UI and BFF of the Ory suite (@xutyxd/bia)" \
+      org.opencontainers.image.source="https://github.com/xutyxd/bia" \
+      org.opencontainers.image.version="${VERSION}"
+
+WORKDIR /app
+
+COPY healthcheck.mjs ./healthcheck.mjs
+COPY dist/bia ./dist/bia
+
+# APP_VERSION: shown in the footer of every screen
+ENV NODE_ENV=production \
+    SERVER_PORT=4000 \
+    APP_VERSION=${VERSION}
+
+USER node
+
+EXPOSE 4000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s CMD ["node", "healthcheck.mjs"]
+
+CMD ["node", "dist/bia/server/server.mjs"]

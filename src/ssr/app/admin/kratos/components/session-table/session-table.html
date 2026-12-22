@@ -1,0 +1,66 @@
+@if (error(); as error) {
+    <p role="alert">{{ error }}</p>
+}
+
+@if (sessions().length) {
+    <div class="app-table-wrapper">
+        <table class="app-table">
+            <thead>
+                <tr>
+                    @if (withIdentity()) {
+                        <th>{{ 'admin.sessions.columns.identity' | transloco }}</th>
+                    }
+                    <th>{{ 'admin.sessions.columns.device' | transloco }}</th>
+                    <th>{{ 'admin.sessions.columns.methods' | transloco }}</th>
+                    <th>{{ 'admin.sessions.columns.authenticated' | transloco }}</th>
+                    <th>{{ 'admin.sessions.columns.expires' | transloco }}</th>
+                    <th>{{ 'admin.sessions.columns.state' | transloco }}</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (session of sessions(); track session.id) {
+                    <tr>
+                        @if (withIdentity()) {
+                            <td>
+                                @if (session.identity; as identity) {
+                                    <a [routerLink]="['/admin/kratos/identities', identity.id]">{{ name(identity) }}</a>
+                                }
+                            </td>
+                        }
+                        <td>
+                            @for (device of session.devices; track $index) {
+                                <div>{{ device.ipAddress }}</div>
+                                <div class="app-muted app-ellipsis" [title]="device.userAgent ?? ''">
+                                    {{ device.userAgent }}
+                                </div>
+                            }
+                        </td>
+                        <td>{{ session.methods.join(', ') }}</td>
+                        <td>{{ session.authenticatedAt | date: 'short' }}</td>
+                        <td>{{ session.expiresAt | date: 'short' }}</td>
+                        <td>
+                            <s84-badge [color]="session.active ? 'primary' : 'neutral'">
+                                {{ 'admin.sessions.state.' + (session.active ? 'active' : 'inactive') | transloco }}
+                            </s84-badge>
+                        </td>
+                        <td>
+                            @if (session.active) {
+                                <button
+                                    s84-button="outlined"
+                                    class="app-nowrap"
+                                    size="sm"
+                                    (click)="revoke(session)"
+                                >
+                                    {{ 'admin.sessions.revoke' | transloco }}
+                                </button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+} @else {
+    <p>{{ 'admin.sessions.empty' | transloco }}</p>
+}

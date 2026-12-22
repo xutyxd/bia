@@ -1,0 +1,23 @@
+<app-search-field
+    [placeholder]="'admin.identities.search' | transloco"
+    [aria-label]="'admin.identities.search' | transloco"
+    (valueChange)="searchChanges.next($event)"
+/>
+@if (search()) {
+    @if (identities.error()) {
+        <p role="alert">{{ 'common.load_error' | transloco }}</p>
+    } @else if (results()?.length) {
+        <ul class="identity-picker">
+            @for (identity of results(); track identity.id) {
+                <li>
+                    <button type="button" (click)="picked.emit(identity)">
+                        <span>{{ name(identity) }}</span>
+                        <span class="app-muted app-code">{{ identity.id }}</span>
+                    </button>
+                </li>
+            }
+        </ul>
+    } @else if (!identities.isLoading()) {
+        <p class="app-muted">{{ 'admin.identities.empty_search' | transloco }}</p>
+    }
+}

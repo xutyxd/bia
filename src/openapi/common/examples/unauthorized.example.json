@@ -1,0 +1,5 @@
+{
+    "message": "Unauthorized",
+    "code": "UNAUTHORIZED",
+    "reason": "Missing or invalid session."
+}

@@ -1,0 +1,23 @@
+<form novalidate (submit)="save($event)">
+    <s84-dialog-header><span s84DialogTitle>{{
+        (fixedSubject ? 'admin.keto.tuples.grant' : 'admin.keto.tuples.create') | transloco
+    }}</span></s84-dialog-header>
+    <s84-dialog-content>
+        @if (fixedSubject) {
+            <p class="tuple-dialog__subject">
+                {{ 'admin.keto.tuples.grant_to' | transloco }}
+                <strong><app-identity-ref [id]="draft.subjectId" /></strong>
+            </p>
+        }
+        <app-tuple-fields [draft]="draft" [fixedSubject]="fixedSubject" />
+        @if (error(); as error) {
+            <p class="app-message app-message--error" role="alert">{{ error }}</p>
+        }
+    </s84-dialog-content>
+    <s84-dialog-actions>
+        <button s84-button type="button" s84DialogClose>{{ 'common.cancel' | transloco }}</button>
+        <button s84-button="filled" type="submit" [disabled]="saving()">
+            {{ (fixedSubject ? 'admin.keto.tuples.grant' : 'admin.keto.tuples.create') | transloco }}
+        </button>
+    </s84-dialog-actions>
+</form>

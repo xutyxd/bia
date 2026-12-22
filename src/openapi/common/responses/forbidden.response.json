@@ -1,0 +1,13 @@
+{
+    "description": "Forbidden error",
+    "content": {
+        "application/json": {
+            "schema": {
+                "$ref": "../models/error-response.model.json"
+            },
+            "example": {
+                "$ref": "../examples/forbidden.example.json"
+            }
+        }
+    }
+}

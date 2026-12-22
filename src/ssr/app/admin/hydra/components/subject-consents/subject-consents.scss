@@ -1,0 +1,10 @@
+.subject-consents__app {
+    display: flex;
+    align-items: center;
+    gap: var(--s84-space-sm);
+
+    img {
+        border-radius: var(--s84-radius-sm);
+        object-fit: contain;
+    }
+}

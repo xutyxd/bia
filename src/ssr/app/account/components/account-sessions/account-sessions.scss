@@ -1,0 +1,19 @@
+.account-sessions {
+    &__empty {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--s84-space-sm);
+        margin: 0;
+    }
+
+    &__device {
+        display: flex;
+        align-items: center;
+        gap: var(--s84-space-sm);
+
+        + span {
+            display: block;
+        }
+    }
+}

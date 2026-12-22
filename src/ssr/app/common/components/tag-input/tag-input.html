@@ -1,0 +1,33 @@
+<label class="tag-input__label" [for]="inputId">{{ label() }}</label>
+<div class="tag-input">
+    @for (tag of value(); track tag) {
+        <span class="tag-input__tag">
+            {{ tag }}
+            <button
+                type="button"
+                [attr.aria-label]="'common.remove_item' | transloco: { item: tag }"
+                (click)="remove(tag)"
+            >
+                <s84-icon [size]="16">close</s84-icon>
+            </button>
+        </span>
+    }
+    <input
+        #field
+        class="tag-input__field"
+        [id]="inputId"
+        [attr.list]="listId"
+        [placeholder]="placeholder()"
+        autocomplete="off"
+        (keydown)="keydown($event, field)"
+        (blur)="commit(field)"
+    />
+    <datalist [id]="listId">
+        @for (suggestion of suggestions(); track suggestion) {
+            <option [value]="suggestion"></option>
+        }
+    </datalist>
+</div>
+@if (hint(); as hint) {
+    <p class="app-muted">{{ hint }}</p>
+}

@@ -1,0 +1,26 @@
+{
+    "type": "object",
+    "required": ["challenge", "client", "requestedScopes", "skip"],
+    "properties": {
+        "challenge": {
+            "type": "string"
+        },
+        "client": {
+            "$ref": "oauth2-flow-client.model.json"
+        },
+        "requestedScopes": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "skip": {
+            "type": "boolean",
+            "description": "Hydra already knows the user: the login must be accepted without asking"
+        },
+        "subject": {
+            "type": "string",
+            "description": "Id of the identity, when Hydra already knows it"
+        }
+    }
+}

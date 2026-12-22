@@ -1,0 +1,67 @@
+<header class="identity-list__header">
+    <h1>{{ 'admin.identities.title' | transloco }}</h1>
+    <button s84-button="filled" (click)="create()">{{ 'admin.identities.create' | transloco }}</button>
+</header>
+
+<s84-card>
+<s84-card-content>
+    <app-search-field [placeholder]="'admin.identities.search' | transloco" (valueChange)="searchChanges.next($event)" />
+
+    @if (identities.error()) {
+        <p role="alert">
+            {{ 'common.load_error' | transloco }}
+            <button s84-button (click)="identities.reload()">{{ 'common.retry' | transloco }}</button>
+        </p>
+    } @else if (page(); as page) {
+        @if (page.data.length) {
+            <div class="app-table-wrapper">
+                <table class="app-table">
+                    <thead>
+                        <tr>
+                            <th>{{ 'admin.identities.columns.identity' | transloco }}</th>
+                            <th>{{ 'admin.identities.columns.state' | transloco }}</th>
+                            <th>{{ 'admin.identities.columns.verified' | transloco }}</th>
+                            <th>{{ 'admin.identities.columns.created' | transloco }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (identity of page.data; track identity.id) {
+                            <tr>
+                                <td>
+                                    <a [routerLink]="identity.id">{{ name(identity) }}</a>
+                                    <div class="app-muted">{{ identity.traits['username'] }}</div>
+                                </td>
+                                <td>
+                                    <s84-badge [color]="identity.state === 'active' ? 'primary' : 'neutral'">
+                                        {{ 'admin.identities.state.' + identity.state | transloco }}
+                                    </s84-badge>
+                                </td>
+                                <td>
+                                    @if (identity.addresses.length) {
+                                        <s84-badge [color]="verified(identity) ? 'primary' : 'tertiary'">
+                                            {{
+                                                (verified(identity)
+                                                    ? 'admin.identities.verified'
+                                                    : 'admin.identities.unverified'
+                                                ) | transloco
+                                            }}
+                                        </s84-badge>
+                                    } @else {
+                                        {{ 'common.never' | transloco }}
+                                    }
+                                </td>
+                                <td>{{ identity.createdAt | date: 'mediumDate' }}</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        } @else {
+            <p>{{ (search() ? 'admin.identities.empty_search' : 'admin.identities.empty') | transloco }}</p>
+        }
+        <app-pager [(token)]="pageToken" [nextToken]="page.nextPageToken" />
+    } @else {
+        <p>{{ 'common.loading' | transloco }}</p>
+    }
+</s84-card-content>
+</s84-card>

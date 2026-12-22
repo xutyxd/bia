@@ -1,0 +1,19 @@
+{
+    "type": "object",
+    "properties": {
+        "alg": {
+            "type": "string",
+            "enum": ["RS256", "RS512", "ES256", "ES512", "EdDSA"]
+        },
+        "use": {
+            "type": "string",
+            "enum": ["sig", "enc"]
+        },
+        "kid": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]{1,100}$"
+        }
+    },
+    "required": ["alg", "use"],
+    "additionalProperties": false
+}

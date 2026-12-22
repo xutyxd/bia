@@ -1,0 +1,42 @@
+{
+    "post": {
+        "tags": ["OAuth2 flows"],
+        "operationId": "rejectOAuth2Consent",
+        "summary": "Deny access: the application gets access_denied",
+        "security": [],
+        "requestBody": {
+            "required": true,
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "../requests/oauth2-challenge.request.json"
+                    }
+                }
+            }
+        },
+        "responses": {
+            "200": {
+                "description": "Where the browser has to go",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/oauth2-redirect.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "404": {
+                "$ref": "../../../common/responses/not-found.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

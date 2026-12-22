@@ -1,0 +1,11 @@
+{
+    "type": "object",
+    "properties": {
+        "issuerId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-]{1,100}$"
+        }
+    },
+    "required": ["issuerId"],
+    "additionalProperties": false
+}

@@ -1,0 +1,41 @@
+{
+    "parameters": [
+        {
+            "name": "subject",
+            "in": "path",
+            "required": true,
+            "schema": {
+                "type": "string",
+                "minLength": 1
+            },
+            "description": "Subject of Hydra: the id of the identity of Kratos"
+        }
+    ],
+    "delete": {
+        "tags": ["OAuth2 subjects"],
+        "operationId": "revokeSubjectLoginSessions",
+        "summary": "Forget the login of a subject in Hydra: next OAuth2 flow asks to log in again",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "responses": {
+            "204": {
+                "description": "Revoked"
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

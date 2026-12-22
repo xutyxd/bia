@@ -1,0 +1,91 @@
+{
+    "parameters": [
+        {
+            "name": "identityId",
+            "in": "path",
+            "required": true,
+            "schema": {
+                "type": "string",
+                "format": "uuid"
+            }
+        }
+    ],
+    "get": {
+        "tags": ["Identities"],
+        "operationId": "listIdentitySessions",
+        "summary": "List sessions of an identity",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "parameters": [
+            {
+                "name": "pageToken",
+                "in": "query",
+                "required": false,
+                "description": "Token of the page, from nextPageToken",
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Page of sessions",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../../session/models/session-page.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "404": {
+                "$ref": "../../../common/responses/not-found.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    },
+    "delete": {
+        "tags": ["Identities"],
+        "operationId": "revokeIdentitySessions",
+        "summary": "Revoke every session of an identity",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "responses": {
+            "204": {
+                "description": "Revoked"
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "404": {
+                "$ref": "../../../common/responses/not-found.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

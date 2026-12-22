@@ -1,0 +1,32 @@
+<fieldset class="list-input">
+    <legend class="list-input__label">{{ label() }}</legend>
+    @if (hint(); as hint) {
+        <p class="app-muted">{{ hint }}</p>
+    }
+    @for (item of value(); track $index) {
+        <div class="list-input__row">
+            <s84-form-field class="list-input__field">
+                <input
+                    s84Input
+                    [type]="type()"
+                    [value]="item"
+                    [placeholder]="placeholder()"
+                    [attr.aria-label]="label() + ' ' + ($index + 1)"
+                    (input)="change($index, $event)"
+                />
+            </s84-form-field>
+            <button
+                s84-icon-button="text"
+                type="button"
+                [attr.aria-label]="'common.remove_item' | transloco: { item: item || $index + 1 }"
+                (click)="remove($index)"
+            >
+                <s84-icon>delete</s84-icon>
+            </button>
+        </div>
+    }
+    <button s84-button="text" type="button" (click)="add()">
+        <s84-icon>add</s84-icon>
+        {{ 'common.add' | transloco }}
+    </button>
+</fieldset>

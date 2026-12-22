@@ -1,0 +1,11 @@
+<app-deck
+    [code]="'ERR-' + status() + ' // OAUTH2'"
+    [led]="reason() === 'expired' ? 'tertiary' : 'error'"
+    [heading]="'oauth2.failure.' + reason() + '.title' | transloco"
+    [text]="'oauth2.failure.' + reason() + '.description' | transloco"
+    [actions]="false"
+>
+    @if (retry(); as href) {
+        <a s84-button="filled" size="lg" block [href]="href">{{ 'common.retry' | transloco }}</a>
+    }
+</app-deck>

@@ -1,0 +1,117 @@
+{
+    "get": {
+        "tags": ["Identities"],
+        "operationId": "listIdentities",
+        "summary": "List identities",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "parameters": [
+            {
+                "name": "search",
+                "in": "query",
+                "required": false,
+                "description": "Part of a credentials identifier (email or username)",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "name": "ids",
+                "in": "query",
+                "required": false,
+                "description": "Only these identities, to show who an id is (as Hydra subject or Keto subject id). Ignores search and pagination",
+                "schema": {
+                    "type": "array",
+                    "maxItems": 100,
+                    "items": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                }
+            },
+            {
+                "name": "pageToken",
+                "in": "query",
+                "required": false,
+                "description": "Token of the page, from nextPageToken",
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Page of identities",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/identity-page.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    },
+    "post": {
+        "tags": ["Identities"],
+        "operationId": "createIdentity",
+        "summary": "Create an identity without credentials: use a recovery code to set them",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "requestBody": {
+            "required": true,
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "../requests/identity-create.request.json"
+                    }
+                }
+            }
+        },
+        "responses": {
+            "201": {
+                "description": "Created identity",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/identity.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "409": {
+                "$ref": "../../../common/responses/conflict-error.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

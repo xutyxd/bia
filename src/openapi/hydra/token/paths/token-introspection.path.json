@@ -1,0 +1,46 @@
+{
+    "post": {
+        "tags": ["OAuth2 tokens"],
+        "operationId": "introspectToken",
+        "summary": "Tell whether an access or refresh token is active, and what it carries",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "requestBody": {
+            "required": true,
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "../requests/token-introspection.request.json"
+                    }
+                }
+            }
+        },
+        "responses": {
+            "200": {
+                "description": "Introspection",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/introspected-token.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

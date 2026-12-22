@@ -1,0 +1,109 @@
+<a class="identity-detail__back" routerLink="/admin/kratos/identities">
+    <s84-icon>chevron_left</s84-icon>
+    {{ 'admin.identity.back' | transloco }}
+</a>
+
+@if (loadError()) {
+    <p role="alert">{{ 'common.load_error' | transloco }}</p>
+} @else if (identity(); as identity) {
+    <header>
+        <h1 class="identity-detail__title">{{ name() }}</h1>
+        <p class="app-muted">{{ identity.id }}</p>
+    </header>
+
+    @if (error(); as error) {
+        <p class="identity-detail__message identity-detail__message--error" role="alert">{{ error }}</p>
+    }
+    @if (saved()) {
+        <p class="identity-detail__message" role="status">{{ 'admin.identity.saved' | transloco }}</p>
+    }
+
+    <s84-tab-group [aria-label]="name()">
+        <s84-tab [label]="'admin.identity.tabs.account' | transloco">
+            <div class="identity-detail__tab">
+                <div class="identity-detail__columns">
+                    <s84-card>
+<s84-card-content>
+                        <form class="identity-detail__section" novalidate (submit)="save($event)">
+                            <h2>{{ 'admin.identity.profile' | transloco }}</h2>
+                            <app-identity-fields [fields]="fields()" [form]="form()" />
+                            <s84-slide-toggle [(checked)]="active" [disabled]="isMe()">{{
+                                'admin.identity.state' | transloco
+                            }}</s84-slide-toggle>
+                            <p class="app-muted">
+                                {{ (isMe() ? 'admin.identity.self_hint' : 'admin.identity.state_hint') | transloco }}
+                            </p>
+                            <button s84-button="filled" type="submit" [disabled]="busy()">
+                                {{ 'common.save' | transloco }}
+                            </button>
+                        </form>
+                    </s84-card-content>
+</s84-card>
+
+                    <div class="identity-detail__section">
+                        <s84-card>
+<s84-card-content>
+                            <section class="identity-detail__section">
+                                <h2>{{ 'admin.identity.access' | transloco }}</h2>
+                                <p class="app-muted">{{ 'admin.identity.recovery_hint' | transloco }}</p>
+                                <button s84-button="outlined" [disabled]="busy()" (click)="recover()">
+                                    {{ 'admin.identity.recovery' | transloco }}
+                                </button>
+                            </section>
+                        </s84-card-content>
+</s84-card>
+
+                        @if (!isMe()) {
+                            <s84-card>
+<s84-card-content>
+                                <section class="identity-detail__section">
+                                    <h2>{{ 'admin.identity.danger' | transloco }}</h2>
+                                    <p class="app-muted">{{ 'admin.identity.danger_hint' | transloco }}</p>
+                                    <button s84-button="tonal" color="error" [disabled]="busy()" (click)="delete()">
+                                        {{ 'admin.identity.delete' | transloco }}
+                                    </button>
+                                </section>
+                            </s84-card-content>
+</s84-card>
+                        }
+                    </div>
+                </div>
+
+                <s84-card>
+<s84-card-content>
+                    <section class="identity-detail__section">
+                        <header class="identity-detail__sessions">
+                            <h2>{{ 'admin.identity.sessions' | transloco }}</h2>
+                            @if (sessions()?.data?.length) {
+                                <button s84-button="outlined" [disabled]="busy()" (click)="revokeSessions()">
+                                    {{ 'admin.identity.revoke_all' | transloco }}
+                                </button>
+                            }
+                        </header>
+                        @if (sessionsResource.error()) {
+                            <p role="alert">{{ 'common.load_error' | transloco }}</p>
+                        } @else if (sessions(); as page) {
+                            <app-session-table [sessions]="page.data" (revoked)="sessionsResource.reload()" />
+                            <app-pager [(token)]="sessionsPageToken" [nextToken]="page.nextPageToken" />
+                        } @else {
+                            <p>{{ 'common.loading' | transloco }}</p>
+                        }
+                    </section>
+                </s84-card-content>
+</s84-card>
+            </div>
+        </s84-tab>
+        <s84-tab [label]="'admin.identity.tabs.apps' | transloco">
+            <ng-template s84TabContent>
+                <app-subject-consents [subject]="identity.id" />
+            </ng-template>
+        </s84-tab>
+        <s84-tab [label]="'admin.identity.tabs.permissions' | transloco">
+            <ng-template s84TabContent>
+                <app-subject-tuples [subjectId]="identity.id" />
+            </ng-template>
+        </s84-tab>
+    </s84-tab-group>
+} @else {
+    <p>{{ 'common.loading' | transloco }}</p>
+}

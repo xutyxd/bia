@@ -1,0 +1,5 @@
+{
+    "message": "Missing required field \"traits\"",
+    "code": "BAD_REQUEST",
+    "reason": "Required fields are missing/malformed from request."
+}

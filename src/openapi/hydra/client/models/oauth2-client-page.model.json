@@ -1,0 +1,15 @@
+{
+    "type": "object",
+    "required": ["data"],
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "$ref": "oauth2-client.model.json"
+            }
+        },
+        "nextPageToken": {
+            "type": "string"
+        }
+    }
+}

@@ -1,0 +1,12 @@
+<nav class="language-switch" [attr.aria-label]="'header.language' | transloco">
+    @for (link of links(); track link.language) {
+        <a
+            [href]="link.href"
+            [attr.lang]="link.language"
+            [attr.hreflang]="link.language"
+            [attr.aria-current]="link.language === current ? 'true' : null"
+            [attr.aria-label]="'header.languages.' + link.language | transloco"
+            >{{ link.language }}</a
+        >
+    }
+</nav>

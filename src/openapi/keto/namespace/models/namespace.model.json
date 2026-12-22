@@ -1,0 +1,45 @@
+{
+    "type": "object",
+    "required": ["name", "relations", "permissions"],
+    "properties": {
+        "name": {
+            "type": "string"
+        },
+        "relations": {
+            "type": "array",
+            "description": "What tuples can be written",
+            "items": {
+                "type": "object",
+                "required": ["name", "subjects"],
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "subjects": {
+                        "type": "array",
+                        "description": "Types of subject it accepts. Without relation: the objects of that namespace, written as subject id",
+                        "items": {
+                            "type": "object",
+                            "required": ["namespace"],
+                            "properties": {
+                                "namespace": {
+                                    "type": "string"
+                                },
+                                "relation": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "permissions": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Computed by the rules: only for check and expand"
+        }
+    }
+}

@@ -1,0 +1,9 @@
+{
+    "type": "object",
+    "properties": {
+        "pageToken": {
+            "type": "string"
+        }
+    },
+    "additionalProperties": false
+}

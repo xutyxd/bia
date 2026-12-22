@@ -1,0 +1,210 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Bia",
+        "summary": "BFF of the Ory suite: Kratos self-service flows, Hydra login and consent, and administration of Kratos, Hydra and Keto",
+        "version": "0.0.0-development"
+    },
+    "servers": [
+        {
+            "url": "https://auth.xuty.dev",
+            "description": "Cluster"
+        },
+        {
+            "url": "http://localhost:4200",
+            "description": "Local server"
+        }
+    ],
+    "tags": [
+        {
+            "name": "Auth",
+            "description": "Current session"
+        },
+        {
+            "name": "Self service",
+            "description": "Kratos flows: login, registration, recovery, verification and settings"
+        },
+        {
+            "name": "Identities",
+            "description": "Administration of Kratos identities"
+        },
+        {
+            "name": "Sessions",
+            "description": "Administration of Kratos sessions"
+        },
+        {
+            "name": "Messages",
+            "description": "Messages sent by Kratos"
+        },
+        {
+            "name": "Schemas",
+            "description": "Identity schemas"
+        },
+        {
+            "name": "OAuth2 clients",
+            "description": "Hydra: OAuth2 and OpenID Connect clients"
+        },
+        {
+            "name": "OAuth2 subjects",
+            "description": "Hydra: consents and login sessions of a user"
+        },
+        {
+            "name": "JSON Web Keys",
+            "description": "Hydra: keys tokens are signed with"
+        },
+        {
+            "name": "Trusted JWT issuers",
+            "description": "Hydra: issuers of the JWT bearer grant"
+        },
+        {
+            "name": "OAuth2 tokens",
+            "description": "Hydra: introspection of tokens"
+        },
+        {
+            "name": "OAuth2 flows",
+            "description": "Hydra: login, consent and logout screens of the OAuth2 provider"
+        },
+        {
+            "name": "Relation tuples",
+            "description": "Keto: relations between subjects and objects"
+        },
+        {
+            "name": "Permissions",
+            "description": "Keto: check, expand and namespaces"
+        },
+        {
+            "name": "Crosscutting",
+            "description": "Operation related to a crosscutting actions"
+        }
+    ],
+    "paths": {
+        "/api/me": {
+            "$ref": "./auth/paths/me.path.json"
+        },
+        "/api/me/sessions": {
+            "$ref": "./auth/paths/me-sessions.path.json"
+        },
+        "/api/me/sessions/{sessionId}": {
+            "$ref": "./auth/paths/me-session.path.json"
+        },
+        "/api/self-service/{type}/{flowId}": {
+            "$ref": "./kratos/self-service/paths/flow.path.json"
+        },
+        "/api/self-service-errors/{errorId}": {
+            "$ref": "./kratos/self-service/paths/flow-error.path.json"
+        },
+        "/api/oauth2/login": {
+            "$ref": "./hydra/flow/paths/oauth2-login.path.json"
+        },
+        "/api/oauth2/login/accept": {
+            "$ref": "./hydra/flow/paths/oauth2-login-accept.path.json"
+        },
+        "/api/oauth2/login/reject": {
+            "$ref": "./hydra/flow/paths/oauth2-login-reject.path.json"
+        },
+        "/api/oauth2/consent": {
+            "$ref": "./hydra/flow/paths/oauth2-consent.path.json"
+        },
+        "/api/oauth2/consent/accept": {
+            "$ref": "./hydra/flow/paths/oauth2-consent-accept.path.json"
+        },
+        "/api/oauth2/consent/reject": {
+            "$ref": "./hydra/flow/paths/oauth2-consent-reject.path.json"
+        },
+        "/api/oauth2/logout": {
+            "$ref": "./hydra/flow/paths/oauth2-logout.path.json"
+        },
+        "/api/oauth2/logout/accept": {
+            "$ref": "./hydra/flow/paths/oauth2-logout-accept.path.json"
+        },
+        "/api/oauth2/logout/reject": {
+            "$ref": "./hydra/flow/paths/oauth2-logout-reject.path.json"
+        },
+        "/api/admin/kratos/identities": {
+            "$ref": "./kratos/identity/paths/identities.path.json"
+        },
+        "/api/admin/kratos/identities/{identityId}": {
+            "$ref": "./kratos/identity/paths/identity.path.json"
+        },
+        "/api/admin/kratos/identities/{identityId}/recovery-code": {
+            "$ref": "./kratos/identity/paths/identity-recovery-code.path.json"
+        },
+        "/api/admin/kratos/identities/{identityId}/sessions": {
+            "$ref": "./kratos/identity/paths/identity-sessions.path.json"
+        },
+        "/api/admin/kratos/sessions": {
+            "$ref": "./kratos/session/paths/sessions.path.json"
+        },
+        "/api/admin/kratos/sessions/{sessionId}": {
+            "$ref": "./kratos/session/paths/session.path.json"
+        },
+        "/api/admin/kratos/messages": {
+            "$ref": "./kratos/message/paths/messages.path.json"
+        },
+        "/api/admin/kratos/schemas": {
+            "$ref": "./kratos/schema/paths/schemas.path.json"
+        },
+        "/api/admin/hydra/clients": {
+            "$ref": "./hydra/client/paths/oauth2-clients.path.json"
+        },
+        "/api/admin/hydra/clients/{clientId}": {
+            "$ref": "./hydra/client/paths/oauth2-client.path.json"
+        },
+        "/api/admin/hydra/clients/{clientId}/secret": {
+            "$ref": "./hydra/client/paths/oauth2-client-secret.path.json"
+        },
+        "/api/admin/hydra/clients/{clientId}/tokens": {
+            "$ref": "./hydra/client/paths/oauth2-client-tokens.path.json"
+        },
+        "/api/admin/hydra/subjects/{subject}/consents": {
+            "$ref": "./hydra/subject/paths/subject-consents.path.json"
+        },
+        "/api/admin/hydra/subjects/{subject}/login-sessions": {
+            "$ref": "./hydra/subject/paths/subject-login-sessions.path.json"
+        },
+        "/api/admin/hydra/keys": {
+            "$ref": "./hydra/key/paths/json-web-key-sets.path.json"
+        },
+        "/api/admin/hydra/keys/{set}": {
+            "$ref": "./hydra/key/paths/json-web-key-set.path.json"
+        },
+        "/api/admin/hydra/keys/{set}/{kid}": {
+            "$ref": "./hydra/key/paths/json-web-key.path.json"
+        },
+        "/api/admin/hydra/trusted-issuers": {
+            "$ref": "./hydra/trust/paths/trusted-jwt-issuers.path.json"
+        },
+        "/api/admin/hydra/trusted-issuers/{issuerId}": {
+            "$ref": "./hydra/trust/paths/trusted-jwt-issuer.path.json"
+        },
+        "/api/admin/hydra/tokens/introspect": {
+            "$ref": "./hydra/token/paths/token-introspection.path.json"
+        },
+        "/api/admin/keto/relation-tuples": {
+            "$ref": "./keto/relation-tuple/paths/relation-tuples.path.json"
+        },
+        "/api/admin/keto/check": {
+            "$ref": "./keto/check/paths/check.path.json"
+        },
+        "/api/admin/keto/expand": {
+            "$ref": "./keto/expand/paths/expand.path.json"
+        },
+        "/api/admin/keto/namespaces": {
+            "$ref": "./keto/namespace/paths/namespaces.path.json"
+        },
+        "/health-check": {
+            "$ref": "./crosscutting/health-check/paths/health-check.path.json"
+        }
+    },
+    "components": {
+        "schemas": {},
+        "securitySchemes": {
+            "sessionCookie": {
+                "type": "apiKey",
+                "in": "cookie",
+                "name": "ory_kratos_session",
+                "description": "Session cookie set by Kratos"
+            }
+        }
+    }
+}

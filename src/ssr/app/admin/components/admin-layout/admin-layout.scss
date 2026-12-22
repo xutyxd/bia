@@ -1,0 +1,39 @@
+.admin {
+    &__body {
+        flex: 1;
+        min-height: 0;
+    }
+
+    &__menu {
+        display: grid;
+        gap: var(--s84-space-sm);
+        width: 240px;
+        padding: var(--s84-space-sm) 0;
+    }
+
+    &__content {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 1200px;
+        min-height: calc(100vh - 128px);
+        margin-inline: auto;
+        padding: var(--s84-space-lg);
+    }
+
+    &__toggle {
+        margin-bottom: var(--s84-space-md);
+    }
+}
+
+s84-sidenav-content {
+    display: flex;
+    flex-direction: column;
+}
+
+@media (max-width: 767px) {
+    .admin {
+        &__content {
+            padding: var(--s84-space-md);
+        }
+    }
+}

@@ -1,0 +1,31 @@
+import { inject, injectable } from 'inversify';
+
+import { AuthTokens } from '../../auth';
+import { CommonTokens } from '../../crosscutting/common';
+import { IHTTPController, IHTTPMiddleware, IHTTPRoute } from '../../crosscutting/http-server/interfaces';
+import { HydraTokens, IHydraController } from '../../hydra';
+import { IKetoController, KetoTokens } from '../../keto';
+import { IKratosController, KratosTokens } from '../../kratos';
+
+import { IAdminController } from '../interfaces/admin.controller.interface';
+
+/** Parent of every administration endpoint: nothing below it is reachable without being an administrator */
+@injectable()
+export class AdminController implements IAdminController {
+    public readonly path = '/api/admin';
+    public middlewares: { before: IHTTPMiddleware[] };
+    public routes: IHTTPRoute[] = [];
+    public subControllers: IHTTPController[];
+
+    constructor(
+        @inject(CommonTokens.IValidateOrigin) readonly validateOrigin: IHTTPMiddleware,
+        @inject(AuthTokens.IValidateSession) readonly validateSession: IHTTPMiddleware,
+        @inject(AuthTokens.IValidateAdmin) readonly validateAdmin: IHTTPMiddleware,
+        @inject(KratosTokens.IKratosController) readonly kratosController: IKratosController,
+        @inject(HydraTokens.IHydraController) readonly hydraController: IHydraController,
+        @inject(KetoTokens.IKetoController) readonly ketoController: IKetoController,
+    ) {
+        this.middlewares = { before: [validateOrigin, validateSession, validateAdmin] };
+        this.subControllers = [kratosController, hydraController, ketoController];
+    }
+}

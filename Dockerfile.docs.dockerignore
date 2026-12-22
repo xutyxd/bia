@@ -1,0 +1,5 @@
+# The docs image only takes the build of the contract (see Dockerfile.docs)
+*
+!nginx.docs.conf
+!docs/index.html
+!src/openapi/specification.json

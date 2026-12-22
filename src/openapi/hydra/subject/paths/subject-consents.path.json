@@ -1,0 +1,97 @@
+{
+    "parameters": [
+        {
+            "name": "subject",
+            "in": "path",
+            "required": true,
+            "schema": {
+                "type": "string",
+                "minLength": 1
+            },
+            "description": "Subject of Hydra: the id of the identity of Kratos"
+        }
+    ],
+    "get": {
+        "tags": ["OAuth2 subjects"],
+        "operationId": "listSubjectConsents",
+        "summary": "Applications a subject has granted access to",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "parameters": [
+            {
+                "name": "pageToken",
+                "in": "query",
+                "required": false,
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Page of consents",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/consent-session-page.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    },
+    "delete": {
+        "tags": ["OAuth2 subjects"],
+        "operationId": "revokeSubjectConsents",
+        "summary": "Revoke the consents of a subject, and the tokens issued with them",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "parameters": [
+            {
+                "name": "clientId",
+                "in": "query",
+                "required": false,
+                "schema": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "description": "Only the consent for this client. Without it, every consent"
+            }
+        ],
+        "responses": {
+            "204": {
+                "description": "Revoked"
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

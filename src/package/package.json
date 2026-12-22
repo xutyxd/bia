@@ -1,0 +1,39 @@
+{
+    "name": "@xutyxd/bia",
+    "version": "0.0.0-development",
+    "description": "Client of the API of Bia: session of the user, Ory flows (Kratos, Hydra) and administration of Kratos, Hydra and Keto",
+    "author": "Xuty",
+    "homepage": "https://github.com/xutyxd/bia#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/xutyxd/bia.git"
+    },
+    "bugs": {
+        "url": "https://github.com/xutyxd/bia/issues"
+    },
+    "keywords": [
+        "ory",
+        "kratos",
+        "hydra",
+        "keto",
+        "openapi",
+        "client"
+    ],
+    "type": "module",
+    "sideEffects": false,
+    "main": "./index.js",
+    "types": "./types/package/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./types/package/index.d.ts",
+            "default": "./index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "dependencies": {
+        "openapi-fetch": "^0.17.0"
+    },
+    "publishConfig": {
+        "access": "public"
+    }
+}

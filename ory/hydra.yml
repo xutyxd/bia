@@ -1,0 +1,32 @@
+# Local copy of identity/hydra/helmrelease.yaml (xuty-dev) with localhost urls.
+# The secret is only for this throwaway instance.
+version: v26.2.0
+
+dsn: memory
+
+serve:
+    cookies:
+        same_site_mode: Lax
+
+urls:
+    self:
+        issuer: http://localhost:4444/
+    # Screens of this app (src/server/hydra/flow and src/ssr/app/oauth2)
+    login: http://localhost:4200/oauth2/login
+    consent: http://localhost:4200/oauth2/consent
+    logout: http://localhost:4200/oauth2/logout
+    registration: http://localhost:4200/oauth2/registration
+    post_logout_redirect: http://localhost:4200/login
+
+strategies:
+    access_token: opaque
+
+ttl:
+    access_token: 15m
+    refresh_token: 720h
+    id_token: 1h
+    auth_code: 10m
+
+secrets:
+    system:
+        - local-development-only-not-a-real-secret

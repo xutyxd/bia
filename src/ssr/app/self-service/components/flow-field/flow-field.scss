@@ -1,0 +1,64 @@
+:host {
+    display: block;
+
+    &.hidden {
+        display: none;
+    }
+}
+
+s84-form-field {
+    width: 100%;
+}
+
+.flow-field {
+    &__aside {
+        font: var(--s84-type-body-sm);
+    }
+
+    &__code {
+        font: var(--s84-type-code-lg);
+        letter-spacing: var(--s84-type-code-lg-tracking);
+        text-align: center;
+    }
+
+    &__text {
+        margin: 0;
+    }
+
+    &__codes {
+        display: grid;
+        gap: var(--s84-space-sm);
+        justify-items: start;
+
+        .bia-codes {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+
+    &__image {
+        display: grid;
+        place-items: center;
+        margin: 0;
+        padding: var(--s84-space-md);
+        border: 1px solid var(--s84-outline);
+        border-radius: var(--s84-radius-sm);
+        background: #fff;
+        box-shadow: var(--s84-elevation-well);
+
+        img {
+            max-width: 200px;
+            height: auto;
+            image-rendering: pixelated;
+        }
+    }
+
+    &__message {
+        margin: var(--s84-space-xs) 0 0;
+        color: var(--s84-on-surface-variant);
+
+        &--error {
+            color: var(--s84-error);
+        }
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "get": {
+        "tags": ["Auth"],
+        "operationId": "getMe",
+        "summary": "Identity of the current session and whether it can administrate",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Current identity",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/me.model.json"
+                        }
+                    }
+                }
+            },
+            "401": {
+                "$ref": "../../common/responses/unauthorized.response.json"
+            },
+            "500": {
+                "$ref": "../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

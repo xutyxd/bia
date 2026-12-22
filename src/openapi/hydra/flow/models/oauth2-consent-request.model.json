@@ -1,0 +1,32 @@
+{
+    "type": "object",
+    "required": ["challenge", "client", "requestedScopes", "requestedAudience", "subject", "skip"],
+    "properties": {
+        "challenge": {
+            "type": "string"
+        },
+        "client": {
+            "$ref": "oauth2-flow-client.model.json"
+        },
+        "requestedScopes": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "requestedAudience": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "subject": {
+            "type": "string",
+            "description": "Id of the identity that has to consent"
+        },
+        "skip": {
+            "type": "boolean",
+            "description": "The user already consented, or the client skips consent: it is accepted without asking"
+        }
+    }
+}

@@ -1,0 +1,17 @@
+<div class="bia-page">
+    <app-header [system]="system()" [signOut]="false">
+        <nav class="self-service__flows" [attr.aria-label]="'flow.nav' | transloco">
+            @for (flow of flows; track flow) {
+                <a [href]="'/' + flow" [attr.aria-current]="flow === current() ? 'page' : null">{{
+                    'flow.tabs.' + flow | transloco
+                }}</a>
+            }
+        </nav>
+    </app-header>
+
+    <main class="bia-main">
+        <router-outlet />
+    </main>
+
+    <app-footer />
+</div>

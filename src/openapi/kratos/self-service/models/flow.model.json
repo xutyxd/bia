@@ -1,0 +1,56 @@
+{
+    "type": "object",
+    "required": [
+        "id",
+        "action",
+        "method",
+        "messages",
+        "nodes"
+    ],
+    "properties": {
+        "id": {
+            "type": "string",
+            "format": "uuid"
+        },
+        "action": {
+            "type": "string",
+            "description": "Kratos URL the browser must submit the form to"
+        },
+        "method": {
+            "type": "string"
+        },
+        "messages": {
+            "type": "array",
+            "items": {
+                "$ref": "flow-message.model.json"
+            }
+        },
+        "nodes": {
+            "type": "array",
+            "items": {
+                "$ref": "flow-node.model.json"
+            }
+        },
+        "returnTo": {
+            "type": "string",
+            "description": "URL the user came from"
+        },
+        "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the flow stops accepting submissions"
+        },
+        "state": {
+            "type": "string",
+            "description": "Step of the flow (choose_method, sent_email, passed_challenge...), when the flow has steps"
+        },
+        "requestedAal": {
+            "type": "string",
+            "description": "Assurance level the flow asks for: aal1 or aal2 (second factor)"
+        },
+        "refresh": {
+            "type": "boolean",
+            "description": "Login flow that asks again for the credentials of a user with a session"
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "type": "object",
+    "required": ["challenge"],
+    "properties": {
+        "challenge": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "description": "Challenge Hydra sent in the url of the screen"
+        }
+    },
+    "additionalProperties": false
+}

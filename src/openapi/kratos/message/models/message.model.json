@@ -1,0 +1,31 @@
+{
+    "description": "Message sent by Kratos. Its body is never exposed: it contains one-time codes",
+    "type": "object",
+    "required": ["id", "recipient", "subject", "status", "template", "sendCount", "createdAt"],
+    "properties": {
+        "id": {
+            "type": "string",
+            "format": "uuid"
+        },
+        "recipient": {
+            "type": "string"
+        },
+        "subject": {
+            "type": "string",
+            "description": "One-time codes are masked"
+        },
+        "status": {
+            "$ref": "message-status.model.json"
+        },
+        "template": {
+            "type": "string"
+        },
+        "sendCount": {
+            "type": "number"
+        },
+        "createdAt": {
+            "type": "string",
+            "format": "date-time"
+        }
+    }
+}

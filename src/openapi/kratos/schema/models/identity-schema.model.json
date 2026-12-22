@@ -1,0 +1,14 @@
+{
+    "type": "object",
+    "required": ["id", "schema"],
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "schema": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "JSON Schema of the identity"
+        }
+    }
+}

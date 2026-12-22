@@ -1,0 +1,5 @@
+@if (identity(); as identity) {
+    <a [routerLink]="['/admin/kratos/identities', identity.id]" [title]="identity.id">{{ name() }}</a>
+} @else {
+    <span class="app-code" [class.identity-ref--loading]="identity() === undefined">{{ id() }}</span>
+}

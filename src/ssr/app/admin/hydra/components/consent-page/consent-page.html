@@ -1,0 +1,24 @@
+<div class="app-page">
+    <header class="app-page-header">
+        <h1>{{ 'admin.hydra.consents.title' | transloco }}</h1>
+    </header>
+
+    <s84-card>
+<s84-card-content>
+        @if (subject(); as subject) {
+            <div class="app-section">
+                <div class="app-actions">
+                    <strong><app-identity-ref [id]="subject" /></strong>
+                    <button s84-button="text" (click)="pick()">{{ 'common.change' | transloco }}</button>
+                </div>
+                <app-subject-consents [subject]="subject" />
+            </div>
+        } @else {
+            <div class="app-section">
+                <p class="app-muted">{{ 'admin.hydra.consents.pick' | transloco }}</p>
+                <app-identity-picker (picked)="pick($event)" />
+            </div>
+        }
+    </s84-card-content>
+</s84-card>
+</div>

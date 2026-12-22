@@ -1,0 +1,9 @@
+.json-dialog {
+    max-height: 60vh;
+    margin: 0;
+    padding: calc(var(--s84-space-xs) * 3);
+    overflow: auto;
+    border-radius: var(--s84-radius-md);
+    background: var(--s84-surface-container-low);
+    font-size: 12px;
+}

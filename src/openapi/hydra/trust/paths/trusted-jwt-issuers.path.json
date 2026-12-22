@@ -1,0 +1,102 @@
+{
+    "get": {
+        "tags": ["Trusted JWT issuers"],
+        "operationId": "listTrustedJwtIssuers",
+        "summary": "Issuers whose JWTs Hydra accepts as authorization grants",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "parameters": [
+            {
+                "name": "issuer",
+                "in": "query",
+                "required": false,
+                "schema": {
+                    "type": "string",
+                    "maxLength": 500
+                }
+            },
+            {
+                "name": "pageToken",
+                "in": "query",
+                "required": false,
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Page of issuers",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/trusted-jwt-issuer-page.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    },
+    "post": {
+        "tags": ["Trusted JWT issuers"],
+        "operationId": "createTrustedJwtIssuer",
+        "summary": "Trust an issuer",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "requestBody": {
+            "required": true,
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "../requests/trusted-jwt-issuer-create.request.json"
+                    }
+                }
+            }
+        },
+        "responses": {
+            "201": {
+                "description": "Trusted issuer",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/trusted-jwt-issuer.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "409": {
+                "$ref": "../../../common/responses/conflict-error.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

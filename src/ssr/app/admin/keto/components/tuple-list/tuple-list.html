@@ -1,0 +1,194 @@
+<div class="app-page">
+    <header class="app-page-header">
+        <h1>{{ 'admin.keto.tuples.title' | transloco }}</h1>
+        <div class="app-actions">
+            <button s84-button="outlined" (click)="batch()">{{ 'admin.keto.batch.title' | transloco }}</button>
+            <button s84-button="filled" (click)="create()">
+                <s84-icon>add</s84-icon>
+                {{ 'admin.keto.tuples.create' | transloco }}
+            </button>
+        </div>
+    </header>
+
+    @if (error(); as error) {
+        <p class="app-message app-message--error" role="alert">{{ error }}</p>
+    }
+    @if (done(); as done) {
+        <p class="app-message app-message--success" role="status">{{ done }}</p>
+    }
+
+    <s84-card>
+<s84-card-content>
+        <div class="app-section">
+            <form class="app-section" (submit)="apply($event)">
+                <div class="app-filters">
+                    <s84-form-field>
+                        <s84-label>{{ 'admin.keto.tuple.namespace' | transloco }}</s84-label>
+                        @if (namespaces().length) {
+                            <s84-select
+                                name="namespace"
+                                [placeholder]="'common.all' | transloco"
+                                [(ngModel)]="draft.namespace"
+                            >
+                                <s84-option value="">{{ 'common.all' | transloco }}</s84-option>
+                                @for (namespace of namespaces(); track namespace) {
+                                    <s84-option [value]="namespace">{{ namespace }}</s84-option>
+                                }
+                            </s84-select>
+                        } @else {
+                            <input s84Input name="namespace" [(ngModel)]="draft.namespace" />
+                        }
+                    </s84-form-field>
+                    <s84-form-field>
+                        <s84-label>{{ 'admin.keto.tuple.object' | transloco }}</s84-label>
+                        <input s84Input name="object" autocomplete="off" [(ngModel)]="draft.object" />
+                    </s84-form-field>
+                    <s84-form-field>
+                        <s84-label>{{ 'admin.keto.tuple.relation' | transloco }}</s84-label>
+                        @if (relations(draft.namespace).length) {
+                            <s84-select
+                                name="relation"
+                                [placeholder]="'common.all' | transloco"
+                                [(ngModel)]="draft.relation"
+                            >
+                                <s84-option value="">{{ 'common.all' | transloco }}</s84-option>
+                                @for (relation of relations(draft.namespace); track relation) {
+                                    <s84-option [value]="relation">{{ relation }}</s84-option>
+                                }
+                            </s84-select>
+                        } @else {
+                            <input s84Input name="relation" autocomplete="off" [(ngModel)]="draft.relation" />
+                        }
+                    </s84-form-field>
+                </div>
+                <div class="tuple-list__subject">
+                    <span class="tuple-list__legend">{{ 'admin.keto.tuple.subject' | transloco }}</span>
+                    <s84-button-toggle-group name="subjectMode" [(ngModel)]="draft.subjectMode">
+                        <s84-button-toggle value="">{{ 'common.all' | transloco }}</s84-button-toggle>
+                        <s84-button-toggle value="id">{{ 'admin.keto.tuple.subject_id' | transloco }}</s84-button-toggle>
+                        <s84-button-toggle value="set">{{ 'admin.keto.tuple.subject_set' | transloco }}</s84-button-toggle>
+                    </s84-button-toggle-group>
+                </div>
+                @if (draft.subjectMode === 'id') {
+                    <div class="app-filters">
+                        <s84-form-field>
+                            <s84-label>{{ 'admin.keto.tuple.subject_id' | transloco }}</s84-label>
+                            <input s84Input name="subjectId" autocomplete="off" [(ngModel)]="draft.subjectId" />
+                        </s84-form-field>
+                    </div>
+                } @else if (draft.subjectMode === 'set') {
+                    <div class="app-filters">
+                        <s84-form-field>
+                            <s84-label>{{ 'admin.keto.tuple.namespace' | transloco }}</s84-label>
+                            <input s84Input name="subjectSetNamespace" [(ngModel)]="draft.subjectSetNamespace" />
+                        </s84-form-field>
+                        <s84-form-field>
+                            <s84-label>{{ 'admin.keto.tuple.object' | transloco }}</s84-label>
+                            <input s84Input name="subjectSetObject" [(ngModel)]="draft.subjectSetObject" />
+                        </s84-form-field>
+                        <s84-form-field>
+                            <s84-label>{{ 'admin.keto.tuple.relation' | transloco }}</s84-label>
+                            <input s84Input name="subjectSetRelation" [(ngModel)]="draft.subjectSetRelation" />
+                        </s84-form-field>
+                    </div>
+                }
+                <div class="app-actions">
+                    <button s84-button="outlined" type="submit">{{ 'common.filter' | transloco }}</button>
+                    @if (filtered()) {
+                        <button s84-button="text" type="button" (click)="clear()">
+                            {{ 'common.clear' | transloco }}
+                        </button>
+                    }
+                </div>
+            </form>
+
+            @if (tuples.error()) {
+                <p role="alert">
+                    {{ 'common.load_error' | transloco }}
+                    <button s84-button (click)="tuples.reload()">{{ 'common.retry' | transloco }}</button>
+                </p>
+            } @else if (page(); as page) {
+                @if (page.data.length) {
+                    @if (selected().size) {
+                        <div class="app-actions">
+                            <span>{{ 'admin.keto.tuples.selected' | transloco: { count: selected().size } }}</span>
+                            <button
+                                s84-button="tonal" color="error"
+                                [disabled]="busy()"
+                                (click)="delete([...selected().values()])"
+                            >
+                                {{ 'admin.keto.tuples.delete_selected' | transloco }}
+                            </button>
+                        </div>
+                    }
+                    <div class="app-table-wrapper">
+                        <table class="app-table">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <s84-checkbox
+                                            [checked]="selected().size === page.data.length"
+                                            [attr.aria-label]="'admin.keto.tuples.select_all' | transloco"
+                                            (checkedChange)="selectAll($event)"
+                                        />
+                                    </th>
+                                    <th>{{ 'admin.keto.tuple.namespace' | transloco }}</th>
+                                    <th>{{ 'admin.keto.tuple.object' | transloco }}</th>
+                                    <th>{{ 'admin.keto.tuple.relation' | transloco }}</th>
+                                    <th>{{ 'admin.keto.tuple.subject' | transloco }}</th>
+                                    <th>
+                                        <span class="app-visually-hidden">{{ 'common.actions' | transloco }}</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (tuple of page.data; track tupleText(tuple)) {
+                                    <tr>
+                                        <td>
+                                            <s84-checkbox
+                                                [checked]="selected().has(tupleText(tuple))"
+                                                [attr.aria-label]="tupleText(tuple)"
+                                                (checkedChange)="select(tuple, $event)"
+                                            />
+                                        </td>
+                                        <td>{{ tuple.namespace }}</td>
+                                        <td class="app-code">{{ tuple.object }}</td>
+                                        <td>
+                                            <a
+                                                class="app-code"
+                                                routerLink="/admin/keto/expand"
+                                                [queryParams]="{
+                                                    namespace: tuple.namespace,
+                                                    object: tuple.object,
+                                                    relation: tuple.relation,
+                                                }"
+                                                >{{ tuple.relation }}</a
+                                            >
+                                        </td>
+                                        <td><app-tuple-subject [subject]="tuple" /></td>
+                                        <td>
+                                            <button
+                                                s84-icon-button="text"
+                                                [disabled]="busy()"
+                                                [attr.aria-label]="'admin.keto.tuples.delete' | transloco"
+                                                (click)="delete([tuple])"
+                                            >
+                                                <s84-icon>delete</s84-icon>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                } @else {
+                    <p>{{ (filtered() ? 'admin.keto.tuples.empty_search' : 'admin.keto.tuples.empty') | transloco }}</p>
+                }
+                <app-pager [(token)]="pageToken" [nextToken]="page.nextPageToken" />
+            } @else {
+                <p>{{ 'common.loading' | transloco }}</p>
+            }
+        </div>
+    </s84-card-content>
+</s84-card>
+</div>

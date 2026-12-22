@@ -1,0 +1,28 @@
+{
+    "type": "object",
+    "description": "What the user sees of the application that asks for access",
+    "required": ["clientId"],
+    "properties": {
+        "clientId": {
+            "type": "string"
+        },
+        "clientName": {
+            "type": "string"
+        },
+        "owner": {
+            "type": "string"
+        },
+        "logoUri": {
+            "type": "string"
+        },
+        "clientUri": {
+            "type": "string"
+        },
+        "policyUri": {
+            "type": "string"
+        },
+        "tosUri": {
+            "type": "string"
+        }
+    }
+}

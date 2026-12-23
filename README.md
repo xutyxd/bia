@@ -168,6 +168,18 @@ The whole path of a request, the OAuth2 flow and the security rules are in [Arch
 | [Deploy](docs/deploy.md) | Environment variables and a Kubernetes deployment |
 | [TypeScript client](src/package/README.md) | `@xutyxd/bia`: install, examples and methods |
 
+## License
+
+[MIT](LICENSE): use it, change it and ship it, also in closed products, keeping its notice.
+
+What Bia distributes keeps its own license:
+
+- **Dependencies**: `3rdpartylicenses.txt`, which every build leaves in `dist/bia` and goes inside the image.
+- **Fonts**: Alata, PT Sans and Source Code Pro (SIL Open Font License 1.1) and Material Symbols (Apache 2.0), in
+  [`third-party-fonts.txt`](public/third-party-fonts.txt), also served by Bia at `/third-party-fonts.txt`.
+
+Ory, Kratos, Hydra, Keto and Oathkeeper are names of their owner, used here only to say what Bia works with.
+
 ---
 
 <p align="center">

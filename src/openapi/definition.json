@@ -3,7 +3,11 @@
     "info": {
         "title": "Bia",
         "summary": "BFF of the Ory suite: Kratos self-service flows, Hydra login and consent, and administration of Kratos, Hydra and Keto",
-        "version": "0.0.0-development"
+        "version": "0.0.0-development",
+        "license": {
+            "name": "MIT",
+            "identifier": "MIT"
+        }
     },
     "servers": [
         {

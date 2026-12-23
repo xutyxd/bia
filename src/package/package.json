@@ -3,6 +3,7 @@
     "version": "0.0.0-development",
     "description": "Client of the API of Bia: session of the user, Ory flows (Kratos, Hydra) and administration of Kratos, Hydra and Keto",
     "author": "Xuty",
+    "license": "MIT",
     "homepage": "https://github.com/xutyxd/bia#readme",
     "repository": {
         "type": "git",

@@ -2,6 +2,7 @@
     "name": "bia",
     "version": "0.0.0-development",
     "private": true,
+    "license": "MIT",
     "description": "Self-service UI and BFF of the Ory suite (Kratos, Hydra, Keto) served at https://auth.xuty.dev",
     "scripts": {
         "prestart": "npm run openapi:build",

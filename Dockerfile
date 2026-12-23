@@ -12,11 +12,14 @@ ARG VERSION=0.0.0
 LABEL org.opencontainers.image.title="bia" \
       org.opencontainers.image.description="Self-service UI and BFF of the Ory suite (@xutyxd/bia)" \
       org.opencontainers.image.source="https://github.com/xutyxd/bia" \
+      org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.version="${VERSION}"
 
 WORKDIR /app
 
 COPY healthcheck.mjs ./healthcheck.mjs
+# The ones of the dependencies and the fonts are inside dist/bia
+COPY LICENSE ./LICENSE
 COPY dist/bia ./dist/bia
 
 # APP_VERSION: shown in the footer of every screen

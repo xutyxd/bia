@@ -1,4 +1,5 @@
 # The BFF image only takes the build of the application (see Dockerfile)
 *
+!LICENSE
 !healthcheck.mjs
 !dist/bia

@@ -48,3 +48,7 @@ try {
 - **From the browser** the session cookie goes on its own. The origin of the frontend has to be in `ALLOWED_ORIGINS`.
 - **From a server** (SSR) pass the cookies of the user's request: `new BiaApiClient(url, { cookie })`.
 - Every call rejects with `BiaApiError` (`status`, `reason`) when the answer is not a 2xx.
+
+## License
+
+[MIT](https://github.com/xutyxd/bia/blob/main/LICENSE)

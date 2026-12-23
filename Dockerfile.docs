@@ -11,8 +11,10 @@ ARG VERSION=0.0.0
 LABEL org.opencontainers.image.title="bia-docs" \
       org.opencontainers.image.description="Docs and specification of the API of Bia (@xutyxd/bia)" \
       org.opencontainers.image.source="https://github.com/xutyxd/bia" \
+      org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.version="${VERSION}"
 
+COPY LICENSE /usr/share/licenses/bia/LICENSE
 COPY nginx.docs.conf /etc/nginx/conf.d/default.conf
 COPY docs/index.html /usr/share/nginx/html/index.html
 COPY src/openapi/specification.json /usr/share/nginx/html/specification.json

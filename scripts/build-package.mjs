@@ -4,6 +4,7 @@
  *   dist/package/types           declarations, with the ones of the contract
  *   dist/package/package.json    the published one
  *   dist/package/README.md       the page of the package in npm
+ *   dist/package/LICENSE
  */
 import { execFileSync } from 'node:child_process';
 import { cpSync, globSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -37,5 +38,6 @@ for (const file of globSync(`${OUT}/types/**/*.d.ts`)) {
 
 cpSync('src/package/package.json', `${OUT}/package.json`);
 cpSync('src/package/README.md', `${OUT}/README.md`);
+cpSync('LICENSE', `${OUT}/LICENSE`);
 
 console.log(`Client built in ${OUT}`);

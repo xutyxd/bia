@@ -2,6 +2,7 @@ import { inject, injectable } from 'inversify';
 
 import { FrontendApi } from '@ory/kratos-client-fetch';
 
+import { Language, LANGUAGE_PARAM } from '../../../../ssr/app/common/i18n/language.const';
 import { CommonTokens, IEnvironmentService } from '../../../crosscutting/common';
 import { KratosTokens } from '../../kratos.tokens';
 
@@ -53,14 +54,15 @@ export class FlowService implements IFlowService {
         };
     }
 
-    public startUrl(type: EFlowType, query: Record<string, unknown>) {
+    public startUrl(type: EFlowType, query: Record<string, unknown>, language: Language) {
         const params = START_PARAMS.filter((key) => typeof query[key] === 'string').map((key) => [
             key,
             query[key] as string,
         ]);
-        const search = params.length ? `?${new URLSearchParams(params)}` : '';
+        // Kratos ignores it, but keeps the address of the flow: the templates of its emails read the language there
+        const search = new URLSearchParams([...params, [LANGUAGE_PARAM, language]]);
 
-        return `${this.environment.kratosBrowserUrl}/self-service/${type}/browser${search}`;
+        return `${this.environment.kratosBrowserUrl}/self-service/${type}/browser?${search}`;
     }
 
     public async logoutUrl(cookie?: string) {

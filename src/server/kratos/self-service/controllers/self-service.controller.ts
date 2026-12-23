@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from 'express';
 import { inject, injectable } from 'inversify';
 
+import { pickLanguage } from '../../../../ssr/app/common/i18n/pick-language.function';
 import { CommonTokens, ILoggerService } from '../../../crosscutting/common';
 
 import { RedirectHTTPResponse } from '../../../crosscutting/http-server/classes/responses';
@@ -44,7 +45,8 @@ export class SelfServiceController implements ISelfServiceController {
             return;
         }
 
-        const url = this.flowService.startUrl(type, req.query);
+        const language = pickLanguage(req.headers.cookie, req.headers['accept-language']);
+        const url = this.flowService.startUrl(type, req.query, language);
         new RedirectHTTPResponse(url).reply(res);
     }
 

@@ -59,17 +59,23 @@ describe('FlowService', () => {
 
     describe('FlowService startUrl', () => {
         it('should ignore params that Kratos does not need', () => {
-            const url = service.startUrl(EFlowType.LOGIN, { other: 'x', refresh: ['true'] });
+            const url = service.startUrl(EFlowType.LOGIN, { other: 'x', refresh: ['true'] }, 'es');
 
-            expect(url).toBe('https://kratos/self-service/login/browser');
+            expect(url).toBe('https://kratos/self-service/login/browser?lang=es');
         });
 
         it('should keep where to return', () => {
-            const url = service.startUrl(EFlowType.LOGIN, { return_to: 'https://auth/admin', refresh: 'true' });
+            const url = service.startUrl(EFlowType.LOGIN, { return_to: 'https://auth/admin', refresh: 'true' }, 'es');
 
             expect(url).toBe(
-                'https://kratos/self-service/login/browser?refresh=true&return_to=https%3A%2F%2Fauth%2Fadmin',
+                'https://kratos/self-service/login/browser?refresh=true&return_to=https%3A%2F%2Fauth%2Fadmin&lang=es',
             );
+        });
+
+        it('should say the language for the emails of the flow, not the one of the query', () => {
+            const url = service.startUrl(EFlowType.RECOVERY, { lang: 'es' }, 'en');
+
+            expect(url).toBe('https://kratos/self-service/recovery/browser?lang=en');
         });
     });
 

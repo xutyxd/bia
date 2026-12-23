@@ -139,7 +139,7 @@ Messages of shell-84 components (paginator, password toggle, copy…) are transl
 
 ## Translations
 
-`src/ssr/app/i18n/es.json` and `en.json`, loaded with Transloco. The language comes from the cookie `bia-lang` (set by `?lang=` on any screen), then from `Accept-Language`, then Spanish; it is chosen on the server, so the HTML already comes translated.
+`src/ssr/app/i18n/es.json` and `en.json`, loaded with Transloco. The language comes from the cookie `bia-lang` (set by `?lang=` on any screen), then from `Accept-Language`, then Spanish; it is chosen on the server, so the HTML already comes translated. Every flow starts in Kratos with that language in its address (`/self-service/<flow>/browser?lang=es`): Kratos ignores it, but its email templates can read it from `.RequestURL`.
 
 - **Messages of Kratos** are translated by id (`kratos.<id>`) only in Spanish: in English the screens show the text Kratos sends, with its values.
 - Both files must have the same keys and placeholders: `translations.spec.ts` checks it.

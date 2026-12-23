@@ -31,12 +31,20 @@ describe('SelfServiceController', () => {
             const query = { return_to: 'https://auth/admin' };
             flowService.startUrl.mockReturnValue('https://kratos/start');
 
-            controller.start(EFlowType.LOGIN, getRequest({ query }), response, next);
+            controller.start(EFlowType.LOGIN, getRequest({ query, headers: {} }), response, next);
 
-            expect(flowService.startUrl).toHaveBeenCalledWith(EFlowType.LOGIN, query);
+            expect(flowService.startUrl).toHaveBeenCalledWith(EFlowType.LOGIN, query, 'es');
             expect(response.status).toHaveBeenCalledWith(303);
             expect(response.header).toHaveBeenCalledWith('Location', 'https://kratos/start');
             expect(next).not.toHaveBeenCalled();
+        });
+
+        it('should start it in the language of the screens', () => {
+            const headers = { cookie: 'bia-lang=en', 'accept-language': 'es' };
+
+            controller.start(EFlowType.RECOVERY, getRequest({ query: {}, headers }), getResponse(), vi.fn());
+
+            expect(flowService.startUrl).toHaveBeenCalledWith(EFlowType.RECOVERY, {}, 'en');
         });
 
         it('should let Angular render the screen with flow', () => {

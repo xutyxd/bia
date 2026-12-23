@@ -13,11 +13,20 @@
     },
     "keywords": [
         "ory",
+        "ory-kratos",
+        "ory-hydra",
+        "ory-keto",
         "kratos",
         "hydra",
         "keto",
+        "identity",
+        "authentication",
+        "authorization",
+        "oauth2",
+        "openid-connect",
         "openapi",
-        "client"
+        "client",
+        "typescript"
     ],
     "type": "module",
     "sideEffects": false,

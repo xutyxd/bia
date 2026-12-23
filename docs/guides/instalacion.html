@@ -93,7 +93,7 @@
 <div class="tabla" tabindex="0"><table>
 <thead><tr><th>Entorno</th><th>Cómo encaja</th></tr></thead>
 <tbody>
-<tr><th>Kubernetes</th><td>Un Deployment con la imagen <code>xutyxd/bia</code> y los charts de Ory. El README de Bia tiene un despliegue completo de ejemplo, con sus NetworkPolicies</td></tr>
+<tr><th>Kubernetes</th><td>Un Deployment con la imagen <code>xutyxd/bia</code> y los charts de Ory. La documentación de Bia (<code>docs/deploy.md</code>) tiene un despliegue completo de ejemplo, con sus NetworkPolicies</td></tr>
 <tr><th>Una máquina con Docker</th><td>Un <code>compose.yml</code> con Bia, los tres servicios y PostgreSQL. Solo se publican los puertos de Bia y las dos API públicas, detrás de un proxy con TLS</td></tr>
 <tr><th>Contenedores gestionados en la nube</th><td>Bia escucha en el puerto 4000, no guarda estado y responde en <code>/health-check</code>, así que puede tener varias réplicas. Las API internas van en una red privada</td></tr>
 </tbody></table></div>

@@ -5,7 +5,7 @@
  *   npm run ory:grant-admin -- user@example.com
  *
  * Uses the admin API of Kratos and the write API of Keto, both private: locally the ones of docker-compose,
- * in the cluster through `kubectl port-forward` (see README).
+ * in the cluster through `kubectl port-forward` (see docs/deploy.md).
  */
 const kratosAdminUrl = process.env.KRATOS_ADMIN_URL || 'http://localhost:4434';
 const ketoWriteUrl = process.env.KETO_WRITE_URL || 'http://localhost:4467';

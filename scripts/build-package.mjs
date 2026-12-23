@@ -3,6 +3,7 @@
  *   dist/package/index.js        ESM bundle, without its dependencies
  *   dist/package/types           declarations, with the ones of the contract
  *   dist/package/package.json    the published one
+ *   dist/package/README.md       the page of the package in npm
  */
 import { execFileSync } from 'node:child_process';
 import { cpSync, globSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -35,5 +36,6 @@ for (const file of globSync(`${OUT}/types/**/*.d.ts`)) {
 }
 
 cpSync('src/package/package.json', `${OUT}/package.json`);
+cpSync('src/package/README.md', `${OUT}/README.md`);
 
 console.log(`Client built in ${OUT}`);

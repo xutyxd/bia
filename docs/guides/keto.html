@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keto: quién puede hacer qué · Guías de Bia</title>
+<meta name="description" content="Permisos de empresas, equipos, aplicaciones, recursos y máquinas con Ory Keto y Bia.">
+<link rel="icon" href="assets/bia.svg">
+<link rel="stylesheet" href="assets/shell-84.css">
+<link rel="stylesheet" href="assets/guia.css">
+<script>try { const t = localStorage.getItem('bia-theme'); if (t === 'light' || t === 'dark') document.documentElement.classList.add('s84-' + t); } catch {}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+    <a class="marca" href="index.html" aria-label="Bia, inicio de las guías"><img src="assets/bia.svg" alt="" width="24" height="24"><b>Bia</b><small>SYS.04 // Guías</small></a>
+    <nav class="guias" aria-label="Guías">
+        <a href="index.html">Inicio</a>
+        <a href="instalacion.html">Instalación</a>
+        <a href="kratos.html">Kratos</a>
+        <a href="hydra.html">Hydra</a>
+        <a href="keto.html" aria-current="page">Keto</a>
+        <a href="oathkeeper.html">Oathkeeper</a>
+    </nav>
+    <button class="tema" type="button" hidden>Tema</button>
+</header>
+<div class="pagina">
+    <nav class="indice" aria-label="En esta página">
+        <details open><summary>En esta página</summary>
+        <ul>
+            <li><a href="#que-es">Qué es y qué aporta</a>
+                <ul>
+                    <li><a href="#tupla">Cómo se lee una tupla</a></li>
+                    <li><a href="#relacion-permiso">Relación y permiso no son lo mismo</a></li>
+                </ul></li>
+            <li><a href="#modelo">El modelo que trae Bia</a>
+                <ul>
+                    <li><a href="#namespaces">Qué relaciones y permisos tiene cada tipo</a></li>
+                </ul></li>
+            <li><a href="#reglas">Seis reglas que evitan casi todos los errores</a>
+                <ul>
+                    <li><a href="#regla-sujeto">1. Las personas van por Id; las máquinas, por conjunto</a></li>
+                    <li><a href="#regla-sufijo">2. El sufijo de la relación dice qué acepta</a></li>
+                    <li><a href="#regla-roles">3. Organization, Application y Workspace solo aceptan roles</a></li>
+                    <li><a href="#regla-saltos">4. Máximo cuatro saltos</a></li>
+                    <li><a href="#regla-delete">5. Borrar no se hereda</a></li>
+                    <li><a href="#regla-origen">6. Cada tupla tiene un solo origen</a></li>
+                </ul></li>
+            <li><a href="#convenciones">Convenciones de nombres</a></li>
+            <li><a href="#casos">Empresas y personas</a>
+                <ul>
+                    <li><a href="#empresa-nueva">Dar de alta una empresa</a></li>
+                    <li><a href="#persona-empresa">Añadir una persona a una empresa o equipo</a></li>
+                    <li><a href="#cambiar-equipo">Cambiar a alguien de equipo o quitarle una función</a></li>
+                    <li><a href="#subgrupos">Crear departamentos o equipos dentro de una empresa</a></li>
+                    <li><a href="#workspace">Separar delegaciones, proyectos o espacios de trabajo</a></li>
+                </ul></li>
+            <li><a href="#casos-apps">Aplicaciones y recursos</a>
+                <ul>
+                    <li><a href="#app-nueva">Dar de alta una aplicación</a></li>
+                    <li><a href="#app-empresa">Dar una aplicación a toda una empresa</a></li>
+                    <li><a href="#recurso-nuevo">Crear recursos y organizarlos en carpetas</a></li>
+                    <li><a href="#compartir">Compartir un recurso con una persona concreta</a></li>
+                    <li><a href="#temporal">Dar un acceso temporal</a></li>
+                    <li><a href="#limpiar">Retirar una empresa o una aplicación</a></li>
+                </ul></li>
+            <li><a href="#casos-maquinas">Máquinas y servicios comunes</a>
+                <ul>
+                    <li><a href="#servicio-comun">Abrir un servicio común a un grupo</a></li>
+                    <li><a href="#maquina">Dar permisos a una máquina, un portátil o un pipeline</a></li>
+                    <li><a href="#admin-nuevo">Nombrar un administrador de Bia</a></li>
+                    <li><a href="#como-codigo">Guardar tuplas en Git</a></li>
+                    <li><a href="#patrones">Otras situaciones y cómo expresarlas</a></li>
+                </ul></li>
+            <li><a href="#comprobar">Comprobar y auditar</a>
+                <ul>
+                    <li><a href="#validar">¿Puede X hacer Y?</a></li>
+                    <li><a href="#quien-puede">¿Quién tiene acceso a esto?</a></li>
+                    <li><a href="#que-tiene">¿A qué tiene acceso esta persona?</a></li>
+                    <li><a href="#denegado">Sale DENEGADO y debería poder</a></li>
+                    <li><a href="#desde-codigo">Comprobar permisos desde el código</a></li>
+                </ul></li>
+            <li><a href="#ampliar-modelo">Ampliar el modelo</a>
+                <ul>
+                    <li><a href="#ejemplo-entorno">Ejemplo: entornos que pertenecen a una aplicación</a></li>
+                    <li><a href="#desplegar-modelo">Desplegar el cambio</a></li>
+                    <li><a href="#limites">Lo que este modelo no hace</a></li>
+                </ul></li>
+        </ul></details>
+    </nav>
+    <main id="contenido">
+<h1>Keto: quién puede hacer qué</h1>
+<p class="entradilla">Keto guarda frases del tipo «Ana es miembro de Acme» y responde preguntas del tipo «¿puede Ana abrir este informe?». <strong>No sabe quién es Ana ni comprueba contraseñas</strong>: eso es cosa de <a href="kratos.html">Kratos</a> (personas) y de <a href="hydra.html">Hydra</a> (aplicaciones y máquinas).</p>
+
+<h2 id="que-es">Qué es y qué aporta</h2>
+<p>La mayoría de aplicaciones resuelven los permisos con una columna <code>rol</code> en su base de datos. Funciona hasta que hay varias aplicaciones, varias empresas y excepciones. Keto saca esa lógica a un sitio común: las aplicaciones preguntan y Keto contesta sí o no. Es el mismo diseño que Google usa para Drive, Calendar o YouTube (el sistema Zanzibar).</p>
+<div class="tabla"><table>
+<thead><tr><th>Si eres…</th><th>Lo que te importa de Keto</th></tr></thead>
+<tbody>
+<tr><th>Dirección</th><td>Hay un único lugar donde ver, conceder y retirar accesos de empresas, personas y máquinas. No depende de cómo programó los roles cada equipo.</td></tr>
+<tr><th>Administración</th><td>Das acceso metiendo a la persona en un grupo o un rol. No hace falta abrir un ticket a desarrollo ni desplegar nada.</td></tr>
+<tr><th>Programación</th><td>No escribes tablas de permisos. Haces una llamada HTTP con cuatro datos y obtienes 200 (permitido) o 403 (denegado).</td></tr>
+</tbody></table></div>
+
+<h3 id="tupla">Cómo se lee una tupla</h3>
+<p>Todo lo que Keto sabe son <strong>tuplas</strong>: frases cortas con cuatro partes. Esta dice «el grupo <em>registry-readers</em> puede ver el registry»:</p>
+<div class="tupla ancho" role="img" aria-label="Resource:registry#viewers_group@Group:registry-readers">
+<span><b>Resource</b><small>Namespace: el tipo de cosa</small></span><i>:</i>
+<span><b>registry</b><small>Objeto: cuál en concreto</small></span><i>#</i>
+<span><b>viewers_group</b><small>Relación: qué vínculo tiene</small></span><i>@</i>
+<span><b>Group:registry-readers</b><small>Sujeto: quién la tiene</small></span>
+</div>
+
+<h3 id="relacion-permiso">Relación y permiso no son lo mismo</h3>
+<p>Una <strong>relación</strong> se escribe: es un hecho. Un <strong>permiso</strong> se pregunta: Keto lo calcula a partir de las relaciones. Nunca escribes «Ana puede leer»; escribes «Ana es <code>viewer</code>» y Keto deduce que puede <code>read</code>.</p>
+<div class="tabla"><table>
+<thead><tr><th></th><th>Relación</th><th>Permiso</th></tr></thead>
+<tbody>
+<tr><th>Ejemplos</th><td><code>viewers_user</code>, <code>members_group</code>, <code>app.use</code></td><td><code>read</code>, <code>isMember</code>, <code>use</code></td></tr>
+<tr><th>Se usa en</th><td><span class="ruta">Permisos › Tuplas</span></td><td><span class="ruta">Permisos › Comprobar permiso</span> y el código de las aplicaciones</td></tr>
+<tr><th>Quién lo cambia</th><td>Quien administra, cada día</td><td>Quien desarrolla, cambiando el modelo</td></tr>
+</tbody></table></div>
+
+<h2 id="modelo">El modelo que trae Bia</h2>
+<p>El modelo es la lista de tipos de cosas que existen y de cómo se relacionan. Bia incluye uno pensado para servir a cualquier instalación, en <code>ory/namespaces.keto.ts</code>, y puedes <a href="#ampliar-modelo">ampliarlo</a>. El que tienes cargado se ve en <span class="ruta">Permisos › Namespaces</span>.</p>
+<figure>
+<div class="lienzo"><svg viewBox="0 0 860 350" role="img" aria-label="Las personas y las cuentas de servicio entran en grupos, los grupos en roles, y los roles dan permisos sobre organizaciones, aplicaciones y workspaces. Los recursos aceptan personas, grupos y roles directamente.">
+<defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="punta" d="M0 0 8 4 0 8z"/></marker></defs>
+<rect class="caja caja--marca" x="10" y="45" width="165" height="56" rx="4"/><text class="t1" x="24" y="69">User</text><text class="t2" x="24" y="88">una persona (Kratos)</text>
+<rect class="caja caja--marca" x="10" y="135" width="165" height="56" rx="4"/><text class="t1" x="24" y="159">ServiceAccount</text><text class="t2" x="24" y="178">una máquina (Hydra)</text>
+<rect class="caja" x="245" y="90" width="140" height="56" rx="4"/><text class="t1" x="259" y="114">Group</text><text class="t2" x="259" y="133">quién va junto</text>
+<rect class="caja" x="455" y="90" width="140" height="56" rx="4"/><text class="t1" x="469" y="114">Role</text><text class="t2" x="469" y="133">qué función tiene</text>
+<rect class="caja" x="670" y="14" width="180" height="56" rx="4"/><text class="t1" x="684" y="38">Organization</text><text class="t2" x="684" y="57">una empresa</text>
+<rect class="caja" x="670" y="90" width="180" height="56" rx="4"/><text class="t1" x="684" y="114">Application</text><text class="t2" x="684" y="133">una aplicación</text>
+<rect class="caja" x="670" y="166" width="180" height="56" rx="4"/><text class="t1" x="684" y="190">Workspace</text><text class="t2" x="684" y="209">un espacio de trabajo</text>
+<rect class="caja" x="670" y="278" width="180" height="56" rx="4"/><text class="t1" x="684" y="302">Resource</text><text class="t2" x="684" y="321">un repo, un informe…</text>
+<path class="linea" marker-end="url(#f)" d="M175 73 243 108"/><path class="linea" marker-end="url(#f)" d="M175 163 243 130"/>
+<path class="linea" marker-end="url(#f)" d="M385 118H453"/>
+<path class="linea" marker-end="url(#f)" d="M595 108 668 46"/><path class="linea" marker-end="url(#f)" d="M595 118H668"/><path class="linea" marker-end="url(#f)" d="M595 128 668 190"/>
+<path class="linea" marker-end="url(#f)" d="M92 191V306H668"/><path class="linea" d="M315 146V306"/><path class="linea" d="M525 146V306"/>
+<path class="linea" marker-end="url(#f)" d="M285 90C275 52 355 52 345 88"/><text class="t2" x="252" y="50">grupos dentro de grupos</text>
+<path class="linea" marker-end="url(#f)" d="M495 90C485 52 565 52 555 88"/><text class="t2" x="470" y="50">roles dentro de roles</text>
+<path class="linea" marker-end="url(#f)" d="M720 278C712 244 800 244 794 276"/><text class="t2" x="705" y="244">hereda de su padre</text>
+<text class="t2" x="120" y="298">directos, por grupo o por rol</text>
+</svg></div>
+<figcaption>Organization, Application y Workspace solo aceptan roles. Resource acepta personas, grupos y roles.</figcaption>
+</figure>
+
+<h3 id="namespaces">Qué relaciones y permisos tiene cada tipo</h3>
+<div class="tabla" tabindex="0"><table>
+<thead><tr><th>Namespace</th><th>Relaciones que escribes</th><th>Permisos que preguntas</th></tr></thead>
+<tbody>
+<tr><th>Group</th><td><code>members_user</code> (personas o máquinas)<br><code>members_group</code> (otros grupos)</td><td><code>isMember</code></td></tr>
+<tr><th>Role</th><td><code>members_user</code>, <code>members_group</code>, <code>members_role</code></td><td><code>isMember</code></td></tr>
+<tr><th>Organization</th><td><code>org.view</code>, <code>org.manage_members</code>, <code>org.manage_roles</code>, <code>org.manage_settings</code>, <code>org.manage_billing</code>, <code>org.manage_security</code>, <code>org.audit</code></td><td><code>view</code>, <code>manageMembers</code>, <code>manageRoles</code>, <code>manageSettings</code>, <code>manageBilling</code>, <code>manageSecurity</code>, <code>audit</code></td></tr>
+<tr><th>Application</th><td><code>app.use</code>, <code>app.configure</code>, <code>app.manage_members</code>, <code>app.audit</code></td><td><code>use</code>, <code>configure</code>, <code>manageMembers</code>, <code>audit</code></td></tr>
+<tr><th>Workspace</th><td><code>workspace.view</code>, <code>workspace.create_resource</code>, <code>workspace.manage_members</code>, <code>workspace.manage_settings</code></td><td><code>view</code>, <code>createResource</code>, <code>manageMembers</code>, <code>manageSettings</code></td></tr>
+<tr><th>Resource</th><td><code>owners_*</code>, <code>editors_*</code>, <code>viewers_*</code> (cada una con <code>_user</code>, <code>_group</code> y <code>_role</code>) y <code>parents</code></td><td><code>read</code>, <code>update</code>, <code>delete</code>, <code>share</code>, <code>manage</code></td></tr>
+</tbody></table></div>
+<p>En un <code>Resource</code>, cada nivel incluye al anterior:</p>
+<div class="tabla"><table>
+<thead><tr><th>Nivel</th><th>read</th><th>update</th><th>delete, share, manage</th></tr></thead>
+<tbody>
+<tr><th>viewers</th><td><span class="chip chip--si">sí, se hereda</span></td><td><span class="chip">no</span></td><td><span class="chip">no</span></td></tr>
+<tr><th>editors</th><td><span class="chip chip--si">sí, se hereda</span></td><td><span class="chip chip--si">sí, se hereda</span></td><td><span class="chip">no</span></td></tr>
+<tr><th>owners</th><td><span class="chip chip--si">sí, se hereda</span></td><td><span class="chip chip--si">sí, se hereda</span></td><td><span class="chip chip--ojo">sí, pero no se hereda</span></td></tr>
+</tbody></table></div>
+
+<h2 id="reglas">Seis reglas que evitan casi todos los errores</h2>
+<p>Keto acepta casi cualquier cosa que escribas y, si está mal, no avisa: simplemente responde «denegado».</p>
+
+<h3 id="regla-sujeto">1. Las personas van por Id; las máquinas, por conjunto</h3>
+<p>Es el error más fácil de cometer. Bia pregunta por las personas con su id a secas, y por las máquinas como <code>ServiceAccount:&lt;client_id&gt;</code>. Haz lo mismo en tus aplicaciones y en Oathkeeper. Si escribes una persona como <code>User:&lt;id&gt;</code>, la tupla se guarda pero nunca coincide.</p>
+<div class="tabla"><table>
+<thead><tr><th>Quién</th><th>En el campo Sujeto elige</th><th>Rellena</th><th>Se escribe</th></tr></thead>
+<tbody>
+<tr><th>Persona</th><td>Id</td><td>El id de su identidad (el código largo que sale bajo su nombre en <span class="ruta">Usuarios › Identidades</span>)</td><td><code>…@27791584-1998-…</code></td></tr>
+<tr><th>Máquina, pipeline o portátil</th><td>Conjunto (subject set)</td><td>Namespace <code>ServiceAccount</code>, objeto = <code>client_id</code>, relación vacía</td><td><code>…@ServiceAccount:dev-marta</code></td></tr>
+<tr><th>Grupo o rol</th><td>Conjunto (subject set)</td><td>Namespace <code>Group</code> o <code>Role</code>, objeto = su nombre, relación vacía</td><td><code>…@Group:acme</code></td></tr>
+</tbody></table></div>
+
+<h3 id="regla-sufijo">2. El sufijo de la relación dice qué acepta</h3>
+<p><code>_user</code> quiere personas o máquinas; <code>_group</code>, grupos; <code>_role</code>, roles. Un grupo en <code>viewers_user</code> no da acceso a nadie. Los desplegables de <span class="ruta">Nueva tupla</span> ya filtran las opciones válidas; en <span class="ruta">Cambios en lote</span> no hay esa ayuda.</p>
+
+<h3 id="regla-roles">3. Organization, Application y Workspace solo aceptan roles</h3>
+<p>No puedes dar <code>app.use</code> directamente a una persona. Crea un rol, dale la relación, y mete a la persona en el rol. A cambio, retirar un acceso siempre es sacar a alguien de un rol.</p>
+
+<h3 id="regla-saltos">4. Máximo cuatro saltos</h3>
+<p>Con la configuración de serie, Keto sigue como mucho cuatro enlaces entre el objeto por el que preguntas y el sitio donde está la persona. En el quinto se rinde y responde <strong>denegado, sin ningún error</strong>. El campo <span class="ruta">Profundidad máxima</span> de la pantalla solo puede bajar ese límite, no subirlo.</p>
+<figure>
+<div class="lienzo"><svg viewBox="0 0 860 128" role="img" aria-label="Cadena de permisos con dos saltos: del repositorio registry/portal a su padre registry, de ahí al grupo registry-readers, donde está dev-marta.">
+<defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="punta" d="M0 0 8 4 0 8z"/></marker></defs>
+<rect class="caja caja--marca" x="10" y="38" width="192" height="52" rx="4"/><text class="t2" x="22" y="59">pregunto por</text><text class="mono" x="22" y="78">Resource:registry/portal</text>
+<rect class="caja" x="270" y="38" width="142" height="52" rx="4"/><text class="t2" x="282" y="59">su padre</text><text class="mono" x="282" y="78">Resource:registry</text>
+<rect class="caja" x="490" y="38" width="184" height="52" rx="4"/><text class="t2" x="502" y="59">un grupo que lo ve</text><text class="mono" x="502" y="78">Group:registry-readers</text>
+<rect class="caja caja--suave" x="740" y="38" width="110" height="52" rx="4"/><text class="t2" x="752" y="59">está dentro</text><text class="mono" x="752" y="78">dev-marta</text>
+<path class="linea" marker-end="url(#f)" d="M202 64H268"/><path class="linea" marker-end="url(#f)" d="M412 64H488"/><path class="linea linea--punteada" marker-end="url(#f)" d="M674 64H738"/>
+<text class="etiqueta" x="212" y="28">parents</text><text class="etiqueta" x="406" y="28">viewers_group</text><text class="etiqueta" x="664" y="28">members_user</text>
+<text class="t2" x="216" y="112">salto 1</text><text class="t2" x="430" y="112">salto 2</text><text class="t2" x="678" y="112">no cuenta</text>
+</svg></div>
+<figcaption>Aquí hay dos saltos de los cuatro posibles. Si necesitas más, <a href="#desplegar-modelo">sube el límite</a>.</figcaption>
+</figure>
+
+<h3 id="regla-delete">5. Borrar no se hereda</h3>
+<p>Leer y modificar bajan de padre a hijo; <code>delete</code>, <code>share</code> y <code>manage</code> no. Ser <code>owner</code> de <code>Resource:registry</code> permite subir a cualquier repositorio, pero para borrar una imagen de <code>registry/portal</code> hay que ser owner de ese repositorio.</p>
+
+<h3 id="regla-origen">6. Cada tupla tiene un solo origen</h3>
+<p>Las tuplas se pueden escribir desde el panel, desde un script o desde una aplicación. Funciona bien mientras dos no escriban <strong>las mismas</strong>. El caso típico es un script que, para dejar todo como dice Git, borra las tuplas de un objeto y las vuelve a crear: lo que alguien añadió a mano sobre ese objeto funciona hoy y desaparece sin aviso en la siguiente ejecución.</p>
+<div class="aviso aviso--ok"><strong>Un reparto que funciona</strong><p>El código dice <strong>qué puede hacer</strong> cada grupo o rol. El panel dice <strong>quién está</strong> en él. Si el script nunca toca las tuplas <code>members_*</code>, las altas y bajas del día a día no se pierden. Hay un ejemplo en <a href="#como-codigo">Guardar tuplas en Git</a>.</p></div>
+
+<h2 id="convenciones">Convenciones de nombres</h2>
+<p>Keto no impone nombres, y renombrar después obliga a reescribir tuplas. Esta es la propuesta que siguen todas las guías:</p>
+<div class="tabla"><table>
+<thead><tr><th>Qué</th><th>Patrón</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><th>Empresa</th><td><code>&lt;empresa&gt;</code>, en minúsculas y sin espacios. Es el mismo nombre en <code>Organization</code>, <code>Group</code> y <code>Resource</code></td><td><code>acme</code></td></tr>
+<tr><th>Equipo de una empresa</th><td><code>&lt;empresa&gt;-&lt;equipo&gt;</code></td><td><code>acme-soporte</code></td></tr>
+<tr><th>Rol de empresa o de aplicación</th><td><code>&lt;empresa o app&gt;-&lt;función&gt;</code></td><td><code>acme-admin</code>, <code>portal-user</code>, <code>bia-admin</code></td></tr>
+<tr><th>Recurso</th><td><code>&lt;raíz&gt;/&lt;hijo&gt;</code>. La barra solo ayuda a leer: la herencia la da <code>parents</code></td><td><code>registry/portal</code>, <code>acme/informes</code></td></tr>
+<tr><th>Grupo de un servicio común</th><td><code>&lt;servicio&gt;-readers</code>, <code>&lt;servicio&gt;-publishers</code></td><td><code>registry-readers</code></td></tr>
+<tr><th>Máquina</th><td><code>ci-&lt;repo&gt;</code>, <code>app-&lt;servicio&gt;</code>, <code>dev-&lt;persona&gt;</code>, <code>ext-&lt;empresa&gt;-&lt;uso&gt;</code></td><td><code>ci-portal</code>, <code>ext-acme-ci</code></td></tr>
+</tbody></table></div>
+<p>Evita la arroba en los nombres de objeto: <span class="ruta">Cambios en lote</span> no la reconoce, porque es lo que separa el sujeto. Si no puedes evitarla, usa <span class="ruta">Nueva tupla</span>, que sí la acepta.</p>
+<div class="aviso"><strong>«Cliente» significa dos cosas</strong><p>Un <strong>cliente comercial</strong> es una empresa: <code>Organization</code> en Keto. Un <strong>cliente OAuth2</strong> es un programa: se crea en Hydra y en Keto aparece como <code>ServiceAccount</code>. En estas guías, el primero siempre se llama «empresa».</p></div>
+
+<h2 id="casos">Empresas y personas</h2>
+<p>Los ejemplos comparten personajes: <strong>Acme</strong> es una empresa, <strong>Ana</strong> trabaja en ella, <strong>Luis</strong> la administra, <strong>Iván</strong> es de su equipo de soporte, <strong>Marta</strong> es desarrolladora vuestra y <strong>Portal</strong> es una aplicación. Si solo hay una empresa, la vuestra, los pasos son los mismos.</p>
+<p>Donde ponga <code>ID_DE_ANA</code>, pega el id de su identidad. Los bloques que empiezan por <code>+</code> se pegan tal cual en <span class="ruta">Permisos › Tuplas › Cambios en lote</span>: se aplican todos o ninguno. Con <code>-</code> delante, la tupla se borra.</p>
+<figure><a href="img/keto-lote.webp"><img src="img/keto-lote.webp" alt="Ventana Cambios en lote con las tuplas de una empresa reconocidas como altas" loading="lazy" width="2360" height="1640"></a><figcaption>Cambios en lote muestra cómo ha entendido cada línea antes de aplicar nada.</figcaption></figure>
+
+<section class="receta">
+<h3 id="empresa-nueva">Dar de alta una empresa</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permisos › Tuplas</span></p>
+<p>Una empresa son tres cosas: la <code>Organization</code> (qué se puede hacer con ella), el <code>Group</code> (quién trabaja allí) y sus <code>Role</code> (qué función tiene cada uno).</p>
+<ol class="pasos">
+<li><p>Crea las cuentas de Ana y Luis si aún no existen (<a href="kratos.html#alta-persona">guía de Kratos</a>) y copia sus ids.</p></li>
+<li><p>Pega este bloque en <span class="ruta">Cambios en lote</span>, cambiando <code>acme</code> y los ids:</p>
+<pre>+ Organization:acme#org.view@Role:acme-member
++ Organization:acme#org.manage_members@Role:acme-admin
++ Organization:acme#org.manage_roles@Role:acme-admin
++ Organization:acme#org.manage_settings@Role:acme-admin
++ Role:acme-member#members_group@Group:acme
++ Role:acme-member#members_role@Role:acme-admin
++ Group:acme#members_user@ID_DE_ANA
++ Role:acme-admin#members_user@ID_DE_LUIS</pre></li>
+<li><p>Comprueba el resultado en <span class="ruta">Comprobar permiso</span>, con el sujeto por <strong>Id</strong>:</p>
+<div class="tabla"><table><thead><tr><th>Pregunta</th><th>Respuesta</th><th>Por qué</th></tr></thead><tbody>
+<tr><td><code>Organization:acme#view</code>, Ana</td><td><span class="chip chip--si">permitido</span></td><td>Está en el grupo, y el grupo en el rol member</td></tr>
+<tr><td><code>Organization:acme#manageMembers</code>, Ana</td><td><span class="chip chip--no">denegado</span></td><td>Solo es miembro</td></tr>
+<tr><td><code>Organization:acme#manageMembers</code>, Luis</td><td><span class="chip chip--si">permitido</span></td><td>Es admin</td></tr>
+<tr><td><code>Organization:acme#view</code>, Luis</td><td><span class="chip chip--si">permitido</span></td><td>Todo admin es también member, por la línea <code>members_role</code></td></tr>
+</tbody></table></div></li>
+</ol>
+<p>Los permisos de Organization no hacen nada por sí solos: dicen que Luis <em>puede</em> gestionar miembros, y es la aplicación que tenga esa pantalla la que debe preguntarlo.</p>
+</section>
+
+<section class="receta">
+<h3 id="persona-empresa">Añadir una persona a una empresa o equipo</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Usuarios › Identidades</span></p>
+<p>Si la empresa ya existe, basta con una tupla. Lo más cómodo es partir de la persona, porque su id ya viene puesto:</p>
+<ol class="pasos">
+<li><p>Abre su ficha en <span class="ruta">Usuarios › Identidades</span> y ve a la pestaña <span class="ruta">Permisos directos</span>.</p></li>
+<li><p>Pulsa <span class="ruta">Dar permiso</span> y elige namespace <code>Group</code>, objeto <code>acme</code>, relación <code>members_user</code>.</p></li>
+</ol>
+<figure><a href="img/kratos-permisos.webp"><img src="img/kratos-permisos.webp" alt="Pestaña Permisos directos de la ficha de una identidad, con los grupos a los que pertenece" loading="lazy" width="2360" height="1520"></a><figcaption>Permisos directos enseña solo las tuplas donde aparece la persona, no lo que recibe a través de sus grupos.</figcaption></figure>
+<p>Para darle una función, repite con <code>Role</code> y <code>acme-admin</code>.</p>
+</section>
+
+<section class="receta">
+<h3 id="cambiar-equipo">Cambiar a alguien de equipo o quitarle una función</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Usuarios › Identidades</span></p>
+<p>En esa misma lista, el botón <span class="ruta">Quitar</span>. El efecto es inmediato. Si pasa de un equipo a otro, hazlo de una vez en <span class="ruta">Cambios en lote</span> para que no se quede sin acceso entre medias:</p>
+<pre>- Group:acme-soporte#members_user@ID_DE_IVAN
++ Group:acme-ventas#members_user@ID_DE_IVAN</pre>
+<p>Revisa también sus accesos sueltos y sus roles: salir del equipo no los quita. Si se va de la organización, sigue la <a href="kratos.html#baja">baja completa</a>.</p>
+</section>
+
+<section class="receta">
+<h3 id="subgrupos">Crear departamentos o equipos dentro de una empresa</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permisos › Tuplas</span></p>
+<p>Un grupo no se «crea»: existe desde que una tupla lo nombra. Para que el equipo de soporte sea parte de Acme:</p>
+<pre>+ Group:acme#members_group@Group:acme-soporte
++ Group:acme-soporte#members_user@ID_DE_IVAN</pre>
+<div class="tabla"><table><tbody>
+<tr><td><code>Organization:acme#view</code>, Iván</td><td><span class="chip chip--si">permitido</span></td><td>Todo lo que recibe Acme le llega también a soporte</td></tr>
+</tbody></table></div>
+<p>Cada nivel de grupo gasta un salto. Con uno o dos niveles hay margen; con organigramas completos se agota.</p>
+</section>
+
+<section class="receta">
+<h3 id="workspace">Separar delegaciones, proyectos o espacios de trabajo</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permisos › Tuplas</span></p>
+<p>Un <code>Workspace</code> es una zona de trabajo con sus propias reglas, por ejemplo la delegación de Madrid de Acme:</p>
+<pre>+ Workspace:acme-madrid#workspace.view@Role:acme-member
++ Workspace:acme-madrid#workspace.create_resource@Role:acme-tecnico
++ Workspace:acme-madrid#workspace.manage_members@Role:acme-admin
++ Workspace:acme-madrid#workspace.manage_settings@Role:acme-admin
++ Role:acme-tecnico#members_user@ID_DE_IVAN</pre>
+<div class="tabla"><table><tbody>
+<tr><td><code>Workspace:acme-madrid#createResource</code>, Iván</td><td><span class="chip chip--si">permitido</span></td></tr>
+<tr><td><code>Workspace:acme-madrid#createResource</code>, Ana</td><td><span class="chip chip--no">denegado</span></td></tr>
+</tbody></table></div>
+<p>En este modelo, un workspace no sabe de qué empresa es: el vínculo está solo en el nombre, y hay que dar los roles en cada uno. Se puede automatizar <a href="#ampliar-modelo">ampliando el modelo</a>.</p>
+</section>
+
+<h2 id="casos-apps">Aplicaciones y recursos</h2>
+
+<section class="receta">
+<h3 id="app-nueva">Dar de alta una aplicación</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permisos › Tuplas</span></p>
+<p>Aquí defines quién puede usar y configurar la aplicación. Que la aplicación sepa <em>iniciar sesión</em> es otra tarea, en <a href="hydra.html#app-web">Hydra: integrar una aplicación web</a>.</p>
+<pre>+ Application:portal#app.use@Role:portal-user
++ Application:portal#app.configure@Role:portal-admin
++ Application:portal#app.manage_members@Role:portal-admin
++ Role:portal-user#members_role@Role:portal-admin
++ Role:portal-admin#members_user@ID_DE_MARTA</pre>
+<div class="tabla"><table><tbody>
+<tr><td><code>Application:portal#configure</code>, Marta</td><td><span class="chip chip--si">permitido</span></td></tr>
+<tr><td><code>Application:portal#use</code>, Marta</td><td><span class="chip chip--si">permitido</span></td></tr>
+<tr><td><code>Application:portal#use</code>, Ana</td><td><span class="chip chip--no">denegado</span></td></tr>
+</tbody></table></div>
+<div class="aviso aviso--peligro"><strong>La aplicación tiene que preguntar</strong><p>Hydra deja iniciar sesión en cualquier aplicación a cualquiera que tenga cuenta. Si la aplicación no consulta <code>use</code> en Keto, estas tuplas no protegen nada. Cómo hacerlo: <a href="#desde-codigo">Comprobar permisos desde el código</a>. Si no puedes cambiar su código, pon <a href="oathkeeper.html#proteger-web">Oathkeeper delante</a>.</p></div>
+</section>
+
+<section class="receta">
+<h3 id="app-empresa">Dar una aplicación a toda una empresa</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permisos › Tuplas</span></p>
+<p>Una sola tupla. Quien entre o salga de Acme gana o pierde la aplicación automáticamente:</p>
+<pre>+ Application:portal#app.use@Role:acme-member</pre>
+<div class="tabla"><table><tbody>
+<tr><td><code>Application:portal#use</code>, Ana</td><td><span class="chip chip--si">permitido</span></td></tr>
+<tr><td><code>Application:portal#use</code>, Iván</td><td><span class="chip chip--si">permitido</span></td></tr>
+<tr><td><code>Application:portal#configure</code>, Luis</td><td><span class="chip chip--no">denegado</span></td></tr>
+</tbody></table></div>
+<p>Si solo deben usarla sus administradores, cambia <code>acme-member</code> por <code>acme-admin</code>.</p>
+</section>
+
+<section class="receta">
+<h3 id="recurso-nuevo">Crear recursos y organizarlos en carpetas</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permisos › Tuplas</span></p>
+<p><code>Resource</code> sirve para cualquier cosa que se lea, modifique o borre: un informe, un pedido, un repositorio. Con <code>parents</code> montas un árbol y das permisos en la rama que convenga.</p>
+<pre>+ Resource:acme/informes#parents@Resource:acme
++ Resource:acme/informes/2026-12#parents@Resource:acme/informes
++ Resource:acme#viewers_group@Group:acme
++ Resource:acme#owners_role@Role:acme-admin
++ Resource:acme/informes#editors_user@ID_DE_ANA</pre>
+<div class="tabla"><table><thead><tr><th>Pregunta</th><th>Respuesta</th><th>Por qué</th></tr></thead><tbody>
+<tr><td><code>Resource:acme/informes/2026-12#update</code>, Ana</td><td><span class="chip chip--si">permitido</span></td><td>Edita la carpeta de informes</td></tr>
+<tr><td><code>Resource:acme/informes/2026-12#read</code>, Iván</td><td><span class="chip chip--si">permitido</span></td><td>Cuatro saltos: informes, acme, grupo acme y su subgrupo. Es el máximo</td></tr>
+<tr><td><code>Resource:acme/informes/2026-12#update</code>, Luis</td><td><span class="chip chip--si">permitido</span></td><td>Es owner de la raíz, y modificar se hereda</td></tr>
+<tr><td><code>Resource:acme/informes/2026-12#delete</code>, Luis</td><td><span class="chip chip--no">denegado</span></td><td>Borrar no se hereda: tendría que ser owner de ese informe</td></tr>
+</tbody></table></div>
+<p>Cuando una aplicación crea recursos, es ella quien debe escribir las tuplas <code>parents</code> y <code>owners_user</code> al crearlos, y borrarlas al eliminarlos.</p>
+</section>
+
+<section class="receta">
+<h3 id="compartir">Compartir un recurso con una persona concreta</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permisos › Tuplas</span></p>
+<p>Nuria es una auditora externa que solo debe ver un informe. No entra en ningún grupo:</p>
+<pre>+ Resource:acme/informes/2026-12#viewers_user@ID_DE_NURIA</pre>
+<div class="tabla"><table><tbody>
+<tr><td><code>Resource:acme/informes/2026-12#read</code>, Nuria</td><td><span class="chip chip--si">permitido</span></td></tr>
+<tr><td><code>Resource:acme/informes#read</code>, Nuria</td><td><span class="chip chip--no">denegado</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="receta">
+<h3 id="temporal">Dar un acceso temporal</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permisos › Tuplas</span></p>
+<p><strong>Los permisos de Keto no caducan.</strong> Para que retirarlos después sea fácil, crea un grupo para la ocasión y da los permisos al grupo, no a cada persona:</p>
+<pre>+ Resource:acme#viewers_group@Group:auditoria-2026
++ Group:auditoria-2026#members_user@ID_DE_NURIA</pre>
+<p>Apunta la fecha de fin en vuestro calendario. Ese día, filtra en <span class="ruta">Tuplas</span> por el conjunto <code>Group:auditoria-2026</code> y borra lo que salga: todos sus miembros pierden el acceso a la vez.</p>
+</section>
+
+<section class="receta">
+<h3 id="limpiar">Retirar una empresa o una aplicación</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permisos › Tuplas</span></p>
+<p>Keto no sabe que Acme ha dejado de existir. Si alguien reutiliza el nombre más adelante, heredará los permisos antiguos. Para limpiar:</p>
+<ol class="pasos">
+<li><p><strong>Corta el acceso primero.</strong> Borra las tuplas <code>members_*</code> de su grupo y de sus roles.</p></li>
+<li><p>Filtra por namespace y objeto, <code>Organization</code> y <code>acme</code>, selecciona todas y pulsa <span class="ruta">Borrar seleccionadas</span>. Repite con sus <code>Group</code>, <code>Role</code>, <code>Workspace</code> y <code>Resource</code>.</p></li>
+<li><p>Filtra también por <strong>sujeto</strong>, conjunto <code>Role</code> / <code>acme-member</code>: así salen los permisos que tenía sobre otras cosas, como <code>Application:portal#app.use</code>.</p></li>
+<li><p>Borra sus <a href="hydra.html#cortar-acceso">clientes en Hydra</a> y las <a href="kratos.html#baja">cuentas de sus personas</a>, si no trabajan con nadie más.</p></li>
+</ol>
+<p>Desde un script, una llamada a la API de escritura borra todas las tuplas de un objeto. <strong>Pon siempre los dos parámetros</strong>: con uno solo, borra mucho más.</p>
+<pre>curl -X DELETE 'http://keto-write/admin/relation-tuples?namespace=Organization&amp;object=acme'</pre>
+</section>
+
+<h2 id="casos-maquinas">Máquinas y servicios comunes</h2>
+
+<section class="receta">
+<h3 id="servicio-comun">Abrir un servicio común a un grupo</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">una vez por servicio</span></p>
+<p>Un registry de imágenes, un repositorio de paquetes o una API interna los usan muchas máquinas. En vez de dar permisos una a una, crea dos grupos: los que leen y los que publican.</p>
+<pre>+ Resource:registry#viewers_group@Group:registry-readers
++ Resource:registry#editors_group@Group:registry-publishers
++ Resource:registry/portal#parents@Resource:registry</pre>
+<p>La última línea hace falta <strong>una vez por repositorio</strong>. Sin ella, <code>registry/portal</code> no hereda nada y los grupos no lo ven. Quien publica un repositorio nuevo necesita que exista antes.</p>
+<p>Quien pregunta a Keto en cada descarga es <a href="oathkeeper.html#proteger-maquinas">Oathkeeper</a>.</p>
+</section>
+
+<section class="receta">
+<h3 id="maquina">Dar permisos a una máquina, un portátil o un pipeline</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permisos › Tuplas</span></p>
+<p>Primero se crea el cliente OAuth2 en <a href="hydra.html#credencial">Hydra</a>; después se le trata como a un miembro más, escrito como conjunto:</p>
+<pre>+ Group:registry-readers#members_user@ServiceAccount:dev-marta
++ Group:registry-publishers#members_user@ServiceAccount:ci-portal</pre>
+<div class="tabla"><table><tbody>
+<tr><td><code>Resource:registry/portal#read</code>, <code>ServiceAccount:dev-marta</code></td><td><span class="chip chip--si">permitido</span></td></tr>
+<tr><td><code>Resource:registry/portal#update</code>, <code>ServiceAccount:dev-marta</code></td><td><span class="chip chip--no">denegado</span></td></tr>
+<tr><td><code>Resource:registry/portal#update</code>, <code>ServiceAccount:ci-portal</code></td><td><span class="chip chip--si">permitido</span></td></tr>
+</tbody></table></div>
+<p>Con el formulario, elige <span class="ruta">Conjunto (subject set)</span> y deja vacía la relación del sujeto:</p>
+<figure><a href="img/keto-nueva-tupla.webp"><img src="img/keto-nueva-tupla.webp" alt="Formulario Nueva tupla: Group, registry-readers, members_user, y como sujeto el conjunto ServiceAccount dev-marta" loading="lazy" width="2360" height="1520"></a></figure>
+<p>Keto no comprueba que ese <code>client_id</code> exista en Hydra. Una errata se guarda sin protestar, así que termina siempre en <span class="ruta">Comprobar permiso</span>.</p>
+</section>
+
+<section class="receta">
+<h3 id="admin-nuevo">Nombrar un administrador de Bia</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permisos › Tuplas</span></p>
+<pre>+ Role:bia-admin#members_user@ID_DE_NURIA</pre>
+<div class="tabla"><table><tbody>
+<tr><td><code>Application:bia#configure</code>, Nuria</td><td><span class="chip chip--si">permitido</span></td></tr>
+</tbody></table></div>
+<p>Efecto inmediato: el permiso se consulta en cada petición. El primer administrador de una instalación nueva <a href="instalacion.html#primer-admin">se crea con un script</a>, porque todavía no hay nadie que pueda entrar al panel.</p>
+<div class="aviso aviso--peligro"><strong>Es el permiso más poderoso de todos</strong><p>Quien administra Bia puede escribir cualquier tupla, incluidas las que le dan acceso a todo, y ver los datos de todas las cuentas. No hay perfiles intermedios. Concédelo a pocas personas, y solo a cuentas con <a href="kratos.html#segundo-factor">segundo factor</a>.</p></div>
+</section>
+
+<section class="receta">
+<h3 id="como-codigo">Guardar tuplas en Git</h3>
+<p class="donde"><span class="chip chip--git">Configuración</span></p>
+<p>Lo que define la plataforma, como qué puede hacer cada grupo, conviene tenerlo en Git: se revisa, queda el historial y se puede reconstruir. Son peticiones a la API de escritura, que un Job o un pipeline lanza al desplegar:</p>
+<pre>curl -X PATCH http://keto-write/admin/relation-tuples \
+  -H 'Content-Type: application/json' \
+  -d '[
+    {"action": "insert", "relation_tuple": {
+      "namespace": "Resource", "object": "registry", "relation": "viewers_group",
+      "subject_set": {"namespace": "Group", "object": "registry-readers", "relation": ""}}}
+  ]'</pre>
+<div class="aviso aviso--ojo"><strong>Keto no evita los duplicados</strong><p>Si lanzas la petición dos veces, la tupla sale dos veces en el listado. No cambia ningún permiso, y una sola baja quita todas las copias. Para que no se acumulen, comprueba antes si ya existe con <code>GET /relation-tuples</code>. No juntes la baja y el alta de una misma tupla en una petición: el resultado es que desaparece.</p></div>
+<p>Deja fuera de Git a las personas: son datos personales y cambian a diario.</p>
+<p>Para sacar una copia de todo lo que hay, pide <code>http://keto-read/relation-tuples?page_size=500</code> y repite con <code>page_token</code> mientras la respuesta traiga <code>next_page_token</code>.</p>
+</section>
+
+<section class="receta">
+<h3 id="patrones">Otras situaciones y cómo expresarlas</h3>
+<p>Combinando grupos, roles y herencia se cubre casi todo sin tocar el modelo:</p>
+<div class="tabla" tabindex="0"><table>
+<thead><tr><th>Necesito que…</th><th>Tuplas</th></tr></thead>
+<tbody>
+<tr><td>Un proveedor trabaje para varias empresas</td><td><code>Role:acme-tecnico#members_group@Group:proveedor-norte</code><br><code>Role:nova-tecnico#members_group@Group:proveedor-norte</code></td></tr>
+<tr><td>Soporte vea los recursos de todas las empresas</td><td><code>Resource:acme#parents@Resource:empresas</code> por cada empresa, y una vez <code>Resource:empresas#viewers_group@Group:soporte</code></td></tr>
+<tr><td>Alguien audite una empresa sin tocar nada</td><td><code>Organization:acme#org.audit@Role:acme-auditor</code></td></tr>
+<tr><td>Facturación gestione solo los pagos</td><td><code>Organization:acme#org.manage_billing@Role:acme-billing</code></td></tr>
+<tr><td>Un robot de la empresa lea sus datos</td><td><code>Group:acme#members_user@ServiceAccount:ext-acme-bot</code></td></tr>
+<tr><td>Una persona pertenezca a dos empresas</td><td>Una tupla <code>members_user</code> en cada grupo</td></tr>
+<tr><td>Toda vuestra plantilla use una aplicación</td><td><code>Role:portal-user#members_group@Group:plantilla</code>, con cada equipo como <code>members_group</code> de <code>plantilla</code></td></tr>
+<tr><td>Cualquiera con cuenta use una aplicación</td><td>Que la aplicación no pregunte, o que <a href="kratos.html#rol-por-defecto">cada cuenta nueva reciba un rol</a></td></tr>
+<tr><td>Una aplicación tenga reglas distintas en pruebas</td><td>Otro objeto, <code>Application:portal-staging</code>, si los dos entornos comparten Keto</td></tr>
+<tr><td>Alguien pueda borrar un único recurso</td><td><code>Resource:&lt;recurso&gt;#owners_user@&lt;id&gt;</code> en ese objeto</td></tr>
+</tbody></table></div>
+</section>
+
+<h2 id="comprobar">Comprobar y auditar</h2>
+
+<section class="receta">
+<h3 id="validar">¿Puede X hacer Y?</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permisos › Comprobar permiso</span></p>
+<p>Hace a Keto la misma pregunta que haría la aplicación. Elige en <span class="ruta">Relación o permiso</span> el <strong>permiso</strong> (<code>read</code>, <code>use</code>…), no la relación, y el sujeto en el formato de la <a href="#regla-sujeto">regla 1</a>.</p>
+<figure><a href="img/keto-check.webp"><img src="img/keto-check.webp" alt="Comprobar permiso: dev-marta puede leer registry/portal y no puede actualizarlo" loading="lazy" width="2360" height="2360"></a><figcaption>Prueba también algo que deba salir denegado: confirma que no has dado de más.</figcaption></figure>
+</section>
+
+<section class="receta">
+<h3 id="quien-puede">¿Quién tiene acceso a esto?</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permisos › Árbol de permisos</span></p>
+<p>Escribe el objeto y una <strong>relación</strong> (por ejemplo <code>Organization</code>, <code>acme</code>, <code>org.view</code>) y pulsa en los conjuntos para seguir bajando: rol, grupo, personas.</p>
+<figure><a href="img/keto-expand.webp"><img src="img/keto-expand.webp" alt="Árbol de permisos de org.view en la organización acme, que lleva al rol acme-member" loading="lazy" width="2360" height="1520"></a></figure>
+</section>
+
+<section class="receta">
+<h3 id="que-tiene">¿A qué tiene acceso esta persona?</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Usuarios › Identidades › Permisos directos</span></p>
+<p>Ahí salen sus grupos, roles y accesos sueltos. Para una máquina, filtra en <span class="ruta">Permisos › Tuplas</span> por sujeto <span class="ruta">Conjunto</span>, <code>ServiceAccount</code> y su <code>client_id</code>.</p>
+<p>Keto no ofrece la lista completa de «todo lo que puede hacer». Hay que mirar sus grupos y roles y, por cada uno, filtrar las tuplas donde ese grupo o rol es el sujeto. Es otro motivo para usar pocos grupos y con nombres claros.</p>
+</section>
+
+<section class="receta">
+<h3 id="denegado">Sale DENEGADO y debería poder</h3>
+<p>Repasa en este orden:</p>
+<ol>
+<li><strong>¿Permiso o relación?</strong> Pregunta por <code>use</code>, no por <code>app.use</code>.</li>
+<li><strong>¿El sujeto está bien escrito?</strong> Personas por Id, máquinas como conjunto con la relación vacía.</li>
+<li><strong>¿Hay erratas?</strong> Keto guarda objetos y grupos que no existen. Busca la tupla en el listado y compárala letra a letra.</li>
+<li><strong>¿El sufijo corresponde?</strong> Un grupo tiene que estar en una relación <code>_group</code>.</li>
+<li><strong>¿Falta la línea <code>parents</code>?</strong> La barra del nombre no hace que se herede.</li>
+<li><strong>¿Hay más de cuatro saltos?</strong> Comprueba los eslabones intermedios: si <code>Role:acme-member#isMember</code> da permitido y el recurso final no, es eso.</li>
+<li><strong>¿Es <code>delete</code>?</strong> No se hereda.</li>
+<li><strong>¿Estaba ayer y hoy no?</strong> Quizá la borró un script que <a href="#regla-origen">escribe el mismo objeto</a>.</li>
+</ol>
+</section>
+
+<section class="receta">
+<h3 id="desde-codigo">Comprobar permisos desde el código</h3>
+<p class="donde"><span class="chip">Programación</span></p>
+<p>Desde el servidor de tu aplicación, pregunta a la API de lectura de Keto:</p>
+<pre>curl -s -X POST http://keto-read/relation-tuples/check \
+  -H 'Content-Type: application/json' \
+  -d '{"namespace":"Application","object":"portal","relation":"use","subject_id":"&lt;id de la identidad&gt;"}'
+
+# 200 {"allowed":true}     403 {"allowed":false}</pre>
+<p>Para una máquina, cambia <code>subject_id</code> por <code>"subject_set": {"namespace": "ServiceAccount", "object": "&lt;client_id&gt;", "relation": ""}</code>. Lo mismo en JavaScript, denegando ante cualquier fallo:</p>
+<pre>async function puede(userId, namespace, object, relation) {
+    try {
+        const res = await fetch('http://keto-read/relation-tuples/check', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ namespace, object, relation, subject_id: userId }),
+            signal: AbortSignal.timeout(2000)
+        });
+        return res.status === 200;
+    } catch {
+        return false;
+    }
+}</pre>
+<ul>
+<li><strong>Red:</strong> tu aplicación necesita llegar al puerto 4466, el de lectura. No le abras el 4467, el de escritura, sin pensarlo: con él podría darse cualquier permiso.</li>
+<li><strong>Si Keto no contesta, deniega.</strong> Es lo que hace Bia.</li>
+<li><strong>No uses <code>/relation-tuples/check/openapi</code></strong> mirando solo el código HTTP: responde 200 también cuando deniega.</li>
+<li><strong>Pregunta siempre en el servidor.</strong> Esconder un botón en el navegador no protege nada.</li>
+<li><strong>Si tu aplicación está fuera de la red</strong>, no expongas Keto. Pon <a href="oathkeeper.html#proteger-web">Oathkeeper delante</a> o una API vuestra que pregunte por ella.</li>
+</ul>
+</section>
+
+<h2 id="ampliar-modelo">Ampliar el modelo</h2>
+<p class="donde"><span class="chip chip--git">Configuración</span><span class="chip">namespaces.keto.ts</span></p>
+<p>Si algo no encaja en los tipos de Bia, se añade uno. Antes de hacerlo, comprueba que no lo resuelve <code>Resource</code>: cubre todo lo que solo necesite leer, modificar y borrar. Un tipo propio merece la pena cuando tiene <strong>acciones propias</strong>, como desplegar o aprobar, o cuando los permisos deben <strong>bajar desde otro objeto</strong>.</p>
+
+<h3 id="ejemplo-entorno">Ejemplo: entornos que pertenecen a una aplicación</h3>
+<p>Queremos que quien configura una aplicación pueda desplegar en sus entornos, que quien la audita pueda verlos, y que además haya un rol solo para desplegar:</p>
+<pre>class Environment implements Namespace {
+    related: {
+        applications: Application[]
+        deployers_role: Role[]
+    }
+
+    permits = {
+        deploy: (ctx: Context): boolean =>
+            this.related.deployers_role.traverse((role) => role.permits.isMember(ctx)) ||
+            this.related.applications.traverse((app) => app.permits.configure(ctx)),
+
+        view: (ctx: Context): boolean =>
+            this.permits.deploy(ctx) ||
+            this.related.applications.traverse((app) => app.permits.audit(ctx))
+    }
+}</pre>
+<p>La primera tupla conecta el entorno con la aplicación. Las demás dan permiso de despliegue al pipeline y de auditoría a Nuria:</p>
+<pre data-modelo="ampliado">+ Environment:portal-produccion#applications@Application:portal
++ Environment:portal-produccion#deployers_role@Role:portal-despliegue
++ Role:portal-despliegue#members_user@ServiceAccount:ci-portal
++ Application:portal#app.audit@Role:portal-auditor
++ Role:portal-auditor#members_user@ID_DE_NURIA</pre>
+<div class="tabla" data-modelo="ampliado"><table><tbody>
+<tr><td><code>Environment:portal-produccion#deploy</code>, Marta</td><td><span class="chip chip--si">permitido</span></td><td>Configura la aplicación</td></tr>
+<tr><td><code>Environment:portal-produccion#deploy</code>, <code>ServiceAccount:ci-portal</code></td><td><span class="chip chip--si">permitido</span></td><td>Tiene el rol de despliegue</td></tr>
+<tr><td><code>Environment:portal-produccion#view</code>, Nuria</td><td><span class="chip chip--si">permitido</span></td><td>Audita la aplicación</td></tr>
+<tr><td><code>Environment:portal-produccion#deploy</code>, Nuria</td><td><span class="chip chip--no">denegado</span></td><td>Auditar no es desplegar</td></tr>
+</tbody></table></div>
+<p>El mismo patrón sirve para tiendas, proyectos o dispositivos de una empresa, con <code>organizations: Organization[]</code> en lugar de <code>applications</code>. Y añadido a <code>Workspace</code>, evita repetir los roles en cada uno.</p>
+
+<h3 id="desplegar-modelo">Desplegar el cambio</h3>
+<ol class="pasos">
+<li><p>Edita el fichero y pruébalo en local: en el repositorio de Bia, <code>npm run ory:up</code> arranca Ory con <code>ory/namespaces.keto.ts</code>.</p></li>
+<li><p>Si la cadena crece, sube el límite de saltos en la configuración de Keto. Cada salto más cuesta algo de tiempo en cada consulta:</p>
+<pre>limit:
+    max_read_depth: 10</pre></li>
+<li><p>Lleva el fichero a los dos sitios que lo leen: <strong>Keto</strong>, en <code>namespaces.location</code>, y <strong>Bia</strong>, en <code>KETO_NAMESPACES_FILE</code>. Tiene que ser el mismo.</p></li>
+<li><p>Reinicia los dos y mira en <span class="ruta">Permisos › Namespaces</span> que aparece el tipo nuevo.</p></li>
+</ol>
+<div class="aviso aviso--ojo"><strong>Añadir es seguro; renombrar o quitar, no</strong><p>Las tuplas ya escritas siguen usando los nombres antiguos. Si renombras una relación, quien la tuviera pierde el acceso. Añade la nueva, copia las tuplas, y retira la vieja al final. Y conserva <code>Application</code> con su <code>configure</code>: Bia lo usa para saber quién administra.</p></div>
+
+<h3 id="limites">Lo que este modelo no hace</h3>
+<ul>
+<li><strong>Prohibir a una persona concreta.</strong> Solo se conceden accesos. Para excluir a alguien, sácalo del grupo.</li>
+<li><strong>Condiciones</strong> como horario, país o importe. Esa lógica va en la aplicación, además de la pregunta a Keto.</li>
+<li><strong>Caducidad.</strong> No hay fecha de fin.</li>
+<li><strong>Historial.</strong> Keto guarda el estado actual, no quién cambió qué ni cuándo, y Bia tampoco lo registra. Lo que esté en Git sí tiene historial.</li>
+</ul>
+<p class="pie">Los permisos y denegaciones de esta guía se han comprobado con Keto 26.2.0 y el modelo de Bia en local, en diciembre de 2026.</p>
+    </main>
+</div>
+<script src="assets/guia.js"></script>
+</body>
+</html>

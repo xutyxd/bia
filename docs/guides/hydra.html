@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydra: aplicaciones, máquinas y tokens · Guías de Bia</title>
+<meta name="description" content="Conectar aplicaciones con OpenID Connect y dar credenciales a máquinas con Ory Hydra y Bia.">
+<link rel="icon" href="assets/bia.svg">
+<link rel="stylesheet" href="assets/shell-84.css">
+<link rel="stylesheet" href="assets/guia.css">
+<script>try { const t = localStorage.getItem('bia-theme'); if (t === 'light' || t === 'dark') document.documentElement.classList.add('s84-' + t); } catch {}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+    <a class="marca" href="index.html" aria-label="Bia, inicio de las guías"><img src="assets/bia.svg" alt="" width="24" height="24"><b>Bia</b><small>SYS.03 // Guías</small></a>
+    <nav class="guias" aria-label="Guías">
+        <a href="index.html">Inicio</a>
+        <a href="instalacion.html">Instalación</a>
+        <a href="kratos.html">Kratos</a>
+        <a href="hydra.html" aria-current="page">Hydra</a>
+        <a href="keto.html">Keto</a>
+        <a href="oathkeeper.html">Oathkeeper</a>
+    </nav>
+    <button class="tema" type="button" hidden>Tema</button>
+</header>
+<div class="pagina">
+    <nav class="indice" aria-label="En esta página">
+        <details open><summary>En esta página</summary>
+        <ul>
+            <li><a href="#que-es">Qué es y qué aporta</a>
+                <ul>
+                    <li><a href="#conceptos">Las palabras que vas a ver</a></li>
+                    <li><a href="#scope-permiso">Un scope no es un permiso</a></li>
+                </ul></li>
+            <li><a href="#tipos">Qué tipo de cliente necesitas</a></li>
+            <li><a href="#aplicaciones">Aplicaciones que usan personas</a>
+                <ul>
+                    <li><a href="#app-web">Integrar una aplicación web</a></li>
+                    <li><a href="#terceros">Conectar un producto ya hecho</a></li>
+                    <li><a href="#spa">Integrar una SPA o una app móvil</a></li>
+                    <li><a href="#cli">Una herramienta de terminal que actúa por una persona</a></li>
+                    <li><a href="#sin-consentimiento">Quitar la pantalla de consentimiento en una app propia</a></li>
+                    <li><a href="#volver-a-pedir">Pedir la contraseña otra vez antes de algo delicado</a></li>
+                    <li><a href="#logout">Cerrar sesión</a></li>
+                </ul></li>
+            <li><a href="#apis">APIs y servicios</a>
+                <ul>
+                    <li><a href="#app-usa-api">Que una aplicación use la API de otra en nombre del usuario</a></li>
+                    <li><a href="#servicio-servicio">Que un servicio llame a otro sin nadie delante</a></li>
+                </ul></li>
+            <li><a href="#maquinas">Credenciales para máquinas y desarrolladores</a>
+                <ul>
+                    <li><a href="#credencial">Dar una credencial a una máquina, un pipeline o un desarrollador</a></li>
+                    <li><a href="#publicar">Permitir también subir o publicar</a></li>
+                    <li><a href="#externo">Dar acceso técnico a una empresa externa</a></li>
+                    <li><a href="#como-codigo">Definir clientes como código</a></li>
+                    <li><a href="#errores">No funciona: qué significa cada error</a></li>
+                </ul></li>
+            <li><a href="#operacion">Mantenimiento y seguridad</a>
+                <ul>
+                    <li><a href="#rotar-secreto">Cambiar el secreto de un cliente</a></li>
+                    <li><a href="#cortar-acceso">Quitar el acceso a un desarrollador, una máquina o una empresa</a></li>
+                    <li><a href="#revocar-app">Desconectar una aplicación de una persona</a></li>
+                    <li><a href="#inspeccionar">Mirar qué hay dentro de un token</a></li>
+                    <li><a href="#claves">Rotar las claves de firma</a></li>
+                    <li><a href="#emisores">Confiar en tokens de otra organización</a></li>
+                    <li><a href="#duraciones">Cuánto dura cada cosa</a></li>
+                    <li><a href="#posibilidades">Qué más puede hacer Hydra</a></li>
+                </ul></li>
+        </ul></details>
+    </nav>
+    <main id="contenido">
+<h1>Hydra: aplicaciones, máquinas y tokens</h1>
+<p class="entradilla">Hydra reparte <strong>tokens</strong>: pases temporales con los que un programa demuestra quién es o en nombre de quién actúa. Lo usas cuando una aplicación quiere el botón «Iniciar sesión con…» y cuando una máquina necesita una credencial propia.</p>
+
+<h2 id="que-es">Qué es y qué aporta</h2>
+<p>Hydra es un servidor de <strong>OAuth 2.0</strong> y <strong>OpenID Connect</strong>, los estándares que hay detrás de «Entrar con Google». Al ser estándares, cualquier aplicación que los soporte se conecta sin programar nada a medida, y ninguna llega a ver la contraseña del usuario.</p>
+<div class="tabla"><table>
+<thead><tr><th>Si eres…</th><th>Lo que te importa de Hydra</th></tr></thead>
+<tbody>
+<tr><th>Dirección</th><td>Las aplicaciones, propias o de terceros, usan la misma cuenta. Cada máquina tiene su propia credencial, que se puede anular sin afectar a las demás.</td></tr>
+<tr><th>Administración</th><td>Conectar una aplicación o dar una credencial son unos minutos en un panel web.</td></tr>
+<tr><th>Programación</th><td>Usas la librería OIDC de tu framework con una URL: <code>https://oauth.example.com/</code>.</td></tr>
+</tbody></table></div>
+<div class="aviso"><strong>Lo que Hydra no hace</strong><p>No guarda usuarios ni contraseñas (<a href="kratos.html">Kratos</a>), y no decide si puedes ver algo concreto (<a href="keto.html">Keto</a>). Tener un token válido significa «sé quién eres», no «puedes pasar».</p></div>
+
+<h3 id="conceptos">Las palabras que vas a ver</h3>
+<div class="tabla"><table>
+<tbody>
+<tr><th>Cliente OAuth2</th><td>La ficha de un programa: una web, un pipeline, el portátil de Marta. Tiene un identificador (<code>client_id</code>) y casi siempre un secreto.</td></tr>
+<tr><th>Token de acceso</th><td>El pase. Si es <strong>opaco</strong> (<code>ory_at_…</code>) no contiene información y hay que preguntar a Hydra si vale; si es <strong>JWT</strong>, la lleva dentro, firmada.</td></tr>
+<tr><th>Id token</th><td>Un documento firmado que dice a la aplicación quién ha iniciado sesión.</td></tr>
+<tr><th>Refresh token</th><td>Permite pedir tokens nuevos sin volver a iniciar sesión. Cambia en cada uso.</td></tr>
+<tr><th>Scope</th><td>La categoría de cosas que el token puede tocar: <code>email</code>, <code>informes.read</code>, <code>registry</code>.</td></tr>
+<tr><th>Flujo</th><td>La forma de conseguir el token. Con una persona delante, <strong>código de autorización</strong>. Entre máquinas, <strong>credenciales de cliente</strong>.</td></tr>
+<tr><th>Consentimiento</th><td>La pantalla donde la persona acepta que una aplicación vea sus datos.</td></tr>
+<tr><th>Audiencia</th><td>Para qué API se emitió el token. Evita que uno pedido para una API se use en otra.</td></tr>
+</tbody></table></div>
+
+<h3 id="scope-permiso">Un scope no es un permiso</h3>
+<p>Es la confusión más habitual. Para que Ana lea un informe desde el portal hacen falta <strong>las dos cosas</strong>:</p>
+<div class="tabla"><table>
+<thead><tr><th></th><th>Scope <code>informes.read</code> (Hydra)</th><th>Permiso <code>read</code> sobre el informe (Keto)</th></tr></thead>
+<tbody>
+<tr><th>Responde a</th><td>¿Este programa puede tocar informes?</td><td>¿Puede Ana leer este informe en concreto?</td></tr>
+<tr><th>Si falta</th><td>Error 401</td><td>Error 403</td></tr>
+<tr><th>Se da en</th><td><span class="ruta">OAuth2 › Clientes</span></td><td><span class="ruta">Permisos › Tuplas</span></td></tr>
+</tbody></table></div>
+
+<h2 id="tipos">Qué tipo de cliente necesitas</h2>
+<div class="tabla" tabindex="0"><table>
+<thead><tr><th>Caso</th><th>Flujos permitidos</th><th>Autenticación</th></tr></thead>
+<tbody>
+<tr><td><a href="#app-web">Una web con servidor</a></td><td>Código de autorización + Refresh token</td><td><code>client_secret_basic</code></td></tr>
+<tr><td><a href="#terceros">Un producto de terceros con OIDC</a></td><td>Código de autorización + Refresh token</td><td><code>client_secret_basic</code>, o <code>client_secret_post</code> si no lo admite</td></tr>
+<tr><td><a href="#spa">Una SPA o una app móvil o de escritorio</a></td><td>Código de autorización + Refresh token</td><td><code>none</code>, con PKCE</td></tr>
+<tr><td><a href="#cli">Una herramienta de terminal que usa una persona</a></td><td>Código de autorización + Refresh token</td><td><code>none</code>, con PKCE</td></tr>
+<tr><td><a href="#servicio-servicio">Un servicio que llama a otro</a></td><td>Credenciales de cliente</td><td><code>client_secret_basic</code></td></tr>
+<tr><td><a href="#credencial">Una máquina, un pipeline o un desarrollador</a></td><td>Credenciales de cliente</td><td><code>client_secret_basic</code></td></tr>
+<tr><td><a href="#emisores">Un socio con su propio sistema de identidad</a></td><td>JWT bearer</td><td><code>client_secret_basic</code> o <code>private_key_jwt</code></td></tr>
+</tbody></table></div>
+<p><strong>Un cliente por actor y por entorno.</strong> No compartas el de Marta con Pedro: no sabrías quién hizo qué, y para quitar a uno tendrías que cambiar la clave a los dos. Tampoco uses el mismo en pruebas y en producción.</p>
+
+<h2 id="aplicaciones">Aplicaciones que usan personas</h2>
+<p>Cuando una persona inicia sesión en una aplicación conectada, esto es lo que ocurre:</p>
+<figure>
+<div class="lienzo"><svg viewBox="0 0 860 392" role="img" aria-label="Secuencia: la aplicación redirige a Hydra, Hydra pide a Bia el inicio de sesión y el consentimiento, el navegador vuelve a la aplicación con un código, y la aplicación lo cambia por tokens.">
+<defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="punta" d="M0 0 8 4 0 8z"/></marker></defs>
+<g><rect class="caja caja--suave" x="20" y="10" width="160" height="38" rx="4"/><text class="t1" x="100" y="34" text-anchor="middle">Navegador</text>
+<rect class="caja" x="240" y="10" width="160" height="38" rx="4"/><text class="t1" x="320" y="34" text-anchor="middle">Tu aplicación</text>
+<rect class="caja caja--marca" x="460" y="10" width="160" height="38" rx="4"/><text class="t1" x="540" y="34" text-anchor="middle">Hydra</text>
+<rect class="caja" x="680" y="10" width="160" height="38" rx="4"/><text class="t1" x="760" y="34" text-anchor="middle">Bia</text></g>
+<path class="linea linea--punteada" d="M100 48V380M320 48V380M540 48V380M760 48V380"/>
+<path class="linea" marker-end="url(#f)" d="M100 88H318"/><text class="etiqueta" x="110" y="80">1. Iniciar sesión</text>
+<path class="linea" marker-end="url(#f)" d="M320 128H538"/><text class="etiqueta" x="330" y="120">2. redirige a /oauth2/auth</text>
+<path class="linea" marker-end="url(#f)" d="M540 168H758"/><text class="etiqueta" x="550" y="160">3. ¿quién es?</text>
+<path class="linea" marker-end="url(#f)" d="M760 208H542"/><text class="etiqueta" x="550" y="200">4. es Ana, y acepta</text>
+<path class="linea" marker-end="url(#f)" d="M540 248H322"/><text class="etiqueta" x="330" y="240">5. vuelve con un código</text>
+<path class="linea" marker-end="url(#f)" d="M320 288H538"/><text class="etiqueta" x="330" y="280">6. código + secreto</text>
+<path class="linea" marker-end="url(#f)" d="M540 328H322"/><text class="etiqueta" x="330" y="320">7. tokens</text>
+<path class="linea" marker-end="url(#f)" d="M320 368H102"/><text class="etiqueta" x="110" y="360">8. sesión iniciada</text>
+</svg></div>
+<figcaption>Los pasos 2 a 5 son redirecciones del navegador. El 6 y el 7 van de servidor a servidor, y por eso el secreto nunca queda a la vista.</figcaption>
+</figure>
+
+<section class="receta">
+<h3 id="app-web">Integrar una aplicación web</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">+ código de la aplicación</span></p>
+<p>Portal tiene servidor propio, así que puede guardar un secreto.</p>
+<ol class="pasos">
+<li><p><span class="ruta">OAuth2 › Clientes › Nuevo cliente</span>. En <span class="ruta">Identidad</span>, client_id propio <code>portal</code>. El nombre, el logo y los enlaces legales los verá el usuario en la pantalla de consentimiento.</p></li>
+<li><p>En <span class="ruta">Flujos y scopes</span>: Código de autorización, Refresh token, respuesta <code>code</code> y <code>client_secret_basic</code>. Scopes: <code>openid</code>, <code>offline_access</code>, <code>email</code> y <code>profile</code>.</p>
+<figure><a href="img/hydra-app-flujos.webp"><img src="img/hydra-app-flujos.webp" alt="Flujos y scopes de una aplicación web, con código de autorización y refresh token" loading="lazy" width="2360" height="1920"></a></figure></li>
+<li><p>En <span class="ruta">URLs</span>, la dirección <strong>exacta</strong> a la que vuelve el usuario. Una barra de más ya da error. Añade también a dónde ir tras cerrar sesión.</p>
+<figure><a href="img/hydra-app-urls.webp"><img src="img/hydra-app-urls.webp" alt="Pestaña URLs con la dirección de redirección de la aplicación" loading="lazy" width="2360" height="1520"></a></figure></li>
+<li><p>Crea el cliente y guarda el secreto en el gestor de secretos de la aplicación. Se enseña <strong>una sola vez</strong>.</p></li>
+<li><p>Configura la librería OIDC de tu framework. Casi todas piden solo esto:</p>
+<div class="tabla"><table><tbody>
+<tr><th>Issuer</th><td><code>https://oauth.example.com/</code>, igual que en la configuración de Hydra, barra final incluida</td></tr>
+<tr><th>Client ID y secreto</th><td>los del paso anterior</td></tr>
+<tr><th>Redirect URI</th><td>idéntica a la registrada</td></tr>
+<tr><th>Scopes</th><td><code>openid email profile offline_access</code></td></tr>
+</tbody></table></div>
+<p>El resto lo descubre en <code>https://oauth.example.com/.well-known/openid-configuration</code>.</p></li>
+<li><p>Usa el campo <code>sub</code> del id token como identificador del usuario. Es el id de su identidad en Kratos, el mismo que usa Keto. <strong>No uses el correo</strong>: puede cambiar.</p></li>
+<li><p>Después del login, <strong>pregunta a Keto si esa persona puede usar la aplicación</strong>. Hydra no lo hace: cualquiera con cuenta recibirá un token. Las tuplas están en <a href="keto.html#app-nueva">Dar de alta una aplicación</a> y la llamada en <a href="keto.html#desde-codigo">Comprobar desde el código</a>.</p></li>
+</ol>
+<p>Lo que recibe la aplicación según los scopes que pida:</p>
+<div class="tabla"><table><thead><tr><th>Scope</th><th>Datos</th></tr></thead><tbody>
+<tr><td><code>openid</code></td><td><code>sub</code>. Obligatorio para iniciar sesión</td></tr>
+<tr><td><code>email</code></td><td><code>email</code>, <code>email_verified</code></td></tr>
+<tr><td><code>profile</code></td><td><code>name</code>, <code>given_name</code>, <code>family_name</code>, <code>preferred_username</code></td></tr>
+<tr><td><code>offline_access</code></td><td>El refresh token</td></tr>
+</tbody></table></div>
+<figure><a href="img/hydra-consentimiento.webp"><img src="img/hydra-consentimiento.webp" alt="Pantalla de consentimiento de Bia con la lista de datos que pide Portal" loading="lazy" width="2360" height="1800"></a><figcaption>Lo que ve la persona la primera vez.</figcaption></figure>
+</section>
+
+<section class="receta">
+<h3 id="terceros">Conectar un producto ya hecho</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">+ configuración del producto</span></p>
+<p>Si en su documentación aparece «OIDC», «OpenID Connect» o «Generic OAuth», se puede conectar. Es la receta de la <a href="#app-web">aplicación web</a>, con la URL de redirección que espere el producto. Estas son las habituales:</p>
+<div class="tabla" tabindex="0"><table>
+<thead><tr><th>Producto</th><th>URL de redirección</th></tr></thead>
+<tbody>
+<tr><td>Forgejo, Gitea</td><td><code>https://git.example.com/user/oauth2/&lt;nombre&gt;/callback</code></td></tr>
+<tr><td>GitLab</td><td><code>https://gitlab.example.com/users/auth/openid_connect/callback</code></td></tr>
+<tr><td>Grafana</td><td><code>https://grafana.example.com/login/generic_oauth</code></td></tr>
+<tr><td>Argo CD</td><td><code>https://argocd.example.com/auth/callback</code></td></tr>
+<tr><td>Harbor</td><td><code>https://harbor.example.com/c/oidc/callback</code></td></tr>
+<tr><td>Nextcloud (user_oidc)</td><td><code>https://nube.example.com/apps/user_oidc/code</code></td></tr>
+<tr><td><code>kubectl</code>, con kubelogin</td><td><code>http://localhost:8000</code></td></tr>
+</tbody></table></div>
+<p>Salen de la documentación de cada producto y pueden cambiar con la versión: ante la duda, el error de Hydra dice que la URL no coincide y en la barra del navegador ves la que ha pedido. Si el producto no descubre la configuración solo, estas son las direcciones:</p>
+<div class="tabla"><table><tbody>
+<tr><th>Autorización</th><td><code>https://oauth.example.com/oauth2/auth</code></td></tr>
+<tr><th>Token</th><td><code>https://oauth.example.com/oauth2/token</code></td></tr>
+<tr><th>Datos del usuario</th><td><code>https://oauth.example.com/userinfo</code></td></tr>
+<tr><th>Claves públicas</th><td><code>https://oauth.example.com/.well-known/jwks.json</code></td></tr>
+<tr><th>Revocar</th><td><code>https://oauth.example.com/oauth2/revoke</code></td></tr>
+<tr><th>Cerrar sesión</th><td><code>https://oauth.example.com/oauth2/sessions/logout</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>Si da <code>invalid_client</code>, el producto envía el secreto en el cuerpo: cambia la autenticación a <code>client_secret_post</code>.</li>
+<li>Estos productos no preguntan a Keto. Quién entra se controla en el propio producto, por ejemplo desactivando el alta automática, o <a href="oathkeeper.html#proteger-web">poniendo Oathkeeper delante</a>.</li>
+<li>Los tokens no incluyen grupos ni roles. Si el producto los necesita para asignar permisos, hay que ampliar Bia o asignarlos a mano en él.</li>
+<li>Los que solo hablan SAML o LDAP no se pueden conectar directamente.</li>
+</ul>
+</section>
+
+<section class="receta">
+<h3 id="spa">Integrar una SPA o una app móvil</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">+ código de la aplicación</span></p>
+<p>El código que corre en el navegador o en el móvil no puede guardar un secreto. Cambia respecto a la web con servidor:</p>
+<ul>
+<li>Autenticación: <code>none</code>. No se genera secreto.</li>
+<li>En <span class="ruta">URLs › Orígenes CORS</span>, el origen de la SPA, por ejemplo <code>https://portal.example.com</code>.</li>
+<li>Usa una librería que haga <strong>PKCE con S256</strong>, por ejemplo <code>oidc-client-ts</code> o AppAuth.</li>
+</ul>
+<div class="aviso aviso--peligro"><strong>PKCE es obligatorio, aunque Hydra no te obligue</strong><p>De serie, Hydra acepta un cliente público sin PKCE. Sin él, quien intercepte el código puede cambiarlo por tokens. Exígelo a todos en la configuración de Hydra con <code>oauth2.pkce.enforced_for_public_clients: true</code>: lo hemos probado, y rechaza a quien no lo use.</p></div>
+<p>Si la SPA es vuestra y vive en <code>*.example.com</code>, quizá no necesites OAuth: puede <a href="kratos.html#sesion-app">usar directamente la sesión de Kratos</a>.</p>
+</section>
+
+<section class="receta">
+<h3 id="cli">Una herramienta de terminal que actúa por una persona</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">+ código de la herramienta</span></p>
+<p>La herramienta abre el navegador, la persona inicia sesión en Bia y el código vuelve a un puerto local. Es un cliente como el de una SPA, <code>none</code> con PKCE, y con esta URL de redirección:</p>
+<pre>http://127.0.0.1/callback</pre>
+<p>Hydra ignora el puerto cuando la dirección es <code>127.0.0.1</code>, así que la herramienta puede usar el que esté libre. Con <code>localhost</code> no: tendría que coincidir también el puerto.</p>
+<div class="aviso"><strong>¿Y si no hay navegador, como en una tele o un servidor?</strong><p>Hydra tiene un flujo para eso, <em>device code</em>, donde se escribe un código corto en otro dispositivo. <strong>Bia todavía no tiene esa pantalla</strong>, así que hoy no funciona. Para un servidor, usa una <a href="#credencial">credencial de máquina</a>.</p></div>
+</section>
+
+<section class="receta">
+<h3 id="sin-consentimiento">Quitar la pantalla de consentimiento en una app propia</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span></p>
+<p>Pedir permiso para que vuestra aplicación use vuestros datos solo molesta. En <span class="ruta">Flujos y scopes</span>, activa <span class="ruta">Saltar el consentimiento</span>. No lo hagas nunca con aplicaciones de terceros: la persona no sabría qué datos entrega.</p>
+</section>
+
+<section class="receta">
+<h3 id="volver-a-pedir">Pedir la contraseña otra vez antes de algo delicado</h3>
+<p class="donde"><span class="chip">Programación</span></p>
+<p>Antes de un pago o de borrar una cuenta, tu aplicación puede exigir un inicio de sesión reciente. Añade a la petición de autorización uno de estos parámetros:</p>
+<div class="tabla"><table><tbody>
+<tr><td><code>prompt=login</code></td><td>Pide identificarse de nuevo, aunque haya sesión</td></tr>
+<tr><td><code>max_age=300</code></td><td>Solo si han pasado más de 5 minutos desde el último login</td></tr>
+</tbody></table></div>
+<p>Bia da por bueno un login del último minuto, para no pedirlo dos veces seguidas.</p>
+</section>
+
+<section class="receta">
+<h3 id="logout">Cerrar sesión</h3>
+<p class="donde"><span class="chip">Programación</span></p>
+<p>Borrar la cookie de la aplicación no basta: al pulsar «Iniciar sesión» la persona volvería a entrar sin contraseña. Envía el navegador a <code>/oauth2/sessions/logout</code> con <code>id_token_hint</code> y <code>post_logout_redirect_uri</code>, que debe estar registrada en <span class="ruta">URLs</span>. Bia pide confirmación y cierra también la sesión de Kratos.</p>
+<p>Para que cerrar sesión en un sitio avise a los demás, rellena <span class="ruta">Avanzado › Logout back-channel</span> con una dirección de tu servidor. Hydra la llamará y tu aplicación borrará la sesión.</p>
+</section>
+
+<h2 id="apis">APIs y servicios</h2>
+
+<section class="receta">
+<h3 id="app-usa-api">Que una aplicación use la API de otra en nombre del usuario</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">+ código de las dos</span></p>
+<p>Portal quiere leer los informes de Ana en la API de Informes.</p>
+<ol class="pasos">
+<li><p>Decide un scope para la API, con la forma <code>&lt;api&gt;.&lt;acción&gt;</code>: <code>informes.read</code>. No se registra en ningún sitio; existe cuando un cliente lo tiene.</p></li>
+<li><p>En el cliente <code>portal</code>, añade <code>informes.read</code> a los scopes y <code>https://informes.example.com</code> a <span class="ruta">Audiencias</span>.</p></li>
+<li><p>El portal pide ambos al iniciar sesión, con <code>scope=openid offline_access informes.read</code> y <code>audience=https://informes.example.com</code>. Después llama a la API con <code>Authorization: Bearer &lt;token de acceso&gt;</code>.</p></li>
+<li><p>La API valida cada petición. Tiene que comprobar que el token está activo, que incluye su scope y que la audiencia es la suya. Hay dos formas:</p>
+<div class="tabla"><table><thead><tr><th></th><th>Oathkeeper delante</th><th>La API valida un JWT</th></tr></thead><tbody>
+<tr><th>Cómo</th><td><a href="oathkeeper.html#proteger-api">Una regla</a>. La API recibe el usuario en una cabecera</td><td>En el cliente, <span class="ruta">Avanzado › Formato del access token</span>: JWT. La API verifica la firma con <code>/.well-known/jwks.json</code>, y también <code>iss</code>, <code>aud</code>, <code>exp</code> y <code>scp</code></td></tr>
+<tr><th>Al revocar</th><td>Deja de valer al momento</td><td>Sigue valiendo hasta que caduca</td></tr>
+<tr><th>Cuándo</th><td>APIs en la misma red que Hydra</td><td>APIs en otra nube o con mucho tráfico</td></tr>
+</tbody></table></div></li>
+<li><p>El scope dice que el portal puede leer informes; <strong>cuáles puede leer Ana lo decide Keto</strong>: la API pregunta por <code>Resource:acme/informes/2026-12#read</code> con el <code>sub</code> del token.</p></li>
+</ol>
+<p>Los scopes propios salen con su nombre técnico en la pantalla de consentimiento. Para mostrar un texto claro hay que añadirlo a las traducciones de Bia (<code>oauth2.scopes</code>).</p>
+<div class="aviso aviso--ojo"><strong>No abras la API de administración de Hydra</strong><p>El puerto 4445 permite consultar tokens, pero también crear clientes y borrar sesiones, y no pide contraseña. Ninguna aplicación debería tener acceso a él.</p></div>
+</section>
+
+<section class="receta">
+<h3 id="servicio-servicio">Que un servicio llame a otro sin nadie delante</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">+ código del servicio</span></p>
+<p>Un proceso nocturno genera informes. Cliente <code>app-informes-nocturno</code>, con Credenciales de cliente, <code>client_secret_basic</code>, scope <code>informes.write</code> y la audiencia de la API. Para pedir el token:</p>
+<pre>curl -s https://oauth.example.com/oauth2/token \
+  -u "$CLIENT_ID:$CLIENT_SECRET" \
+  -d grant_type=client_credentials \
+  -d scope=informes.write \
+  -d audience=https://informes.example.com</pre>
+<ul>
+<li>Guarda el token y reutilízalo hasta poco antes de que caduque (<code>expires_in</code>). No pidas uno por llamada.</li>
+<li><strong>Pide siempre el scope.</strong> Si lo omites, Hydra da un token válido pero sin ninguno, y el fallo aparece después como un 401.</li>
+<li>En Keto, el servicio es <code>ServiceAccount:app-informes-nocturno</code> y se le dan permisos <a href="keto.html#maquina">como a cualquier máquina</a>.</li>
+</ul>
+</section>
+
+<h2 id="maquinas">Credenciales para máquinas y desarrolladores</h2>
+<p>Un registry de contenedores, un repositorio de paquetes o una API interna se protegen igual: el usuario es el <code>client_id</code> y la contraseña, el secreto. La cuenta de Bia de la persona <strong>no sirve</strong> aquí. Para que funcione, el servicio tiene que estar <a href="oathkeeper.html#proteger-maquinas">detrás de Oathkeeper</a>.</p>
+<figure>
+<div class="lienzo"><svg viewBox="0 0 860 214" role="img" aria-label="Un comando llega al proxy de entrada, que pregunta a Oathkeeper. Oathkeeper comprueba la credencial en Hydra y el permiso en Keto. Si ambos dicen que sí, la petición llega al servicio.">
+<defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="punta" d="M0 0 8 4 0 8z"/></marker></defs>
+<rect class="caja caja--suave" x="10" y="26" width="150" height="54" rx="4"/><text class="mono" x="24" y="49">docker pull</text><text class="t2" x="24" y="68">portátil de Marta</text>
+<rect class="caja" x="240" y="26" width="130" height="54" rx="4"/><text class="t1" x="254" y="49">Tu proxy</text><text class="t2" x="254" y="68">puerta de entrada</text>
+<rect class="caja" x="690" y="26" width="160" height="54" rx="4"/><text class="t1" x="704" y="49">Registry</text><text class="t2" x="704" y="68">o cualquier servicio</text>
+<rect class="caja caja--marca" x="240" y="146" width="130" height="54" rx="4"/><text class="t1" x="254" y="169">Oathkeeper</text><text class="t2" x="254" y="188">¿dejo pasar?</text>
+<rect class="caja" x="470" y="114" width="170" height="42" rx="4"/><text class="t1" x="484" y="140">Hydra: ¿quién eres?</text>
+<rect class="caja" x="470" y="166" width="170" height="42" rx="4"/><text class="t1" x="484" y="192">Keto: ¿puedes?</text>
+<path class="linea" marker-end="url(#f)" d="M160 53H238"/><path class="linea" marker-end="url(#f)" d="M305 80V144"/>
+<path class="linea" marker-end="url(#f)" d="M370 168 468 137"/><path class="linea" marker-end="url(#f)" d="M370 178 468 187"/>
+<path class="linea" marker-end="url(#f)" d="M370 53H688"/><text class="t2" x="455" y="44">solo si las dos son sí</text>
+<text class="t2" x="655" y="140">si no: 401</text><text class="t2" x="655" y="192">si no: 403</text>
+</svg></div>
+</figure>
+
+<section class="receta">
+<h3 id="credencial">Dar una credencial a una máquina, un pipeline o un desarrollador</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">OAuth2 › Clientes</span></p>
+<p>Marta empieza hoy y necesita descargar imágenes del registry desde su portátil. Para otro servicio cambian el scope y el grupo; los pasos son los mismos.</p>
+<ol class="pasos">
+<li><p><strong>Crea su credencial.</strong> En <span class="ruta">OAuth2 › Clientes › Nuevo cliente</span>, pestaña <span class="ruta">Identidad</span>: elige client_id propio y escribe <code>dev-marta</code>. Pon un nombre reconocible y, en <span class="ruta">Propietario</span>, la persona responsable.</p>
+<figure><a href="img/hydra-dev-identidad.webp"><img src="img/hydra-dev-identidad.webp" alt="Pestaña Identidad del formulario de cliente con el client_id propio dev-marta" loading="lazy" width="2360" height="1520"></a></figure></li>
+<li><p>En <span class="ruta">Flujos y scopes</span>, deja marcado <strong>solo</strong> <span class="ruta">Credenciales de cliente</span> y ningún tipo de respuesta. Autenticación: <code>client_secret_basic</code>. En los scopes, quita los que vienen puestos y escribe el del servicio: <code>registry</code>.</p>
+<figure><a href="img/hydra-dev-flujos.webp"><img src="img/hydra-dev-flujos.webp" alt="Pestaña Flujos y scopes con Credenciales de cliente marcado y el scope registry" loading="lazy" width="2360" height="1920"></a></figure></li>
+<li><p>Pulsa <span class="ruta">Crear cliente</span>. El secreto se enseña <strong>una sola vez</strong>: pásalo por el gestor de contraseñas del equipo, nunca por correo o chat. Si se pierde, se <a href="#rotar-secreto">genera otro</a>.</p>
+<figure><a href="img/hydra-secreto.webp"><img src="img/hydra-secreto.webp" alt="Ventana con el secreto del cliente recién creado, difuminado" loading="lazy" width="2360" height="1520"></a></figure></li>
+<li><p><strong>Dale el permiso.</strong> Mete la credencial en un grupo que ya pueda leer el registry (<a href="keto.html#servicio-comun">cómo se crea</a>). En <span class="ruta">Permisos › Tuplas › Cambios en lote</span>:</p>
+<pre>+ Group:registry-readers#members_user@ServiceAccount:dev-marta</pre></li>
+<li><p><strong>Compruébalo</strong> en <span class="ruta">Permisos › Comprobar permiso</span>: namespace <code>Resource</code>, objeto <code>registry/portal</code>, permiso <code>read</code>, y como sujeto el conjunto <code>ServiceAccount</code> / <code>dev-marta</code>. Debe salir <span class="chip chip--si">permitido</span>, y con <code>update</code>, <span class="chip chip--no">denegado</span>.</p></li>
+<li><p><strong>En el portátil de Marta</strong>, úsala según la herramienta:</p>
+<div class="tabla" tabindex="0"><table>
+<thead><tr><th>Herramienta</th><th>Cómo se le da la credencial</th></tr></thead>
+<tbody>
+<tr><td>Docker, Podman, Helm</td><td><code>docker login registry.example.com -u dev-marta</code>. Pide el secreto y lo guarda</td></tr>
+<tr><td>npm, pnpm</td><td>En <code>~/.npmrc</code>, <code>//npm.example.com/:_auth=${NPM_AUTH}</code>, con <code>dev-marta:&lt;secreto&gt;</code> en base64 en esa variable</td></tr>
+<tr><td>pip</td><td>En <code>~/.netrc</code>, una línea <code>machine pypi.example.com login dev-marta password &lt;secreto&gt;</code></td></tr>
+<tr><td>Kubernetes, para descargar imágenes</td><td>Un Secret de tipo <code>docker-registry</code> y su nombre en <code>imagePullSecrets</code></td></tr>
+<tr><td>Un pipeline</td><td>Dos variables protegidas, el <code>client_id</code> y el secreto</td></tr>
+<tr><td>curl, scripts</td><td><code>curl -u dev-marta https://api.example.com/…</code></td></tr>
+</tbody></table></div></li>
+</ol>
+<p>Una misma credencial puede servir para varios servicios: añade el scope de cada uno al cliente y métela en sus grupos. El secreto no cambia.</p>
+</section>
+
+<section class="receta">
+<h3 id="publicar">Permitir también subir o publicar</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span></p>
+<p>Escribir es <code>update</code> en Keto, así que el cliente no cambia: solo entra en otro grupo.</p>
+<pre>+ Group:registry-publishers#members_user@ServiceAccount:ci-portal</pre>
+<p>Podrá subir versiones, pero no borrarlas: <code>delete</code> exige ser <code>owner</code> del recurso. Lo recomendable es que publique siempre un pipeline, con su propia credencial, y no las personas.</p>
+<figure><a href="img/hydra-cliente-detalle.webp"><img src="img/hydra-cliente-detalle.webp" alt="Ficha del cliente ci-portal, con los botones Rotar secreto, Revocar sus tokens y Borrar cliente" loading="lazy" width="2360" height="1520"></a><figcaption>Cada pipeline tiene su cliente, con una persona responsable.</figcaption></figure>
+</section>
+
+<section class="receta">
+<h3 id="externo">Dar acceso técnico a una empresa externa</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span></p>
+<p>Acme tiene que subir su propia imagen, <code>acme-agent</code>, y no ver ninguna otra.</p>
+<ol class="pasos">
+<li><p>Crea el cliente <code>ext-acme-ci</code> como en <a href="#credencial">el caso de Marta</a>: Credenciales de cliente, <code>client_secret_basic</code>, scope <code>registry</code>. En <span class="ruta">Propietario</span>, la persona de contacto en Acme.</p></li>
+<li><p>Dale su repositorio, y nada más:</p>
+<pre>+ Resource:registry/acme-agent#parents@Resource:registry
++ Resource:registry/acme-agent#owners_user@ServiceAccount:ext-acme-ci</pre></li>
+<li><p>Comprueba que puede <code>update</code> sobre <code>registry/acme-agent</code> y que sale denegado <code>read</code> sobre <code>registry/portal</code>.</p></li>
+</ol>
+<p>La línea <code>parents</code> hace que quien puede leer todo el registry lea también esa imagen. Si no debe verla, omítela. Como <code>owner</code>, Acme puede además borrar sus imágenes. Si solo debe subir, usa <code>editors_user</code>; si solo debe descargar, <code>viewers_user</code>.</p>
+</section>
+
+<section class="receta">
+<h3 id="como-codigo">Definir clientes como código</h3>
+<p class="donde"><span class="chip chip--git">Configuración</span></p>
+<p>Los clientes de los que depende la plataforma, como el de un pipeline de despliegue, conviene tenerlos en Git para poder reconstruirla. En Kubernetes, hydra-maester convierte un recurso en un cliente:</p>
+<pre>apiVersion: hydra.ory.sh/v1alpha1
+kind: OAuth2Client
+metadata:
+  name: grafana
+  namespace: identity
+spec:
+  clientName: Grafana
+  grantTypes: [authorization_code, refresh_token]
+  responseTypes: [code]
+  scope: openid offline_access email profile
+  redirectUris:
+    - https://grafana.example.com/login/generic_oauth
+  tokenEndpointAuthMethod: client_secret_basic
+  skipConsent: true
+  secretName: hydra-client-grafana</pre>
+<p>El Secret lleva <code>CLIENT_ID</code> y <code>CLIENT_SECRET</code>; si no existe, hydra-maester lo crea. Fuera de Kubernetes, la misma ficha se envía a la API de administración con <code>POST /admin/clients</code>, desde un script o Terraform.</p>
+<ul>
+<li>Aparecen en el panel, pero <strong>no los edites ahí</strong>: tu cambio funcionaría hasta que la herramienta vuelva a aplicar el suyo, y entonces se perdería sin aviso.</li>
+<li>Para cambiar su secreto, cambia el Secret <strong>y también el recurso</strong>, por ejemplo una clave en <code>metadata</code> dentro de <code>spec</code>. hydra-maester actúa cuando cambia el <code>OAuth2Client</code>. <span class="chip chip--ojo">no probado</span></li>
+</ul>
+</section>
+
+<section class="receta">
+<h3 id="errores">No funciona: qué significa cada error</h3>
+<p>El código dice en qué pieza mirar:</p>
+<div class="tabla"><table>
+<thead><tr><th>Ves</th><th>Quién dice que no</th><th>Qué revisar</th></tr></thead>
+<tbody>
+<tr><th>401</th><td>Hydra</td><td>El <code>client_id</code> o el secreto están mal; falta el scope del servicio en el cliente; no tiene marcado Credenciales de cliente; o la autenticación no es <code>client_secret_basic</code></td></tr>
+<tr><th>403</th><td>Keto</td><td>La credencial es buena, pero falta el permiso. Pregunta en <span class="ruta">Comprobar permiso</span> y sigue la <a href="keto.html#denegado">lista de causas</a></td></tr>
+<tr><th>404</th><td>Oathkeeper o el servicio</td><td>Lo que pides no existe, o es una operación sin regla</td></tr>
+</tbody></table></div>
+<p>Los mensajes de Hydra:</p>
+<div class="tabla"><table>
+<thead><tr><th>Error</th><th>Causa</th></tr></thead>
+<tbody>
+<tr><td><code>invalid_client</code></td><td>Secreto incorrecto, cliente borrado, o el programa envía la credencial por otro método (<code>client_secret_post</code> en vez de <code>basic</code>)</td></tr>
+<tr><td><code>invalid_scope</code></td><td>Pide un scope que el cliente no tiene en su lista</td></tr>
+<tr><td><code>invalid_request</code></td><td>La URL de redirección no coincide con ninguna registrada, la audiencia no está permitida, o falta PKCE</td></tr>
+<tr><td><code>invalid_state</code></td><td>El parámetro <code>state</code> tiene menos de 8 caracteres</td></tr>
+<tr><td><code>invalid_grant</code></td><td>El código o el refresh token ya se usó, caducó o fue revocado</td></tr>
+</tbody></table></div>
+</section>
+
+<h2 id="operacion">Mantenimiento y seguridad</h2>
+
+<section class="receta">
+<h3 id="rotar-secreto">Cambiar el secreto de un cliente</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">OAuth2 › Clientes</span></p>
+<ol class="pasos">
+<li><p>Abre el cliente y pulsa <span class="ruta">Rotar secreto</span>. El nuevo se enseña una sola vez.</p></li>
+<li><p>Actualízalo en el programa. El anterior deja de servir en ese momento, así que avisa antes.</p></li>
+<li><p>Si lo cambias porque se ha <strong>filtrado</strong>, pulsa también <span class="ruta">Revocar sus tokens</span>: los ya emitidos seguirían valiendo.</p></li>
+</ol>
+<p>Si el programa no puede parar, crea un segundo cliente con los mismos permisos, cámbialo con calma y borra el primero. Los clientes que vienen de Git <a href="#como-codigo">se cambian en Git</a>.</p>
+</section>
+
+<section class="receta">
+<h3 id="cortar-acceso">Quitar el acceso a un desarrollador, una máquina o una empresa</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span></p>
+<ol class="pasos">
+<li><p><strong>Quita primero sus permisos en Keto</strong>, que tiene efecto inmediato. Para no dejarte ninguno, filtra en <span class="ruta">Permisos › Tuplas</span> por sujeto <span class="ruta">Conjunto</span>, <code>ServiceAccount</code> y <code>dev-marta</code>, selecciónalos todos y bórralos.</p></li>
+<li><p>Después, <span class="ruta">Borrar cliente</span>. Hazlo en este orden: Oathkeeper puede recordar las credenciales válidas unos minutos, y en ese rato es Keto quien cierra la puerta.</p></li>
+</ol>
+<p>No te dejes el primer paso. Las tuplas sobreviven al cliente, y si alguien crea otro <code>dev-marta</code> heredaría sus permisos.</p>
+<p>Si además tiene cuenta de usuario, sigue la <a href="kratos.html#baja">baja completa</a> en la guía de Kratos.</p>
+</section>
+
+<section class="receta">
+<h3 id="revocar-app">Desconectar una aplicación de una persona</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">OAuth2 › Consentimientos</span></p>
+<p>Busca a la persona y revoca la aplicación. Se invalidan sus tokens, incluido el refresh token, y la próxima vez se le volverá a pedir consentimiento. También está en su ficha, en <span class="ruta">Aplicaciones conectadas</span>.</p>
+<figure><a href="img/hydra-consentimientos.webp"><img src="img/hydra-consentimientos.webp" alt="Lista de consentimientos concedidos por una persona, con el botón Revocar" loading="lazy" width="2360" height="1240"></a></figure>
+</section>
+
+<section class="receta">
+<h3 id="inspeccionar">Mirar qué hay dentro de un token</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">OAuth2 › Tokens</span></p>
+<p>Pega el token para saber si está activo, de qué cliente es, qué scopes tiene y cuándo caduca. Es lo primero que conviene mirar cuando una API responde 401.</p>
+<figure><a href="img/hydra-introspeccion.webp"><img src="img/hydra-introspeccion.webp" alt="Resultado de inspeccionar un token activo con su cliente, scopes y caducidad" loading="lazy" width="2360" height="1960"></a></figure>
+<p>Un token es una credencial. No lo pegues en webs públicas como jwt.io ni en un ticket.</p>
+</section>
+
+<section class="receta">
+<h3 id="claves">Rotar las claves de firma</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">OAuth2 › Claves de firma</span></p>
+<p>Hydra firma los id tokens con <code>hydra.openid.id-token</code> y los tokens JWT con <code>hydra.jwt.access-token</code>. Al rotar se añade una clave nueva y la anterior se mantiene para que lo ya firmado siga siendo válido.</p>
+<figure><a href="img/hydra-claves.webp"><img src="img/hydra-claves.webp" alt="Conjuntos de claves de firma de Hydra con la opción de rotar" loading="lazy" width="2360" height="1520"></a></figure>
+<p>Una vez al año es razonable. <strong>Borrar</strong> una clave es distinto: invalida todo lo firmado con ella. Espera al menos un día desde la rotación, salvo que se haya filtrado.</p>
+</section>
+
+<section class="receta">
+<h3 id="emisores">Confiar en tokens de otra organización</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">OAuth2 › Emisores de confianza</span><span class="chip chip--ojo">no probado</span></p>
+<p>Si un socio, u otra nube, ya tiene su propio sistema de identidad, puede firmar un JWT con su clave y cambiarlo por un token de Hydra, sin compartir ningún secreto (RFC 7523). Registra su emisor, su clave pública, los scopes y una fecha de fin, y marca <span class="ruta">JWT bearer</span> en el cliente.</p>
+<figure><a href="img/hydra-emisor.webp"><img src="img/hydra-emisor.webp" alt="Formulario de emisor de confianza con el emisor, los scopes, la caducidad y la clave pública" loading="lazy" width="2360" height="1800"></a></figure>
+<p>Para una sola integración sale más a cuenta un cliente con secreto. Limita siempre el emisor a un sujeto concreto: con «cualquier sujeto», el socio puede hacerse pasar por cualquier usuario.</p>
+</section>
+
+<h3 id="duraciones">Cuánto dura cada cosa</h3>
+<p>Son los valores de la configuración de ejemplo de Bia. Los tuyos están en <code>ttl</code>, en la configuración de Hydra:</p>
+<div class="tabla"><table>
+<thead><tr><th>Elemento</th><th>Duración</th><th>Qué implica</th></tr></thead>
+<tbody>
+<tr><td>Código de autorización</td><td>10 minutos</td><td>De un solo uso</td></tr>
+<tr><td>Token de acceso</td><td>15 minutos</td><td>Lo máximo que sobrevive un JWT tras revocarlo</td></tr>
+<tr><td>Id token</td><td>1 hora</td><td>No lo uses como sesión de tu aplicación</td></tr>
+<tr><td>Refresh token</td><td>30 días</td><td>Cambia en cada uso: guarda siempre el último</td></tr>
+<tr><td>Consentimiento recordado</td><td>No caduca</td><td>Hasta que la persona o un administrador lo revoque</td></tr>
+<tr><td>Secreto de un cliente</td><td>No caduca</td><td>Hay que rotarlo a mano</td></tr>
+</tbody></table></div>
+
+<h3 id="posibilidades">Qué más puede hacer Hydra</h3>
+<div class="tabla"><table>
+<thead><tr><th>Posibilidad</th><th>Con Bia</th></tr></thead>
+<tbody>
+<tr><td>Login único en aplicaciones propias y de terceros</td><td><span class="chip chip--si">disponible</span></td></tr>
+<tr><td>Credenciales para máquinas</td><td><span class="chip chip--si">disponible</span></td></tr>
+<tr><td>Tokens JWT por cliente</td><td><span class="chip chip--si">disponible</span></td></tr>
+<tr><td>Autenticación con clave en vez de secreto (<code>private_key_jwt</code>)</td><td><span class="chip chip--si">disponible</span></td></tr>
+<tr><td>PKCE obligatorio</td><td><span class="chip chip--ojo">configuración</span></td></tr>
+<tr><td>Que cada aplicación se registre sola</td><td><span class="chip chip--ojo">configuración</span></td></tr>
+<tr><td>Grupos o roles dentro del token</td><td><span class="chip">requiere desarrollo en Bia</span></td></tr>
+<tr><td>Dispositivos sin navegador (<em>device code</em>)</td><td><span class="chip">requiere desarrollo en Bia</span></td></tr>
+</tbody></table></div>
+<p class="pie">Probado con Hydra 26.2.0 y Bia en local, en diciembre de 2026. Las URL de productos de terceros, hydra-maester y los emisores de confianza no se han ejecutado.</p>
+    </main>
+</div>
+<script src="assets/guia.js"></script>
+</body>
+</html>

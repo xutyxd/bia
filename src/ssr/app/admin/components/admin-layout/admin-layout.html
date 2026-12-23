@@ -32,6 +32,14 @@
                         }
                     </s84-nav-list>
                 }
+                <s84-nav-list dense>
+                    <div s84Subheader>D // {{ 'admin.menu.groups.docs' | transloco }}</div>
+                    <!-- Static pages the server only gives to administrators (docs/guides) -->
+                    <a s84-list-item href="/guides/index.html" target="_blank">
+                        <s84-icon s84ListItemIcon>menu_book</s84-icon>
+                        <span s84ListItemTitle>{{ 'admin.menu.items.guides' | transloco }}</span>
+                    </a>
+                </s84-nav-list>
             </nav>
         </s84-sidenav>
 

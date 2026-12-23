@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oathkeeper: el control de la puerta · Guías de Bia</title>
+<meta name="description" content="Cómo poner Ory Oathkeeper delante de un servicio que no sabe de usuarios y cómo leer un 401, 403 o 404.">
+<link rel="icon" href="assets/bia.svg">
+<link rel="stylesheet" href="assets/shell-84.css">
+<link rel="stylesheet" href="assets/guia.css">
+<script>try { const t = localStorage.getItem('bia-theme'); if (t === 'light' || t === 'dark') document.documentElement.classList.add('s84-' + t); } catch {}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+    <a class="marca" href="index.html" aria-label="Bia, inicio de las guías"><img src="assets/bia.svg" alt="" width="24" height="24"><b>Bia</b><small>SYS.05 // Guías</small></a>
+    <nav class="guias" aria-label="Guías">
+        <a href="index.html">Inicio</a>
+        <a href="instalacion.html">Instalación</a>
+        <a href="kratos.html">Kratos</a>
+        <a href="hydra.html">Hydra</a>
+        <a href="keto.html">Keto</a>
+        <a href="oathkeeper.html" aria-current="page">Oathkeeper</a>
+    </nav>
+    <button class="tema" type="button" hidden>Tema</button>
+</header>
+<div class="pagina">
+    <nav class="indice" aria-label="En esta página">
+        <details open><summary>En esta página</summary>
+        <ul>
+            <li><a href="#que-es">Qué es y qué aporta</a>
+                <ul>
+                    <li><a href="#cuando">¿Lo necesito para mi aplicación?</a></li>
+                    <li><a href="#modos">Dos formas de ponerlo delante</a></li>
+                </ul></li>
+            <li><a href="#reglas">Cómo se escribe una regla</a>
+                <ul>
+                    <li><a href="#configuracion">La configuración común</a></li>
+                    <li><a href="#proteger-web">Proteger una web con el login de Bia</a></li>
+                    <li><a href="#proteger-api">Proteger una API con tokens de Hydra</a></li>
+                    <li><a href="#proteger-maquinas">Proteger un registry u otro servicio para máquinas</a></li>
+                    <li><a href="#publico">Dejar pública una parte</a></li>
+                </ul></li>
+            <li><a href="#operacion">Comprobar y diagnosticar</a>
+                <ul>
+                    <li><a href="#checklist">Antes de dar por protegido un servicio</a></li>
+                    <li><a href="#diagnostico">Una petición se rechaza: cómo saber por qué</a></li>
+                </ul></li>
+        </ul></details>
+    </nav>
+    <main id="contenido">
+<h1>Oathkeeper: el control de la puerta</h1>
+<p class="entradilla">Oathkeeper decide, petición a petición, si alguien pasa o no. No guarda nada: pregunta a <a href="kratos.html">Kratos</a> o a <a href="hydra.html">Hydra</a> quién eres y a <a href="keto.html">Keto</a> si puedes. Con él, un servicio que no sabe de usuarios queda protegido sin tocar su código.</p>
+
+<div class="aviso aviso--ojo"><strong>Esta guía no se ha ejecutado</strong><p>Oathkeeper es opcional y no forma parte del entorno local de Bia. Las reglas siguen la documentación de Ory y son plantillas: estrénalas con un servicio sin datos reales. Las respuestas de Hydra y de Keto en las que se apoyan sí están probadas.</p></div>
+
+<h2 id="que-es">Qué es y qué aporta</h2>
+<p>Tu proxy de entrada recibe todo el tráfico. Antes de entregar una petición a un servicio protegido, pregunta a Oathkeeper. Si responde que sí, la petición original sigue su camino; si no, el error vuelve a quien llamó.</p>
+<figure>
+<div class="lienzo"><svg viewBox="0 0 860 176" role="img" aria-label="El proxy pregunta a Oathkeeper por cada petición. Oathkeeper busca la regla, autentica, autoriza y responde sí o no.">
+<defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="punta" d="M0 0 8 4 0 8z"/></marker></defs>
+<rect class="caja caja--suave" x="10" y="58" width="130" height="54" rx="4"/><text class="t1" x="24" y="81">Tu proxy</text><text class="t2" x="24" y="100">¿puede pasar?</text>
+<rect class="caja caja--marca" x="200" y="34" width="640" height="102" rx="4"/><text class="t1" x="216" y="58">Oathkeeper</text>
+<rect class="caja" x="216" y="72" width="140" height="50" rx="4"/><text class="t1" x="228" y="93">1. Regla</text><text class="t2" x="228" y="111">¿conozco esta URL?</text>
+<rect class="caja" x="376" y="72" width="140" height="50" rx="4"/><text class="t1" x="388" y="93">2. Quién</text><text class="t2" x="388" y="111">Kratos o Hydra</text>
+<rect class="caja" x="536" y="72" width="140" height="50" rx="4"/><text class="t1" x="548" y="93">3. Puede</text><text class="t2" x="548" y="111">Keto</text>
+<rect class="caja" x="696" y="72" width="130" height="50" rx="4"/><text class="t1" x="708" y="93">4. Cabeceras</text><text class="t2" x="708" y="111">quién es, para ti</text>
+<path class="linea" marker-end="url(#f)" d="M140 85H198"/><path class="linea" marker-end="url(#f)" d="M356 97H374"/><path class="linea" marker-end="url(#f)" d="M516 97H534"/><path class="linea" marker-end="url(#f)" d="M676 97H694"/>
+<text class="t2" x="262" y="160">no: 404</text><text class="t2" x="422" y="160">no: 401</text><text class="t2" x="582" y="160">no: 403</text><text class="t2" x="730" y="160">sí: 200</text>
+</svg></div>
+</figure>
+<p>El coste es que una regla mal escrita afecta a todo lo que hay detrás. Por eso las reglas van en ficheros, en Git y con revisión. No hay pantalla en Bia para ellas.</p>
+
+<h3 id="cuando">¿Lo necesito para mi aplicación?</h3>
+<div class="tabla"><table>
+<thead><tr><th>Situación</th><th>Recomendación</th></tr></thead>
+<tbody>
+<tr><td>Un producto sin login propio, como una documentación o un panel interno</td><td>Sí: <a href="#proteger-web">proteger una web</a></td></tr>
+<tr><td>Un servicio al que se entra con usuario y contraseña desde una herramienta, como un registry</td><td>Sí: <a href="#proteger-maquinas">proteger un servicio para máquinas</a></td></tr>
+<tr><td>Varias APIs que reciben tokens de Hydra</td><td>Sí: <a href="#proteger-api">evita que cada una implemente la validación</a></td></tr>
+<tr><td>Una aplicación cuyos permisos dependen de los datos que carga</td><td>Para el acceso general sí; el detalle lo pregunta la aplicación a Keto</td></tr>
+<tr><td>Un producto con OIDC propio, como Grafana</td><td>No hace falta: <a href="hydra.html#terceros">conéctalo a Hydra</a></td></tr>
+<tr><td>Una aplicación vuestra que ya pregunta a Keto</td><td>No hace falta</td></tr>
+</tbody></table></div>
+
+<h3 id="modos">Dos formas de ponerlo delante</h3>
+<div class="tabla"><table>
+<thead><tr><th></th><th>Consultor</th><th>Intermediario</th></tr></thead>
+<tbody>
+<tr><th>Cómo</th><td>El proxy pregunta a <code>/decisions</code>, en el puerto 4456, y él entrega la petición</td><td>El tráfico pasa por Oathkeeper, en el puerto 4455, y él lo entrega al servicio</td></tr>
+<tr><th>Cuándo</th><td>Tu proxy sabe preguntar a otro servicio: Traefik (<code>forwardAuth</code>), Caddy (<code>forward_auth</code>)</td><td>Tu proxy no sabe, o no tienes</td></tr>
+<tr><th>Ventaja</th><td>Las subidas grandes no atraviesan Oathkeeper</td><td>Funciona con cualquier proxy</td></tr>
+</tbody></table></div>
+<p>Las reglas son las mismas en los dos casos. En Traefik, el modo consultor es este <code>middleware</code>, que luego se activa en cada ruta protegida:</p>
+<pre>http:
+  middlewares:
+    oathkeeper:
+      forwardAuth:
+        address: http://oathkeeper-api:4456/decisions
+        authResponseHeaders: [X-User-Id]</pre>
+<p>Y en Caddy:</p>
+<pre>docs.example.com {
+    forward_auth oathkeeper-api:4456 {
+        uri /decisions{uri}
+        copy_headers X-User-Id
+    }
+    reverse_proxy docs:80
+}</pre>
+<p>En modo intermediario, si tu proxy termina el TLS, activa <code>serve.proxy.trust_forwarded_headers</code> para que Oathkeeper sepa que la petición original era <code>https</code>. Hazlo solo si nadie puede llegar a ese puerto sin pasar por el proxy.</p>
+<p>Con nginx, usa el modo intermediario: su <code>auth_request</code> solo entiende 401 y 403, y trata como un error cualquier otra respuesta, incluida la redirección al login.</p>
+
+<h2 id="reglas">Cómo se escribe una regla</h2>
+<div class="tabla"><table>
+<thead><tr><th>Parte</th><th>Para qué</th><th>Opciones habituales</th></tr></thead>
+<tbody>
+<tr><th><code>match</code></th><td>A qué URL y métodos se aplica. Lo que va entre <code>&lt; &gt;</code> es una expresión regular</td><td></td></tr>
+<tr><th><code>authenticators</code></th><td>Quién eres. Se prueban en orden</td><td><code>cookie_session</code> (sesión de Kratos), <code>oauth2_introspection</code> (token de Hydra), <code>oauth2_client_credentials</code> (usuario y secreto), <code>anonymous</code>, <code>noop</code></td></tr>
+<tr><th><code>authorizer</code></th><td>Si puedes</td><td><code>remote_json</code> (Keto), <code>allow</code>, <code>deny</code></td></tr>
+<tr><th><code>mutators</code></th><td>Qué se le cuenta al servicio</td><td><code>header</code> (envía <code>X-User-Id</code>), <code>noop</code></td></tr>
+<tr><th><code>errors</code></th><td>Cómo se rechaza</td><td><code>json</code>, <code>redirect</code> (al login), <code>www_authenticate</code> (pide usuario y contraseña)</td></tr>
+</tbody></table></div>
+<p>Tres condiciones que no perdonan: cada petición debe casar con <strong>una sola</strong> regla; <code>allow</code> no significa «público», sino «cualquiera que se haya identificado»; y lo que no tiene regla se rechaza.</p>
+
+<h3 id="configuracion">La configuración común</h3>
+<p>Cada opción que use una regla tiene que estar activada antes en <code>oathkeeper.yml</code>. Este cubre las tres recetas de abajo:</p>
+<pre>serve:
+  api: { port: 4456 }
+  proxy: { port: 4455 }
+
+access_rules:
+  repositories: [file:///etc/oathkeeper/rules.yml]
+  matching_strategy: regexp
+
+authenticators:
+  noop: { enabled: true }
+  anonymous: { enabled: true, config: { subject: anonymous } }
+  cookie_session:
+    enabled: true
+    config:
+      check_session_url: http://kratos-public/sessions/whoami
+      preserve_path: true
+      only: [ory_kratos_session]
+      extra_from: "@this"
+      subject_from: identity.id
+  oauth2_introspection:
+    enabled: true
+    config:
+      introspection_url: http://hydra-admin/admin/oauth2/introspect
+      scope_strategy: exact
+  oauth2_client_credentials:
+    enabled: true
+    config:
+      token_url: http://hydra-public/oauth2/token
+      cache: { enabled: true, ttl: 5m }
+
+authorizers:
+  allow: { enabled: true }
+  deny: { enabled: true }
+  remote_json:
+    enabled: true
+    config:
+      remote: http://keto-read/relation-tuples/check
+      payload: "{}"
+
+mutators:
+  noop: { enabled: true }
+  header:
+    enabled: true
+    config:
+      headers: { X-User-Id: "{{ print .Subject }}" }
+
+errors:
+  fallback: [json]
+  handlers:
+    json: { enabled: true, config: { verbose: false } }
+    redirect:
+      enabled: true
+      config:
+        to: https://accounts.example.com/login
+        return_to_query_param: return_to
+        when:
+          - error: [unauthorized]
+            request: { header: { accept: [text/html] } }
+    www_authenticate:
+      enabled: true
+      config:
+        realm: example.com
+        when:
+          - error: [unauthorized]</pre>
+<p>Si el navegador guarda la cookie de Kratos con otro nombre, cámbialo en <code>only</code>. En Kubernetes puedes escribir cada regla como un recurso <code>Rule</code>, que recoge el controlador oathkeeper-maester; los campos son los mismos.</p>
+
+<section class="receta">
+<h3 id="proteger-web">Proteger una web con el login de Bia</h3>
+<p class="donde"><span class="chip chip--git">Configuración</span><span class="chip chip--ojo">no probado</span></p>
+<p>Queremos que <code>docs.example.com</code>, que no tiene login, solo la vean quienes tengan permiso <code>use</code> sobre <code>Application:docs</code>.</p>
+<ol class="pasos">
+<li><p>Añade la regla a <code>rules.yml</code>:</p>
+<pre>- id: docs-web
+  upstream:
+    url: http://docs:80
+    preserve_host: true
+  match:
+    url: &lt;https?&gt;://docs.example.com/&lt;.*&gt;
+    methods: [GET, HEAD, POST, PUT, PATCH, DELETE]
+  authenticators:
+    - handler: cookie_session
+  authorizer:
+    handler: remote_json
+    config:
+      payload: |
+        {
+          "namespace": "Application",
+          "object": "docs",
+          "relation": "use",
+          "subject_id": "{{ print .Subject }}"
+        }
+  mutators:
+    - handler: header
+  errors:
+    - handler: redirect
+    - handler: json</pre>
+<p>Las personas van en <code>subject_id</code>; las máquinas, en <code>subject_set</code>.</p></li>
+<li><p>Activa Oathkeeper en la ruta de <code>docs.example.com</code> de tu proxy, en uno de <a href="#modos">los dos modos</a>.</p></li>
+<li><p>Añade <code>https://docs.example.com</code> a <code>allowed_return_urls</code> de Kratos, para poder volver tras el login.</p></li>
+<li><p>Crea en Bia las tuplas de <a href="keto.html#app-nueva">la aplicación</a>, y da <code>app.use</code> a quien corresponda.</p></li>
+</ol>
+<p>Solo funciona en <code>*.example.com</code>, el dominio de la cookie de Kratos. Al probarlo, mira que la dirección de vuelta llegue como <code>https://</code>: si otro proxy termina el TLS antes que el tuyo, puede llegar como <code>http://</code> y Kratos la rechazará.</p>
+</section>
+
+<section class="receta">
+<h3 id="proteger-api">Proteger una API con tokens de Hydra</h3>
+<p class="donde"><span class="chip chip--git">Configuración</span><span class="chip chip--ojo">no probado</span></p>
+<p>Como la anterior, con otra forma de identificarse. La regla exige el scope y la audiencia que se pusieron en <a href="hydra.html#app-usa-api">el cliente</a>:</p>
+<pre>- id: informes-leer
+  upstream:
+    url: http://informes:8080
+  match:
+    url: &lt;https?&gt;://informes.example.com/&lt;.*&gt;
+    methods: [GET]
+  authenticators:
+    - handler: oauth2_introspection
+      config:
+        required_scope: [informes.read]
+        target_audience: [https://informes.example.com]
+  authorizer:
+    handler: allow
+  mutators:
+    - handler: header
+  errors:
+    - handler: json</pre>
+<p>La API recibe en <code>X-User-Id</code> el id de la persona o, si llamó una máquina, el <code>client_id</code>. Con ese dato pregunta a Keto por el informe concreto. Usa una regla por scope: <code>GET</code> con <code>informes.read</code>, y <code>POST</code> con <code>informes.write</code>.</p>
+</section>
+
+<section class="receta">
+<h3 id="proteger-maquinas">Proteger un registry u otro servicio para máquinas</h3>
+<p class="donde"><span class="chip chip--git">Configuración</span><span class="chip chip--ojo">no probado</span></p>
+<p>Docker, npm, Helm o Maven solo saben enviar usuario y contraseña. Oathkeeper los usa como <code>client_id</code> y secreto de <a href="hydra.html#credencial">un cliente de Hydra</a>, y saca de la URL el recurso por el que preguntar. Con un registry de contenedores:</p>
+<pre>- id: registry-login
+  upstream: { url: http://registry:5000 }
+  match:
+    url: &lt;https?&gt;://registry.example.com/v2/
+    methods: [GET]
+  authenticators:
+    - handler: oauth2_client_credentials
+      config: { required_scope: [registry] }
+  authorizer: { handler: allow }
+  mutators: [{ handler: header }]
+  errors: [{ handler: www_authenticate }]
+
+- id: registry-leer
+  upstream: { url: http://registry:5000 }
+  match:
+    url: &lt;https?&gt;://registry.example.com/v2/&lt;.+&gt;/&lt;manifests|blobs|tags|referrers&gt;/&lt;.*&gt;
+    methods: [GET, HEAD]
+  authenticators:
+    - handler: oauth2_client_credentials
+      config: { required_scope: [registry] }
+  authorizer:
+    handler: remote_json
+    config:
+      payload: |
+        {
+          "namespace": "Resource",
+          "object": "registry/{{ printIndex .MatchContext.RegexpCaptureGroups 1 }}",
+          "relation": "read",
+          "subject_set": {
+            "namespace": "ServiceAccount",
+            "object": "{{ print .Subject }}",
+            "relation": ""
+          }
+        }
+  mutators: [{ handler: header }]
+  errors: [{ handler: www_authenticate }]</pre>
+<p>Repite la segunda regla cambiando el permiso y los métodos:</p>
+<div class="tabla"><table><thead><tr><th>Operación</th><th>Métodos</th><th>Permiso en Keto</th></tr></thead><tbody>
+<tr><td>Descargar</td><td><code>GET</code>, <code>HEAD</code></td><td><code>read</code></td></tr>
+<tr><td>Subir</td><td><code>POST</code>, <code>PUT</code>, <code>PATCH</code></td><td><code>update</code></td></tr>
+<tr><td>Borrar</td><td><code>DELETE</code></td><td><code>delete</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>El número de <code>printIndex</code> es la posición del nombre en la URL, empezando por cero. <code>https?</code> es el 0 y el repositorio, el 1. Compruébalo primero en los registros: si apunta a otro grupo, preguntará por un objeto equivocado y todo saldrá denegado.</li>
+<li>Los clientes de Docker suben por <code>/blobs/uploads/</code>, que entra en el mismo patrón, y luego siguen la dirección que devuelve el registry. Prueba una subida completa, no solo el login.</li>
+<li>Las reglas valen para cualquier repositorio. Lo que hay que crear por cada uno es su <a href="keto.html#servicio-comun">tupla <code>parents</code></a>.</li>
+<li>Otro servicio, otra URL: en un repositorio de paquetes el nombre va en la primera parte de la ruta, y algunos lo codifican (<code>%2f</code>). Mira qué pide de verdad la herramienta antes de escribir el patrón.</li>
+</ul>
+</section>
+
+<section class="receta">
+<h3 id="publico">Dejar pública una parte</h3>
+<p class="donde"><span class="chip chip--git">Configuración</span><span class="chip chip--ojo">no probado</span></p>
+<p>Para una comprobación de estado o una página de presentación, una regla propia que no identifica a nadie:</p>
+<pre>- id: docs-salud
+  upstream: { url: http://docs:80 }
+  match:
+    url: &lt;https?&gt;://docs.example.com/healthz
+    methods: [GET]
+  authenticators: [{ handler: noop }]
+  authorizer: { handler: allow }
+  mutators: [{ handler: noop }]</pre>
+<p>Ahora <code>/healthz</code> casa con dos reglas, y eso es un error. Excluye esa ruta en la regla general: <code>&lt;(?!healthz$).*&gt;</code>.</p>
+</section>
+
+<h2 id="operacion">Comprobar y diagnosticar</h2>
+
+<section class="receta">
+<h3 id="checklist">Antes de dar por protegido un servicio</h3>
+<ul>
+<li>Sin credencial, responde 401 o lleva al login.</li>
+<li>Con una cuenta sin permiso, responde 403.</li>
+<li>Con permiso, funciona, también al escribir y no solo al leer.</li>
+<li><strong>Al servicio solo se llega a través del proxy.</strong> Si otro equipo o contenedor puede llamarlo directamente, se salta la puerta y puede inventarse la cabecera <code>X-User-Id</code>. En Kubernetes, una NetworkPolicy; con Docker, una red que no comparta y ningún puerto publicado.</li>
+<li>No hay otra ruta o dominio que lleve al mismo servicio sin protección.</li>
+<li>Una ruta que no existe no enseña más de la cuenta.</li>
+</ul>
+</section>
+
+<section class="receta">
+<h3 id="diagnostico">Una petición se rechaza: cómo saber por qué</h3>
+<div class="tabla"><table>
+<thead><tr><th>Código</th><th>Paso que falló</th><th>Dónde mirar</th></tr></thead>
+<tbody>
+<tr><th>401</th><td>2. No sé quién eres</td><td>Credencial, scope y tipo de cliente en <a href="hydra.html#errores">Hydra</a></td></tr>
+<tr><th>403</th><td>3. Sé quién eres y no puedes</td><td><a href="keto.html#denegado">Comprobar permiso</a> en Bia</td></tr>
+<tr><th>404</th><td>1. No hay regla para esa URL, o el servicio no tiene lo que pides</td><td>El <code>match</code> de las reglas</td></tr>
+<tr><th>500 o 502</th><td>Kratos, Hydra o Keto no responden, o dos reglas casan con la misma URL</td><td>Los registros de Oathkeeper</td></tr>
+</tbody></table></div>
+<ol class="pasos">
+<li><p>Reproduce la petición con <code>curl</code>. Te pedirá el secreto:</p>
+<pre>curl -i -u dev-marta https://registry.example.com/v2/portal/tags/list</pre></li>
+<li><p>Si es un 403, repite la pregunta en <span class="ruta">Permisos › Comprobar permiso</span> con el mismo objeto, permiso y sujeto que arma la regla.</p></li>
+<li><p>Si sigue sin estar claro, mira en los registros qué regla usó, y qué reglas tiene cargadas:</p>
+<pre>curl -s http://oathkeeper-api:4456/rules</pre></li>
+</ol>
+<p>¿Acabas de cambiar algo? Con la configuración de arriba, un cliente borrado o con secreto nuevo puede tardar hasta 5 minutos en notarse, porque Oathkeeper recuerda las credenciales válidas. Los permisos de Keto se consultan siempre.</p>
+</section>
+<p class="pie">Escrito en diciembre de 2026 a partir de la documentación de Ory. Oathkeeper no se ha ejecutado en las pruebas.</p>
+    </main>
+</div>
+<script src="assets/guia.js"></script>
+</body>
+</html>

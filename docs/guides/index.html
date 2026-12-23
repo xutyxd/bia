@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identidad y accesos con Bia · Guías de Bia</title>
+<meta name="description" content="Qué hace cada pieza de la suite Ory detrás de Bia, qué integración necesita cada aplicación y dónde se hace cada tarea.">
+<link rel="icon" href="assets/bia.svg">
+<link rel="stylesheet" href="assets/shell-84.css">
+<link rel="stylesheet" href="assets/guia.css">
+<script>try { const t = localStorage.getItem('bia-theme'); if (t === 'light' || t === 'dark') document.documentElement.classList.add('s84-' + t); } catch {}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+    <a class="marca" href="index.html" aria-label="Bia, inicio de las guías"><img src="assets/bia.svg" alt="" width="24" height="24"><b>Bia</b><small>SYS.00 // Guías</small></a>
+    <nav class="guias" aria-label="Guías">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="instalacion.html">Instalación</a>
+        <a href="kratos.html">Kratos</a>
+        <a href="hydra.html">Hydra</a>
+        <a href="keto.html">Keto</a>
+        <a href="oathkeeper.html">Oathkeeper</a>
+    </nav>
+    <button class="tema" type="button" hidden>Tema</button>
+</header>
+<div class="pagina">
+    <nav class="indice" aria-label="En esta página">
+        <details open><summary>En esta página</summary>
+        <ul>
+            <li><a href="#quiero">Quiero…</a></li>
+            <li><a href="#que-integracion">Cómo conectar una aplicación</a></li>
+            <li><a href="#idea">La idea en dos minutos</a>
+                <ul>
+                    <li><a href="#personas-maquinas">Personas y máquinas van por caminos distintos</a></li>
+                    <li><a href="#recorrido">Qué pasa al entrar en una aplicación</a></li>
+                </ul></li>
+            <li><a href="#glosario">Glosario mínimo</a>
+                <ul>
+                    <li><a href="#alcance">Qué se ha comprobado</a></li>
+                </ul></li>
+        </ul></details>
+    </nav>
+    <main id="contenido">
+<h1>Identidad y accesos con Bia</h1>
+<p class="entradilla">Bia pone las pantallas y el panel de administración a la suite de Ory. Detrás hay varios servicios que se reparten el trabajo de saber quién es quién y qué puede hacer, y cada uno responde a una sola pregunta.</p>
+
+<ul class="piezas">
+<li><a href="kratos.html"><b>Kratos</b><em>¿Quién eres?</em><span>Las cuentas de las personas: contraseñas, passkeys, segundo factor, recuperación.</span></a></li>
+<li><a href="hydra.html"><b>Hydra</b><em>¿Qué programa actúa?</em><span>Los tokens de aplicaciones, pipelines y otras máquinas.</span></a></li>
+<li><a href="keto.html"><b>Keto</b><em>¿Puedes hacerlo?</em><span>Los permisos: empresas, equipos, roles, aplicaciones y recursos.</span></a></li>
+<li><a href="oathkeeper.html"><b>Oathkeeper</b><em>¿Te dejo pasar?</em><span>El control en la puerta de los servicios que no saben de usuarios. Es opcional.</span></a></li>
+</ul>
+<div class="aviso"><strong>Estas guías valen para cualquier instalación</strong><p>Los dominios, empresas y aplicaciones son de ejemplo. En <a href="instalacion.html#nombres">Tu instalación</a> está la lista de lo que debes cambiar por lo tuyo.</p></div>
+
+<h2 id="quiero">Quiero…</h2>
+<div class="tabla"><table>
+<thead><tr><th>Tarea</th><th>Dónde se hace</th></tr></thead>
+<tbody>
+<tr class="grupo"><th colspan="2">Personas</th></tr>
+<tr><td><a href="kratos.html#alta-persona">Crear la cuenta de una persona</a></td><td>Kratos, en el panel</td></tr>
+<tr><td><a href="kratos.html#importar">Traer cuentas de otro sistema</a></td><td>Kratos, con su API</td></tr>
+<tr><td><a href="kratos.html#rol-por-defecto">Dar un rol a todo el que se registre</a></td><td>Configuración</td></tr>
+<tr><td><a href="kratos.html#segundo-factor-perdido">Ayudar a quien perdió su segundo factor</a></td><td>Kratos, con su API</td></tr>
+<tr><td><a href="kratos.html#baja">Dar de baja a una persona</a></td><td>Los tres, en el panel</td></tr>
+<tr><td><a href="kratos.html#datos-personales">Entregar o borrar los datos de alguien</a></td><td>Los tres, en el panel y con la API</td></tr>
+<tr class="grupo"><th colspan="2">Aplicaciones y máquinas</th></tr>
+<tr><td><a href="#que-integracion">Saber cómo conectar una aplicación</a></td><td>La tabla de abajo</td></tr>
+<tr><td><a href="hydra.html#app-web">Poner «Iniciar sesión con…» en una aplicación</a></td><td>Hydra, en el panel, y código</td></tr>
+<tr><td><a href="hydra.html#terceros">Conectar un producto ya hecho, como Grafana o Forgejo</a></td><td>Hydra, en el panel, y su configuración</td></tr>
+<tr><td><a href="oathkeeper.html#proteger-web">Proteger una web que no tiene login</a></td><td>Configuración de Oathkeeper</td></tr>
+<tr><td><a href="hydra.html#app-usa-api">Que una aplicación use la API de otra</a></td><td>Hydra, en el panel, y código</td></tr>
+<tr><td><a href="hydra.html#credencial">Dar una credencial a una máquina, un pipeline o un desarrollador</a></td><td>Hydra y Keto, en el panel</td></tr>
+<tr><td><a href="hydra.html#externo">Dar acceso técnico a una empresa externa</a></td><td>Hydra y Keto, en el panel</td></tr>
+<tr class="grupo"><th colspan="2">Permisos</th></tr>
+<tr><td><a href="keto.html#empresa-nueva">Dar de alta una empresa u organización</a></td><td>Keto, en el panel</td></tr>
+<tr><td><a href="keto.html#persona-empresa">Añadir a alguien a una empresa o equipo</a></td><td>Keto, en el panel</td></tr>
+<tr><td><a href="keto.html#app-nueva">Decidir quién puede usar una aplicación</a></td><td>Keto, en el panel, y código</td></tr>
+<tr><td><a href="keto.html#temporal">Dar un acceso temporal</a></td><td>Keto, en el panel</td></tr>
+<tr><td><a href="keto.html#validar">Comprobar si alguien tiene un permiso</a></td><td>Keto, en el panel</td></tr>
+<tr><td><a href="keto.html#ampliar-modelo">Añadir un tipo de permiso que no existe</a></td><td>Configuración de Keto</td></tr>
+<tr class="grupo"><th colspan="2">La instalación</th></tr>
+<tr><td><a href="instalacion.html#puesta-en-marcha">Poner Bia en marcha</a></td><td>Configuración</td></tr>
+<tr><td><a href="instalacion.html#primer-admin">Nombrar al primer administrador</a></td><td>Con un script</td></tr>
+<tr><td><a href="oathkeeper.html#diagnostico">Entender un error 401, 403 o 404</a></td><td>Según el código</td></tr>
+</tbody></table></div>
+
+<h2 id="que-integracion">Cómo conectar una aplicación</h2>
+<p>Cada cluster o nube tiene aplicaciones distintas, pero todas caen en uno de estos casos. Busca la fila que describe la tuya:</p>
+<div class="tabla" tabindex="0"><table>
+<thead><tr><th>La aplicación…</th><th>Usa</th><th>Por qué</th></tr></thead>
+<tbody>
+<tr><td>Es vuestra y vive en un subdominio del mismo dominio que Bia</td><td><a href="kratos.html#sesion-app">La sesión de Kratos</a></td><td>El navegador ya envía la cookie. Es lo más corto</td></tr>
+<tr><td>Es vuestra y vive en otro dominio</td><td><a href="hydra.html#app-web">Hydra, con código de autorización</a></td><td>La cookie no llega a otro dominio</td></tr>
+<tr><td>Es una SPA, una app móvil o de escritorio, o una herramienta de terminal</td><td><a href="hydra.html#spa">Hydra, con PKCE</a></td><td>No puede guardar un secreto</td></tr>
+<tr><td>Es un producto con OIDC: Grafana, GitLab, Nextcloud…</td><td><a href="hydra.html#terceros">Hydra, desde su configuración</a></td><td>No hay que programar nada</td></tr>
+<tr><td>No tiene login y no quieres tocarla</td><td><a href="oathkeeper.html#proteger-web">Oathkeeper delante</a></td><td>El control se hace antes de llegar a ella</td></tr>
+<tr><td>Es una API que llaman otras aplicaciones</td><td><a href="hydra.html#app-usa-api">Tokens de Hydra</a></td><td>Cada llamada dice quién la hace y para qué</td></tr>
+<tr><td>Es un proceso sin nadie delante: un cron, un worker, un pipeline</td><td><a href="hydra.html#servicio-servicio">Credenciales de cliente</a></td><td>No hay persona que inicie sesión</td></tr>
+<tr><td>Solo habla SAML o LDAP</td><td>Un puente aparte</td><td>Ni Hydra ni Kratos hablan esos protocolos</td></tr>
+</tbody></table></div>
+<p>En todos los casos falta un segundo paso: <strong>decidir quién puede usarla</strong>, en <a href="keto.html#app-nueva">Keto</a>. Iniciar sesión solo demuestra quién eres.</p>
+
+<h2 id="idea">La idea en dos minutos</h2>
+<p>Piensa en un edificio de oficinas. <strong>Kratos</strong> es quien comprueba tu DNI. <strong>Hydra</strong> imprime los pases: uno para la visita, otro para el robot que reparte el correo. <strong>Keto</strong> es la lista de quién entra en cada sala. <strong>Oathkeeper</strong> es el torno de la puerta, que lee el pase y consulta la lista. <strong>Bia</strong> es el mostrador: donde te identificas y desde donde se administra todo.</p>
+<figure>
+<div class="lienzo"><svg viewBox="0 0 860 316" role="img" aria-label="Las personas inician sesión en Bia, que usa Kratos, Hydra y Keto, y las aplicaciones reciben tokens de Hydra. Las máquinas llegan a los servicios protegidos a través de Oathkeeper, que consulta a Hydra y a Keto.">
+<defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="punta" d="M0 0 8 4 0 8z"/></marker></defs>
+<text class="t2" x="10" y="22">Personas</text>
+<rect class="caja caja--suave" x="10" y="34" width="150" height="54" rx="4"/><text class="t1" x="24" y="57">Navegador</text><text class="t2" x="24" y="76">Ana, Luis, Marta</text>
+<text class="t2" x="10" y="216">Máquinas</text>
+<rect class="caja caja--suave" x="10" y="228" width="150" height="54" rx="4"/><text class="t1" x="24" y="251">Programas</text><text class="t2" x="24" y="270">pipelines, terminales</text>
+<rect class="caja" x="250" y="34" width="160" height="54" rx="4"/><text class="t1" x="264" y="57">Bia</text><text class="t2" x="264" y="76">pantallas y panel</text>
+<rect class="caja caja--marca" x="250" y="228" width="160" height="54" rx="4"/><text class="t1" x="264" y="251">Oathkeeper</text><text class="t2" x="264" y="270">¿te dejo pasar?</text>
+<rect class="caja caja--marca" x="500" y="14" width="160" height="54" rx="4"/><text class="t1" x="514" y="37">Kratos</text><text class="t2" x="514" y="56">¿quién eres?</text>
+<rect class="caja caja--marca" x="500" y="100" width="160" height="54" rx="4"/><text class="t1" x="514" y="123">Hydra</text><text class="t2" x="514" y="142">¿qué programa?</text>
+<rect class="caja caja--marca" x="500" y="178" width="160" height="54" rx="4"/><text class="t1" x="514" y="201">Keto</text><text class="t2" x="514" y="220">¿puedes?</text>
+<rect class="caja" x="730" y="100" width="120" height="54" rx="4"/><text class="t1" x="744" y="123">Aplicaciones</text><text class="t2" x="744" y="142">reciben tokens</text>
+<rect class="caja" x="730" y="256" width="120" height="54" rx="4"/><text class="t1" x="744" y="279">Servicios</text><text class="t2" x="744" y="298">sin login propio</text>
+<path class="linea" marker-end="url(#f)" d="M160 61H248"/><path class="linea" marker-end="url(#f)" d="M160 255H248"/>
+<path class="linea" marker-end="url(#f)" d="M410 52 498 42"/><path class="linea" marker-end="url(#f)" d="M410 68 498 116"/><path class="linea" marker-end="url(#f)" d="M372 88 498 188"/>
+<path class="linea" marker-end="url(#f)" d="M372 228 498 140"/><path class="linea" marker-end="url(#f)" d="M410 244 498 214"/>
+<path class="linea" marker-end="url(#f)" d="M660 127H728"/><path class="linea" marker-end="url(#f)" d="M410 272 728 283"/>
+</svg></div>
+</figure>
+
+<h3 id="personas-maquinas">Personas y máquinas van por caminos distintos</h3>
+<p>Es lo que más confunde al empezar. <strong>Una cuenta en Bia no sirve como credencial de máquina</strong>, y viceversa. Marta tiene las dos cosas, y se dan y se quitan por separado:</p>
+<div class="tabla"><table>
+<thead><tr><th></th><th>Marta, la persona</th><th>El portátil de Marta</th></tr></thead>
+<tbody>
+<tr><th>Vive en</th><td>Kratos, como identidad</td><td>Hydra, como cliente <code>dev-marta</code></td></tr>
+<tr><th>Se identifica con</th><td>Contraseña, passkey o código</td><td><code>client_id</code> y secreto</td></tr>
+<tr><th>Usa</th><td>Bia y las aplicaciones web</td><td>APIs, registries y herramientas de terminal</td></tr>
+<tr><th>En Keto es</th><td>su id, a secas</td><td><code>ServiceAccount:dev-marta</code></td></tr>
+</tbody></table></div>
+
+<h3 id="recorrido">Qué pasa al entrar en una aplicación</h3>
+<ol>
+<li>Ana abre el portal y pulsa «Iniciar sesión». El portal la envía a Hydra.</li>
+<li>Hydra no conoce a Ana y pregunta a Bia. Si no tiene sesión, Bia le enseña el login y Kratos comprueba su contraseña o su passkey.</li>
+<li>La primera vez, Bia le pregunta si deja que el portal vea sus datos.</li>
+<li>Ana vuelve al portal, que recibe un token con su identificador.</li>
+<li>El portal pregunta a Keto si Ana puede usarlo. Si no, le muestra que no tiene acceso.</li>
+</ol>
+
+<h2 id="glosario">Glosario mínimo</h2>
+<div class="tabla"><table>
+<tbody>
+<tr><th>IAM</th><td>Gestión de identidades y accesos: todo lo que cuentan estas guías</td></tr>
+<tr><th>Autenticar</th><td>Comprobar quién eres</td></tr>
+<tr><th>Autorizar</th><td>Decidir qué puedes hacer</td></tr>
+<tr><th>OAuth 2.0</th><td>Estándar para que un programa acceda a algo sin conocer tu contraseña</td></tr>
+<tr><th>OpenID Connect (OIDC)</th><td>OAuth 2.0 más «y esta persona es…»: el inicio de sesión con otra cuenta</td></tr>
+<tr><th>Cliente OAuth2</th><td>Un programa registrado en Hydra. No es un cliente comercial</td></tr>
+<tr><th>Token</th><td>Pase temporal que sustituye a la contraseña</td></tr>
+<tr><th>Scope</th><td>Para qué sirve un token, en general</td></tr>
+<tr><th>Tupla</th><td>Un hecho guardado en Keto: «Ana es miembro de Acme»</td></tr>
+<tr><th>OPL</th><td>El fichero que define qué tipos de permisos existen en Keto</td></tr>
+<tr><th>Registry</th><td>Almacén de imágenes de contenedor o de paquetes</td></tr>
+<tr><th>GitOps</th><td>El estado del cluster se describe en Git y una herramienta lo aplica</td></tr>
+</tbody></table></div>
+
+<h3 id="alcance">Qué se ha comprobado</h3>
+<p>Las recetas de Kratos, Hydra y Keto se han seguido en el entorno local de Bia, con la versión 26.2.0 de los tres servicios. Las capturas son de ese entorno, con datos ficticios. Lo que no se ha ejecutado, como las reglas de Oathkeeper, lleva la marca <span class="chip chip--ojo">no probado</span>.</p>
+<p class="pie">Diciembre de 2026.</p>
+    </main>
+</div>
+<script src="assets/guia.js"></script>
+</body>
+</html>

@@ -12,8 +12,9 @@ Self-service UI and BFF of the Ory suite (Kratos, Hydra and Keto), served at `ht
 - **OAuth2 provider** (`/oauth2/login`, `/oauth2/consent`, `/oauth2/logout`, `/oauth2/registration`): the screens Hydra has configured as `urls.*`, so OAuth2 clients registered in Hydra can complete the `authorization_code` flow with the accounts of Kratos.
 - **Client** (`@xutyxd/bia`): the API as a TypeScript package, for this app and any other frontend.
 - **Languages**: Spanish (default) and English. The selector of the top bar keeps the choice in a cookie; without it, the `Accept-Language` of the browser decides.
+- **Guides** (`/guides/`, in Spanish): how to run Kratos, Hydra, Keto and Oathkeeper with Bia, task by task, for any installation. Static pages of [`docs/guides`](docs/guides), linked from the menu of the administration. Only administrators can open them: the server checks it on every file.
 
-Not covered yet: Oathkeeper.
+Not covered yet by the application: Oathkeeper.
 
 ## Start
 
@@ -162,6 +163,7 @@ Open `http://localhost:4444/oauth2/auth?client_id=<client_id>&response_type=code
 
 | Folder         | What it has                                                                                                                                                                                                                                                                                                                                        |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docs/guides/` | Guides for administrators, static HTML. `guides:build` copies them next to the server, never to the public files                                                                                                                                                                                                                                   |
 | `src/openapi/` | Contract of the API. `openapi:build` bundles, lints, generates the types and the docs (`docs/index.html`)                                                                                                                                                                                                                                          |
 | `src/package/` | Client of the API and types of the contract (`@package`). Published as `@xutyxd/bia`                                                                                                                                                                                                                                                              |
 | `src/server/`  | Express + Inversify. A layer per service of Ory (`kratos/`, `hydra/`, `keto/`), each with its controller under `/api/admin` and one folder per module (`controllers`, `services`, `interfaces`, `middlewares`, `schemas`, `functions`, `*.tokens.ts`); `auth/` is the session and the permission of the user, `crosscutting/ory` the errors of Ory |
@@ -206,6 +208,7 @@ Messages of shell-84 components (paginator, password toggle, copy…) are transl
 | ---------------------------- | ----------------------------------------------------------------------------------------- |
 | `start`                      | Dev server with `.env`                                                                    |
 | `build`                      | Contract + `dist/bia` (browser and server) + `dist/package`                               |
+| `guides:build`               | Copies `docs/guides` to `dist/bia/guides`                                                 |
 | `package:build`              | Only the client, `dist/package`                                                           |
 | `start:prod`                 | Runs the build                                                                            |
 | `test`                       | `test:server` (server and client: Vitest, node) and `test:web` (Angular unit-test, jsdom) |

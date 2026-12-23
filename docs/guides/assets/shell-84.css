@@ -1,0 +1,152 @@
+/* Tokens de @xutyxd/shell-84 1.0.0, copiados de su theme.css y fonts.css. No editar: se vuelven a copiar al actualizar la librería. */
+@font-face {
+  font-family: 'Alata';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/alata-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'PT Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/pt-sans-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'PT Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/pt-sans-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/source-code-pro-400-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light dark;
+  --s84-mint: #6fa894;
+  --s84-mint-fill: #dceee7;
+  --s84-coral: #c97a63;
+  --s84-coral-fill: #f6e3dc;
+  --s84-lavender: #7d74a8;
+  --s84-lavender-fill: #e7e4f2;
+  --s84-amber: #b8924a;
+  --s84-amber-fill: #f5ecd6;
+  --s84-ivory-abs: #f3efe6;
+  --s84-deck-well: #eae4d7;
+  --s84-chassis-border: #c8c0b0;
+  --s84-primary: light-dark(#2f6857, #6fa894);
+  --s84-on-primary: light-dark(#ffffff, #10241d);
+  --s84-primary-container: light-dark(#dceee7, #213830);
+  --s84-on-primary-container: light-dark(#1b4336, #b9ded1);
+  --s84-primary-accent: #6fa894;
+  --s84-primary-shadow: light-dark(#1b4336, #0d0c0a);
+  --s84-primary-tonal-shadow: light-dark(#6fa894, #0d0c0a);
+  --s84-secondary: light-dark(#524a7a, #a59dd0);
+  --s84-on-secondary: light-dark(#ffffff, #1f1b33);
+  --s84-secondary-container: light-dark(#e7e4f2, #2b273d);
+  --s84-on-secondary-container: light-dark(#322c52, #e7e4f2);
+  --s84-secondary-accent: #7d74a8;
+  --s84-secondary-shadow: light-dark(#322c52, #0d0c0a);
+  --s84-secondary-tonal-shadow: light-dark(#7d74a8, #0d0c0a);
+  --s84-tertiary: light-dark(#7a5d24, #d4ae66);
+  --s84-on-tertiary: light-dark(#ffffff, #2b2009);
+  --s84-tertiary-container: light-dark(#f5ecd6, #362c19);
+  --s84-on-tertiary-container: light-dark(#4d3911, #f5ecd6);
+  --s84-tertiary-accent: #b8924a;
+  --s84-tertiary-shadow: light-dark(#4d3911, #0d0c0a);
+  --s84-tertiary-tonal-shadow: light-dark(#b8924a, #0d0c0a);
+  --s84-error: light-dark(#9e4632, #d88c76);
+  --s84-on-error: light-dark(#ffffff, #2e120b);
+  --s84-error-container: light-dark(#f6e3dc, #3b241e);
+  --s84-on-error-container: light-dark(#6b2a1b, #f6e3dc);
+  --s84-error-accent: #c97a63;
+  --s84-error-shadow: light-dark(#6b2a1b, #0d0c0a);
+  --s84-error-tonal-shadow: light-dark(#c97a63, #0d0c0a);
+  --s84-background: light-dark(#f3efe6, #1e1d1a);
+  --s84-on-background: light-dark(#23211c, #eae4d7);
+  --s84-surface: light-dark(#f3efe6, #1e1d1a);
+  --s84-surface-container: light-dark(#f8f5ee, #262420);
+  --s84-surface-container-low: light-dark(#eae4d7, #161513);
+  --s84-surface-container-high: light-dark(#e2dacb, #302d28);
+  --s84-on-surface: light-dark(#23211c, #eae4d7);
+  --s84-on-surface-variant: light-dark(#5a554c, #a8a092);
+  --s84-outline: light-dark(#c8c0b0, #46423a);
+  --s84-outline-variant: light-dark(#d8d1c4, #35322c);
+  --s84-keycap: light-dark(#f8f5ee, #302d28);
+  --s84-keycap-hover: light-dark(#f3efe6, #3a3731);
+  --s84-neutral: light-dark(#23211c, #eae4d7);
+  --s84-on-neutral: light-dark(#f8f5ee, #1e1d1a);
+  --s84-neutral-container: light-dark(#f8f5ee, #302d28);
+  --s84-on-neutral-container: light-dark(#23211c, #eae4d7);
+  --s84-neutral-accent: light-dark(#c8c0b0, #46423a);
+  --s84-neutral-shadow: light-dark(#0d0c0a, #0d0c0a);
+  --s84-neutral-tonal-shadow: light-dark(#c8c0b0, #0d0c0a);
+  --s84-shadow-color: light-dark(#c8c0b0, #0d0c0a);
+  --s84-bevel-color: light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.06));
+  --s84-inset-color: light-dark(rgb(35 33 28 / 0.08), rgb(0 0 0 / 0.35));
+  --s84-elevation-raised: inset 0 1px 0 var(--s84-bevel-color), 0 2px 0 var(--s84-shadow-color);
+  --s84-elevation-well: inset 0 1px 2px var(--s84-inset-color);
+  --s84-scrim: light-dark(rgb(35 33 28 / 0.36), rgb(0 0 0 / 0.6));
+  --s84-focus: light-dark(#7d74a8, #a59dd0);
+  --s84-focus-halo: light-dark(rgb(125 116 168 / 0.3), rgb(165 157 208 / 0.3));
+  --s84-font-display: 'Alata', 'PT Sans', system-ui, sans-serif;
+  --s84-font-body: 'PT Sans', system-ui, sans-serif;
+  --s84-font-code: 'Source Code Pro', ui-monospace, monospace;
+  --s84-type-display-lg: 400 36px/42px var(--s84-font-display);
+  --s84-type-display-lg-tracking: -0.5px;
+  --s84-type-display-lg-mobile: 400 28px/34px var(--s84-font-display);
+  --s84-type-display-lg-mobile-tracking: -0.25px;
+  --s84-type-headline-lg: 400 24px/30px var(--s84-font-display);
+  --s84-type-headline-lg-tracking: -0.2px;
+  --s84-type-headline-md: 400 20px/26px var(--s84-font-display);
+  --s84-type-headline-md-tracking: normal;
+  --s84-type-title-md: 700 16px/22px var(--s84-font-body);
+  --s84-type-title-md-tracking: normal;
+  --s84-type-body-md: 400 14px/20px var(--s84-font-body);
+  --s84-type-body-md-tracking: normal;
+  --s84-type-body-sm: 400 12px/18px var(--s84-font-body);
+  --s84-type-body-sm-tracking: normal;
+  --s84-type-label-lg: 700 14px/20px var(--s84-font-body);
+  --s84-type-label-lg-tracking: normal;
+  --s84-type-label-mono: 600 12px/16px var(--s84-font-code);
+  --s84-type-label-mono-tracking: 0.8px;
+  --s84-type-code-lg: 600 20px/28px var(--s84-font-code);
+  --s84-type-code-lg-tracking: 2px;
+  --s84-type-code-sm: 500 12px/18px var(--s84-font-code);
+  --s84-type-code-sm-tracking: normal;
+  --s84-space-xs: 4px;
+  --s84-space-sm: 8px;
+  --s84-space-md: 16px;
+  --s84-space-lg: 24px;
+  --s84-space-xl: 32px;
+  --s84-space-2xl: 48px;
+  --s84-radius-xs: 2px;
+  --s84-radius-sm: 4px;
+  --s84-radius: 6px;
+  --s84-radius-md: 8px;
+  --s84-radius-lg: 10px;
+  --s84-radius-full: 9999px;
+  --s84-motion-press: 90ms cubic-bezier(0.2, 0, 0, 1);
+  --s84-motion-switch: 140ms ease-out;
+  --s84-width-deck: 520px;
+  --s84-width-console: 960px;
+}
+
+.s84-light {
+  color-scheme: light;
+}
+
+.s84-dark {
+  color-scheme: dark;
+}

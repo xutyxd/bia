@@ -1,15 +1,16 @@
 import { inject, injectable } from 'inversify';
 
-import { AuthTokens } from '../../auth';
+import { AuthTokens, IValidatePermission } from '../../auth';
 import { CommonTokens } from '../../crosscutting/common';
 import { IHTTPController, IHTTPMiddleware, IHTTPRoute } from '../../crosscutting/http-server/interfaces';
 import { HydraTokens, IHydraController } from '../../hydra';
 import { IKetoController, KetoTokens } from '../../keto';
 import { IKratosController, KratosTokens } from '../../kratos';
 
+import { protect } from '../functions/protect.function';
 import { IAdminController } from '../interfaces/admin.controller.interface';
 
-/** Parent of every administration endpoint: nothing below it is reachable without being an administrator */
+/** Parent of every administration endpoint: every route below it checks its own permission */
 @injectable()
 export class AdminController implements IAdminController {
     public readonly path = '/api/admin';
@@ -20,12 +21,14 @@ export class AdminController implements IAdminController {
     constructor(
         @inject(CommonTokens.IValidateOrigin) readonly validateOrigin: IHTTPMiddleware,
         @inject(AuthTokens.IValidateSession) readonly validateSession: IHTTPMiddleware,
-        @inject(AuthTokens.IValidateAdmin) readonly validateAdmin: IHTTPMiddleware,
+        @inject(AuthTokens.IValidatePermission) readonly validatePermission: IValidatePermission,
         @inject(KratosTokens.IKratosController) readonly kratosController: IKratosController,
         @inject(HydraTokens.IHydraController) readonly hydraController: IHydraController,
         @inject(KetoTokens.IKetoController) readonly ketoController: IKetoController,
     ) {
-        this.middlewares = { before: [validateOrigin, validateSession, validateAdmin] };
-        this.subControllers = [kratosController, hydraController, ketoController];
+        this.middlewares = { before: [validateOrigin, validateSession] };
+        this.subControllers = [kratosController, hydraController, ketoController].map((controller) =>
+            protect(controller, validatePermission),
+        );
     }
 }

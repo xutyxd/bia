@@ -224,7 +224,7 @@ KETO_NAMESPACES_FILE=/etc/keto-opl/namespaces.ts</pre>
 <tr><td>¿Son internas las API de administración?</td><td>Cualquiera que llegue a ellas lo controla todo</td><td>Probar desde fuera que los puertos 4434, 4445, 4466 y 4467 no responden</td></tr>
 <tr><td>¿Está abierto el registro?</td><td>Una aplicación que no pregunte a Keto es pública para quien se registre</td><td><a href="kratos.html#registro">Cerrarlo</a> si no hace falta, y exigir la <a href="keto.html#desde-codigo">comprobación en Keto</a></td></tr>
 <tr><td>¿Tienen segundo factor los administradores?</td><td>Una contraseña robada da control total</td><td>Exigirlo por norma y revisarlo: Bia no lo impone</td></tr>
-<tr><td>¿Cuántos administradores hay?</td><td>Administrar Bia es todo o nada: quien crea clientes puede también darse cualquier permiso</td><td>Dos o tres personas, con <a href="#primer-admin">cuentas propias</a></td></tr>
+<tr><td>¿Cuántos administradores hay?</td><td>Un administrador puede darse cualquier permiso, también en las demás aplicaciones</td><td>Dos o tres personas, con <a href="#primer-admin">cuentas propias</a>. Al resto, <a href="keto.html#bia-areas">solo su parte</a></td></tr>
 <tr><td>¿Hay credenciales compartidas?</td><td>No se sabe quién las usa, y cambiarlas afecta a todos</td><td><a href="hydra.html#credencial">Una por persona o máquina</a></td></tr>
 <tr><td>¿Es obligatorio PKCE?</td><td>Una SPA mal hecha sería vulnerable sin que nadie lo note</td><td><a href="hydra.html#spa">Activarlo en Hydra</a></td></tr>
 <tr><td>¿Quién da las bajas?</td><td>Desactivar una cuenta no anula los tokens de sus aplicaciones</td><td>Seguir la <a href="kratos.html#baja">baja completa</a></td></tr>

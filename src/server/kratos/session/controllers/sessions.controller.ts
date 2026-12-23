@@ -30,6 +30,7 @@ export class SessionsController implements ISessionsController {
                 method: EHTTPMethod.GET,
                 action: this.list.bind(this),
                 path: '',
+                permission: 'sessions:view',
                 middlewares: {
                     before: [new SessionsValidateQuery()],
                 },

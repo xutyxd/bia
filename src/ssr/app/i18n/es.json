@@ -10,6 +10,7 @@
         "load_error": "No se han podido cargar los datos.",
         "action_error": "No se ha podido completar la acción.",
         "conflict_error": "Ya existe otro elemento con esos datos.",
+        "forbidden_error": "No tienes permiso para hacerlo, o esa cuenta tiene permisos que tú no tienes.",
         "never": "—",
         "add": "Añadir",
         "remove_item": "Quitar {{ item }}",
@@ -111,7 +112,7 @@
         },
         "forbidden": {
             "title": "No tienes acceso",
-            "description": "Tu cuenta no tiene permiso para administrar identidades. Pídeselo a un administrador.",
+            "description": "Tu cuenta no tiene permiso para ver esta pantalla. Pídeselo a un administrador.",
             "account": "Ir a mi cuenta"
         },
         "nav": "Accesos",
@@ -476,6 +477,7 @@
             "consents": {
                 "title": "Consentimientos",
                 "pick": "Busca al usuario para ver las aplicaciones a las que ha dado acceso.",
+                "subject_id": "Id del usuario",
                 "hint": "Aplicaciones a las que el usuario ha dado acceso. Revocar también invalida sus tokens.",
                 "empty": "No ha dado acceso a ninguna aplicación.",
                 "columns": {

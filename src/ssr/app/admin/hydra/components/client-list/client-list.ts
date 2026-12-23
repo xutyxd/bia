@@ -16,6 +16,8 @@ import { BiaApiError, OAuth2ClientPage } from '@package';
 import { CommonTokens } from '@common/common.tokens';
 import { Pager } from '@common/components/pager/pager';
 
+import { MeService } from '../../../services/me.service';
+
 interface IClientFilters {
     clientId: string;
     clientName: string;
@@ -43,6 +45,9 @@ const NO_FILTERS: IClientFilters = { clientId: '', clientName: '', owner: '' };
 })
 export class ClientList {
     private readonly authApi = inject(CommonTokens.AUTH_API);
+    private readonly meService = inject(MeService);
+
+    protected readonly canManage = computed(() => this.meService.can('clients:manage'));
 
     /** What is written, applied with the button */
     protected readonly draft: IClientFilters = { ...NO_FILTERS };

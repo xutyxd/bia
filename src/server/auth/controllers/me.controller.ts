@@ -45,8 +45,8 @@ export class MeController implements IMeController {
         const { id, traits, addresses, createdAt } = identity;
 
         try {
-            const admin = await this.authService.isAdmin(id);
-            response = new HTTPResponse({ id, traits, addresses, createdAt, admin }, {});
+            const { admin, permissions } = await this.authService.permissions(id);
+            response = new HTTPResponse({ id, traits, addresses, createdAt, admin, permissions }, {});
         } catch (error) {
             response = await this.oryErrorService.toResponse(error);
         }

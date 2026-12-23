@@ -10,6 +10,7 @@
                     s84Input
                     [type]="type()"
                     [value]="item"
+                    [disabled]="disabled()"
                     [placeholder]="placeholder()"
                     [attr.aria-label]="label() + ' ' + ($index + 1)"
                     (input)="change($index, $event)"
@@ -18,6 +19,7 @@
             <button
                 s84-icon-button="text"
                 type="button"
+                [disabled]="disabled()"
                 [attr.aria-label]="'common.remove_item' | transloco: { item: item || $index + 1 }"
                 (click)="remove($index)"
             >
@@ -25,7 +27,7 @@
             </button>
         </div>
     }
-    <button s84-button="text" type="button" (click)="add()">
+    <button s84-button="text" type="button" [disabled]="disabled()" (click)="add()">
         <s84-icon>add</s84-icon>
         {{ 'common.add' | transloco }}
     </button>

@@ -27,6 +27,7 @@ export class IdentityRecoveryCodeController implements IIdentityRecoveryCodeCont
                 method: EHTTPMethod.POST,
                 action: this.create.bind(this),
                 path: '',
+                // Only administrators: the code opens the account of anyone
             },
         ];
     }

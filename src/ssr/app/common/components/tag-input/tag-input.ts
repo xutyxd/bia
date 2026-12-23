@@ -17,6 +17,7 @@ export class TagInput {
     public readonly value = model<string[]>([]);
     public readonly label = input.required<string>();
     public readonly hint = input<string>();
+    public readonly disabled = input(false);
     public readonly placeholder = input('');
     /** Usual values, offered while writing */
     public readonly suggestions = input<string[]>([]);

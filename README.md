@@ -81,7 +81,7 @@ New to Ory or to Bia? The **[guides](https://xutyxd.github.io/bia/en/)** explain
 - **One admin console.** Identities, sessions, OAuth2 clients, consents, signing keys, relation tuples,
   permission checks and expand trees, with ids resolved to emails.
 - **Safe by default.** Passwords go straight to Kratos and never through Bia. Administrators are a permission
-  in Keto, checked on every request.
+  in Keto, checked on every request, and each area can be granted apart, to view or to manage.
 - **Yours to extend.** The API is a typed [TypeScript client](src/package/README.md) for any frontend.
 - **Light, dark, Spanish and English.** Chosen on the server, so the HTML already comes right.
 

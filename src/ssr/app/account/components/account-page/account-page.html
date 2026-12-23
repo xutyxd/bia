@@ -1,6 +1,6 @@
 <div class="bia-page">
     <app-header system="SYS.04 // CONSOLE" [name]="identifier">
-        @if (me?.admin) {
+        @if (me?.permissions?.length) {
             <a s84-button="text" size="sm" mono href="/admin" [attr.aria-label]="'account.admin' | transloco">
                 <s84-icon [size]="18">shield</s84-icon>
                 <span class="bia-wide-only">{{ 'account.admin' | transloco }}</span>

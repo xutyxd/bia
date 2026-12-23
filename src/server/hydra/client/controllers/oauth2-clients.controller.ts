@@ -36,6 +36,7 @@ export class OAuth2ClientsController implements IOAuth2ClientsController {
                 method: EHTTPMethod.GET,
                 action: this.list.bind(this),
                 path: '',
+                permission: 'clients:view',
                 middlewares: {
                     before: [new OAuth2ClientsValidateQuery()],
                 },
@@ -44,6 +45,7 @@ export class OAuth2ClientsController implements IOAuth2ClientsController {
                 method: EHTTPMethod.POST,
                 action: this.create.bind(this),
                 path: '',
+                permission: 'clients:manage',
                 middlewares: {
                     before: [new OAuth2ClientValidateBody()],
                 },

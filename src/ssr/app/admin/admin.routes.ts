@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { adminGuard } from './guards/admin.guard';
+import { firstScreenGuard } from './guards/permission.guard';
 
 /** One section per product of Ory: /admin/kratos, /admin/hydra and /admin/keto */
 export const ADMIN_ROUTES: Routes = [
@@ -12,7 +13,8 @@ export const ADMIN_ROUTES: Routes = [
             {
                 path: '',
                 pathMatch: 'full',
-                redirectTo: 'kratos',
+                canActivate: [firstScreenGuard()],
+                children: [],
             },
             {
                 path: 'kratos',

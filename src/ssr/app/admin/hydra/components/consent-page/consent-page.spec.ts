@@ -4,8 +4,11 @@ import { Router } from '@angular/router';
 import { provideAppTesting } from '@mocks/app-testing.mock';
 import { getAuthApi } from '@mocks/auth-api.mock';
 import { HYDRA_SUBJECT } from '@mocks/hydra-app.mock';
-import { getIdentity } from '@mocks/identity.mock';
+import { getIdentity, getMe } from '@mocks/identity.mock';
+import { getMeService } from '@mocks/me-service.mock';
 import { textOf } from '@mocks/text.mock';
+
+import { MeService } from '../../../services/me.service';
 
 import { ConsentPage } from './consent-page';
 
@@ -13,6 +16,7 @@ describe('ConsentPage', () => {
     let fixture: ComponentFixture<ConsentPage>;
     let element: HTMLElement;
     let authApi: ReturnType<typeof getAuthApi>;
+    let meService: ReturnType<typeof getMeService>;
     let navigate: ReturnType<typeof vi.fn>;
 
     const render = async (subject?: string) => {
@@ -24,9 +28,12 @@ describe('ConsentPage', () => {
 
     beforeEach(() => {
         authApi = getAuthApi();
+        meService = getMeService();
         authApi.admin.kratos.identities.list.mockResolvedValue({ data: [getIdentity({ id: HYDRA_SUBJECT })] });
         authApi.admin.hydra.subjects.consents.mockResolvedValue({ data: [] });
-        TestBed.configureTestingModule({ providers: provideAppTesting(authApi) });
+        TestBed.configureTestingModule({
+            providers: [...provideAppTesting(authApi), { provide: MeService, useFactory: () => meService }],
+        });
         navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true) as never;
     });
 
@@ -69,6 +76,23 @@ describe('ConsentPage', () => {
             [...element.querySelectorAll('button')].find((button) => textOf(button) === 'Cambiar')?.click();
 
             expect(navigate).toHaveBeenCalledWith([], { queryParams: { subject: undefined } });
+        });
+    });
+
+    describe('ConsentPage permissions', () => {
+        beforeEach(() => {
+            meService.me.set(getMe({ permissions: ['consents:view'] }));
+        });
+
+        it('should ask for the id without permission to search identities', async () => {
+            await render();
+            expect(element.querySelector('app-identity-picker')).toBeNull();
+
+            element.querySelector<HTMLInputElement>('input[name=subject]')!.value = ` ${HYDRA_SUBJECT} `;
+            element.querySelector<HTMLButtonElement>('button[type=submit]')?.click();
+
+            expect(navigate).toHaveBeenCalledWith([], { queryParams: { subject: HYDRA_SUBJECT } });
+            expect(authApi.admin.kratos.identities.list).not.toHaveBeenCalled();
         });
     });
 });

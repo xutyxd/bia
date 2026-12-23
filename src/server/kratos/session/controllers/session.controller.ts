@@ -29,6 +29,7 @@ export class SessionController implements ISessionController {
                 method: EHTTPMethod.DELETE,
                 action: this.revoke.bind(this),
                 path: '',
+                permission: 'sessions:manage',
             },
         ];
     }

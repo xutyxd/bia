@@ -1,13 +1,15 @@
 <div class="app-page">
     <header class="app-page-header">
         <h1>{{ 'admin.keto.tuples.title' | transloco }}</h1>
-        <div class="app-actions">
-            <button s84-button="outlined" (click)="batch()">{{ 'admin.keto.batch.title' | transloco }}</button>
-            <button s84-button="filled" (click)="create()">
-                <s84-icon>add</s84-icon>
-                {{ 'admin.keto.tuples.create' | transloco }}
-            </button>
-        </div>
+        @if (admin()) {
+            <div class="app-actions">
+                <button s84-button="outlined" (click)="batch()">{{ 'admin.keto.batch.title' | transloco }}</button>
+                <button s84-button="filled" (click)="create()">
+                    <s84-icon>add</s84-icon>
+                    {{ 'admin.keto.tuples.create' | transloco }}
+                </button>
+            </div>
+        }
     </header>
 
     @if (error(); as error) {
@@ -125,13 +127,15 @@
                         <table class="app-table">
                             <thead>
                                 <tr>
-                                    <th>
-                                        <s84-checkbox
-                                            [checked]="selected().size === page.data.length"
-                                            [attr.aria-label]="'admin.keto.tuples.select_all' | transloco"
-                                            (checkedChange)="selectAll($event)"
-                                        />
-                                    </th>
+                                    @if (admin()) {
+                                        <th>
+                                            <s84-checkbox
+                                                [checked]="selected().size === page.data.length"
+                                                [attr.aria-label]="'admin.keto.tuples.select_all' | transloco"
+                                                (checkedChange)="selectAll($event)"
+                                            />
+                                        </th>
+                                    }
                                     <th>{{ 'admin.keto.tuple.namespace' | transloco }}</th>
                                     <th>{{ 'admin.keto.tuple.object' | transloco }}</th>
                                     <th>{{ 'admin.keto.tuple.relation' | transloco }}</th>
@@ -144,13 +148,15 @@
                             <tbody>
                                 @for (tuple of page.data; track tupleText(tuple)) {
                                     <tr>
-                                        <td>
-                                            <s84-checkbox
-                                                [checked]="selected().has(tupleText(tuple))"
-                                                [attr.aria-label]="tupleText(tuple)"
-                                                (checkedChange)="select(tuple, $event)"
-                                            />
-                                        </td>
+                                        @if (admin()) {
+                                            <td>
+                                                <s84-checkbox
+                                                    [checked]="selected().has(tupleText(tuple))"
+                                                    [attr.aria-label]="tupleText(tuple)"
+                                                    (checkedChange)="select(tuple, $event)"
+                                                />
+                                            </td>
+                                        }
                                         <td>{{ tuple.namespace }}</td>
                                         <td class="app-code">{{ tuple.object }}</td>
                                         <td>
@@ -166,16 +172,18 @@
                                             >
                                         </td>
                                         <td><app-tuple-subject [subject]="tuple" /></td>
-                                        <td>
-                                            <button
-                                                s84-icon-button="text"
-                                                [disabled]="busy()"
-                                                [attr.aria-label]="'admin.keto.tuples.delete' | transloco"
-                                                (click)="delete([tuple])"
-                                            >
-                                                <s84-icon>delete</s84-icon>
-                                            </button>
-                                        </td>
+                                        @if (admin()) {
+                                            <td>
+                                                <button
+                                                    s84-icon-button="text"
+                                                    [disabled]="busy()"
+                                                    [attr.aria-label]="'admin.keto.tuples.delete' | transloco"
+                                                    (click)="delete([tuple])"
+                                                >
+                                                    <s84-icon>delete</s84-icon>
+                                                </button>
+                                            </td>
+                                        }
                                     </tr>
                                 }
                             </tbody>

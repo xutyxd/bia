@@ -2,10 +2,12 @@
     <header class="app-page-header">
         <p class="app-muted">{{ 'admin.hydra.consents.hint' | transloco }}</p>
         <div class="app-actions">
-            <button s84-button="outlined" [disabled]="busy()" (click)="revokeLogin()">
-                {{ 'admin.hydra.consents.logout' | transloco }}
-            </button>
-            @if (page()?.data?.length) {
+            @if (canManage()) {
+                <button s84-button="outlined" [disabled]="busy()" (click)="revokeLogin()">
+                    {{ 'admin.hydra.consents.logout' | transloco }}
+                </button>
+            }
+            @if (canManage() && page()?.data?.length) {
                 <button s84-button="tonal" color="error" [disabled]="busy()" (click)="revokeAll()">
                     {{ 'admin.hydra.consents.revoke_all' | transloco }}
                 </button>
@@ -46,9 +48,13 @@
                                             <img [src]="consent.logoUri" alt="" width="24" height="24" />
                                         }
                                         <div>
-                                            <a [routerLink]="['/admin/hydra/clients', consent.clientId]">{{
-                                                consent.clientName || consent.clientId
-                                            }}</a>
+                                            @if (canViewClients()) {
+                                                <a [routerLink]="['/admin/hydra/clients', consent.clientId]">{{
+                                                    consent.clientName || consent.clientId
+                                                }}</a>
+                                            } @else {
+                                                {{ consent.clientName || consent.clientId }}
+                                            }
                                             <div class="app-muted app-code">{{ consent.clientId }}</div>
                                         </div>
                                     </div>
@@ -77,9 +83,11 @@
                                     }
                                 </td>
                                 <td>
-                                    <button s84-button="text" [disabled]="busy()" (click)="revoke(consent)">
-                                        {{ 'admin.hydra.consents.revoke' | transloco }}
-                                    </button>
+                                    @if (canManage()) {
+                                        <button s84-button="text" [disabled]="busy()" (click)="revoke(consent)">
+                                            {{ 'admin.hydra.consents.revoke' | transloco }}
+                                        </button>
+                                    }
                                 </td>
                             </tr>
                         }

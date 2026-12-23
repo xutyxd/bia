@@ -5,6 +5,7 @@
             {{ tag }}
             <button
                 type="button"
+                [disabled]="disabled()"
                 [attr.aria-label]="'common.remove_item' | transloco: { item: tag }"
                 (click)="remove(tag)"
             >
@@ -16,6 +17,7 @@
         #field
         class="tag-input__field"
         [id]="inputId"
+        [disabled]="disabled()"
         [attr.list]="listId"
         [placeholder]="placeholder()"
         autocomplete="off"

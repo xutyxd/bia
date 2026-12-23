@@ -1,3 +1,4 @@
+import { getAuthService } from '@mocks/auth-service.mock';
 import { getSession } from '@mocks/identity.mock';
 import { getOryErrorService } from '@mocks/ory-error-service.mock';
 import { getRequest } from '@mocks/request.mock';
@@ -6,7 +7,7 @@ import { getResponse } from '@mocks/response.mock';
 import { ValidateSession } from './validate-session.middleware';
 
 describe('ValidateSession', () => {
-    const authService = { session: vi.fn(), isAdmin: vi.fn() };
+    const authService = getAuthService();
     const middleware = new ValidateSession(authService, getOryErrorService());
 
     describe('ValidateSession handle', () => {

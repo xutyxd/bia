@@ -19,6 +19,7 @@ export type { IdentityUpdate } from './types/kratos/identity-update.type';
 export type { Identity } from './types/kratos/identity.type';
 export type { MeSessions } from './types/me-sessions.type';
 export type { Me } from './types/me.type';
+export type { Permission } from './types/permission.type';
 export type { MessagePage } from './types/kratos/message-page.type';
 export type { MessageStatus } from './types/kratos/message-status.type';
 export type { Message } from './types/kratos/message.type';

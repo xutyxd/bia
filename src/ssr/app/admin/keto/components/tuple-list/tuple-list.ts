@@ -29,6 +29,8 @@ import { TupleBatchDialog } from '../tuple-batch-dialog/tuple-batch-dialog';
 import { TupleDialog } from '../tuple-dialog/tuple-dialog';
 import { TupleSubject } from '../tuple-subject/tuple-subject';
 
+import { MeService } from '../../../services/me.service';
+
 interface ITupleFilters {
     namespace: string;
     object: string;
@@ -100,7 +102,10 @@ export class TupleList {
     private readonly dialog = inject(S84Dialog);
     private readonly errorTextService = inject(ErrorTextService);
     private readonly transloco = inject(TranslocoService);
+    private readonly meService = inject(MeService);
     protected readonly ketoNamespacesService = inject(KetoNamespacesService);
+
+    protected readonly admin = computed(() => this.meService.admin());
 
     protected readonly draft: ITupleFilters = { ...NO_FILTERS };
     protected readonly filters = signal<ITupleFilters>(NO_FILTERS);

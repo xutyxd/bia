@@ -1,4 +1,3 @@
-import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 
@@ -10,7 +9,8 @@ import { ConfirmService } from '@common/services/confirm.service';
 
 import { provideAppTesting } from '@mocks/app-testing.mock';
 import { getAuthApi } from '@mocks/auth-api.mock';
-import { getIdentity, getIdentitySchema, getMe, getSession } from '@mocks/identity.mock';
+import { getAdmin, getIdentity, getIdentitySchema, getMe, getSession } from '@mocks/identity.mock';
+import { getMeService } from '@mocks/me-service.mock';
 import { textOf } from '@mocks/text.mock';
 
 import { MeService } from '../../../services/me.service';
@@ -22,7 +22,7 @@ describe('IdentityDetail', () => {
     let element: HTMLElement;
     let identities: ReturnType<typeof getAuthApi>['admin']['kratos']['identities'];
     const confirmService = { ask: vi.fn() };
-    const me = signal(getMe());
+    let meService: ReturnType<typeof getMeService>;
 
     const render = async (data: Session[] = []) => {
         identities.sessions.mockResolvedValue({ data });
@@ -41,7 +41,7 @@ describe('IdentityDetail', () => {
 
     beforeEach(() => {
         confirmService.ask.mockReset();
-        me.set(getMe({ id: 'admin', admin: true }));
+        meService = getMeService(getAdmin({ id: 'admin' }));
         const authApi = getAuthApi();
         identities = authApi.admin.kratos.identities;
         identities.get.mockResolvedValue(getIdentity());
@@ -50,7 +50,7 @@ describe('IdentityDetail', () => {
             providers: [
                 ...provideAppTesting(authApi),
                 { provide: ConfirmService, useValue: confirmService },
-                { provide: MeService, useValue: { me } },
+                { provide: MeService, useFactory: () => meService },
             ],
         });
     });
@@ -65,7 +65,7 @@ describe('IdentityDetail', () => {
         });
 
         it('should not allow administrators to delete themselves', async () => {
-            me.set(getMe({ id: 'identity-id', admin: true }));
+            meService.me.set(getAdmin({ id: 'identity-id' }));
 
             await render();
 
@@ -152,6 +152,33 @@ describe('IdentityDetail', () => {
 
             expect(identities.delete).toHaveBeenCalledWith('identity-id');
             expect(navigate).toHaveBeenCalledWith(['/admin/kratos/identities']);
+        });
+    });
+
+    describe('IdentityDetail permissions', () => {
+        const labels = () => [...element.querySelectorAll('button')].map((button) => textOf(button));
+
+        it('should only show the data to who can only view identities', async () => {
+            meService.me.set(getMe({ id: 'viewer', permissions: ['identities:view'] }));
+
+            await render([getSession()]);
+
+            expect(element.querySelector('h1')?.textContent).toBe('ada@example.com');
+            expect([...element.querySelectorAll('input')].every((input) => input.disabled)).toBe(true);
+            expect(element.querySelectorAll('[role=tab]')).toHaveLength(1);
+            expect(element.querySelector('app-session-table')).toBeNull();
+            expect(identities.sessions).not.toHaveBeenCalled();
+            expect(labels()).not.toEqual(expect.arrayContaining(['Guardar']));
+            expect(element.querySelector('button[s84-button]')).toBeNull();
+        });
+
+        it('should keep the recovery code for administrators', async () => {
+            meService.me.set(getMe({ id: 'manager', permissions: ['identities:view', 'identities:manage'] }));
+
+            await render();
+
+            expect(labels()).toEqual(expect.arrayContaining(['Guardar', 'Eliminar']));
+            expect(element.textContent).not.toContain('Generar código de recuperación');
         });
     });
 });

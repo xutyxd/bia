@@ -11,10 +11,14 @@ import { ConfirmService } from '@common/services/confirm.service';
 import { provideAppTesting } from '@mocks/app-testing.mock';
 import { getAuthApi } from '@mocks/auth-api.mock';
 import { getKetoNamespaces, getRelationTuple } from '@mocks/keto-app.mock';
+import { getMe } from '@mocks/identity.mock';
+import { getMeService } from '@mocks/me-service.mock';
 import { textOf } from '@mocks/text.mock';
 
 import { TupleBatchDialog } from '../tuple-batch-dialog/tuple-batch-dialog';
 import { TupleDialog } from '../tuple-dialog/tuple-dialog';
+
+import { MeService } from '../../../services/me.service';
 
 import { TupleList } from './tuple-list';
 
@@ -273,6 +277,21 @@ describe('TupleList', () => {
 
             expect(element.querySelector('[role=status]')?.textContent).toBe('Cambios aplicados.');
             expect(relationTuples.list).toHaveBeenCalledTimes(2);
+        });
+    });
+
+    describe('TupleList permissions', () => {
+        beforeEach(() => {
+            TestBed.overrideProvider(MeService, { useValue: getMeService(getMe({ permissions: ['tuples:view'] })) });
+        });
+
+        it('should not offer changes to who is not administrator', async () => {
+            await render();
+
+            expect(element.querySelectorAll('tbody tr')).toHaveLength(2);
+            expect(element.querySelector('s84-checkbox')).toBeNull();
+            expect(element.querySelector('tbody button')).toBeNull();
+            expect(find('Cambios en lote')).toBeUndefined();
         });
     });
 });

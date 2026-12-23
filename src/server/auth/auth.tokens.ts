@@ -3,6 +3,7 @@ export const AuthTokens = {
     IMeController: Symbol.for('IMeController'),
     IMySessionsController: Symbol.for('IMySessionsController'),
     IMySessionService: Symbol.for('IMySessionService'),
-    IValidateAdmin: Symbol.for('IValidateAdmin'),
+    IValidatePermission: Symbol.for('IValidatePermission'),
     IValidateSession: Symbol.for('IValidateSession'),
+    IValidateTarget: Symbol.for('IValidateTarget'),
 } as const;

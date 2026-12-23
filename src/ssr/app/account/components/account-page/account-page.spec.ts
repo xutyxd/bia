@@ -5,7 +5,7 @@ import { Flow } from '@package';
 
 import { provideAppTesting } from '@mocks/app-testing.mock';
 import { getFlow, getFlowNode } from '@mocks/flow.mock';
-import { getMe, getSession } from '@mocks/identity.mock';
+import { getAdmin, getMe, getSession } from '@mocks/identity.mock';
 import { textOf } from '@mocks/text.mock';
 
 import { IAccount } from '../../interfaces/account.interface';
@@ -118,8 +118,15 @@ describe('AccountPage', () => {
             expect(element.textContent).not.toContain('Administrador');
         });
 
+        it('should be offered to who can use some screen, without being administrator', async () => {
+            const element = await render({ me: getMe({ permissions: ['clients:view'] }), sessions });
+
+            expect(element.querySelector('a[href="/admin"]')).not.toBeNull();
+            expect(element.textContent).not.toContain('Administrador');
+        });
+
         it('should be offered to administrators', async () => {
-            const element = await render({ me: getMe({ admin: true }), sessions });
+            const element = await render({ me: getAdmin(), sessions });
 
             expect(element.querySelector('a[href="/admin"]')).not.toBeNull();
             expect(element.querySelector('.account__hero s84-badge')?.textContent).toBe('Administrador');

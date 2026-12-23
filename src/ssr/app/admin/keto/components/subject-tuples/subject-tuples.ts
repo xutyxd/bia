@@ -18,6 +18,8 @@ import { tupleText } from '../../functions/tuple-text.function';
 
 import { TupleDialog } from '../tuple-dialog/tuple-dialog';
 
+import { MeService } from '../../../services/me.service';
+
 /** Tuples whose subject is an identity: what it was given directly, not through its groups or roles */
 @Component({
     selector: 'app-subject-tuples',
@@ -29,7 +31,10 @@ export class SubjectTuples {
     private readonly confirmService = inject(ConfirmService);
     private readonly dialog = inject(S84Dialog);
     private readonly errorTextService = inject(ErrorTextService);
+    private readonly meService = inject(MeService);
     private readonly transloco = inject(TranslocoService);
+
+    protected readonly admin = computed(() => this.meService.admin());
 
     public readonly subjectId = input.required<string>();
 

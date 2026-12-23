@@ -29,6 +29,7 @@ export class TokensController implements ITokensController {
                 method: EHTTPMethod.POST,
                 action: this.introspect.bind(this),
                 path: '/introspect',
+                permission: 'tokens:view',
                 middlewares: {
                     before: [new TokenIntrospectionValidateBody()],
                 },

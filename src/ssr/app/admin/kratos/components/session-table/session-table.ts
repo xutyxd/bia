@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, inject, input, output, signal } from '@angular/core';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
@@ -14,6 +14,8 @@ import { identityName } from '@common/functions/identity-name.function';
 import { ConfirmService } from '@common/services/confirm.service';
 import { ErrorTextService } from '@common/services/error-text.service';
 
+import { MeService } from '../../../services/me.service';
+
 @Component({
     selector: 'app-session-table',
     imports: [S84Badge, S84Button, DatePipe, RouterLink, TranslocoPipe],
@@ -24,6 +26,10 @@ export class SessionTable {
     private readonly confirmService = inject(ConfirmService);
     private readonly errorTextService = inject(ErrorTextService);
     private readonly transloco = inject(TranslocoService);
+    private readonly meService = inject(MeService);
+
+    protected readonly canManage = computed(() => this.meService.can('sessions:manage'));
+    protected readonly canViewIdentities = computed(() => this.meService.can('identities:view'));
 
     public readonly sessions = input.required<Session[]>();
     /** Shows who owns each session */

@@ -2,12 +2,15 @@ import { inject, injectable } from 'inversify';
 
 import { FrontendApi, ResponseError } from '@ory/kratos-client-fetch';
 
+import { Permission } from '../../../package';
+
 import { CommonTokens, IEnvironmentService } from '../../crosscutting/common';
-import { IKetoService, KetoTokens } from '../../keto';
+import { IKetoCheck, IKetoService, KetoTokens } from '../../keto';
 import { KratosTokens } from '../../kratos/kratos.tokens';
 
 import { toSession } from '../../kratos/session/functions/to-session.function';
 
+import { PERMISSIONS } from '../consts/permissions.const';
 import { IAuthService } from '../interfaces/auth.service.interface';
 
 @injectable()
@@ -47,5 +50,53 @@ export class AuthService implements IAuthService {
             relation: 'configure',
             subjectId: identityId,
         });
+    }
+
+    public async can(identityId: string, permission: Permission) {
+        // Administrators do not depend on the tuples of each area, nor on the model of Keto having `Resource`
+        if (await this.isAdmin(identityId)) {
+            return true;
+        }
+
+        const [allowed] = await this.ketoService.checkAll([this.toCheck(identityId, permission)]);
+
+        return allowed;
+    }
+
+    public async permissions(identityId: string) {
+        if (await this.isAdmin(identityId)) {
+            return { admin: true, permissions: [...PERMISSIONS] };
+        }
+
+        const allowed = await this.ketoService.checkAll(
+            PERMISSIONS.map((permission) => this.toCheck(identityId, permission)),
+        );
+
+        return { admin: false, permissions: PERMISSIONS.filter((_, index) => allowed[index]) };
+    }
+
+    public async covers(identityId: string, otherId: string) {
+        if (identityId === otherId) {
+            return true;
+        }
+
+        const [mine, other] = await Promise.all([this.permissions(identityId), this.permissions(otherId)]);
+
+        return (
+            mine.admin ||
+            (!other.admin && other.permissions.every((permission) => mine.permissions.includes(permission)))
+        );
+    }
+
+    /** `clients:manage` is the permission `update` on `Resource:<app>/clients` (see namespaces.keto.ts) */
+    private toCheck(identityId: string, permission: Permission): IKetoCheck {
+        const [area, level] = permission.split(':');
+
+        return {
+            namespace: 'Resource',
+            object: `${this.environment.ketoApplication}/${area}`,
+            relation: level === 'manage' ? 'update' : 'read',
+            subjectId: identityId,
+        };
     }
 }

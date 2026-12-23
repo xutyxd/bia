@@ -227,7 +227,7 @@ KETO_NAMESPACES_FILE=/etc/keto-opl/namespaces.ts</pre>
 <tr><td>Are the administration APIs internal?</td><td>Anyone who reaches them controls everything</td><td>Test from outside that ports 4434, 4445, 4466 and 4467 do not answer</td></tr>
 <tr><td>Is registration open?</td><td>An application that does not ask Keto is public to anyone who registers</td><td><a href="kratos.html#registration">Close it</a> if it is not needed, and require the <a href="keto.html#from-code">check in Keto</a></td></tr>
 <tr><td>Do administrators have a second factor?</td><td>One stolen password gives full control</td><td>Make it a rule and review it: Bia does not enforce it</td></tr>
-<tr><td>How many administrators are there?</td><td>Administering Bia is all or nothing: whoever creates clients can also give themselves any permission</td><td>Two or three people, with <a href="#first-admin">their own accounts</a></td></tr>
+<tr><td>How many administrators are there?</td><td>An administrator can give themselves any permission, also in the other applications</td><td>Two or three people, with <a href="#first-admin">their own accounts</a>. The rest, <a href="keto.html#bia-areas">only their part</a></td></tr>
 <tr><td>Are there shared credentials?</td><td>Nobody knows who uses them, and changing them affects everyone</td><td><a href="hydra.html#credential">One per person or machine</a></td></tr>
 <tr><td>Is PKCE mandatory?</td><td>A badly built SPA would be vulnerable without anyone noticing</td><td><a href="hydra.html#spa">Turn it on in Hydra</a></td></tr>
 <tr><td>Who handles offboarding?</td><td>Deactivating an account does not cancel the tokens of its applications</td><td>Follow the <a href="kratos.html#offboarding">full offboarding</a></td></tr>

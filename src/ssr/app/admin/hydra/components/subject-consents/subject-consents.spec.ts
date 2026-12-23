@@ -7,7 +7,11 @@ import { ConfirmService } from '@common/services/confirm.service';
 import { provideAppTesting } from '@mocks/app-testing.mock';
 import { getAuthApi } from '@mocks/auth-api.mock';
 import { getConsentSession, HYDRA_SUBJECT } from '@mocks/hydra-app.mock';
+import { getMe } from '@mocks/identity.mock';
+import { getMeService } from '@mocks/me-service.mock';
 import { textOf } from '@mocks/text.mock';
+
+import { MeService } from '../../../services/me.service';
 
 import { SubjectConsents } from './subject-consents';
 
@@ -159,6 +163,20 @@ describe('SubjectConsents', () => {
 
             expect(subjects.revokeLoginSessions).toHaveBeenCalledWith(HYDRA_SUBJECT);
             expect(element.querySelector('[role=status]')?.textContent).toBe('Sesión de OAuth2 cerrada.');
+        });
+    });
+
+    describe('SubjectConsents permissions', () => {
+        beforeEach(() => {
+            TestBed.overrideProvider(MeService, { useValue: getMeService(getMe({ permissions: ['consents:view'] })) });
+        });
+
+        it('should only show the consents without permission to manage them', async () => {
+            await render();
+
+            expect(element.querySelector('tbody')?.textContent).toContain('Portal');
+            expect(element.querySelector('button')).toBeNull();
+            expect(element.querySelector('tbody a')).toBeNull();
         });
     });
 });

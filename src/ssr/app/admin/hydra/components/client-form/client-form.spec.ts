@@ -10,9 +10,13 @@ import { ConfirmService } from '@common/services/confirm.service';
 import { provideAppTesting } from '@mocks/app-testing.mock';
 import { getAuthApi } from '@mocks/auth-api.mock';
 import { getOAuth2Client } from '@mocks/hydra-app.mock';
+import { getMe } from '@mocks/identity.mock';
+import { getMeService } from '@mocks/me-service.mock';
 import { textOf } from '@mocks/text.mock';
 
 import { ClientSecretDialog } from '../client-secret-dialog/client-secret-dialog';
+
+import { MeService } from '../../../services/me.service';
 
 import { ClientForm } from './client-form';
 
@@ -21,6 +25,7 @@ describe('ClientForm', () => {
     let element: HTMLElement;
     let clients: ReturnType<typeof getAuthApi>['admin']['hydra']['clients'];
     let open: ReturnType<typeof vi.fn>;
+    let meService: ReturnType<typeof getMeService>;
     let navigate: ReturnType<typeof vi.fn>;
     const confirmService = { ask: vi.fn() };
 
@@ -55,10 +60,15 @@ describe('ClientForm', () => {
     beforeEach(() => {
         confirmService.ask.mockReset();
         const authApi = getAuthApi();
+        meService = getMeService();
         clients = authApi.admin.hydra.clients;
         clients.get.mockResolvedValue(getOAuth2Client());
         TestBed.configureTestingModule({
-            providers: [...provideAppTesting(authApi), { provide: ConfirmService, useValue: confirmService }],
+            providers: [
+                ...provideAppTesting(authApi),
+                { provide: MeService, useFactory: () => meService },
+                { provide: ConfirmService, useValue: confirmService },
+            ],
         });
         open = vi.spyOn(TestBed.inject(S84Dialog), 'open').mockReturnValue({} as never) as never;
         navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true) as never;
@@ -267,6 +277,23 @@ describe('ClientForm', () => {
             );
             expect(clients.delete).toHaveBeenCalledWith('portal');
             expect(navigate).toHaveBeenCalledWith(['/admin/hydra/clients']);
+        });
+    });
+
+    describe('ClientForm permissions', () => {
+        beforeEach(() => {
+            meService.me.set(getMe({ permissions: ['clients:view'] }));
+        });
+
+        it('should be read only without permission to manage clients', async () => {
+            await render('portal');
+
+            const fields = [...element.querySelectorAll<HTMLInputElement>('input, textarea')];
+            expect(fields.length).toBeGreaterThan(0);
+            expect(fields.filter((field) => !field.disabled).map(({ name }) => name)).toStrictEqual([]);
+            expect(button('Guardar')).toBeUndefined();
+            expect(element.querySelector('header button')).toBeNull();
+            expect(element.querySelector('button[color=error]')).toBeNull();
         });
     });
 });

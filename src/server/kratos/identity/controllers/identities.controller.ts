@@ -31,6 +31,7 @@ export class IdentitiesController implements IIdentitiesController {
                 method: EHTTPMethod.GET,
                 action: this.list.bind(this),
                 path: '',
+                permission: 'identities:view',
                 middlewares: {
                     before: [new IdentitiesValidateQuery()],
                 },
@@ -39,6 +40,7 @@ export class IdentitiesController implements IIdentitiesController {
                 method: EHTTPMethod.POST,
                 action: this.create.bind(this),
                 path: '',
+                permission: 'identities:manage',
                 middlewares: {
                     before: [new IdentityCreateValidateBody()],
                 },

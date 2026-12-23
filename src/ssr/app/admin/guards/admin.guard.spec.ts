@@ -45,20 +45,20 @@ describe('adminGuard', () => {
         await expect(run({ denied: '/forbidden' })).resolves.toBe('/error');
     });
 
-    it('should send away users that are not administrators', async () => {
-        meService.load.mockResolvedValue({ admin: false });
+    it('should send away users without any permission', async () => {
+        meService.load.mockResolvedValue({ permissions: [] });
 
         await expect(run({ granted: '/admin', denied: '/settings' })).resolves.toBe('/settings');
     });
 
-    it('should let administrators in', async () => {
-        meService.load.mockResolvedValue({ admin: true });
+    it('should let in who can use some screen', async () => {
+        meService.load.mockResolvedValue({ permissions: ['clients:view'] });
 
         await expect(run({ denied: '/forbidden' })).resolves.toBe(true);
     });
 
-    it('should send administrators to the given screen', async () => {
-        meService.load.mockResolvedValue({ admin: true });
+    it('should send who can use some screen to the given one', async () => {
+        meService.load.mockResolvedValue({ permissions: ['clients:view'] });
 
         await expect(run({ granted: '/admin', denied: '/settings' })).resolves.toBe('/admin');
     });

@@ -85,6 +85,7 @@
                     <li><a href="#servicio-comun">Abrir un servicio común a un grupo</a></li>
                     <li><a href="#maquina">Dar permisos a una máquina, un portátil o un pipeline</a></li>
                     <li><a href="#admin-nuevo">Nombrar un administrador de Bia</a></li>
+                    <li><a href="#bia-areas">Dar acceso solo a una parte de Bia</a></li>
                     <li><a href="#como-codigo">Guardar tuplas en Git</a></li>
                     <li><a href="#patrones">Otras situaciones y cómo expresarlas</a></li>
                 </ul></li>
@@ -440,7 +441,40 @@
 <tr><td><code>Application:bia#configure</code>, Nuria</td><td><span class="chip chip--si">permitido</span></td></tr>
 </tbody></table></div>
 <p>Efecto inmediato: el permiso se consulta en cada petición. El primer administrador de una instalación nueva <a href="instalacion.html#primer-admin">se crea con un script</a>, porque todavía no hay nadie que pueda entrar al panel.</p>
-<div class="aviso aviso--peligro"><strong>Es el permiso más poderoso de todos</strong><p>Quien administra Bia puede escribir cualquier tupla, incluidas las que le dan acceso a todo, y ver los datos de todas las cuentas. No hay perfiles intermedios. Concédelo a pocas personas, y solo a cuentas con <a href="kratos.html#segundo-factor">segundo factor</a>.</p></div>
+<div class="aviso aviso--peligro"><strong>Es el permiso más poderoso de todos</strong><p>Quien administra Bia puede escribir cualquier tupla, incluidas las que le dan acceso a todo, y ver los datos de todas las cuentas. Si solo necesita una parte, <a href="#bia-areas">dale solo esa</a>. Concédelo a pocas personas, y solo a cuentas con <a href="kratos.html#segundo-factor">segundo factor</a>.</p></div>
+</section>
+
+<section class="receta">
+<h3 id="bia-areas">Dar acceso solo a una parte de Bia</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permisos › Tuplas</span></p>
+<p>No hace falta nombrar administrador a quien solo lleva una parte. Cada área es un objeto <code>Resource:bia/…</code> con dos niveles: <strong>ver</strong> (<code>viewers_*</code>) y <strong>gestionar</strong> (<code>editors_*</code>), que incluye ver. Aquí soporte gestiona las identidades y Leo solo ve los clientes:</p>
+<pre>+ Resource:bia/identities#editors_group@Group:soporte
++ Resource:bia/clients#viewers_user@ID_DE_LEO</pre>
+<div class="tabla"><table><tbody>
+<tr><td><code>Resource:bia/identities#update</code>, alguien de soporte</td><td><span class="chip chip--si">permitido</span></td></tr>
+<tr><td><code>Resource:bia/clients#read</code>, Leo</td><td><span class="chip chip--si">permitido</span></td></tr>
+<tr><td><code>Resource:bia/clients#update</code>, Leo</td><td><span class="chip chip--no">denegado</span></td></tr>
+</tbody></table></div>
+<div class="tabla"><table>
+<thead><tr><th>Objeto</th><th>Pantallas que se ven</th><th>Qué añade gestionar</th></tr></thead>
+<tbody>
+<tr><td><code>Resource:bia/identities</code></td><td>Identidades</td><td>Crear, editar, desactivar y borrar</td></tr>
+<tr><td><code>Resource:bia/sessions</code></td><td>Sesiones</td><td>Revocarlas</td></tr>
+<tr><td><code>Resource:bia/messages</code></td><td>Mensajes</td><td>—</td></tr>
+<tr><td><code>Resource:bia/clients</code></td><td>Clientes</td><td>Crear, editar, borrar, renovar el secreto y revocar tokens</td></tr>
+<tr><td><code>Resource:bia/consents</code></td><td>Consentimientos</td><td>Revocarlos y cerrar sus sesiones de Hydra</td></tr>
+<tr><td><code>Resource:bia/keys</code></td><td>Claves de firma</td><td>Renovar y borrar</td></tr>
+<tr><td><code>Resource:bia/trusted-issuers</code></td><td>Emisores de confianza</td><td>Crear y borrar</td></tr>
+<tr><td><code>Resource:bia/tokens</code></td><td>Tokens</td><td>—</td></tr>
+<tr><td><code>Resource:bia/tuples</code></td><td>Tuplas, comprobar permiso, árbol y namespaces</td><td>—</td></tr>
+</tbody></table></div>
+<p>La persona verá en el menú solo sus pantallas. Para dar <strong>todo el panel en modo lectura</strong>, cuelga cada área de <code>Resource:bia</code> (una tupla por área, una sola vez) y da el permiso arriba:</p>
+<pre>+ Resource:bia/identities#parents@Resource:bia
++ Resource:bia/clients#parents@Resource:bia
+  …y lo mismo con las demás áreas
++ Resource:bia#viewers_group@Group:auditores</pre>
+<div class="aviso aviso--ojo"><strong>Dos cosas son siempre de administrador</strong><p>Escribir tuplas, porque bastaría para darse cualquier permiso, y generar códigos de recuperación, porque abren cualquier cuenta.</p></div>
+<div class="aviso aviso--peligro"><strong>Gestionar identidades es un puesto de confianza</strong><p>Bia no deja editar ni borrar a quien tiene en Bia permisos que tú no tienes. Pero no conoce los permisos de las demás aplicaciones: quien gestiona identidades puede cambiar el correo de una cuenta, recuperarla y entrar en ellas con sus permisos.</p></div>
 </section>
 
 <section class="receta">

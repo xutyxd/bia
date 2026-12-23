@@ -28,6 +28,7 @@ export class CheckController implements ICheckController {
                 method: EHTTPMethod.POST,
                 action: this.check.bind(this),
                 path: '',
+                permission: 'tuples:view',
                 middlewares: {
                     before: [new CheckValidateBody()],
                 },

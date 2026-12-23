@@ -28,6 +28,7 @@ export class ExpandController implements IExpandController {
                 method: EHTTPMethod.GET,
                 action: this.expand.bind(this),
                 path: '',
+                permission: 'tuples:view',
                 middlewares: {
                     before: [new ExpandValidateQuery()],
                 },

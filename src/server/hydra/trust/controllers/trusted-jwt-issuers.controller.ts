@@ -38,6 +38,7 @@ export class TrustedJwtIssuersController implements ITrustedJwtIssuersController
                 method: EHTTPMethod.GET,
                 action: this.list.bind(this),
                 path: '',
+                permission: 'trusted-issuers:view',
                 middlewares: {
                     before: [new TrustedJwtIssuersValidateQuery()],
                 },
@@ -46,6 +47,7 @@ export class TrustedJwtIssuersController implements ITrustedJwtIssuersController
                 method: EHTTPMethod.POST,
                 action: this.create.bind(this),
                 path: '',
+                permission: 'trusted-issuers:manage',
                 middlewares: {
                     before: [new TrustedJwtIssuerCreateValidateBody()],
                 },

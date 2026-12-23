@@ -30,6 +30,8 @@ import { IClientSecret } from '../../interfaces/client-secret.interface';
 
 import { ClientSecretDialog } from '../client-secret-dialog/client-secret-dialog';
 
+import { MeService } from '../../../services/me.service';
+
 /** Creates a client (without id) or edits one: everything Hydra lets configure, in tabs */
 @Component({
     selector: 'app-client-form',
@@ -66,6 +68,9 @@ export class ClientForm {
     private readonly errorTextService = inject(ErrorTextService);
     private readonly router = inject(Router);
     private readonly transloco = inject(TranslocoService);
+    private readonly meService = inject(MeService);
+
+    protected readonly readonly = computed(() => !this.meService.can('clients:manage'));
 
     /** Route param, missing when the client is new */
     public readonly clientId = input<string>();

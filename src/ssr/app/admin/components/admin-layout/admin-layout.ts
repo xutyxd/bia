@@ -12,6 +12,7 @@ import { AppFooter } from '@common/components/app-footer/app-footer';
 import { AppHeader } from '@common/components/app-header/app-header';
 import { identityName } from '@common/functions/identity-name.function';
 
+import { ADMIN_MENU } from '../../consts/admin-menu.const';
 import { MeService } from '../../services/me.service';
 
 @Component({
@@ -38,39 +39,13 @@ export class AdminLayout {
     protected readonly narrow = s84BreakpointMatches();
     protected readonly opened = linkedSignal(() => !this.narrow());
 
-    /** One group per product of Ory */
-    protected readonly menu = [
-        {
-            group: 'kratos',
-            code: 'K',
-            items: [
-                { path: 'kratos/identities', label: 'identities', icon: 'group' },
-                { path: 'kratos/sessions', label: 'sessions', icon: 'computer' },
-                { path: 'kratos/messages', label: 'messages', icon: 'mail' },
-            ],
-        },
-        {
-            group: 'hydra',
-            code: 'H',
-            items: [
-                { path: 'hydra/clients', label: 'clients', icon: 'apps' },
-                { path: 'hydra/consents', label: 'consents', icon: 'verified_user' },
-                { path: 'hydra/keys', label: 'keys', icon: 'key' },
-                { path: 'hydra/trusted-issuers', label: 'trusted_issuers', icon: 'link' },
-                { path: 'hydra/tokens', label: 'tokens', icon: 'confirmation_number' },
-            ],
-        },
-        {
-            group: 'keto',
-            code: 'P',
-            items: [
-                { path: 'keto/relation-tuples', label: 'relation_tuples', icon: 'account_tree' },
-                { path: 'keto/check', label: 'check', icon: 'check_circle' },
-                { path: 'keto/expand', label: 'expand', icon: 'lan' },
-                { path: 'keto/namespaces', label: 'namespaces', icon: 'layers' },
-            ],
-        },
-    ];
+    /** Only the screens the user can see */
+    protected readonly menu = computed(() =>
+        ADMIN_MENU.map((section) => ({
+            ...section,
+            items: section.items.filter(({ permission }) => this.meService.can(permission)),
+        })).filter(({ items }) => items.length),
+    );
 
     protected readonly name = computed(() => {
         const me = this.meService.me();

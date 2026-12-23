@@ -8,7 +8,7 @@ import { NavigationService } from '@common/services/navigation.service';
 import { MeService } from '../services/me.service';
 
 interface IAdminGuardOptions {
-    /** Where to send administrators. By default they stay in the route */
+    /** Where to send who can use some screen of the administration. By default they stay in the route */
     granted?: string;
     /** Where to send the rest of the users */
     denied: string;
@@ -22,9 +22,9 @@ export function adminGuard({ granted, denied }: IAdminGuardOptions): CanActivate
         const meService = inject(MeService);
 
         try {
-            const { admin } = await meService.load();
+            const { permissions } = await meService.load();
 
-            if (!admin) {
+            if (!permissions.length) {
                 return router.parseUrl(denied);
             }
 

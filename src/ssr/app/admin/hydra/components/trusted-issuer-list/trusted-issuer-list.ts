@@ -21,6 +21,8 @@ import { ErrorTextService } from '@common/services/error-text.service';
 
 import { TrustedIssuerDialog } from '../trusted-issuer-dialog/trusted-issuer-dialog';
 
+import { MeService } from '../../../services/me.service';
+
 /** Issuers whose JWTs Hydra exchanges for its own tokens (RFC 7523) */
 @Component({
     selector: 'app-trusted-issuer-list',
@@ -45,6 +47,9 @@ export class TrustedIssuerList {
     private readonly dialog = inject(S84Dialog);
     private readonly errorTextService = inject(ErrorTextService);
     private readonly transloco = inject(TranslocoService);
+    private readonly meService = inject(MeService);
+
+    protected readonly canManage = computed(() => this.meService.can('trusted-issuers:manage'));
 
     protected issuerDraft = '';
     protected readonly issuer = signal('');

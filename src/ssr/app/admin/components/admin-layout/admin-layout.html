@@ -13,7 +13,7 @@
             [attr.aria-label]="'admin.menu.title' | transloco"
         >
             <nav class="admin__menu">
-                @for (section of menu; track section.group) {
+                @for (section of menu(); track section.group) {
                     <s84-nav-list dense>
                         <div s84Subheader>{{ section.code }} // {{ 'admin.menu.groups.' + section.group | transloco }}</div>
                         @for (item of section.items; track item.path) {

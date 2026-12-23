@@ -4,6 +4,8 @@ import { Identity } from '@package';
 
 import { CommonTokens } from '@common/common.tokens';
 
+import { MeService } from './me.service';
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** Most ids the API resolves in one call */
 const BATCH_SIZE = 100;
@@ -15,6 +17,7 @@ const BATCH_SIZE = 100;
 @Injectable({ providedIn: 'root' })
 export class IdentityNamesService {
     private readonly authApi = inject(CommonTokens.AUTH_API);
+    private readonly meService = inject(MeService);
     private readonly pendingTasks = inject(PendingTasks);
 
     /** undefined while resolving, null when it is not an identity */
@@ -26,10 +29,12 @@ export class IdentityNamesService {
         let identity = this.identities.get(id);
 
         if (!identity) {
-            identity = signal(UUID.test(id) ? undefined : null);
+            // Without permission to see identities, an id is all there is to show
+            const resolvable = UUID.test(id) && this.meService.can('identities:view');
+            identity = signal(resolvable ? undefined : null);
             this.identities.set(id, identity);
 
-            if (UUID.test(id)) {
+            if (resolvable) {
                 this.pending.add(id);
                 this.schedule();
             }

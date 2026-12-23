@@ -34,11 +34,13 @@ export class JsonWebKeysController implements IJsonWebKeysController {
                 method: EHTTPMethod.GET,
                 action: this.list.bind(this),
                 path: '',
+                permission: 'keys:view',
             },
             {
                 method: EHTTPMethod.POST,
                 action: this.create.bind(this),
                 path: '/:set',
+                permission: 'keys:manage',
                 middlewares: {
                     before: [new JsonWebKeySetValidateParams(), new JsonWebKeyCreateValidateBody()],
                 },
@@ -47,6 +49,7 @@ export class JsonWebKeysController implements IJsonWebKeysController {
                 method: EHTTPMethod.DELETE,
                 action: this.delete.bind(this),
                 path: '/:set/:kid',
+                permission: 'keys:manage',
                 middlewares: {
                     before: [new JsonWebKeyValidateParams()],
                 },

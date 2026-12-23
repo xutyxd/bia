@@ -57,6 +57,13 @@ export class IdentityDetail {
     private readonly errorTextService = inject(ErrorTextService);
     private readonly transloco = inject(TranslocoService);
 
+    protected readonly admin = computed(() => this.meService.admin());
+    protected readonly canManage = computed(() => this.meService.can('identities:manage'));
+    protected readonly canViewSessions = computed(() => this.meService.can('sessions:view'));
+    protected readonly canManageSessions = computed(() => this.meService.can('sessions:manage'));
+    protected readonly canViewConsents = computed(() => this.meService.can('consents:view'));
+    protected readonly canViewTuples = computed(() => this.meService.can('tuples:view'));
+
     /** Route param */
     public readonly identityId = input.required<string>();
 
@@ -68,7 +75,8 @@ export class IdentityDetail {
 
     protected readonly sessionsPageToken = signal<string | undefined>(undefined);
     protected readonly sessionsResource = resource({
-        params: () => ({ id: this.identityId(), pageToken: this.sessionsPageToken() }),
+        params: () =>
+            this.canViewSessions() ? { id: this.identityId(), pageToken: this.sessionsPageToken() } : undefined,
         loader: ({ params: { id, pageToken } }) => this.authApi.admin.kratos.identities.sessions(id, { pageToken }),
     });
 
@@ -93,7 +101,15 @@ export class IdentityDetail {
 
         return schema ? identityFields(schema) : [];
     });
-    protected readonly form = computed(() => createIdentityForm(this.fields(), this.identity()?.traits));
+    protected readonly form = computed(() => {
+        const form = createIdentityForm(this.fields(), this.identity()?.traits);
+
+        if (!this.canManage()) {
+            form.disable();
+        }
+
+        return form;
+    });
     protected readonly active = linkedSignal(() => this.identity()?.state === 'active');
 
     protected readonly busy = signal(false);

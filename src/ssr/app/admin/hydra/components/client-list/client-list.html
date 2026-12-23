@@ -1,7 +1,9 @@
 <div class="app-page">
     <header class="app-page-header">
         <h1>{{ 'admin.hydra.clients.title' | transloco }}</h1>
-        <a s84-button="filled" routerLink="new">{{ 'admin.hydra.clients.create' | transloco }}</a>
+        @if (canManage()) {
+            <a s84-button="filled" routerLink="new">{{ 'admin.hydra.clients.create' | transloco }}</a>
+        }
     </header>
 
     <s84-card>

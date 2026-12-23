@@ -45,7 +45,7 @@ Each method needs its credential in the identity schema (`ory/identity.schema.js
 browser ──GET /login──────────────▶ BFF ──303──▶ Kratos starts a flow ──▶ /login?flow=<id>
 browser ──GET /login?flow=<id>────▶ BFF reads the flow and renders its form
 browser ──POST form───────────────▶ Kratos (passwords never go through the BFF)
-browser ──/api/admin/*────────────▶ BFF: origin → session (Kratos) → permission (Keto) → /kratos, /hydra or /keto
+browser ──/api/admin/*────────────▶ BFF: origin → session (Kratos) → permission of the route (Keto) → /kratos, /hydra or /keto
 ```
 
 OAuth2 (`authorization_code`), with Hydra as provider and Kratos as the accounts:
@@ -71,6 +71,7 @@ browser ──POST /api/oauth2/consent/accept ▶ BFF ──▶ { redirectTo } �
 
 - **Forms are whatever Kratos sends**: a new trait or method shows up without code (see [Sign-in methods](#sign-in-methods)). Texts are translated by message id in `src/ssr/app/i18n/es.json`, falling back to the text of Kratos.
 - **Administrators** have the permission `configure` on `Application:bia` in Keto. It is checked on every request; if Keto does not answer, nobody gets in.
+- **Areas** can be granted apart, to who is not an administrator: `read` (view) and `update` (manage) on `Resource:bia/<area>`. See [Permissions of the administration](#permissions-of-the-administration).
 - **CSRF**: the session cookie is shared by every subdomain, so `/api/admin` and `/api/me` only accept changes whose `Origin` is `PUBLIC_URL` or one of `ALLOWED_ORIGINS`. An allowed origin can do whatever its user can, administration included: add only our own frontends.
 - **One-time codes** sent to users are never shown: the body of the messages is left out and the codes of the subject are masked.
 - An administrator can not deactivate or delete itself.
@@ -78,6 +79,34 @@ browser ──POST /api/oauth2/consent/accept ▶ BFF ──▶ { redirectTo } �
 - **Clients managed by hydra-maester** (`OAuth2Client` resources of the cluster) can be edited here, but the operator writes them back from their manifest: change them there.
 - **Tokens** are revoked per client (all of its tokens) or per consent (those of a subject and an application). Hydra has no admin endpoint to revoke a single token.
 - **Namespaces** are read from the OPL file Keto loads (`KETO_NAMESPACES_FILE`): relations, the types each one accepts and the permissions. Without it the screens still work, with free text instead of dropdowns.
+
+## Permissions of the administration
+
+`Application:bia#configure` gives everything. The rest is granted by area, with the namespace `Resource` that the model already has:
+
+| Object                         | `read` (view)                                | `update` (manage)                                                  |
+| ------------------------------ | -------------------------------------------- | ------------------------------------------------------------------ |
+| `Resource:bia/identities`      | Search and open identities, their schemas    | Create, edit, deactivate and delete                                |
+| `Resource:bia/sessions`        | Sessions, also those of an identity          | Revoke                                                             |
+| `Resource:bia/messages`        | Messages sent by Kratos                      | -                                                                  |
+| `Resource:bia/clients`         | OAuth2 clients                               | Create, edit, delete, rotate the secret and revoke their tokens    |
+| `Resource:bia/consents`        | Consents of a subject                        | Revoke them and close its sessions of Hydra                        |
+| `Resource:bia/keys`            | Public part of the signing keys              | Rotate and delete                                                  |
+| `Resource:bia/trusted-issuers` | Trusted JWT issuers                          | Create and delete                                                  |
+| `Resource:bia/tokens`          | Introspect a token                           | -                                                                  |
+| `Resource:bia/tuples`          | Tuples, permission check, tree, namespaces   | -                                                                  |
+
+```
+Resource:bia/clients#viewers_user@<identity id>        one person views the clients
+Resource:bia/identities#editors_group@Group:support#   a group manages the identities
+Resource:bia/clients#parents@Resource:bia#             the area inherits what is given on Resource:bia
+```
+
+- `bia` is `KETO_APPLICATION`. Whoever manages an area can view it. Areas only inherit from `Resource:bia` with their tuple `parents`, one per area.
+- **Only for administrators**: writing tuples (it would be enough to give oneself any permission) and creating recovery codes (they open any account).
+- **Nobody edits or deletes an identity that can do more than itself in Bia** (403). Bia only knows its own permissions: whoever manages identities can change the email of an account and recover it, and with it whatever it can do in **other** applications. Grant it as a position of trust.
+- `clients`, `keys` and `trusted-issuers` do not open the administration, but they do affect the applications that trust Hydra: a client can skip the consent, and a trusted issuer can ask for tokens of other users.
+- **In the code**, each route says its `permission` (`IHTTPRoute`) and `AdminController` checks it. A route that does not say it is only for administrators. `GET /api/me` answers the list, and the screens use it (`MeService.can`) to hide what is not allowed.
 
 ## Try OAuth2 locally
 

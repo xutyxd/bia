@@ -32,11 +32,13 @@ export class OAuth2ClientController implements IOAuth2ClientController {
                 method: EHTTPMethod.GET,
                 action: this.get.bind(this),
                 path: '',
+                permission: 'clients:view',
             },
             {
                 method: EHTTPMethod.PUT,
                 action: this.update.bind(this),
                 path: '',
+                permission: 'clients:manage',
                 middlewares: {
                     before: [new OAuth2ClientValidateBody()],
                 },
@@ -45,16 +47,19 @@ export class OAuth2ClientController implements IOAuth2ClientController {
                 method: EHTTPMethod.DELETE,
                 action: this.delete.bind(this),
                 path: '',
+                permission: 'clients:manage',
             },
             {
                 method: EHTTPMethod.POST,
                 action: this.rotateSecret.bind(this),
                 path: '/secret',
+                permission: 'clients:manage',
             },
             {
                 method: EHTTPMethod.DELETE,
                 action: this.revokeTokens.bind(this),
                 path: '/tokens',
+                permission: 'clients:manage',
             },
         ];
     }

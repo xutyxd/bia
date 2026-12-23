@@ -10,6 +10,7 @@
         "load_error": "The data could not be loaded.",
         "action_error": "The action could not be completed.",
         "conflict_error": "Another item with the same data already exists.",
+        "forbidden_error": "You are not allowed to do this, or that account has permissions you do not have.",
         "never": "—",
         "add": "Add",
         "remove_item": "Remove {{ item }}",
@@ -111,7 +112,7 @@
         },
         "forbidden": {
             "title": "No access",
-            "description": "Your account is not allowed to administrate identities. Ask an administrator.",
+            "description": "Your account is not allowed to see this screen. Ask an administrator.",
             "account": "Go to my account"
         },
         "nav": "Access",
@@ -476,6 +477,7 @@
             "consents": {
                 "title": "Consents",
                 "pick": "Look up the user to see the applications they gave access to.",
+                "subject_id": "Id of the user",
                 "hint": "Applications the user gave access to. Revoking also invalidates their tokens.",
                 "empty": "They gave access to no application.",
                 "columns": {

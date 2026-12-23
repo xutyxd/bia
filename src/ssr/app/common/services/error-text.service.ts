@@ -16,6 +16,10 @@ export class ErrorTextService {
 
         const { status, reason } = error;
 
+        if (status === 403) {
+            return this.transloco.translate('common.forbidden_error');
+        }
+
         if (status === 409) {
             return this.transloco.translate('common.conflict_error');
         }

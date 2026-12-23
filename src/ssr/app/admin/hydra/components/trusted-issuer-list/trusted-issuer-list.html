@@ -1,7 +1,9 @@
 <div class="app-page">
     <header class="app-page-header">
         <h1>{{ 'admin.hydra.trust.title' | transloco }}</h1>
-        <button s84-button="filled" (click)="create()">{{ 'admin.hydra.trust.create' | transloco }}</button>
+        @if (canManage()) {
+            <button s84-button="filled" (click)="create()">{{ 'admin.hydra.trust.create' | transloco }}</button>
+        }
     </header>
     <p class="app-muted">{{ 'admin.hydra.trust.hint' | transloco }}</p>
 
@@ -63,13 +65,15 @@
                                         <td class="app-code">{{ trusted.publicKey?.kid }}</td>
                                         <td class="app-nowrap">{{ trusted.expiresAt | date: 'mediumDate' }}</td>
                                         <td>
-                                            <button
-                                                s84-button="text"
-                                                [disabled]="busy()"
-                                                (click)="delete(trusted)"
-                                            >
-                                                {{ 'admin.hydra.trust.delete' | transloco }}
-                                            </button>
+                                            @if (canManage()) {
+                                                <button
+                                                    s84-button="text"
+                                                    [disabled]="busy()"
+                                                    (click)="delete(trusted)"
+                                                >
+                                                    {{ 'admin.hydra.trust.delete' | transloco }}
+                                                </button>
+                                            }
                                         </td>
                                     </tr>
                                 }

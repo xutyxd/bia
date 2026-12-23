@@ -1,6 +1,8 @@
 <header class="identity-list__header">
     <h1>{{ 'admin.identities.title' | transloco }}</h1>
-    <button s84-button="filled" (click)="create()">{{ 'admin.identities.create' | transloco }}</button>
+    @if (canManage()) {
+        <button s84-button="filled" (click)="create()">{{ 'admin.identities.create' | transloco }}</button>
+    }
 </header>
 
 <s84-card>

@@ -21,6 +21,8 @@ import { identityName } from '@common/functions/identity-name.function';
 
 import { IdentityCreateDialog } from '../identity-create-dialog/identity-create-dialog';
 
+import { MeService } from '../../../services/me.service';
+
 const SEARCH_DELAY = 300;
 
 @Component({
@@ -33,6 +35,9 @@ export class IdentityList {
     private readonly authApi = inject(CommonTokens.AUTH_API);
     private readonly dialog = inject(S84Dialog);
     private readonly router = inject(Router);
+    private readonly meService = inject(MeService);
+
+    protected readonly canManage = computed(() => this.meService.can('identities:manage'));
 
     protected readonly searchChanges = new Subject<string>();
     protected readonly search = signal('');

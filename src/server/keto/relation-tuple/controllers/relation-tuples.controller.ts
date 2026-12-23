@@ -35,6 +35,7 @@ export class RelationTuplesController implements IRelationTuplesController {
                 method: EHTTPMethod.GET,
                 action: this.list.bind(this),
                 path: '',
+                permission: 'tuples:view',
                 middlewares: {
                     before: [new RelationTuplesValidateQuery()],
                 },
@@ -43,6 +44,7 @@ export class RelationTuplesController implements IRelationTuplesController {
                 method: EHTTPMethod.POST,
                 action: this.create.bind(this),
                 path: '',
+                // Only administrators: whoever writes tuples can give itself any permission
                 middlewares: {
                     before: [new RelationTupleValidateBody()],
                 },
@@ -51,6 +53,7 @@ export class RelationTuplesController implements IRelationTuplesController {
                 method: EHTTPMethod.PATCH,
                 action: this.patch.bind(this),
                 path: '',
+                // Only administrators: whoever writes tuples can give itself any permission
                 middlewares: {
                     before: [new RelationTuplePatchValidateBody()],
                 },

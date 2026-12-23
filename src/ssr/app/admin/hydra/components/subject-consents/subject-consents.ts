@@ -14,6 +14,8 @@ import { Pager } from '@common/components/pager/pager';
 import { ConfirmService } from '@common/services/confirm.service';
 import { ErrorTextService } from '@common/services/error-text.service';
 
+import { MeService } from '../../../services/me.service';
+
 /** Applications a user gave access to through Hydra, and the way to take it back */
 @Component({
     selector: 'app-subject-consents',
@@ -26,6 +28,10 @@ export class SubjectConsents {
     private readonly confirmService = inject(ConfirmService);
     private readonly errorTextService = inject(ErrorTextService);
     private readonly transloco = inject(TranslocoService);
+    private readonly meService = inject(MeService);
+
+    protected readonly canManage = computed(() => this.meService.can('consents:manage'));
+    protected readonly canViewClients = computed(() => this.meService.can('clients:view'));
 
     /** Id of the identity */
     public readonly subject = input.required<string>();

@@ -28,6 +28,7 @@ export class NamespacesController implements INamespacesController {
                 method: EHTTPMethod.GET,
                 action: this.list.bind(this),
                 path: '',
+                permission: 'tuples:view',
             },
         ];
     }

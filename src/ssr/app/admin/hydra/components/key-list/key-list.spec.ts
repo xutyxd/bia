@@ -10,7 +10,11 @@ import { ConfirmService } from '@common/services/confirm.service';
 import { provideAppTesting } from '@mocks/app-testing.mock';
 import { getAuthApi } from '@mocks/auth-api.mock';
 import { getJsonWebKey, getJsonWebKeySet } from '@mocks/hydra-app.mock';
+import { getMe } from '@mocks/identity.mock';
+import { getMeService } from '@mocks/me-service.mock';
 import { textOf } from '@mocks/text.mock';
+
+import { MeService } from '../../../services/me.service';
 
 import { KeyList } from './key-list';
 
@@ -172,6 +176,20 @@ describe('KeyList', () => {
                 data: { title: 'key-id', value: getJsonWebKey() },
                 width: '720px',
             });
+        });
+    });
+
+    describe('KeyList permissions', () => {
+        beforeEach(() => {
+            TestBed.overrideProvider(MeService, { useValue: getMeService(getMe({ permissions: ['keys:view'] })) });
+        });
+
+        it('should only show the keys without permission to manage them', async () => {
+            await render();
+
+            const labels = [...element.querySelectorAll('button')].map((button) => textOf(button));
+            expect(labels).toHaveLength(1);
+            expect(element.querySelector('s84-select')).toBeNull();
         });
     });
 });

@@ -1,10 +1,12 @@
 <div class="app-section">
     <header class="app-page-header">
         <p class="app-muted">{{ 'admin.keto.tuples.direct_hint' | transloco }}</p>
-        <button s84-button="outlined" (click)="create()">
-            <s84-icon>add</s84-icon>
-            {{ 'admin.keto.tuples.grant' | transloco }}
-        </button>
+        @if (admin()) {
+            <button s84-button="outlined" (click)="create()">
+                <s84-icon>add</s84-icon>
+                {{ 'admin.keto.tuples.grant' | transloco }}
+            </button>
+        }
     </header>
 
     @if (error(); as error) {
@@ -45,9 +47,11 @@
                                     >
                                 </td>
                                 <td>
-                                    <button s84-button="text" [disabled]="busy()" (click)="revoke(tuple)">
-                                        {{ 'admin.keto.tuples.revoke' | transloco }}
-                                    </button>
+                                    @if (admin()) {
+                                        <button s84-button="text" [disabled]="busy()" (click)="revoke(tuple)">
+                                            {{ 'admin.keto.tuples.revoke' | transloco }}
+                                        </button>
+                                    }
                                 </td>
                             </tr>
                         }

@@ -21,6 +21,7 @@ export class ListInput {
     public readonly value = model<string[]>([]);
     public readonly label = input.required<string>();
     public readonly hint = input<string>();
+    public readonly disabled = input(false);
     public readonly placeholder = input('');
     public readonly type = input<'text' | 'url'>('url');
 

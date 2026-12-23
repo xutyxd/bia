@@ -38,4 +38,36 @@ describe('KetoService', () => {
             );
         });
     });
+
+    describe('KetoService checkAll', () => {
+        it('should throw when Keto fails', async () => {
+            fetchMock.mockResolvedValue(new Response(null, { status: 503 }));
+
+            await expect(service.checkAll([CHECK])).rejects.toThrow('503');
+        });
+
+        it('should deny what has an error or no answer', async () => {
+            fetchMock.mockResolvedValue(
+                Response.json({ results: [{ allowed: true }, { allowed: false, error: 'not found' }] }),
+            );
+
+            await expect(service.checkAll([CHECK, CHECK, CHECK])).resolves.toStrictEqual([true, false, false]);
+        });
+
+        it('should split what does not fit in one call, keeping the order', async () => {
+            fetchMock.mockImplementation(async (_url, { body }: { body: string }) => {
+                const { tuples } = JSON.parse(body) as { tuples: { subject_id: string }[] };
+
+                return Response.json({ results: tuples.map(({ subject_id }) => ({ allowed: subject_id === '10' })) });
+            });
+
+            const allowed = await service.checkAll(
+                Array.from({ length: 12 }, (_, index) => ({ ...CHECK, subjectId: `${index}` })),
+            );
+
+            expect(fetchMock).toHaveBeenCalledTimes(2);
+            expect(allowed.indexOf(true)).toBe(10);
+            expect(allowed).toHaveLength(12);
+        });
+    });
 });

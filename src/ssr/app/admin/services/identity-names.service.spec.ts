@@ -2,9 +2,11 @@ import { TestBed } from '@angular/core/testing';
 
 import { provideAppTesting } from '@mocks/app-testing.mock';
 import { getAuthApi } from '@mocks/auth-api.mock';
-import { getIdentity } from '@mocks/identity.mock';
+import { getIdentity, getMe } from '@mocks/identity.mock';
+import { getMeService } from '@mocks/me-service.mock';
 
 import { IdentityNamesService } from './identity-names.service';
+import { MeService } from './me.service';
 
 const ADA = '097034f5-fcda-4a80-8b9d-d4d303f56c9f';
 const BEA = '806c83ab-6d1d-4390-bbc0-fa91cdd1db5a';
@@ -23,6 +25,17 @@ describe('IdentityNamesService', () => {
         it('should not ask for what is not an id of an identity', async () => {
             const name = service.get('Group:devs');
 
+            await Promise.resolve();
+
+            expect(name()).toBeNull();
+            expect(authApi.admin.kratos.identities.list).not.toHaveBeenCalled();
+        });
+
+        it('should not ask without permission to see identities', async () => {
+            const { me } = TestBed.inject(MeService) as unknown as ReturnType<typeof getMeService>;
+            me.set(getMe({ permissions: ['consents:view'] }));
+
+            const name = service.get(ADA);
             await Promise.resolve();
 
             expect(name()).toBeNull();

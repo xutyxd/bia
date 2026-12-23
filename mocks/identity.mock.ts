@@ -1,3 +1,5 @@
+import { PERMISSIONS } from '../src/server/auth/consts/permissions.const';
+
 import { Identity, IdentitySchema, Me, Session } from '../src/package';
 
 export function getIdentity(overrides: Partial<Identity> = {}): Identity {
@@ -15,7 +17,11 @@ export function getIdentity(overrides: Partial<Identity> = {}): Identity {
 export function getMe(overrides: Partial<Me> = {}): Me {
     const { id, traits, addresses, createdAt } = getIdentity();
 
-    return { id, traits, addresses, createdAt, admin: false, ...overrides };
+    return { id, traits, addresses, createdAt, admin: false, permissions: [], ...overrides };
+}
+
+export function getAdmin(overrides: Partial<Me> = {}): Me {
+    return getMe({ admin: true, permissions: [...PERMISSIONS], ...overrides });
 }
 
 export function getSession(overrides: Partial<Session> = {}): Session {

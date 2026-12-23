@@ -4,6 +4,7 @@ import { inject, injectable } from 'inversify';
 import { Identity, IdentityUpdate } from '../../../../package';
 
 import { ICurrentSession } from '../../../auth';
+import { AuthTokens } from '../../../auth/auth.tokens';
 
 import { BaseError } from '../../../crosscutting/common/errors/base-error';
 
@@ -13,7 +14,12 @@ import {
     NoContentHTTPResponse,
 } from '../../../crosscutting/http-server/classes/responses';
 import { EHTTPMethod } from '../../../crosscutting/http-server/enums/http-method.enum';
-import { IHTTPController, IHTTPResponse, IHTTPRoute } from '../../../crosscutting/http-server/interfaces';
+import {
+    IHTTPController,
+    IHTTPMiddleware,
+    IHTTPResponse,
+    IHTTPRoute,
+} from '../../../crosscutting/http-server/interfaces';
 import { IOryErrorService, OryTokens } from '../../../crosscutting/ory';
 
 import { IdentityTokens } from '../identity.tokens';
@@ -41,6 +47,7 @@ export class IdentityController implements IIdentityController {
         readonly identityRecoveryCodeController: IIdentityRecoveryCodeController,
         @inject(IdentityTokens.IIdentitySessionsController)
         readonly identitySessionsController: IIdentitySessionsController,
+        @inject(AuthTokens.IValidateTarget) readonly validateTarget: IHTTPMiddleware,
         @inject(OryTokens.IOryErrorService) private readonly oryErrorService: IOryErrorService,
     ) {
         this.routes = [
@@ -48,19 +55,25 @@ export class IdentityController implements IIdentityController {
                 method: EHTTPMethod.GET,
                 action: this.get.bind(this),
                 path: '',
+                permission: 'identities:view',
             },
             {
                 method: EHTTPMethod.PUT,
                 action: this.update.bind(this),
                 path: '',
+                permission: 'identities:manage',
                 middlewares: {
-                    before: [new IdentityUpdateValidateBody()],
+                    before: [new IdentityUpdateValidateBody(), validateTarget],
                 },
             },
             {
                 method: EHTTPMethod.DELETE,
                 action: this.delete.bind(this),
                 path: '',
+                permission: 'identities:manage',
+                middlewares: {
+                    before: [validateTarget],
+                },
             },
         ];
         this.subControllers = [identityRecoveryCodeController, identitySessionsController];

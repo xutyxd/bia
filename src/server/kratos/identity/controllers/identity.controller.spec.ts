@@ -10,14 +10,26 @@ import { IdentityController } from './identity.controller';
 
 describe('IdentityController', () => {
     const identityService = getIdentityService();
+    const validateTarget = { handle: vi.fn() };
     const controller = new IdentityController(
         identityService,
         {} as IIdentityRecoveryCodeController,
         {} as IIdentitySessionsController,
+        validateTarget,
         getOryErrorService(),
     );
     /** Response with the session of an administrator */
     const getAdminResponse = () => getResponse({ session: { identity: { id: 'admin', traits: {} } } });
+
+    describe('IdentityController instance', () => {
+        it('should protect who can do more from being changed or deleted', () => {
+            const protectedMethods = controller.routes
+                .filter(({ middlewares }) => middlewares?.before?.includes(validateTarget))
+                .map(({ method }) => method);
+
+            expect(protectedMethods).toStrictEqual(['put', 'delete']);
+        });
+    });
 
     describe('IdentityController get', () => {
         it('should answer 404 when it does not exist', async () => {

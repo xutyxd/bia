@@ -32,11 +32,13 @@ export class TrustedJwtIssuerController implements ITrustedJwtIssuerController {
                 method: EHTTPMethod.GET,
                 action: this.get.bind(this),
                 path: '',
+                permission: 'trusted-issuers:view',
             },
             {
                 method: EHTTPMethod.DELETE,
                 action: this.delete.bind(this),
                 path: '',
+                permission: 'trusted-issuers:manage',
             },
         ];
     }

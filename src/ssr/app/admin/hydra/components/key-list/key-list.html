@@ -23,23 +23,25 @@
                 <section class="app-section">
                     <header class="app-page-header">
                         <h2 class="app-code">{{ keySet.set }}</h2>
-                        <div class="app-actions">
-                            <s84-select
-                                class="key-list__alg"
-                                size="sm"
-                                [aria-label]="'admin.hydra.keys.alg' | transloco"
-                                [ngModel]="algorithm(keySet)"
-                                (ngModelChange)="nextAlgorithm[keySet.set] = $event"
-                            >
-                                @for (alg of algorithms; track alg) {
-                                    <s84-option [value]="alg">{{ alg }}</s84-option>
-                                }
-                            </s84-select>
-                            <button s84-button="outlined" [disabled]="busy()" (click)="rotate(keySet)">
-                                <s84-icon>refresh</s84-icon>
-                                {{ 'admin.hydra.keys.rotate' | transloco }}
-                            </button>
-                        </div>
+                        @if (canManage()) {
+                            <div class="app-actions">
+                                <s84-select
+                                    class="key-list__alg"
+                                    size="sm"
+                                    [aria-label]="'admin.hydra.keys.alg' | transloco"
+                                    [ngModel]="algorithm(keySet)"
+                                    (ngModelChange)="nextAlgorithm[keySet.set] = $event"
+                                >
+                                    @for (alg of algorithms; track alg) {
+                                        <s84-option [value]="alg">{{ alg }}</s84-option>
+                                    }
+                                </s84-select>
+                                <button s84-button="outlined" [disabled]="busy()" (click)="rotate(keySet)">
+                                    <s84-icon>refresh</s84-icon>
+                                    {{ 'admin.hydra.keys.rotate' | transloco }}
+                                </button>
+                            </div>
+                        }
                     </header>
 
                     @if (keySet.keys.length) {
@@ -76,13 +78,15 @@
                                                         <s84-icon>code</s84-icon>
                                                         {{ 'admin.hydra.keys.public' | transloco }}
                                                     </button>
-                                                    <button
-                                                        s84-button="text"
-                                                        [disabled]="busy()"
-                                                        (click)="delete(keySet, key)"
-                                                    >
-                                                        {{ 'admin.hydra.keys.delete' | transloco }}
-                                                    </button>
+                                                    @if (canManage()) {
+                                                        <button
+                                                            s84-button="text"
+                                                            [disabled]="busy()"
+                                                            (click)="delete(keySet, key)"
+                                                        >
+                                                            {{ 'admin.hydra.keys.delete' | transloco }}
+                                                        </button>
+                                                    }
                                                 </div>
                                             </td>
                                         </tr>

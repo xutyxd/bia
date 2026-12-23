@@ -6,7 +6,10 @@ import { ConfirmService } from '@common/services/confirm.service';
 
 import { provideAppTesting } from '@mocks/app-testing.mock';
 import { getAuthApi } from '@mocks/auth-api.mock';
-import { getSession } from '@mocks/identity.mock';
+import { getMe, getSession } from '@mocks/identity.mock';
+import { getMeService } from '@mocks/me-service.mock';
+
+import { MeService } from '../../../services/me.service';
 
 import { SessionList } from './session-list';
 
@@ -104,6 +107,20 @@ describe('SessionList', () => {
 
             expect(authApi.admin.kratos.sessions.revoke).toHaveBeenCalledWith('session-id');
             expect(element.querySelector('tbody')).toBeNull();
+        });
+    });
+
+    describe('SessionList permissions', () => {
+        beforeEach(() => {
+            TestBed.overrideProvider(MeService, { useValue: getMeService(getMe({ permissions: ['sessions:view'] })) });
+        });
+
+        it('should only show the sessions without permission to manage them', async () => {
+            await render();
+
+            expect(element.querySelector('tbody')?.textContent).toContain('ada@example.com');
+            expect(element.querySelector('tbody a')).toBeNull();
+            expect(element.querySelector('tbody button')).toBeNull();
         });
     });
 });

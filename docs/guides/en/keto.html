@@ -85,6 +85,7 @@
                     <li><a href="#shared-service">Open a shared service to a group</a></li>
                     <li><a href="#machine">Give permissions to a machine, a laptop or a pipeline</a></li>
                     <li><a href="#new-admin">Appoint a Bia administrator</a></li>
+                    <li><a href="#bia-areas">Give access to only a part of Bia</a></li>
                     <li><a href="#as-code">Keep tuples in Git</a></li>
                     <li><a href="#patterns">Other situations and how to express them</a></li>
                 </ul></li>
@@ -465,7 +466,40 @@
 <tr><td><code>Application:bia#configure</code>, Nuria</td><td><span class="chip chip--si">allowed</span></td></tr>
 </tbody></table></div>
 <p>Immediate effect: the permission is checked on every request. The first administrator of a new installation <a href="installation.html#first-admin">is created with a script</a>, because there is nobody yet who can enter the panel.</p>
-<div class="aviso aviso--peligro"><strong>It is the most powerful permission of all</strong><p>Whoever administers Bia can write any tuple, including the ones that give them access to everything, and see the data of every account. There are no intermediate profiles. Give it to few people, and only to accounts with a <a href="kratos.html#second-factor">second factor</a>.</p></div>
+<div class="aviso aviso--peligro"><strong>It is the most powerful permission of all</strong><p>Whoever administers Bia can write any tuple, including the ones that give them access to everything, and see the data of every account. If they only need one part, <a href="#bia-areas">give them only that</a>. Give it to few people, and only to accounts with a <a href="kratos.html#second-factor">second factor</a>.</p></div>
+</section>
+
+<section class="receta">
+<h3 id="bia-areas">Give access to only a part of Bia</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Tuples</span></p>
+<p>Whoever takes care of one part does not need to be an administrator. Each area is an object <code>Resource:bia/…</code> with two levels: <strong>view</strong> (<code>viewers_*</code>) and <strong>manage</strong> (<code>editors_*</code>), which includes viewing. Here support manages the identities and Leo only views the clients:</p>
+<pre>+ Resource:bia/identities#editors_group@Group:support
++ Resource:bia/clients#viewers_user@LEO_ID</pre>
+<div class="tabla"><table><tbody>
+<tr><td><code>Resource:bia/identities#update</code>, someone in support</td><td><span class="chip chip--si">allowed</span></td></tr>
+<tr><td><code>Resource:bia/clients#read</code>, Leo</td><td><span class="chip chip--si">allowed</span></td></tr>
+<tr><td><code>Resource:bia/clients#update</code>, Leo</td><td><span class="chip chip--no">denied</span></td></tr>
+</tbody></table></div>
+<div class="tabla"><table>
+<thead><tr><th>Object</th><th>Screens they see</th><th>What managing adds</th></tr></thead>
+<tbody>
+<tr><td><code>Resource:bia/identities</code></td><td>Identities</td><td>Create, edit, deactivate and delete</td></tr>
+<tr><td><code>Resource:bia/sessions</code></td><td>Sessions</td><td>Revoke them</td></tr>
+<tr><td><code>Resource:bia/messages</code></td><td>Messages</td><td>—</td></tr>
+<tr><td><code>Resource:bia/clients</code></td><td>Clients</td><td>Create, edit, delete, rotate the secret and revoke tokens</td></tr>
+<tr><td><code>Resource:bia/consents</code></td><td>Consents</td><td>Revoke them and close their Hydra sessions</td></tr>
+<tr><td><code>Resource:bia/keys</code></td><td>Signing keys</td><td>Rotate and delete</td></tr>
+<tr><td><code>Resource:bia/trusted-issuers</code></td><td>Trusted issuers</td><td>Create and delete</td></tr>
+<tr><td><code>Resource:bia/tokens</code></td><td>Tokens</td><td>—</td></tr>
+<tr><td><code>Resource:bia/tuples</code></td><td>Tuples, permission check, tree and namespaces</td><td>—</td></tr>
+</tbody></table></div>
+<p>They will only see their own screens in the menu. To give <strong>the whole panel, read only</strong>, hang each area from <code>Resource:bia</code> (one tuple per area, only once) and give the permission above:</p>
+<pre>+ Resource:bia/identities#parents@Resource:bia
++ Resource:bia/clients#parents@Resource:bia
+  …and the same with the other areas
++ Resource:bia#viewers_group@Group:auditors</pre>
+<div class="aviso aviso--ojo"><strong>Two things are always for administrators</strong><p>Writing tuples, because it would be enough to give oneself any permission, and creating recovery codes, because they open any account.</p></div>
+<div class="aviso aviso--peligro"><strong>Managing identities is a position of trust</strong><p>Bia does not let you edit or delete who has permissions in Bia that you do not have. But it does not know the permissions of other applications: whoever manages identities can change the email of an account, recover it and enter them with its permissions.</p></div>
 </section>
 
 

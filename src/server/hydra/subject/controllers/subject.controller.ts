@@ -34,6 +34,7 @@ export class SubjectController implements ISubjectController {
                 method: EHTTPMethod.GET,
                 action: this.listConsents.bind(this),
                 path: '/consents',
+                permission: 'consents:view',
                 middlewares: {
                     before: [new SubjectConsentsValidateQuery()],
                 },
@@ -42,6 +43,7 @@ export class SubjectController implements ISubjectController {
                 method: EHTTPMethod.DELETE,
                 action: this.revokeConsents.bind(this),
                 path: '/consents',
+                permission: 'consents:manage',
                 middlewares: {
                     before: [new SubjectRevokeConsentsValidateQuery()],
                 },
@@ -50,6 +52,7 @@ export class SubjectController implements ISubjectController {
                 method: EHTTPMethod.DELETE,
                 action: this.revokeLoginSessions.bind(this),
                 path: '/login-sessions',
+                permission: 'consents:manage',
             },
         ];
     }

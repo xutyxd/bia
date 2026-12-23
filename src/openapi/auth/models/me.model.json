@@ -1,6 +1,6 @@
 {
     "type": "object",
-    "required": ["id", "traits", "addresses", "admin"],
+    "required": ["id", "traits", "addresses", "admin", "permissions"],
     "properties": {
         "id": {
             "type": "string",
@@ -22,7 +22,14 @@
         },
         "admin": {
             "type": "boolean",
-            "description": "Whether it can use the administration API"
+            "description": "Whether it is an administrator, with every permission and what is only for administrators"
+        },
+        "permissions": {
+            "type": "array",
+            "description": "What it can do in the administration API",
+            "items": {
+                "$ref": "permission.model.json"
+            }
         }
     }
 }

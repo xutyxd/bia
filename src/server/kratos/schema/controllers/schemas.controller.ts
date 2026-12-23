@@ -27,6 +27,7 @@ export class SchemasController implements ISchemasController {
                 method: EHTTPMethod.GET,
                 action: this.list.bind(this),
                 path: '',
+                permission: 'identities:view',
             },
         ];
     }

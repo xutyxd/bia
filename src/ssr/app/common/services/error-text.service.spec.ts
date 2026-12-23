@@ -23,6 +23,10 @@ describe('ErrorTextService', () => {
             expect(service.get(error)).toBe('No se ha podido completar la acción.');
         });
 
+        it('should explain a missing permission', () => {
+            expect(service.get(new BiaApiError(403))).toContain('No tienes permiso para hacerlo');
+        });
+
         it('should explain a conflict', () => {
             const error = new BiaApiError(409, 'Already exists');
 

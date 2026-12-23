@@ -1,0 +1,21 @@
+{
+    "type": "string",
+    "description": "What it can do in an area of the administration",
+    "enum": [
+        "identities:view",
+        "identities:manage",
+        "sessions:view",
+        "sessions:manage",
+        "messages:view",
+        "clients:view",
+        "clients:manage",
+        "consents:view",
+        "consents:manage",
+        "keys:view",
+        "keys:manage",
+        "trusted-issuers:view",
+        "trusted-issuers:manage",
+        "tokens:view",
+        "tuples:view"
+    ]
+}

@@ -20,6 +20,8 @@ import { ErrorTextService } from '@common/services/error-text.service';
 
 import { KEY_ALGORITHMS } from '../../consts/oauth2-options.const';
 
+import { MeService } from '../../../services/me.service';
+
 /** Keys Hydra signs tokens with. It signs with the newest one, listed first: the others keep verifying what they signed */
 @Component({
     selector: 'app-key-list',
@@ -33,6 +35,9 @@ export class KeyList {
     private readonly dialog = inject(S84Dialog);
     private readonly errorTextService = inject(ErrorTextService);
     private readonly transloco = inject(TranslocoService);
+    private readonly meService = inject(MeService);
+
+    protected readonly canManage = computed(() => this.meService.can('keys:manage'));
 
     protected readonly keys = resource({ loader: () => this.authApi.admin.hydra.keys.list() });
     protected readonly sets = computed(() => (this.keys.hasValue() ? this.keys.value() : undefined));

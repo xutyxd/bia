@@ -1,8 +1,10 @@
 /**
- * semantic-release (.github/workflows/main.yml): one version for every deliverable.
- * - npm: @xutyxd/bia, the client of the API (dist/package, from src/package/package.json), with provenance.
- * - Docker Hub: xutyxd/bia (the application, dist/bia) and xutyxd/bia-docs (Redoc + /specification.json).
- * - GitHub: the tag and the release, with the notes of the commits since the last one (the changelog).
+ * semantic-release (.forgejo/workflows/main.yml): one version for every deliverable, from the commits since
+ * the last one (Conventional Commits).
+ * - Forgejo: the image of the cluster (registry.xuty.dev/bia), the tag and the release, with the notes.
+ * - GitHub: the tag arrives through the mirror and .github/workflows/main.yml publishes that version to npm
+ *   (@xutyxd/bia) and Docker Hub (xutyxd/bia, xutyxd/bia-docs). Versions are never created there: the mirror
+ *   deletes from GitHub any tag that Forgejo does not have.
  *
  * main releases `latest`; develop releases prereleases on the channel `next` (npm dist-tag and image tag).
  */
@@ -14,16 +16,15 @@ export default {
         [
             '@semantic-release/exec',
             {
-                // The version goes in the bundles (footer, OpenAPI), so it is built again once it is known
-                prepareCmd:
-                    'node scripts/sync-version.mjs ${nextRelease.version} package.json src/package/package.json src/openapi/definition.json && npm run build',
-                publishCmd: [
+                // The version goes in the bundles (footer, OpenAPI), so it is built again once it is known. The
+                // image is pushed before the tag exists: if it fails there is no version anywhere.
+                prepareCmd: [
+                    'node scripts/sync-version.mjs ${nextRelease.version} package.json src/package/package.json src/openapi/definition.json',
+                    'npm run build',
                     'node scripts/docker-build.mjs bia ${nextRelease.version} ${nextRelease.channel || ""}',
-                    'node scripts/docker-build.mjs bia-docs ${nextRelease.version} ${nextRelease.channel || ""}',
                 ].join(' && '),
             },
         ],
-        ['@semantic-release/npm', { pkgRoot: 'dist/package' }],
-        '@semantic-release/github',
+        './scripts/forgejo-release.mjs',
     ],
 };

@@ -43,7 +43,12 @@ To start it locally, see [Quick start](../README.md#side-b-quick-start).
 
 ## Release
 
-`.github/workflows/main.yml`, on every push to `main` and `develop` (pull requests only build and test): build, typecheck, tests with coverage, then [semantic-release](https://semantic-release.gitbook.io) (`release.config.mjs`) from the [Conventional Commits](https://www.conventionalcommits.org) since the last tag:
+The repository lives in a self-hosted Forgejo ([git.xuty.dev/xuty-lab/bia](https://git.xuty.dev/xuty-lab/bia)) and GitHub is its mirror. Two workflows take part in a release:
+
+1. **Forgejo**, `.forgejo/workflows/main.yml`, on every push to `main` and `develop` (pull requests only build and test): build, typecheck, tests with coverage, then [semantic-release](https://semantic-release.gitbook.io) (`release.config.mjs`) from the [Conventional Commits](https://www.conventionalcommits.org) since the last tag. It creates the version: the image of the author's cluster, the tag and the release notes.
+2. **GitHub**, `.github/workflows/main.yml`, when the mirror brings that tag: builds that version again and publishes it. Never create a tag on GitHub: the mirror deletes the ones Forgejo does not have.
+
+What GitHub publishes:
 
 | Deliverable                     | Where                                               | What it has                                                                                                                       |
 | ------------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |

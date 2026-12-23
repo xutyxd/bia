@@ -1,0 +1,83 @@
+# Bia is developed in Forgejo (git.xuty.dev/xuty-lab/bia) and mirrored to GitHub.
+#
+# Here: build and tests, the version (tag and release notes, semantic-release) and the image of the cluster,
+# registry.xuty.dev/bia, which Flux deploys. The tag reaches GitHub through the mirror, and there
+# .github/workflows/main.yml publishes that version to npm and Docker Hub.
+#
+# Run by hand (workflow_dispatch) it builds the image of the last version again, e.g. for an empty registry
+# after a clean install.
+name: Build and Release
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: docker
+    container:
+      image: node:24.24.0-bookworm # Node 24 is the runtime of the image: build and test on it
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
+      # prebuild builds the contract (OpenAPI bundle, types and docs) the tests and the typecheck need
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm run test:coverage
+
+  release:
+    if: github.event_name == 'push'
+    needs: test
+    runs-on: docker
+    container:
+      image: node:26.15.1-trixie # semantic-release 26 needs Node >= 26.13
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # semantic-release reads the tags and the commits since the last one
+      - uses: https://git.xuty.dev/xuty-lab/xuty-dev/actions/buildkit@main
+        with:
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+      - run: npm ci
+      # The public URL, not GITHUB_SERVER_URL (the internal address of Forgejo): it ends in the release notes
+      - name: Release
+        run: >-
+          npx --yes -p semantic-release@26 -p @semantic-release/exec@8
+          semantic-release --repository-url "https://git.xuty.dev/$GITHUB_REPOSITORY.git"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DOCKER_REPOSITORY: registry.xuty.dev
+          BUILDX: buildx
+
+  rebuild:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: docker
+    container:
+      image: node:24.24.0-bookworm
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: https://git.xuty.dev/xuty-lab/xuty-dev/actions/buildkit@main
+        with:
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+      - name: Build the last version again
+        run: |
+          tag="$(git describe --tags --abbrev=0 --match 'v*')"
+          version="${tag#v}"
+          git checkout --quiet "$tag"
+          npm ci
+          node scripts/sync-version.mjs "$version" package.json src/package/package.json src/openapi/definition.json
+          npm run build
+          buildx build --platform linux/amd64,linux/arm64 --build-arg "VERSION=$version" \
+            --tag "registry.xuty.dev/bia:$version" --push .

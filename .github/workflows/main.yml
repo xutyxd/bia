@@ -1,3 +1,6 @@
+# GitHub is a mirror of git.xuty.dev/xuty-lab/bia. Versions are created there (.forgejo/workflows/main.yml);
+# when their tag arrives, this workflow publishes them to npm and Docker Hub. Branches and pull requests only
+# build and test.
 name: Build and Release
 
 on:
@@ -5,6 +8,8 @@ on:
     branches:
       - main
       - develop
+    tags:
+      - 'v*'
   pull_request:
     branches:
       - main
@@ -19,15 +24,11 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write # to be able to publish a GitHub release
-      issues: write # to be able to comment on released issues
-      pull-requests: write # to be able to comment on released pull requests
       id-token: write # to enable use of OIDC for npm trusted publishing and provenance
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       # Node 24 is the runtime of the image (node:24-alpine): build and test on it
       - name: Setup node
@@ -35,9 +36,19 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+          registry-url: https://registry.npmjs.org
 
       - name: Setup
         run: npm ci
+
+      # The version goes in the bundles (footer, OpenAPI). v1.2.0 -> latest, v1.2.0-next.1 -> next
+      - name: Version
+        if: github.ref_type == 'tag'
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          node scripts/sync-version.mjs "$version" package.json src/package/package.json src/openapi/definition.json
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          case "$version" in *-*) echo "CHANNEL=next" ;; *) echo "CHANNEL=latest" ;; esac >> "$GITHUB_ENV"
 
       # prebuild builds the contract (OpenAPI bundle, types and docs) the tests and the typecheck need
       - name: Build
@@ -49,34 +60,45 @@ jobs:
       - name: Test
         run: npm run test:coverage
 
-      # Images for amd64 and arm64, pushed by the release (scripts/docker-build.mjs)
+      # Images for amd64 and arm64 (scripts/docker-build.mjs)
       - name: Setup QEMU
-        if: github.event_name == 'push'
+        if: github.ref_type == 'tag'
         uses: docker/setup-qemu-action@v3
 
       - name: Setup Docker Buildx
-        if: github.event_name == 'push'
+        if: github.ref_type == 'tag'
         uses: docker/setup-buildx-action@v3
 
       - name: Login to Docker Hub
-        if: github.event_name == 'push'
+        if: github.ref_type == 'tag'
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      # semantic-release 26 and its plugins need Node >= 26.13
-      - name: Setup node for release
-        if: github.event_name == 'push'
-        uses: actions/setup-node@v4
-        with:
-          node-version: '26'
-          cache: npm
+      - name: Publish the images
+        if: github.ref_type == 'tag'
+        run: |
+          node scripts/docker-build.mjs bia "$VERSION" "$CHANNEL"
+          node scripts/docker-build.mjs bia-docs "$VERSION" "$CHANNEL"
 
-      - name: Release
-        if: github.event_name == 'push'
-        run: npx --yes -p semantic-release@26 -p @semantic-release/exec@8 semantic-release
+      - name: Publish the client to npm
+        if: github.ref_type == 'tag'
+        run: npm publish ./dist/package --tag "$CHANNEL" --access public --provenance
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Tags and GitHub releases on this repo
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }} # Only needed until trusted publishing is set up on npmjs.com
-          NPM_CONFIG_PROVENANCE: true
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }} # Only needed until trusted publishing is set up on npmjs.com
+
+      # Same notes as the release of Forgejo, where the version was created
+      - name: GitHub release
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: |
+          notes=(--generate-notes)
+          if curl -fsS --retry 3 "https://git.xuty.dev/api/v1/repos/xuty-lab/bia/releases/tags/$GITHUB_REF_NAME" | jq -er .body > notes.md; then
+            notes=(--notes-file notes.md)
+          fi
+          prerelease=()
+          if [ "$CHANNEL" = next ]; then prerelease=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" "${notes[@]}" "${prerelease[@]}"
+        env:
+          GH_TOKEN: ${{ github.token }}

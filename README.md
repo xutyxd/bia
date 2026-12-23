@@ -19,6 +19,7 @@
 
 <p align="center">
   <a href="#side-b-quick-start"><b>Quick start</b></a> ·
+  <a href="https://xutyxd.github.io/bia/"><b>Guides</b></a> ·
   <a href="docs/architecture.md"><b>Architecture</b></a> ·
   <a href="docs/development.md"><b>Development</b></a> ·
   <a href="docs/deploy.md"><b>Deploy</b></a> ·
@@ -29,6 +30,8 @@
 and account screens of **Kratos**, the login and consent of **Hydra**, and one admin console for both
 and for the permissions of **Keto**. Angular SSR on top of Express, dressed with
 [Shell 84](https://github.com/xutyxd/shell-84).
+
+New to Ory or to Bia? The **[guides](https://xutyxd.github.io/bia/)** explain it in two minutes and then go task by task (in Spanish).
 
 > In Greek myth, *Bia* (force) is the sister of *Kratos* (power). He keeps the identities; she stands at the door.
 
@@ -159,11 +162,11 @@ The whole path of a request, the OAuth2 flow and the security rules are in [Arch
 
 | | What it has |
 | --- | --- |
+| [Guides](https://xutyxd.github.io/bia/) | What each piece does and how to run Kratos, Hydra, Keto and Oathkeeper with Bia, task by task (in Spanish) |
 | [Architecture](docs/architecture.md) | Screens, sign-in methods, how a request travels, security rules, design and translations |
 | [Development](docs/development.md) | Scripts, folders, client and releases |
 | [Deploy](docs/deploy.md) | Environment variables and a Kubernetes deployment |
 | [TypeScript client](src/package/README.md) | `@xutyxd/bia`: install, examples and methods |
-| [Guides](docs/guides) | Kratos, Hydra, Keto and Oathkeeper with Bia, task by task (in Spanish). The app serves them to administrators at `/guides/` |
 
 ---
 

@@ -264,8 +264,7 @@
             "groups": {
                 "kratos": "Users",
                 "hydra": "OAuth2",
-                "keto": "Permissions",
-                "docs": "Help"
+                "keto": "Permissions"
             },
             "items": {
                 "identities": "Identities",
@@ -279,8 +278,7 @@
                 "relation_tuples": "Tuples",
                 "check": "Check permission",
                 "expand": "Permission tree",
-                "namespaces": "Namespaces",
-                "guides": "Guides (in Spanish)"
+                "namespaces": "Namespaces"
             }
         },
         "identities": {

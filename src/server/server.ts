@@ -32,8 +32,6 @@ import {
 } from './kratos/self-service';
 // Admin
 import { adminModule, AdminTokens, IAdminController } from './admin';
-// Guides
-import { guidesModule, GuidesTokens, IGuidesController } from './guides';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -49,7 +47,6 @@ appContainer.load(
     ...hydraModules,
     ...ketoModules,
     adminModule,
-    guidesModule,
 );
 
 const environment = appContainer.get<IEnvironmentService>(CommonTokens.IEnvironmentService);
@@ -63,7 +60,6 @@ const flowController = appContainer.get<IFlowController>(SelfServiceTokens.IFlow
 const flowErrorController = appContainer.get<IFlowErrorController>(SelfServiceTokens.IFlowErrorController);
 const selfServiceController = appContainer.get<ISelfServiceController>(SelfServiceTokens.ISelfServiceController);
 const adminController = appContainer.get<IAdminController>(AdminTokens.IAdminController);
-const guidesController = appContainer.get<IGuidesController>(GuidesTokens.IGuidesController);
 const oauth2FlowController = appContainer.get<IOAuth2FlowController>(FlowTokens.IOAuth2FlowController);
 const oauth2PageController = appContainer.get<IOAuth2PageController>(FlowTokens.IOAuth2PageController);
 
@@ -78,7 +74,6 @@ server.controller.add(meController);
 server.controller.add(flowController);
 server.controller.add(flowErrorController);
 server.controller.add(adminController);
-server.controller.add(guidesController);
 server.controller.add(oauth2FlowController);
 server.controller.add(oauth2PageController);
 server.controller.add(selfServiceController);

@@ -1,0 +1,44 @@
+# Publishes the guides (docs/guides, static HTML) to https://xutyxd.github.io/bia/ when the mirror brings changes.
+# Needs Settings → Pages → Source set to "GitHub Actions".
+name: Guides
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/guides/**'
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # One name per attempt: re-running a job keeps the artifact of the previous one.
+          name: github-pages-${{ github.run_attempt }}
+          path: docs/guides
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

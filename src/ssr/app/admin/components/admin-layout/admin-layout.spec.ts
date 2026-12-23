@@ -35,12 +35,10 @@ describe('AdminLayout', () => {
                 'Comprobar permiso',
                 'Árbol de permisos',
                 'Namespaces',
-                'Guías de uso',
             ]);
             expect(
                 [...element.querySelectorAll('[s84Subheader]')].map((group) => group.textContent.trim()),
-            ).toStrictEqual(['K // Usuarios', 'H // OAuth2', 'P // Permisos', 'D // Ayuda']);
-            expect(element.querySelector('.admin__menu a[href="/guides/index.html"]')).not.toBeNull();
+            ).toStrictEqual(['K // Usuarios', 'H // OAuth2', 'P // Permisos']);
         });
     });
 });

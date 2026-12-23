@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tu instalación de Bia · Guías de Bia</title>
 <meta name="description" content="Qué hay que cambiar, desplegar y revisar para usar Bia con tus propias aplicaciones, en Kubernetes o fuera.">
+<link rel="canonical" href="https://xutyxd.github.io/bia/instalacion.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bia">
+<meta property="og:title" content="Tu instalación de Bia · Guías de Bia">
+<meta property="og:description" content="Qué hay que cambiar, desplegar y revisar para usar Bia con tus propias aplicaciones, en Kubernetes o fuera.">
+<meta property="og:url" content="https://xutyxd.github.io/bia/instalacion.html">
+<meta property="og:image" content="https://raw.githubusercontent.com/xutyxd/bia/main/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/bia.svg">
 <link rel="stylesheet" href="assets/shell-84.css">
 <link rel="stylesheet" href="assets/guia.css">
@@ -21,6 +29,7 @@
         <a href="hydra.html">Hydra</a>
         <a href="keto.html">Keto</a>
         <a href="oathkeeper.html">Oathkeeper</a>
+        <a href="https://github.com/xutyxd/bia">GitHub</a>
     </nav>
     <button class="tema" type="button" hidden>Tema</button>
 </header>
@@ -93,11 +102,10 @@
 <div class="tabla" tabindex="0"><table>
 <thead><tr><th>Entorno</th><th>Cómo encaja</th></tr></thead>
 <tbody>
-<tr><th>Kubernetes</th><td>Un Deployment con la imagen <code>xutyxd/bia</code> y los charts de Ory. La documentación de Bia (<code>docs/deploy.md</code>) tiene un despliegue completo de ejemplo, con sus NetworkPolicies</td></tr>
+<tr><th>Kubernetes</th><td>Un Deployment con la imagen <code>xutyxd/bia</code> y los charts de Ory. La documentación de Bia (<a href="https://github.com/xutyxd/bia/blob/main/docs/deploy.md"><code>docs/deploy.md</code></a>) tiene un despliegue completo de ejemplo, con sus NetworkPolicies</td></tr>
 <tr><th>Una máquina con Docker</th><td>Un <code>compose.yml</code> con Bia, los tres servicios y PostgreSQL. Solo se publican los puertos de Bia y las dos API públicas, detrás de un proxy con TLS</td></tr>
 <tr><th>Contenedores gestionados en la nube</th><td>Bia escucha en el puerto 4000, no guarda estado y responde en <code>/health-check</code>, así que puede tener varias réplicas. Las API internas van en una red privada</td></tr>
 </tbody></table></div>
-<p>Estas guías vienen incluidas: Bia las sirve en <code>/guides/</code>, solo a administradores, y el panel las enlaza al final del menú. A quien no ha iniciado sesión se le pide, y a quien no administra se le deniega.</p>
 <p>Donde las guías dicen <span class="chip chip--git">Configuración</span> se refieren a los ficheros de Ory (<code>kratos.yml</code>, <code>hydra.yml</code>, <code>keto.yml</code>, <code>oathkeeper.yml</code>). Con Helm es el bloque <code>config</code> de cada chart; con GitOps, lo que tengas en tu repositorio.</p>
 
 <h2 id="puesta-en-marcha">Puesta en marcha</h2>

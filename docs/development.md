@@ -10,7 +10,6 @@ To start it locally, see [Quick start](../README.md#side-b-quick-start).
 | ---------------------------- | ----------------------------------------------------------------------------------------- |
 | `start`                      | Dev server with `.env`                                                                    |
 | `build`                      | Contract + `dist/bia` (browser and server) + `dist/package`                               |
-| `guides:build`               | Copies `docs/guides` to `dist/bia/guides`                                                 |
 | `package:build`              | Only the client, `dist/package`                                                           |
 | `start:prod`                 | Runs the build                                                                            |
 | `test`                       | `test:server` (server and client: Vitest, node) and `test:web` (Angular unit-test, jsdom) |
@@ -25,7 +24,7 @@ To start it locally, see [Quick start](../README.md#side-b-quick-start).
 
 | Folder         | What it has                                                                                                                                                                                                                                                                                                                                        |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `docs/guides/` | Guides for administrators, static HTML. `guides:build` copies them next to the server, never to the public files                                                                                                                                                                                                                                   |
+| `docs/guides/` | The [guides](https://xutyxd.github.io/bia/), static HTML. `.github/workflows/pages.yml` publishes them as they are |
 | `src/openapi/` | Contract of the API. `openapi:build` bundles, lints, generates the types and the docs (`docs/index.html`)                                                                                                                                                                                                                                          |
 | `src/package/` | Client of the API and types of the contract (`@package`). Published as `@xutyxd/bia`                                                                                                                                                                                                                                                               |
 | `src/server/`  | Express + Inversify. A layer per service of Ory (`kratos/`, `hydra/`, `keto/`), each with its controller under `/api/admin` and one folder per module (`controllers`, `services`, `interfaces`, `middlewares`, `schemas`, `functions`, `*.tokens.ts`); `auth/` is the session and the permission of the user, `crosscutting/ory` the errors of Ory |

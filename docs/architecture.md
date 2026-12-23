@@ -16,7 +16,7 @@ What each screen does, how a request travels and the rules behind it.
 - **OAuth2 provider** (`/oauth2/login`, `/oauth2/consent`, `/oauth2/logout`, `/oauth2/registration`): the screens Hydra has configured as `urls.*`, so OAuth2 clients registered in Hydra can complete the `authorization_code` flow with the accounts of Kratos.
 - **Client** (`@xutyxd/bia`): the API as a TypeScript package, for this app and any other frontend.
 - **Languages**: Spanish (default) and English. The selector of the top bar keeps the choice in a cookie; without it, the `Accept-Language` of the browser decides.
-- **Guides** (`/guides/`, in Spanish): how to run Kratos, Hydra, Keto and Oathkeeper with Bia, task by task, for any installation. Static pages of [`docs/guides`](guides), linked from the menu of the administration. Only administrators can open them: the server checks it on every file.
+- **Guides** ([xutyxd.github.io/bia](https://xutyxd.github.io/bia/), in Spanish): how to run Kratos, Hydra, Keto and Oathkeeper with Bia, task by task, for any installation.
 
 Not covered yet by the application: Oathkeeper.
 

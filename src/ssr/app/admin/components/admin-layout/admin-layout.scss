@@ -1,6 +1,8 @@
 .admin {
     &__body {
+        display: flex;
         flex: 1;
+        flex-direction: column;
         min-height: 0;
     }
 
@@ -12,10 +14,10 @@
     }
 
     &__content {
+        flex: 1 0 auto;
         box-sizing: border-box;
         width: 100%;
         max-width: 1200px;
-        min-height: calc(100vh - 128px);
         margin-inline: auto;
         padding: var(--s84-space-lg);
     }
@@ -25,8 +27,10 @@
     }
 }
 
+/* Fills the body, so the footer stays at the bottom whatever the height of the bars */
 s84-sidenav-content {
     display: flex;
+    flex: 1 0 auto;
     flex-direction: column;
 }
 

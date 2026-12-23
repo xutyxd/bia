@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oathkeeper: the check at the door · Bia guides</title>
+<meta name="description" content="How to put Ory Oathkeeper in front of a service that knows nothing about users and how to read a 401, 403 or 404.">
+<link rel="canonical" href="https://xutyxd.github.io/bia/en/oathkeeper.html">
+<link rel="alternate" hreflang="es" href="https://xutyxd.github.io/bia/oathkeeper.html">
+<link rel="alternate" hreflang="en" href="https://xutyxd.github.io/bia/en/oathkeeper.html">
+<link rel="alternate" hreflang="x-default" href="https://xutyxd.github.io/bia/en/oathkeeper.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bia">
+<meta property="og:title" content="Oathkeeper: the check at the door · Bia guides">
+<meta property="og:description" content="How to put Ory Oathkeeper in front of a service that knows nothing about users and how to read a 401, 403 or 404.">
+<meta property="og:url" content="https://xutyxd.github.io/bia/en/oathkeeper.html">
+<meta property="og:image" content="https://raw.githubusercontent.com/xutyxd/bia/main/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/bia.svg">
+<link rel="stylesheet" href="../assets/shell-84.css">
+<link rel="stylesheet" href="../assets/guia.css">
+<script>try { const t = localStorage.getItem('bia-theme'); if (t === 'light' || t === 'dark') document.documentElement.classList.add('s84-' + t); } catch {}</script>
+</head>
+<body>
+<a class="saltar" href="#content">Skip to content</a>
+<header class="cabecera">
+    <a class="marca" href="index.html" aria-label="Bia, guides home"><img src="../assets/bia.svg" alt="" width="24" height="24"><b>Bia</b><small>SYS.05 // Guides</small></a>
+    <nav class="guias" aria-label="Guides">
+        <a href="index.html">Home</a>
+        <a href="installation.html">Installation</a>
+        <a href="kratos.html">Kratos</a>
+        <a href="hydra.html">Hydra</a>
+        <a href="keto.html">Keto</a>
+        <a href="oathkeeper.html" aria-current="page">Oathkeeper</a>
+        <a href="https://github.com/xutyxd/bia">GitHub</a>
+    </nav>
+    <nav class="idiomas" aria-label="Language">
+        <a href="../oathkeeper.html" lang="es" hreflang="es" aria-label="Español">ES</a>
+        <a href="oathkeeper.html" aria-current="true" aria-label="English">EN</a>
+    </nav>
+    <button class="tema" type="button" hidden>Theme</button>
+</header>
+<div class="pagina">
+    <nav class="indice" aria-label="On this page">
+        <details open><summary>On this page</summary>
+        <ul>
+            <li><a href="#what-is-it">What it is and what it gives you</a>
+                <ul>
+                    <li><a href="#when">Do I need it for my application?</a></li>
+                    <li><a href="#modes">Two ways to put it in front</a></li>
+                </ul></li>
+            <li><a href="#rules">How a rule is written</a>
+                <ul>
+                    <li><a href="#configuration">The common configuration</a></li>
+                    <li><a href="#protect-web">Protect a website with the Bia login</a></li>
+                    <li><a href="#protect-api">Protect an API with Hydra tokens</a></li>
+                    <li><a href="#protect-machines">Protect a registry or another service for machines</a></li>
+                    <li><a href="#public">Leave one part public</a></li>
+                </ul></li>
+            <li><a href="#operations">Check and diagnose</a>
+                <ul>
+                    <li><a href="#checklist">Before considering a service protected</a></li>
+                    <li><a href="#diagnosis">A request is rejected: how to find out why</a></li>
+                </ul></li>
+        </ul></details>
+    </nav>
+    <main id="content">
+<h1>Oathkeeper: the check at the door</h1>
+<p class="entradilla">Oathkeeper decides, request by request, whether someone gets in. It stores nothing: it asks <a href="kratos.html">Kratos</a> or <a href="hydra.html">Hydra</a> who you are and <a href="keto.html">Keto</a> whether you may. With it, a service that knows nothing about users is protected without touching its code.</p>
+
+<div class="aviso aviso--ojo"><strong>This guide has not been run</strong><p>Oathkeeper is optional and is not part of Bia's local environment. The rules follow Ory's documentation and are templates: try them first on a service without real data. The Hydra and Keto responses they rely on have been tested.</p></div>
+
+<h2 id="what-is-it">What it is and what it gives you</h2>
+<p>Your ingress proxy receives all the traffic. Before handing a request to a protected service, it asks Oathkeeper. If the answer is yes, the original request goes on its way; if not, the error goes back to the caller.</p>
+<figure>
+<div class="lienzo"><svg viewBox="0 0 860 176" role="img" aria-label="The proxy asks Oathkeeper about each request. Oathkeeper finds the rule, authenticates, authorizes and answers yes or no.">
+<defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="punta" d="M0 0 8 4 0 8z"/></marker></defs>
+<rect class="caja caja--suave" x="10" y="58" width="130" height="54" rx="4"/><text class="t1" x="24" y="81">Your proxy</text><text class="t2" x="24" y="100">may it pass?</text>
+<rect class="caja caja--marca" x="200" y="34" width="640" height="102" rx="4"/><text class="t1" x="216" y="58">Oathkeeper</text>
+<rect class="caja" x="216" y="72" width="140" height="50" rx="4"/><text class="t1" x="228" y="93">1. Rule</text><text class="t2" x="228" y="111">do I know this URL?</text>
+<rect class="caja" x="376" y="72" width="140" height="50" rx="4"/><text class="t1" x="388" y="93">2. Who</text><text class="t2" x="388" y="111">Kratos or Hydra</text>
+<rect class="caja" x="536" y="72" width="140" height="50" rx="4"/><text class="t1" x="548" y="93">3. May they</text><text class="t2" x="548" y="111">Keto</text>
+<rect class="caja" x="696" y="72" width="130" height="50" rx="4"/><text class="t1" x="708" y="93">4. Headers</text><text class="t2" x="708" y="111">who it is, for you</text>
+<path class="linea" marker-end="url(#f)" d="M140 85H198"/><path class="linea" marker-end="url(#f)" d="M356 97H374"/><path class="linea" marker-end="url(#f)" d="M516 97H534"/><path class="linea" marker-end="url(#f)" d="M676 97H694"/>
+<text class="t2" x="262" y="160">no: 404</text><text class="t2" x="422" y="160">no: 401</text><text class="t2" x="582" y="160">no: 403</text><text class="t2" x="730" y="160">yes: 200</text>
+</svg></div>
+</figure>
+<p>The cost is that one badly written rule affects everything behind it. That is why the rules live in files, in Git and reviewed. Bia has no screen for them.</p>
+
+<h3 id="when">Do I need it for my application?</h3>
+<div class="tabla"><table>
+<thead><tr><th>Situation</th><th>Recommendation</th></tr></thead>
+<tbody>
+<tr><td>A product without its own login, such as documentation or an internal dashboard</td><td>Yes: <a href="#protect-web">protect a website</a></td></tr>
+<tr><td>A service you enter with a username and password from a tool, such as a registry</td><td>Yes: <a href="#protect-machines">protect a service for machines</a></td></tr>
+<tr><td>Several APIs that receive Hydra tokens</td><td>Yes: <a href="#protect-api">it saves each one from implementing the validation</a></td></tr>
+<tr><td>An application whose permissions depend on the data it loads</td><td>For general access, yes; the application asks Keto for the detail</td></tr>
+<tr><td>A product with its own OIDC, such as Grafana</td><td>Not needed: <a href="hydra.html#third-party">connect it to Hydra</a></td></tr>
+<tr><td>An application of yours that already asks Keto</td><td>Not needed</td></tr>
+</tbody></table></div>
+
+<h3 id="modes">Two ways to put it in front</h3>
+<div class="tabla"><table>
+<thead><tr><th></th><th>Adviser</th><th>Middleman</th></tr></thead>
+<tbody>
+<tr><th>How</th><td>The proxy asks <code>/decisions</code>, on port 4456, and delivers the request itself</td><td>Traffic goes through Oathkeeper, on port 4455, which delivers it to the service</td></tr>
+<tr><th>When</th><td>Your proxy knows how to ask another service: Traefik (<code>forwardAuth</code>), Caddy (<code>forward_auth</code>)</td><td>Your proxy does not, or you have none</td></tr>
+<tr><th>Advantage</th><td>Large uploads do not go through Oathkeeper</td><td>Works with any proxy</td></tr>
+</tbody></table></div>
+<p>The rules are the same in both cases. In Traefik, adviser mode is this <code>middleware</code>, which is then enabled on each protected route:</p>
+<pre>http:
+  middlewares:
+    oathkeeper:
+      forwardAuth:
+        address: http://oathkeeper-api:4456/decisions
+        authResponseHeaders: [X-User-Id]</pre>
+<p>And in Caddy:</p>
+<pre>docs.example.com {
+    forward_auth oathkeeper-api:4456 {
+        uri /decisions{uri}
+        copy_headers X-User-Id
+    }
+    reverse_proxy docs:80
+}</pre>
+<p>In middleman mode, if your proxy terminates TLS, turn on <code>serve.proxy.trust_forwarded_headers</code> so that Oathkeeper knows the original request was <code>https</code>. Only do it if nobody can reach that port without going through the proxy.</p>
+<p>With nginx, use middleman mode: its <code>auth_request</code> only understands 401 and 403, and treats any other response as an error, including the redirect to the login.</p>
+
+<h2 id="rules">How a rule is written</h2>
+<div class="tabla"><table>
+<thead><tr><th>Part</th><th>What for</th><th>Usual options</th></tr></thead>
+<tbody>
+<tr><th><code>match</code></th><td>Which URL and methods it applies to. What goes between <code>&lt; &gt;</code> is a regular expression</td><td></td></tr>
+<tr><th><code>authenticators</code></th><td>Who you are. They are tried in order</td><td><code>cookie_session</code> (Kratos session), <code>oauth2_introspection</code> (Hydra token), <code>oauth2_client_credentials</code> (username and secret), <code>anonymous</code>, <code>noop</code></td></tr>
+<tr><th><code>authorizer</code></th><td>Whether you may</td><td><code>remote_json</code> (Keto), <code>allow</code>, <code>deny</code></td></tr>
+<tr><th><code>mutators</code></th><td>What the service is told</td><td><code>header</code> (sends <code>X-User-Id</code>), <code>noop</code></td></tr>
+<tr><th><code>errors</code></th><td>How it is rejected</td><td><code>json</code>, <code>redirect</code> (to the login), <code>www_authenticate</code> (asks for username and password)</td></tr>
+</tbody></table></div>
+<p>Three unforgiving conditions: each request must match <strong>a single</strong> rule; <code>allow</code> does not mean “public”, but “anyone who has identified themselves”; and whatever has no rule is rejected.</p>
+
+<h3 id="configuration">The common configuration</h3>
+<p>Every option a rule uses must first be enabled in <code>oathkeeper.yml</code>. This one covers the three recipes below:</p>
+<pre>serve:
+  api: { port: 4456 }
+  proxy: { port: 4455 }
+
+access_rules:
+  repositories: [file:///etc/oathkeeper/rules.yml]
+  matching_strategy: regexp
+
+authenticators:
+  noop: { enabled: true }
+  anonymous: { enabled: true, config: { subject: anonymous } }
+  cookie_session:
+    enabled: true
+    config:
+      check_session_url: http://kratos-public/sessions/whoami
+      preserve_path: true
+      only: [ory_kratos_session]
+      extra_from: "@this"
+      subject_from: identity.id
+  oauth2_introspection:
+    enabled: true
+    config:
+      introspection_url: http://hydra-admin/admin/oauth2/introspect
+      scope_strategy: exact
+  oauth2_client_credentials:
+    enabled: true
+    config:
+      token_url: http://hydra-public/oauth2/token
+      cache: { enabled: true, ttl: 5m }
+
+authorizers:
+  allow: { enabled: true }
+  deny: { enabled: true }
+  remote_json:
+    enabled: true
+    config:
+      remote: http://keto-read/relation-tuples/check
+      payload: "{}"
+
+mutators:
+  noop: { enabled: true }
+  header:
+    enabled: true
+    config:
+      headers: { X-User-Id: "{{ print .Subject }}" }
+
+errors:
+  fallback: [json]
+  handlers:
+    json: { enabled: true, config: { verbose: false } }
+    redirect:
+      enabled: true
+      config:
+        to: https://accounts.example.com/login
+        return_to_query_param: return_to
+        when:
+          - error: [unauthorized]
+            request: { header: { accept: [text/html] } }
+    www_authenticate:
+      enabled: true
+      config:
+        realm: example.com
+        when:
+          - error: [unauthorized]</pre>
+<p>If the browser stores the Kratos cookie under another name, change it in <code>only</code>. In Kubernetes you can write each rule as a <code>Rule</code> resource, which the oathkeeper-maester controller picks up; the fields are the same.</p>
+
+<section class="receta">
+<h3 id="protect-web">Protect a website with the Bia login</h3>
+<p class="donde"><span class="chip chip--git">Configuration</span><span class="chip chip--ojo">not tested</span></p>
+<p>We want <code>docs.example.com</code>, which has no login, to be seen only by those with the <code>use</code> permission on <code>Application:docs</code>.</p>
+<ol class="pasos">
+<li><p>Add the rule to <code>rules.yml</code>:</p>
+<pre>- id: docs-web
+  upstream:
+    url: http://docs:80
+    preserve_host: true
+  match:
+    url: &lt;https?&gt;://docs.example.com/&lt;.*&gt;
+    methods: [GET, HEAD, POST, PUT, PATCH, DELETE]
+  authenticators:
+    - handler: cookie_session
+  authorizer:
+    handler: remote_json
+    config:
+      payload: |
+        {
+          "namespace": "Application",
+          "object": "docs",
+          "relation": "use",
+          "subject_id": "{{ print .Subject }}"
+        }
+  mutators:
+    - handler: header
+  errors:
+    - handler: redirect
+    - handler: json</pre>
+<p>People go in <code>subject_id</code>; machines, in <code>subject_set</code>.</p></li>
+<li><p>Enable Oathkeeper on your proxy's <code>docs.example.com</code> route, in one of <a href="#modes">the two modes</a>.</p></li>
+<li><p>Add <code>https://docs.example.com</code> to <code>allowed_return_urls</code> in Kratos, so that people can return after the login.</p></li>
+<li><p>Create in Bia the tuples for <a href="keto.html#new-app">the application</a>, and give <code>app.use</code> to whoever should have it.</p></li>
+</ol>
+<p>It only works on <code>*.example.com</code>, the domain of the Kratos cookie. When you test it, check that the return address arrives as <code>https://</code>: if another proxy terminates TLS before yours, it may arrive as <code>http://</code> and Kratos will reject it.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="protect-api">Protect an API with Hydra tokens</h3>
+<p class="donde"><span class="chip chip--git">Configuration</span><span class="chip chip--ojo">not tested</span></p>
+<p>Like the previous one, with another way of identifying. The rule requires the scope and the audience set in <a href="hydra.html#app-uses-api">the client</a>:</p>
+<pre>- id: reports-read
+  upstream:
+    url: http://reports:8080
+  match:
+    url: &lt;https?&gt;://reports.example.com/&lt;.*&gt;
+    methods: [GET]
+  authenticators:
+    - handler: oauth2_introspection
+      config:
+        required_scope: [reports.read]
+        target_audience: [https://reports.example.com]
+  authorizer:
+    handler: allow
+  mutators:
+    - handler: header
+  errors:
+    - handler: json</pre>
+<p>The API receives in <code>X-User-Id</code> the person's id or, if a machine called, the <code>client_id</code>. With that it asks Keto about the specific report. Use one rule per scope: <code>GET</code> with <code>reports.read</code>, and <code>POST</code> with <code>reports.write</code>.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="protect-machines">Protect a registry or another service for machines</h3>
+<p class="donde"><span class="chip chip--git">Configuration</span><span class="chip chip--ojo">not tested</span></p>
+<p>Docker, npm, Helm and Maven only know how to send a username and password. Oathkeeper uses them as the <code>client_id</code> and secret of <a href="hydra.html#credential">a Hydra client</a>, and takes from the URL the resource to ask about. With a container registry:</p>
+<pre>- id: registry-login
+  upstream: { url: http://registry:5000 }
+  match:
+    url: &lt;https?&gt;://registry.example.com/v2/
+    methods: [GET]
+  authenticators:
+    - handler: oauth2_client_credentials
+      config: { required_scope: [registry] }
+  authorizer: { handler: allow }
+  mutators: [{ handler: header }]
+  errors: [{ handler: www_authenticate }]
+
+- id: registry-read
+  upstream: { url: http://registry:5000 }
+  match:
+    url: &lt;https?&gt;://registry.example.com/v2/&lt;.+&gt;/&lt;manifests|blobs|tags|referrers&gt;/&lt;.*&gt;
+    methods: [GET, HEAD]
+  authenticators:
+    - handler: oauth2_client_credentials
+      config: { required_scope: [registry] }
+  authorizer:
+    handler: remote_json
+    config:
+      payload: |
+        {
+          "namespace": "Resource",
+          "object": "registry/{{ printIndex .MatchContext.RegexpCaptureGroups 1 }}",
+          "relation": "read",
+          "subject_set": {
+            "namespace": "ServiceAccount",
+            "object": "{{ print .Subject }}",
+            "relation": ""
+          }
+        }
+  mutators: [{ handler: header }]
+  errors: [{ handler: www_authenticate }]</pre>
+<p>Repeat the second rule changing the permission and the methods:</p>
+<div class="tabla"><table>
+<thead><tr><th>Operation</th><th>Methods</th><th>Permission in Keto</th></tr></thead>
+<tbody>
+<tr><td>Download</td><td><code>GET</code>, <code>HEAD</code></td><td><code>read</code></td></tr>
+<tr><td>Upload</td><td><code>POST</code>, <code>PUT</code>, <code>PATCH</code></td><td><code>update</code></td></tr>
+<tr><td>Delete</td><td><code>DELETE</code></td><td><code>delete</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>The number in <code>printIndex</code> is the position of the name in the URL, starting from zero. <code>https?</code> is 0 and the repository, 1. Check it first in the logs: if it points to another group, it will ask about the wrong object and everything will be denied.</li>
+<li>Docker clients upload through <code>/blobs/uploads/</code>, which fits the same pattern, and then follow the address the registry returns. Test a complete upload, not just the login.</li>
+<li>The rules work for any repository. What has to be created for each one is its <a href="keto.html#shared-service"><code>parents</code> tuple</a>.</li>
+<li>Another service, another URL: in a package repository the name goes in the first part of the path, and some encode it (<code>%2f</code>). Look at what the tool really requests before writing the pattern.</li>
+</ul>
+</section>
+
+
+<section class="receta">
+<h3 id="public">Leave one part public</h3>
+<p class="donde"><span class="chip chip--git">Configuration</span><span class="chip chip--ojo">not tested</span></p>
+<p>For a health check or a landing page, a rule of its own that identifies nobody:</p>
+<pre>- id: docs-health
+  upstream: { url: http://docs:80 }
+  match:
+    url: &lt;https?&gt;://docs.example.com/healthz
+    methods: [GET]
+  authenticators: [{ handler: noop }]
+  authorizer: { handler: allow }
+  mutators: [{ handler: noop }]</pre>
+<p>Now <code>/healthz</code> matches two rules, and that is an error. Exclude that path in the general rule: <code>&lt;(?!healthz$).*&gt;</code>.</p>
+</section>
+
+
+<h2 id="operations">Check and diagnose</h2>
+
+<section class="receta">
+<h3 id="checklist">Before considering a service protected</h3>
+<ul>
+<li>Without a credential, it answers 401 or leads to the login.</li>
+<li>With an account that has no permission, it answers 403.</li>
+<li>With permission, it works, when writing too and not only when reading.</li>
+<li><strong>The service can only be reached through the proxy.</strong> If another machine or container can call it directly, it skips the door and can make up the <code>X-User-Id</code> header. In Kubernetes, a NetworkPolicy; with Docker, a network it does not share and no published ports.</li>
+<li>There is no other route or domain that leads to the same service without protection.</li>
+<li>A path that does not exist does not reveal more than it should.</li>
+</ul>
+</section>
+
+
+<section class="receta">
+<h3 id="diagnosis">A request is rejected: how to find out why</h3>
+<div class="tabla"><table>
+<thead><tr><th>Code</th><th>Step that failed</th><th>Where to look</th></tr></thead>
+<tbody>
+<tr><th>401</th><td>2. I do not know who you are</td><td>Credential, scope and client type in <a href="hydra.html#errors">Hydra</a></td></tr>
+<tr><th>403</th><td>3. I know who you are and you may not</td><td><a href="keto.html#denied">Check permission</a> in Bia</td></tr>
+<tr><th>404</th><td>1. There is no rule for that URL, or the service does not have what you ask for</td><td>The <code>match</code> of the rules</td></tr>
+<tr><th>500 or 502</th><td>Kratos, Hydra or Keto does not answer, or two rules match the same URL</td><td>The Oathkeeper logs</td></tr>
+</tbody></table></div>
+<ol class="pasos">
+<li><p>Reproduce the request with <code>curl</code>. It will ask you for the secret:</p>
+<pre>curl -i -u dev-marta https://registry.example.com/v2/portal/tags/list</pre></li>
+<li><p>If it is a 403, repeat the question in <span class="ruta">Permissions › Check permission</span> with the same object, permission and subject the rule builds.</p></li>
+<li><p>If it is still not clear, look in the logs for which rule it used, and which rules it has loaded:</p>
+<pre>curl -s http://oathkeeper-api:4456/rules</pre></li>
+</ol>
+<p>Did you just change something? With the configuration above, a deleted client or one with a new secret can take up to 5 minutes to take effect, because Oathkeeper remembers valid credentials. Keto permissions are always checked.</p>
+</section>
+
+<p class="pie">Written in December 2026 from Ory's documentation. Oathkeeper was not run in the tests.</p>
+    </main>
+</div>
+<script src="../assets/guia.js"></script>
+</body>
+</html>

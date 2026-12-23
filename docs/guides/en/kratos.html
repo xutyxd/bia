@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kratos: people and their accounts · Bia guides</title>
+<meta name="description" content="Onboarding, offboarding, passwords, second factor and people's data with Ory Kratos and Bia.">
+<link rel="canonical" href="https://xutyxd.github.io/bia/en/kratos.html">
+<link rel="alternate" hreflang="es" href="https://xutyxd.github.io/bia/kratos.html">
+<link rel="alternate" hreflang="en" href="https://xutyxd.github.io/bia/en/kratos.html">
+<link rel="alternate" hreflang="x-default" href="https://xutyxd.github.io/bia/en/kratos.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bia">
+<meta property="og:title" content="Kratos: people and their accounts · Bia guides">
+<meta property="og:description" content="Onboarding, offboarding, passwords, second factor and people's data with Ory Kratos and Bia.">
+<meta property="og:url" content="https://xutyxd.github.io/bia/en/kratos.html">
+<meta property="og:image" content="https://raw.githubusercontent.com/xutyxd/bia/main/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/bia.svg">
+<link rel="stylesheet" href="../assets/shell-84.css">
+<link rel="stylesheet" href="../assets/guia.css">
+<script>try { const t = localStorage.getItem('bia-theme'); if (t === 'light' || t === 'dark') document.documentElement.classList.add('s84-' + t); } catch {}</script>
+</head>
+<body>
+<a class="saltar" href="#content">Skip to content</a>
+<header class="cabecera">
+    <a class="marca" href="index.html" aria-label="Bia, guides home"><img src="../assets/bia.svg" alt="" width="24" height="24"><b>Bia</b><small>SYS.02 // Guides</small></a>
+    <nav class="guias" aria-label="Guides">
+        <a href="index.html">Home</a>
+        <a href="installation.html">Installation</a>
+        <a href="kratos.html" aria-current="page">Kratos</a>
+        <a href="hydra.html">Hydra</a>
+        <a href="keto.html">Keto</a>
+        <a href="oathkeeper.html">Oathkeeper</a>
+        <a href="https://github.com/xutyxd/bia">GitHub</a>
+    </nav>
+    <nav class="idiomas" aria-label="Language">
+        <a href="../kratos.html" lang="es" hreflang="es" aria-label="Español">ES</a>
+        <a href="kratos.html" aria-current="true" aria-label="English">EN</a>
+    </nav>
+    <button class="tema" type="button" hidden>Theme</button>
+</header>
+<div class="pagina">
+    <nav class="indice" aria-label="On this page">
+        <details open><summary>On this page</summary>
+        <ul>
+            <li><a href="#what-is-it">What it is and what it gives you</a>
+                <ul>
+                    <li><a href="#concepts">The words you will see</a></li>
+                    <li><a href="#methods">Ways to sign in</a></li>
+                </ul></li>
+            <li><a href="#onboarding">New accounts and access</a>
+                <ul>
+                    <li><a href="#new-person">Create a person's account</a></li>
+                    <li><a href="#registration">Let people register themselves</a></li>
+                    <li><a href="#default-role">Give a role to everyone who registers</a></li>
+                    <li><a href="#import">Bring accounts from another system</a></li>
+                    <li><a href="#forgotten">Someone forgot their password</a></li>
+                    <li><a href="#second-factor">Turn on the second factor</a></li>
+                    <li><a href="#lost-second-factor">Someone lost their second factor</a></li>
+                </ul></li>
+            <li><a href="#day-to-day">Day-to-day management</a>
+                <ul>
+                    <li><a href="#look-up">Look up and correct an account</a></li>
+                    <li><a href="#open-session">I left my session open somewhere else</a></li>
+                    <li><a href="#offboarding">Offboard a person</a></li>
+                    <li><a href="#personal-data">Someone asks for their data, or for you to erase it</a></li>
+                    <li><a href="#compromised">I suspect an account was stolen</a></li>
+                    <li><a href="#emails">Emails are not arriving</a></li>
+                </ul></li>
+            <li><a href="#developers">For developers</a>
+                <ul>
+                    <li><a href="#app-session">Use the session in your own application</a></li>
+                    <li><a href="#new-trait">Add a field to accounts, for example the phone number</a></li>
+                    <li><a href="#account-types">Several account types with different data</a></li>
+                    <li><a href="#social-login">Sign in with Google, Microsoft or GitHub</a></li>
+                    <li><a href="#possibilities">What else Kratos can do</a></li>
+                </ul></li>
+        </ul></details>
+    </nav>
+    <main id="content">
+<h1>Kratos: people and their accounts</h1>
+<p class="entradilla">Kratos stores people's accounts and checks that whoever signs in is who they say they are. Passwords, email codes, passkeys, second factor and recovery: everything that happens <strong>before</strong> knowing what someone can do.</p>
+
+
+<h2 id="what-is-it">What it is and what it gives you</h2>
+<p>It is an identity service <strong>without screens</strong>: it only offers an API. <strong>Bia</strong> provides the screens. That way the delicate part, which is storing passwords, sending codes and withstanding attacks, stays in a project dedicated to it.</p>
+<div class="tabla"><table>
+<thead><tr><th>If you are in…</th><th>What matters to you about Kratos</th></tr></thead>
+<tbody>
+<tr><th>Management</th><td>One account per person for every application, in your database and not a provider's. When someone leaves, there is a single place to start.</td></tr>
+<tr><th>Administration</th><td>You create accounts, help people who get locked out and close sessions from a panel.</td></tr>
+<tr><th>Development</th><td>You never write a login form again. You ask “who is in this session?” and get JSON back.</td></tr>
+</tbody></table></div>
+<div class="aviso"><strong>What Kratos does not do</strong><p>It knows nothing about permissions or companies: that is <a href="keto.html">Keto</a>. It does not issue tokens for other applications: that is <a href="hydra.html">Hydra</a>. A pipeline or a service has no account in Kratos.</p></div>
+
+<h3 id="concepts">The words you will see</h3>
+<div class="tabla"><table>
+<tbody>
+<tr><th>Identity</th><td>A person's account. It has a long id that never changes, and it is the one Keto and the applications use.</td></tr>
+<tr><th>Data (traits)</th><td>What we know about them: email, username, first and last name.</td></tr>
+<tr><th>Schema</th><td>The file that says which data exists and which can be used to sign in: <code>identity.schema.json</code>.</td></tr>
+<tr><th>Credential</th><td>Each way of proving who you are: password, passkey, authenticator app. An identity can have several.</td></tr>
+<tr><th>Session</th><td>The result of signing in: a cookie valid across your whole domain, for as long as <code>session.lifespan</code> says (24 hours in the example configuration).</td></tr>
+<tr><th>Session level (AAL)</th><td><code>aal1</code>, one factor. <code>aal2</code>, two factors.</td></tr>
+<tr><th>Verify</th><td>Confirm that an email belongs to whoever claims it.</td></tr>
+<tr><th>Recover</th><td>Get back in after losing the password.</td></tr>
+</tbody></table></div>
+
+<h3 id="methods">Ways to sign in</h3>
+<p>Bia shows the ones Kratos has enabled, without touching any code. They are chosen in <code>selfservice.methods</code>:</p>
+<div class="tabla" tabindex="0"><table>
+<thead><tr><th>Method</th><th>In Kratos</th><th>Role</th><th>Resists phishing</th><th>When to recommend it</th></tr></thead>
+<tbody>
+<tr><td>Password</td><td><code>password</code></td><td>First factor</td><td><span class="chip chip--no">no</span></td><td>The minimum. Better with a second factor</td></tr>
+<tr><td>Email code</td><td><code>code</code></td><td>First factor</td><td><span class="chip chip--no">no</span></td><td>People who sign in now and then</td></tr>
+<tr><td>Passkey (fingerprint, face or PIN)</td><td><code>passkey</code></td><td>First factor</td><td><span class="chip chip--si">yes</span></td><td>The best everyday option</td></tr>
+<tr><td>Account from another provider</td><td><code>oidc</code></td><td>First factor</td><td><span class="chip">depends on the provider</span></td><td>If you already use Google, Microsoft or GitHub</td></tr>
+<tr><td>Authenticator app (TOTP)</td><td><code>totp</code></td><td>Second factor</td><td><span class="chip chip--no">no</span></td><td>For everyone</td></tr>
+<tr><td>Hardware key (FIDO2)</td><td><code>webauthn</code></td><td>Second factor</td><td><span class="chip chip--si">yes</span></td><td>Administrators</td></tr>
+<tr><td>Backup codes</td><td><code>lookup_secret</code></td><td>Emergency second factor</td><td><span class="chip chip--no">no</span></td><td>Whenever another second factor is enabled</td></tr>
+</tbody></table></div>
+<figure><a href="img/kratos-login.webp"><img src="img/kratos-login.webp" alt="Bia sign-in screen with username, password, code and passkey" loading="lazy" width="2360" height="1520"></a><figcaption>With password, email code and passkey enabled.</figcaption></figure>
+<p>Each method also needs its line in the identity schema. Bia's documentation lists them under “Sign-in methods” (<a href="https://github.com/xutyxd/bia/blob/main/docs/architecture.md#sign-in-methods"><code>docs/architecture.md</code></a>), and <code>ory/identity.schema.json</code> has them all.</p>
+
+<h2 id="onboarding">New accounts and access</h2>
+
+<section class="receta">
+<h3 id="new-person">Create a person's account</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Users › Identities</span></p>
+<ol class="pasos">
+<li><p>Click <span class="ruta">Create identity</span> and fill in their data. With the example schema that means email, username, first and last name; the username takes 3 to 32 unaccented letters, numbers, dots, hyphens and underscores.</p>
+<figure><a href="img/kratos-create.webp"><img src="img/kratos-create.webp" alt="Create identity form with email, username, first and last name" loading="lazy" width="2360" height="1520"></a></figure></li>
+<li><p>The account starts <strong>without a password</strong>. In its record, on the <span class="ruta">Account</span> tab, click <span class="ruta">Create recovery code</span>.</p>
+<figure><a href="img/kratos-recovery-code.webp"><img src="img/kratos-recovery-code.webp" alt="Dialog with the recovery code and link, both blurred" loading="lazy" width="2360" height="1520"></a></figure></li>
+<li><p>Send the link and the code to the person, ideally through different channels. They are valid for one hour and can be used once.</p></li>
+<li><p>When they open it, they choose their password. Ask them to turn on the <a href="#second-factor">second factor</a> right away.</p></li>
+<li><p>Finally, give them what they need: <a href="keto.html#person-company">their company or team</a> in Keto and, if they will use command-line tools, <a href="hydra.html#credential">a credential of their own</a> in Hydra.</p></li>
+</ol>
+<p>A newly created account cannot do anything special. Without permissions in Keto, it only manages its own profile.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="registration">Let people register themselves</h3>
+<p class="donde"><span class="chip">done by the person</span><span class="chip">auth.example.com/registration</span></p>
+<p>If registration is open, anyone who knows the address can create an account.</p>
+<figure><a href="img/kratos-registration.webp"><img src="img/kratos-registration.webp" alt="Bia registration screen, step 1 of 2" loading="lazy" width="2360" height="1520"></a></figure>
+<div class="aviso aviso--ojo"><strong>Having an account does not mean being trusted</strong><p>An application that only checks “they have signed in” lets anyone in. Always check a permission in Keto.</p></div>
+<p>Depending on who will use your installation:</p>
+<div class="tabla"><table>
+<thead><tr><th>Situation</th><th>Registration</th></tr></thead>
+<tbody>
+<tr><td>Internal use, or companies you give access to</td><td>Close it with <code>selfservice.flows.registration.enabled: false</code>. Accounts can still be created from the panel</td></tr>
+<tr><td>Service open to the public</td><td>Open it and give each new account <a href="#default-role">a default role</a> with the bare minimum</td></tr>
+</tbody></table></div>
+</section>
+
+
+<section class="receta">
+<h3 id="default-role">Give a role to everyone who registers</h3>
+<p class="donde"><span class="chip chip--git">Configuration</span><span class="chip">kratos.yml</span></p>
+<p>In an open service you do not want to give permissions to each person by hand. Kratos can write the tuple in Keto at registration time:</p>
+<ol class="pasos">
+<li><p>A <code>default-role.jsonnet</code> file, next to the identity schema, with the tuple to create:</p>
+<pre>function(ctx) {
+  namespace: "Role",
+  object: "users",
+  relation: "members_user",
+  subject_id: ctx.identity.id,
+}</pre></li>
+<li><p>The hook, in <code>selfservice.flows.registration</code>:</p>
+<pre>after:
+  hooks:
+    - hook: web_hook
+      config:
+        url: http://keto-write/admin/relation-tuples
+        method: PUT
+        body: file:///etc/kratos/identity/default-role.jsonnet</pre></li>
+<li><p>Allow Kratos to reach the Keto write API on the network.</p></li>
+<li><p>Give the role what it should have, for example the use of an application:</p>
+<pre>+ Application:portal#app.use@Role:users</pre></li>
+</ol>
+<p>It only affects people who register from then on, not accounts created in the panel. If you define <code>hooks</code> inside a specific method, such as <code>after.password.hooks</code>, that method uses its own and not these.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="import">Bring accounts from another system</h3>
+<p class="donde"><span class="chip">platform administration</span><span class="chip">Kratos API</span></p>
+<p>Kratos accepts passwords already hashed with bcrypt, argon2, scrypt, PBKDF2 and other formats. Nobody has to change theirs:</p>
+<pre>curl -s -X POST http://127.0.0.1:4434/admin/identities \
+  -H 'Content-Type: application/json' -d '{
+  "schema_id": "default",
+  "traits": { "email": "ana@acme.example", "username": "ana" },
+  "verifiable_addresses": [
+    { "value": "ana@acme.example", "verified": true, "via": "email", "status": "completed" }
+  ],
+  "credentials": { "password": { "config": { "hashed_password": "$2a$10$…" } } }
+}'</pre>
+<ul>
+<li>The response carries the new id. Keep the mapping between the old and the new id: you will need it to move your applications' data and the permissions.</li>
+<li>Set <code>verified</code> only if the old system checked the email.</li>
+<li>If you do not have the hashes, create the accounts without <code>credentials</code> and have each person <a href="#forgotten">recover their password</a>.</li>
+<li>Start with a few accounts and sign in with one of them before running the rest.</li>
+</ul>
+</section>
+
+
+<section class="receta">
+<h3 id="forgotten">Someone forgot their password</h3>
+<p class="donde"><span class="chip">done by the person</span></p>
+<p>On the sign-in screen, <span class="ruta">Forgot password</span> asks for their email and sends them a code. After entering it, they choose a new password.</p>
+<figure><a href="img/kratos-recover.webp"><img src="img/kratos-recover.webp" alt="Screen for entering the recovery code received by email" loading="lazy" width="2360" height="1520"></a></figure>
+<p>For security, the screen says the same whether or not the account exists. If the email does not arrive, look in <span class="ruta">Users › Messages</span> to see whether it was sent, is queued or failed. While that gets fixed, create the code yourself from their record.</p>
+<p>If they have a second factor, recovering the password does not skip it: <a href="#lost-second-factor">they will be asked for it too</a>.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="second-factor">Turn on the second factor</h3>
+<p class="donde"><span class="chip">done by the person</span><span class="chip">My account › Security & sessions</span></p>
+<ol class="pasos">
+<li><p>At <code>https://auth.example.com/settings</code>, on the <span class="ruta">Authenticator app</span> card, scan the QR code with Aegis, Google Authenticator, 1Password or similar.</p>
+<figure><a href="img/kratos-settings.webp"><img src="img/kratos-settings.webp" alt="Security &amp; sessions tab of the account, with password, backup codes, security keys and authenticator app" loading="lazy" width="2360" height="2000"></a></figure></li>
+<li><p>Type the 6-digit code and save.</p></li>
+<li><p>Generate the <strong>backup codes</strong> and keep them in the password manager. They are the only way to get in without help if the phone is lost.</p></li>
+</ol>
+<p>With <code>session.whoami.required_aal: highest_available</code> in Kratos, from then on it is asked for at every sign-in of anyone who has it. It is still voluntary: nobody is forced to turn it on, not even administrators. Check it by hand when you appoint a new one.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="lost-second-factor">Someone lost their second factor</h3>
+<p class="donde"><span class="chip">platform administration</span><span class="chip">Kratos API</span></p>
+<p>First, have them try a backup code. If they have none, the credential must be deleted, and <strong>Bia does not have a screen for that yet</strong>.</p>
+<div class="aviso aviso--peligro"><strong>First check that they are who they say they are</strong><p>“I lost my phone” is the classic trick for stealing an account. Confirm it by video call or in person, never by email.</p></div>
+<ol class="pasos">
+<li><p>Get access to the Kratos administration API. In Kubernetes, with a tunnel in a separate terminal:</p>
+<pre>kubectl -n identity port-forward svc/kratos-admin 4434:80</pre></li>
+<li><p>Delete <strong>all</strong> their second factors: as long as one remains, they will keep being asked for it. The id is in their record.</p>
+<pre>ID=ANA_ID
+for type in totp webauthn lookup_secret; do
+  curl -s -o /dev/null -w "$type %{http_code}\n" -X DELETE \
+    "http://127.0.0.1:4434/admin/identities/$ID/credentials/$type"
+done</pre>
+<p>Both 204 and 404 are fine: deleted, or they did not have it.</p></li>
+<li><p>In their record, close all their sessions and ask them to set up a new second factor that same day.</p></li>
+</ol>
+</section>
+
+
+<h2 id="day-to-day">Day-to-day management</h2>
+
+<section class="receta">
+<h3 id="look-up">Look up and correct an account</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Users › Identities</span></p>
+<p>Search by email or username. The record holds their data, state, sessions, connected applications and direct permissions.</p>
+<figure><a href="img/kratos-detail.webp"><img src="img/kratos-detail.webp" alt="Record of an identity with its data, state and access actions" loading="lazy" width="2360" height="1720"></a></figure>
+<p>If you change the <strong>email</strong>, it stays unverified until the person confirms it. Their id does not change, so they keep all their permissions.</p>
+<p>If someone whose account is older than a new method cannot use it, have them save their data once in <span class="ruta">My account › Profile data</span>: Kratos reads the schema again and enables it for them.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="open-session">I left my session open somewhere else</h3>
+<p class="donde"><span class="chip">done by the person</span><span class="chip">My account › Security & sessions</span></p>
+<p><span class="ruta">Where you are signed in</span> lists all their devices. They can close one, or <span class="ruta">Close the others</span> in one go. If they do not recognize one, they should <a href="#compromised">tell an administrator</a>.</p>
+<p>Administrators can do the same for another person, from their record or in <span class="ruta">Users › Sessions</span>.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="offboarding">Offboard a person</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span></p>
+<p>Deactivating the account <strong>is not enough</strong>. We tested it: the session is cut immediately, but a connected application could keep requesting tokens on their behalf until they were revoked. A full offboarding takes five steps, and this order closes the most important things first:</p>
+<ol class="pasos">
+<li><p><strong>Deactivate it.</strong> In their record, turn off <span class="ruta">Active identity</span> and save. Their sessions stop working and they cannot sign in again.</p></li>
+<li><p><strong>Disconnect their applications.</strong> <span class="ruta">Connected applications</span> tab: <span class="ruta">Revoke all</span> and <span class="ruta">Close their OAuth2 session</span>. This cancels the tokens.</p></li>
+<li><p><strong>Remove their permissions.</strong> <span class="ruta">Direct permissions</span> tab: remove them all. If they ever come back, they will not regain access by surprise.</p></li>
+<li><p><strong>Delete their machine credentials</strong>, if they have any, following <a href="hydra.html#cut-access">these steps</a>. They are separate: <code>dev-marta</code> is not linked to Marta's account, and would keep working.</p></li>
+<li><p><strong>Change the shared secrets</strong> they knew.</p></li>
+</ol>
+<p>Applications that keep a session of their own, like many third-party products, may hold on to it until it expires. Close it there too if it is urgent.</p>
+<p>Do not <strong>delete</strong> the account on day one. An inactive account keeps a trace of who it was; a deleted one cannot be recovered. Delete it when the period set by your data policy is over.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="personal-data">Someone asks for their data, or for you to erase it</h3>
+<p class="donde"><span class="chip">platform administration</span></p>
+<p>A person's data is spread across the three services. To <strong>hand it over</strong>, with access to the internal APIs:</p>
+<pre>ID=ANA_ID
+curl -s "http://127.0.0.1:4434/admin/identities/$ID"
+curl -s "http://127.0.0.1:4434/admin/identities/$ID/sessions"
+curl -s "http://127.0.0.1:4445/admin/oauth2/auth/sessions/consent?subject=$ID"
+curl -s "http://127.0.0.1:4466/relation-tuples?subject_id=$ID"</pre>
+<p>To <strong>erase it</strong>:</p>
+<ol class="pasos">
+<li><p>Do the <a href="#offboarding">full offboarding</a>. Order matters: deleting the account in Kratos <strong>does not delete</strong> its Keto tuples or its Hydra consents.</p></li>
+<li><p>In their record, <span class="ruta">Delete identity</span>. It cannot be undone.</p></li>
+<li><p>Tell the owners of the applications they used: each one has its own data, and Bia does not know about it.</p></li>
+</ol>
+<p>Backups will still contain the person until they expire. Take that into account in the deadline you communicate.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="compromised">I suspect an account was stolen</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span></p>
+<ol class="pasos">
+<li><p>Turn off <span class="ruta">Active identity</span> and revoke all their applications, as in offboarding.</p></li>
+<li><p>Look in <span class="ruta">Users › Sessions</span> at which devices they signed in from, and in <span class="ruta">Direct permissions</span> for anything you do not recognize. If they are an administrator, also review the Hydra clients, the trusted issuers and the Keto tuples: other ways in may have been created.</p></li>
+<li><p>Talk to the person through another channel. Check that the email in their record is still theirs.</p></li>
+<li><p>Close all their sessions, activate the account and create a recovery code. <strong>Changing the password does not close open sessions</strong>: that is why they are closed first.</p></li>
+<li><p>Have them review the sign-in methods in their account and delete any passkeys, keys, linked accounts or apps that are not theirs.</p></li>
+</ol>
+</section>
+
+
+<section class="receta">
+<h3 id="emails">Emails are not arriving</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Users › Messages</span></p>
+<div class="tabla"><table>
+<thead><tr><th>Status</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>Sent</td><td>The mail server accepted it. Have them check spam, and that the address is right</td></tr>
+<tr><td>Queued</td><td>Not sent yet. If it lasts more than a minute, check the Kratos mail process (<code>courier</code>)</td></tr>
+<tr><td>Failed</td><td>Kratos gave up after several attempts. It is usually <code>courier.smtp</code>, or a cloud that blocks port 25</td></tr>
+<tr><td>Not listed</td><td>It was not requested, or no account has that email</td></tr>
+</tbody></table></div>
+<p>If they are sent but end up in spam, check the SPF, DKIM and DMARC records of the <code>from_address</code> domain. The texts are changed with <code>courier.templates</code>.</p>
+</section>
+
+
+<h2 id="developers">For developers</h2>
+
+<section class="receta">
+<h3 id="app-session">Use the session in your own application</h3>
+<p class="donde"><span class="chip">Development</span><span class="chip">only on *.example.com</span></p>
+<p>If your application lives on a subdomain of the same domain as Bia, the browser already sends it the session cookie. You do not need OAuth.</p>
+<pre>const r = await fetch('https://api-auth.example.com/sessions/whoami', { credentials: 'include' });
+if (r.ok) {
+  const { identity } = await r.json();   // identity.id, identity.traits.email…
+} else {
+  location.href = 'https://auth.example.com/login?return_to=' + encodeURIComponent(location.href);
+}</pre>
+<div class="tabla"><table>
+<thead><tr><th>Response</th><th>Meaning</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>200</td><td>There is a session</td><td>Use <code>identity.id</code> to <a href="keto.html#from-code">ask Keto</a></td></tr>
+<tr><td>401</td><td>No session, it expired or the account is inactive</td><td>Send them to the login</td></tr>
+<tr><td>403</td><td>The second factor is missing</td><td>Send them to the login, which asks for it</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Add your address to the Kratos configuration</strong>: to <code>selfservice.allowed_return_urls</code>, or the return from the login is rejected, and to <code>serve.public.cors.allowed_origins</code>, or the browser blocks the call.</li>
+<li>Check the session on your server too, forwarding the <code>Cookie</code> header to the same address. Anything the browser decides can be tampered with.</li>
+<li>Every subdomain receives the cookie. Do not host third-party or user content there.</li>
+</ul>
+<p>The <code>@xutyxd/bia</code> package does the same with types, <code>auth.me.get()</code>. It calls Bia, so your application's origin must be in its <code>ALLOWED_ORIGINS</code> variable. Only list applications of your own: an allowed origin can do everything its user can, administration included.</p>
+<div class="tabla"><table>
+<thead><tr><th>Kratos session or OAuth with Hydra?</th><th></th></tr></thead>
+<tbody>
+<tr><td>Your own app on <code>*.example.com</code></td><td>Kratos session</td></tr>
+<tr><td>App on another domain, mobile or third-party</td><td><a href="hydra.html#web-app">Hydra</a></td></tr>
+<tr><td>App you do not want to modify</td><td><a href="oathkeeper.html#protect-web">Oathkeeper in front</a></td></tr>
+</tbody></table></div>
+</section>
+
+
+<section class="receta">
+<h3 id="new-trait">Add a field to accounts, for example the phone number</h3>
+<p class="donde"><span class="chip chip--git">Configuration</span><span class="chip">identity.schema.json</span></p>
+<ol class="pasos">
+<li><p>Add the field inside <code>traits.properties</code>:</p>
+<pre>"phone": { "type": "string", "title": "Phone", "maxLength": 20 }</pre></li>
+<li><p>Do not put it in <code>required</code>. Existing accounts do not have it and could not save their profile.</p></li>
+<li><p>Try it locally with Bia, which builds the forms from the schema, and deploy the new file.</p></li>
+</ol>
+<p>Store only what describes the person and is common to every application. The company, the role or the plan <strong>do not go here</strong>: they are relations, and their place is Keto. Besides, people can edit their own data.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="account-types">Several account types with different data</h3>
+<p class="donde"><span class="chip chip--git">Configuration</span><span class="chip">kratos.yml</span></p>
+<p>If employees and customers need different data, declare a schema for each:</p>
+<pre>identity:
+  default_schema_id: customer
+  schemas:
+    - id: customer
+      url: file:///etc/kratos/identity/customer.schema.json
+    - id: employee
+      url: file:///etc/kratos/identity/employee.schema.json</pre>
+<p>Registration uses the default schema. When creating an account in the panel, it is chosen under <span class="ruta">Schema</span>. The account type is not a permission either: having the <code>employee</code> schema does not give anyone access to anything.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="social-login">Sign in with Google, Microsoft or GitHub</h3>
+<p class="donde"><span class="chip chip--git">Configuration</span><span class="chip chip--ojo">not tested</span></p>
+<p>Bia already knows how to show a button per provider. What is left is enabling the method in Kratos:</p>
+<ol class="pasos">
+<li><p>Register the application in the provider's console with this callback URL. The last part is the <code>id</code> you set in the next step:</p>
+<pre>https://api-auth.example.com/self-service/methods/oidc/callback/google</pre></li>
+<li><p>In <code>selfservice.methods</code> in Kratos. The secret goes in your secret manager, never in this file:</p>
+<pre>oidc:
+  enabled: true
+  config:
+    providers:
+      - id: google
+        provider: google
+        client_id: &lt;id from the Google console&gt;
+        scope: [openid, email, profile]
+        mapper_url: file:///etc/kratos/identity/google.jsonnet</pre></li>
+<li><p>Write <code>google.jsonnet</code>, which translates the provider's data into yours. In the example schema the username is required and Google does not provide it: derive it from the email or make it optional.</p></li>
+</ol>
+<p>Try it locally first. Accept only emails verified by the provider, or someone could take over another person's account. With <code>provider: generic</code> any OIDC provider works, such as a customer company's.</p>
+</section>
+
+
+<h3 id="possibilities">What else Kratos can do</h3>
+<div class="tabla"><table>
+<thead><tr><th>Possibility</th><th>With Bia</th></tr></thead>
+<tbody>
+<tr><td>Registration, login, recovery and email verification</td><td><span class="chip chip--si">available</span></td></tr>
+<tr><td>Passkeys, authenticator app, hardware keys and backup codes</td><td><span class="chip chip--si">available</span></td></tr>
+<tr><td>Closing public registration</td><td><span class="chip chip--ojo">configuration</span></td></tr>
+<tr><td>Google, Microsoft, GitHub or another OIDC provider</td><td><span class="chip chip--ojo">configuration and a secret</span></td></tr>
+<tr><td>Notifying another system when someone registers (webhooks)</td><td><span class="chip chip--ojo">configuration</span></td></tr>
+<tr><td>Importing users with their hashed password</td><td><span class="chip chip--ojo">with a script against the API</span></td></tr>
+<tr><td>Removing another person's second factor</td><td><span class="chip chip--ojo">with the API, no screen</span></td></tr>
+<tr><td>Requiring the second factor by role</td><td><span class="chip">not included: each application checks it</span></td></tr>
+</tbody></table></div>
+<p class="pie">Tested with Kratos 26.2.0 and Bia locally, in December 2026. Signing in with other providers was not run.</p>
+    </main>
+</div>
+<script src="../assets/guia.js"></script>
+</body>
+</html>

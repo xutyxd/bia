@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keto: who can do what · Bia guides</title>
+<meta name="description" content="Permissions for companies, teams, applications, resources and machines with Ory Keto and Bia.">
+<link rel="canonical" href="https://xutyxd.github.io/bia/en/keto.html">
+<link rel="alternate" hreflang="es" href="https://xutyxd.github.io/bia/keto.html">
+<link rel="alternate" hreflang="en" href="https://xutyxd.github.io/bia/en/keto.html">
+<link rel="alternate" hreflang="x-default" href="https://xutyxd.github.io/bia/en/keto.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bia">
+<meta property="og:title" content="Keto: who can do what · Bia guides">
+<meta property="og:description" content="Permissions for companies, teams, applications, resources and machines with Ory Keto and Bia.">
+<meta property="og:url" content="https://xutyxd.github.io/bia/en/keto.html">
+<meta property="og:image" content="https://raw.githubusercontent.com/xutyxd/bia/main/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/bia.svg">
+<link rel="stylesheet" href="../assets/shell-84.css">
+<link rel="stylesheet" href="../assets/guia.css">
+<script>try { const t = localStorage.getItem('bia-theme'); if (t === 'light' || t === 'dark') document.documentElement.classList.add('s84-' + t); } catch {}</script>
+</head>
+<body>
+<a class="saltar" href="#content">Skip to content</a>
+<header class="cabecera">
+    <a class="marca" href="index.html" aria-label="Bia, guides home"><img src="../assets/bia.svg" alt="" width="24" height="24"><b>Bia</b><small>SYS.04 // Guides</small></a>
+    <nav class="guias" aria-label="Guides">
+        <a href="index.html">Home</a>
+        <a href="installation.html">Installation</a>
+        <a href="kratos.html">Kratos</a>
+        <a href="hydra.html">Hydra</a>
+        <a href="keto.html" aria-current="page">Keto</a>
+        <a href="oathkeeper.html">Oathkeeper</a>
+        <a href="https://github.com/xutyxd/bia">GitHub</a>
+    </nav>
+    <nav class="idiomas" aria-label="Language">
+        <a href="../keto.html" lang="es" hreflang="es" aria-label="Español">ES</a>
+        <a href="keto.html" aria-current="true" aria-label="English">EN</a>
+    </nav>
+    <button class="tema" type="button" hidden>Theme</button>
+</header>
+<div class="pagina">
+    <nav class="indice" aria-label="On this page">
+        <details open><summary>On this page</summary>
+        <ul>
+            <li><a href="#what-is-it">What it is and what it gives you</a>
+                <ul>
+                    <li><a href="#tuple">How to read a tuple</a></li>
+                    <li><a href="#relation-permission">Relation and permission are not the same</a></li>
+                </ul></li>
+            <li><a href="#model">The model Bia comes with</a>
+                <ul>
+                    <li><a href="#namespaces">Which relations and permissions each type has</a></li>
+                </ul></li>
+            <li><a href="#rules">Six rules that avoid almost every mistake</a>
+                <ul>
+                    <li><a href="#rule-subject">1. People go by Id; machines, by set</a></li>
+                    <li><a href="#rule-suffix">2. The suffix of the relation says what it accepts</a></li>
+                    <li><a href="#rule-roles">3. Organization, Application and Workspace only accept roles</a></li>
+                    <li><a href="#rule-hops">4. Four hops at most</a></li>
+                    <li><a href="#rule-delete">5. Deleting is not inherited</a></li>
+                    <li><a href="#rule-source">6. Each tuple has a single source</a></li>
+                </ul></li>
+            <li><a href="#conventions">Naming conventions</a></li>
+            <li><a href="#cases">Companies and people</a>
+                <ul>
+                    <li><a href="#new-company">Add a company</a></li>
+                    <li><a href="#person-company">Add a person to a company or team</a></li>
+                    <li><a href="#change-team">Move someone to another team or remove a function</a></li>
+                    <li><a href="#subgroups">Create departments or teams inside a company</a></li>
+                    <li><a href="#workspace">Separate branches, projects or workspaces</a></li>
+                </ul></li>
+            <li><a href="#cases-apps">Applications and resources</a>
+                <ul>
+                    <li><a href="#new-app">Add an application</a></li>
+                    <li><a href="#app-company">Give an application to a whole company</a></li>
+                    <li><a href="#new-resource">Create resources and organize them in folders</a></li>
+                    <li><a href="#share">Share a resource with one specific person</a></li>
+                    <li><a href="#temporary">Give temporary access</a></li>
+                    <li><a href="#clean-up">Retire a company or an application</a></li>
+                </ul></li>
+            <li><a href="#cases-machines">Machines and shared services</a>
+                <ul>
+                    <li><a href="#shared-service">Open a shared service to a group</a></li>
+                    <li><a href="#machine">Give permissions to a machine, a laptop or a pipeline</a></li>
+                    <li><a href="#new-admin">Appoint a Bia administrator</a></li>
+                    <li><a href="#as-code">Keep tuples in Git</a></li>
+                    <li><a href="#patterns">Other situations and how to express them</a></li>
+                </ul></li>
+            <li><a href="#checking">Check and audit</a>
+                <ul>
+                    <li><a href="#check">Can X do Y?</a></li>
+                    <li><a href="#who-can">Who has access to this?</a></li>
+                    <li><a href="#what-access">What does this person have access to?</a></li>
+                    <li><a href="#denied">It says DENIED and it should be allowed</a></li>
+                    <li><a href="#from-code">Check permissions from code</a></li>
+                </ul></li>
+            <li><a href="#extend-model">Extend the model</a>
+                <ul>
+                    <li><a href="#environment-example">Example: environments that belong to an application</a></li>
+                    <li><a href="#deploy-model">Deploy the change</a></li>
+                    <li><a href="#limits">What this model does not do</a></li>
+                </ul></li>
+        </ul></details>
+    </nav>
+    <main id="content">
+<h1>Keto: who can do what</h1>
+<p class="entradilla">Keto stores sentences like “Ana is a member of Acme” and answers questions like “can Ana open this report?”. <strong>It does not know who Ana is and does not check passwords</strong>: that is up to <a href="kratos.html">Kratos</a> (people) and <a href="hydra.html">Hydra</a> (applications and machines).</p>
+
+
+<h2 id="what-is-it">What it is and what it gives you</h2>
+<p>Most applications handle permissions with a <code>role</code> column in their database. It works until there are several applications, several companies and exceptions. Keto moves that logic to a common place: applications ask and Keto answers yes or no. It is the same design Google uses for Drive, Calendar and YouTube (the Zanzibar system).</p>
+<div class="tabla"><table>
+<thead><tr><th>If you are in…</th><th>What matters to you about Keto</th></tr></thead>
+<tbody>
+<tr><th>Management</th><td>There is a single place to see, grant and withdraw access for companies, people and machines. It does not depend on how each team coded its roles.</td></tr>
+<tr><th>Administration</th><td>You give access by adding the person to a group or a role. No need to open a ticket with the developers or deploy anything.</td></tr>
+<tr><th>Development</th><td>You do not write permission tables. You make one HTTP call with four pieces of data and get 200 (allowed) or 403 (denied).</td></tr>
+</tbody></table></div>
+
+<h3 id="tuple">How to read a tuple</h3>
+<p>Everything Keto knows is <strong>tuples</strong>: short sentences with four parts. This one says “the group <em>registry-readers</em> can view the registry”:</p>
+<div class="tupla ancho" role="img" aria-label="Resource:registry#viewers_group@Group:registry-readers">
+<span><b>Resource</b><small>Namespace: the type of thing</small></span><i>:</i>
+<span><b>registry</b><small>Object: which one exactly</small></span><i>#</i>
+<span><b>viewers_group</b><small>Relation: what the link is</small></span><i>@</i>
+<span><b>Group:registry-readers</b><small>Subject: who has it</small></span>
+</div>
+
+<h3 id="relation-permission">Relation and permission are not the same</h3>
+<p>A <strong>relation</strong> is written: it is a fact. A <strong>permission</strong> is asked: Keto works it out from the relations. You never write “Ana can read”; you write “Ana is a <code>viewer</code>” and Keto deduces that she can <code>read</code>.</p>
+<div class="tabla"><table>
+<thead><tr><th></th><th>Relation</th><th>Permission</th></tr></thead>
+<tbody>
+<tr><th>Examples</th><td><code>viewers_user</code>, <code>members_group</code>, <code>app.use</code></td><td><code>read</code>, <code>isMember</code>, <code>use</code></td></tr>
+<tr><th>Used in</th><td><span class="ruta">Permissions › Tuples</span></td><td><span class="ruta">Permissions › Check permission</span> and the applications' code</td></tr>
+<tr><th>Who changes it</th><td>Administrators, every day</td><td>Developers, by changing the model</td></tr>
+</tbody></table></div>
+
+<h2 id="model">The model Bia comes with</h2>
+<p>The model is the list of the types of things that exist and how they relate. Bia includes one meant to serve any installation, in <code>ory/namespaces.keto.ts</code>, and you can <a href="#extend-model">extend it</a>. The one you have loaded is shown in <span class="ruta">Permissions › Namespaces</span>.</p>
+<figure>
+<div class="lienzo"><svg viewBox="0 0 860 350" role="img" aria-label="People and service accounts join groups, groups join roles, and roles give permissions on organizations, applications and workspaces. Resources accept people, groups and roles directly.">
+<defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="punta" d="M0 0 8 4 0 8z"/></marker></defs>
+<rect class="caja caja--marca" x="10" y="45" width="165" height="56" rx="4"/><text class="t1" x="24" y="69">User</text><text class="t2" x="24" y="88">a person (Kratos)</text>
+<rect class="caja caja--marca" x="10" y="135" width="165" height="56" rx="4"/><text class="t1" x="24" y="159">ServiceAccount</text><text class="t2" x="24" y="178">a machine (Hydra)</text>
+<rect class="caja" x="245" y="90" width="140" height="56" rx="4"/><text class="t1" x="259" y="114">Group</text><text class="t2" x="259" y="133">who goes together</text>
+<rect class="caja" x="455" y="90" width="140" height="56" rx="4"/><text class="t1" x="469" y="114">Role</text><text class="t2" x="469" y="133">what they do</text>
+<rect class="caja" x="670" y="14" width="180" height="56" rx="4"/><text class="t1" x="684" y="38">Organization</text><text class="t2" x="684" y="57">a company</text>
+<rect class="caja" x="670" y="90" width="180" height="56" rx="4"/><text class="t1" x="684" y="114">Application</text><text class="t2" x="684" y="133">an application</text>
+<rect class="caja" x="670" y="166" width="180" height="56" rx="4"/><text class="t1" x="684" y="190">Workspace</text><text class="t2" x="684" y="209">a work area</text>
+<rect class="caja" x="670" y="278" width="180" height="56" rx="4"/><text class="t1" x="684" y="302">Resource</text><text class="t2" x="684" y="321">a repo, a report…</text>
+<path class="linea" marker-end="url(#f)" d="M175 73 243 108"/><path class="linea" marker-end="url(#f)" d="M175 163 243 130"/>
+<path class="linea" marker-end="url(#f)" d="M385 118H453"/>
+<path class="linea" marker-end="url(#f)" d="M595 108 668 46"/><path class="linea" marker-end="url(#f)" d="M595 118H668"/><path class="linea" marker-end="url(#f)" d="M595 128 668 190"/>
+<path class="linea" marker-end="url(#f)" d="M92 191V306H668"/><path class="linea" d="M315 146V306"/><path class="linea" d="M525 146V306"/>
+<path class="linea" marker-end="url(#f)" d="M285 90C275 52 355 52 345 88"/><text class="t2" x="252" y="50">groups within groups</text>
+<path class="linea" marker-end="url(#f)" d="M495 90C485 52 565 52 555 88"/><text class="t2" x="470" y="50">roles within roles</text>
+<path class="linea" marker-end="url(#f)" d="M720 278C712 244 800 244 794 276"/><text class="t2" x="705" y="244">inherits from its parent</text>
+<text class="t2" x="120" y="298">directly, by group or by role</text>
+</svg></div>
+<figcaption>Organization, Application and Workspace only accept roles. Resource accepts people, groups and roles.</figcaption>
+</figure>
+
+<h3 id="namespaces">Which relations and permissions each type has</h3>
+<div class="tabla" tabindex="0"><table>
+<thead><tr><th>Namespace</th><th>Relations you write</th><th>Permissions you ask for</th></tr></thead>
+<tbody>
+<tr><th>Group</th><td><code>members_user</code> (people or machines)<br><code>members_group</code> (other groups)</td><td><code>isMember</code></td></tr>
+<tr><th>Role</th><td><code>members_user</code>, <code>members_group</code>, <code>members_role</code></td><td><code>isMember</code></td></tr>
+<tr><th>Organization</th><td><code>org.view</code>, <code>org.manage_members</code>, <code>org.manage_roles</code>, <code>org.manage_settings</code>, <code>org.manage_billing</code>, <code>org.manage_security</code>, <code>org.audit</code></td><td><code>view</code>, <code>manageMembers</code>, <code>manageRoles</code>, <code>manageSettings</code>, <code>manageBilling</code>, <code>manageSecurity</code>, <code>audit</code></td></tr>
+<tr><th>Application</th><td><code>app.use</code>, <code>app.configure</code>, <code>app.manage_members</code>, <code>app.audit</code></td><td><code>use</code>, <code>configure</code>, <code>manageMembers</code>, <code>audit</code></td></tr>
+<tr><th>Workspace</th><td><code>workspace.view</code>, <code>workspace.create_resource</code>, <code>workspace.manage_members</code>, <code>workspace.manage_settings</code></td><td><code>view</code>, <code>createResource</code>, <code>manageMembers</code>, <code>manageSettings</code></td></tr>
+<tr><th>Resource</th><td><code>owners_*</code>, <code>editors_*</code>, <code>viewers_*</code> (each with <code>_user</code>, <code>_group</code> and <code>_role</code>) and <code>parents</code></td><td><code>read</code>, <code>update</code>, <code>delete</code>, <code>share</code>, <code>manage</code></td></tr>
+</tbody></table></div>
+<p>In a <code>Resource</code>, each level includes the previous one:</p>
+<div class="tabla"><table>
+<thead><tr><th>Level</th><th>read</th><th>update</th><th>delete, share, manage</th></tr></thead>
+<tbody>
+<tr><th>viewers</th><td><span class="chip chip--si">yes, inherited</span></td><td><span class="chip">no</span></td><td><span class="chip">no</span></td></tr>
+<tr><th>editors</th><td><span class="chip chip--si">yes, inherited</span></td><td><span class="chip chip--si">yes, inherited</span></td><td><span class="chip">no</span></td></tr>
+<tr><th>owners</th><td><span class="chip chip--si">yes, inherited</span></td><td><span class="chip chip--si">yes, inherited</span></td><td><span class="chip chip--ojo">yes, but not inherited</span></td></tr>
+</tbody></table></div>
+
+<h2 id="rules">Six rules that avoid almost every mistake</h2>
+<p>Keto accepts almost anything you write and, if it is wrong, it does not warn you: it simply answers “denied”.</p>
+
+<h3 id="rule-subject">1. People go by Id; machines, by set</h3>
+<p>This is the easiest mistake to make. Bia asks about people with their id on its own, and about machines as <code>ServiceAccount:&lt;client_id&gt;</code>. Do the same in your applications and in Oathkeeper. If you write a person as <code>User:&lt;id&gt;</code>, the tuple is saved but never matches.</p>
+<div class="tabla"><table>
+<thead><tr><th>Who</th><th>In the Subject field choose</th><th>Fill in</th><th>It is written</th></tr></thead>
+<tbody>
+<tr><th>Person</th><td>Id</td><td>The id of their identity (the long code under their name in <span class="ruta">Users › Identities</span>)</td><td><code>…@27791584-1998-…</code></td></tr>
+<tr><th>Machine, pipeline or laptop</th><td>Set (subject set)</td><td>Namespace <code>ServiceAccount</code>, object = <code>client_id</code>, relation empty</td><td><code>…@ServiceAccount:dev-marta</code></td></tr>
+<tr><th>Group or role</th><td>Set (subject set)</td><td>Namespace <code>Group</code> or <code>Role</code>, object = its name, relation empty</td><td><code>…@Group:acme</code></td></tr>
+</tbody></table></div>
+
+<h3 id="rule-suffix">2. The suffix of the relation says what it accepts</h3>
+<p><code>_user</code> wants people or machines; <code>_group</code>, groups; <code>_role</code>, roles. A group in <code>viewers_user</code> gives access to nobody. The drop-downs in <span class="ruta">New tuple</span> already filter the valid options; <span class="ruta">Batch changes</span> does not have that help.</p>
+
+<h3 id="rule-roles">3. Organization, Application and Workspace only accept roles</h3>
+<p>You cannot give <code>app.use</code> directly to a person. Create a role, give it the relation, and put the person in the role. In return, withdrawing access is always a matter of taking someone out of a role.</p>
+
+<h3 id="rule-hops">4. Four hops at most</h3>
+<p>With the default configuration, Keto follows at most four links between the object you ask about and the place where the person is. At the fifth it gives up and answers <strong>denied, without any error</strong>. The <span class="ruta">Maximum depth</span> field on the screen can only lower that limit, not raise it.</p>
+<figure>
+<div class="lienzo"><svg viewBox="0 0 860 128" role="img" aria-label="Permission chain with two hops: from the repository registry/portal to its parent registry, and from there to the group registry-readers, where dev-marta is.">
+<defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="punta" d="M0 0 8 4 0 8z"/></marker></defs>
+<rect class="caja caja--marca" x="10" y="38" width="192" height="52" rx="4"/><text class="t2" x="22" y="59">I ask about</text><text class="mono" x="22" y="78">Resource:registry/portal</text>
+<rect class="caja" x="270" y="38" width="142" height="52" rx="4"/><text class="t2" x="282" y="59">its parent</text><text class="mono" x="282" y="78">Resource:registry</text>
+<rect class="caja" x="490" y="38" width="184" height="52" rx="4"/><text class="t2" x="502" y="59">a group that sees it</text><text class="mono" x="502" y="78">Group:registry-readers</text>
+<rect class="caja caja--suave" x="740" y="38" width="110" height="52" rx="4"/><text class="t2" x="752" y="59">is inside</text><text class="mono" x="752" y="78">dev-marta</text>
+<path class="linea" marker-end="url(#f)" d="M202 64H268"/><path class="linea" marker-end="url(#f)" d="M412 64H488"/><path class="linea linea--punteada" marker-end="url(#f)" d="M674 64H738"/>
+<text class="etiqueta" x="212" y="28">parents</text><text class="etiqueta" x="406" y="28">viewers_group</text><text class="etiqueta" x="664" y="28">members_user</text>
+<text class="t2" x="216" y="112">hop 1</text><text class="t2" x="430" y="112">hop 2</text><text class="t2" x="678" y="112">does not count</text>
+</svg></div>
+<figcaption>Here there are two hops out of a possible four. If you need more, <a href="#deploy-model">raise the limit</a>.</figcaption>
+</figure>
+
+<h3 id="rule-delete">5. Deleting is not inherited</h3>
+<p>Reading and modifying go down from parent to child; <code>delete</code>, <code>share</code> and <code>manage</code> do not. Being <code>owner</code> of <code>Resource:registry</code> lets you upload to any repository, but to delete an image of <code>registry/portal</code> you have to be an owner of that repository.</p>
+
+<h3 id="rule-source">6. Each tuple has a single source</h3>
+<p>Tuples can be written from the panel, from a script or from an application. It works well as long as no two write <strong>the same ones</strong>. The typical case is a script that, to leave everything as Git says, deletes an object's tuples and creates them again: whatever someone added by hand on that object works today and disappears without warning on the next run.</p>
+<div class="aviso aviso--ok"><strong>A split that works</strong><p>The code says <strong>what</strong> each group or role <strong>can do</strong>. The panel says <strong>who is</strong> in it. If the script never touches the <code>members_*</code> tuples, the day-to-day comings and goings are not lost. There is an example in <a href="#as-code">Keep tuples in Git</a>.</p></div>
+
+<h2 id="conventions">Naming conventions</h2>
+<p>Keto does not impose names, and renaming later means rewriting tuples. This is the proposal all the guides follow:</p>
+<div class="tabla"><table>
+<thead><tr><th>What</th><th>Pattern</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>Company</th><td><code>&lt;company&gt;</code>, in lower case and without spaces. It is the same name in <code>Organization</code>, <code>Group</code> and <code>Resource</code></td><td><code>acme</code></td></tr>
+<tr><th>Team in a company</th><td><code>&lt;company&gt;-&lt;team&gt;</code></td><td><code>acme-support</code></td></tr>
+<tr><th>Role in a company or application</th><td><code>&lt;company or app&gt;-&lt;function&gt;</code></td><td><code>acme-admin</code>, <code>portal-user</code>, <code>bia-admin</code></td></tr>
+<tr><th>Resource</th><td><code>&lt;root&gt;/&lt;child&gt;</code>. The slash only helps reading: inheritance comes from <code>parents</code></td><td><code>registry/portal</code>, <code>acme/reports</code></td></tr>
+<tr><th>Group for a shared service</th><td><code>&lt;service&gt;-readers</code>, <code>&lt;service&gt;-publishers</code></td><td><code>registry-readers</code></td></tr>
+<tr><th>Machine</th><td><code>ci-&lt;repo&gt;</code>, <code>app-&lt;service&gt;</code>, <code>dev-&lt;person&gt;</code>, <code>ext-&lt;company&gt;-&lt;use&gt;</code></td><td><code>ci-portal</code>, <code>ext-acme-ci</code></td></tr>
+</tbody></table></div>
+<p>Avoid the at sign in object names: <span class="ruta">Batch changes</span> does not recognize it, because it is what separates the subject. If you cannot avoid it, use <span class="ruta">New tuple</span>, which does accept it.</p>
+<div class="aviso"><strong>“Client” is not “customer”</strong><p>A <strong>customer</strong> is a company: <code>Organization</code> in Keto. An <strong>OAuth2 client</strong> is a program: it is created in Hydra and shows up in Keto as <code>ServiceAccount</code>. In these guides, the first is always called “company”.</p></div>
+
+<h2 id="cases">Companies and people</h2>
+<p>The examples share characters: <strong>Acme</strong> is a company, <strong>Ana</strong> works there, <strong>Luis</strong> manages it, <strong>Iván</strong> is on its support team, <strong>Marta</strong> is one of your developers and <strong>Portal</strong> is an application. If there is only one company, yours, the steps are the same.</p>
+<p>Where it says <code>ANA_ID</code>, paste the id of her identity. Blocks that start with <code>+</code> are pasted as they are into <span class="ruta">Permissions › Tuples › Batch changes</span>: either all of them are applied or none. With <code>-</code> in front, the tuple is deleted.</p>
+<figure><a href="img/keto-batch.webp"><img src="img/keto-batch.webp" alt="Batch changes dialog with a company&#x27;s tuples recognized as additions" loading="lazy" width="2360" height="1640"></a><figcaption>Batch changes shows how it understood each line before applying anything.</figcaption></figure>
+
+<section class="receta">
+<h3 id="new-company">Add a company</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Tuples</span></p>
+<p>A company is three things: the <code>Organization</code> (what can be done with it), the <code>Group</code> (who works there) and its <code>Role</code>s (what function each person has).</p>
+<ol class="pasos">
+<li><p>Create Ana's and Luis's accounts if they do not exist yet (<a href="kratos.html#new-person">Kratos guide</a>) and copy their ids.</p></li>
+<li><p>Paste this block into <span class="ruta">Batch changes</span>, replacing <code>acme</code> and the ids:</p>
+<pre>+ Organization:acme#org.view@Role:acme-member
++ Organization:acme#org.manage_members@Role:acme-admin
++ Organization:acme#org.manage_roles@Role:acme-admin
++ Organization:acme#org.manage_settings@Role:acme-admin
++ Role:acme-member#members_group@Group:acme
++ Role:acme-member#members_role@Role:acme-admin
++ Group:acme#members_user@ANA_ID
++ Role:acme-admin#members_user@LUIS_ID</pre></li>
+<li><p>Check the result in <span class="ruta">Check permission</span>, with the subject by <strong>Id</strong>:</p>
+<div class="tabla"><table>
+<thead><tr><th>Question</th><th>Answer</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><code>Organization:acme#view</code>, Ana</td><td><span class="chip chip--si">allowed</span></td><td>She is in the group, and the group is in the member role</td></tr>
+<tr><td><code>Organization:acme#manageMembers</code>, Ana</td><td><span class="chip chip--no">denied</span></td><td>She is only a member</td></tr>
+<tr><td><code>Organization:acme#manageMembers</code>, Luis</td><td><span class="chip chip--si">allowed</span></td><td>He is an admin</td></tr>
+<tr><td><code>Organization:acme#view</code>, Luis</td><td><span class="chip chip--si">allowed</span></td><td>Every admin is also a member, through the <code>members_role</code> line</td></tr>
+</tbody></table></div></li>
+</ol>
+<p>Organization permissions do nothing by themselves: they say that Luis <em>can</em> manage members, and it is the application with that screen that must ask.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="person-company">Add a person to a company or team</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Users › Identities</span></p>
+<p>If the company already exists, one tuple is enough. The easiest way is to start from the person, because their id is already filled in:</p>
+<ol class="pasos">
+<li><p>Open their record in <span class="ruta">Users › Identities</span> and go to the <span class="ruta">Direct permissions</span> tab.</p></li>
+<li><p>Click <span class="ruta">Grant permission</span> and choose namespace <code>Group</code>, object <code>acme</code>, relation <code>members_user</code>.</p></li>
+</ol>
+<figure><a href="img/kratos-permissions.webp"><img src="img/kratos-permissions.webp" alt="Direct permissions tab of an identity&#x27;s record, with the groups it belongs to" loading="lazy" width="2360" height="1520"></a><figcaption>Direct permissions shows only the tuples where the person appears, not what they receive through their groups.</figcaption></figure>
+<p>To give them a function, repeat with <code>Role</code> and <code>acme-admin</code>.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="change-team">Move someone to another team or remove a function</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Users › Identities</span></p>
+<p>In that same list, the <span class="ruta">Remove</span> button. The effect is immediate. If they move from one team to another, do it in one go in <span class="ruta">Batch changes</span> so that they are not left without access in between:</p>
+<pre>- Group:acme-support#members_user@IVAN_ID
++ Group:acme-sales#members_user@IVAN_ID</pre>
+<p>Also review their individual access and their roles: leaving the team does not remove them. If they leave the organization, follow the <a href="kratos.html#offboarding">full offboarding</a>.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="subgroups">Create departments or teams inside a company</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Tuples</span></p>
+<p>A group is not “created”: it exists as soon as a tuple names it. To make the support team part of Acme:</p>
+<pre>+ Group:acme#members_group@Group:acme-support
++ Group:acme-support#members_user@IVAN_ID</pre>
+<div class="tabla"><table>
+<tbody>
+<tr><td><code>Organization:acme#view</code>, Iván</td><td><span class="chip chip--si">allowed</span></td><td>Everything Acme receives also reaches support</td></tr>
+</tbody></table></div>
+<p>Each group level uses up a hop. With one or two levels there is room to spare; with full org charts it runs out.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="workspace">Separate branches, projects or workspaces</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Tuples</span></p>
+<p>A <code>Workspace</code> is a work area with its own rules, for example Acme's Madrid office:</p>
+<pre>+ Workspace:acme-madrid#workspace.view@Role:acme-member
++ Workspace:acme-madrid#workspace.create_resource@Role:acme-technician
++ Workspace:acme-madrid#workspace.manage_members@Role:acme-admin
++ Workspace:acme-madrid#workspace.manage_settings@Role:acme-admin
++ Role:acme-technician#members_user@IVAN_ID</pre>
+<div class="tabla"><table>
+<tbody>
+<tr><td><code>Workspace:acme-madrid#createResource</code>, Iván</td><td><span class="chip chip--si">allowed</span></td></tr>
+<tr><td><code>Workspace:acme-madrid#createResource</code>, Ana</td><td><span class="chip chip--no">denied</span></td></tr>
+</tbody></table></div>
+<p>In this model, a workspace does not know which company it belongs to: the link is only in the name, and the roles have to be given in each one. It can be automated by <a href="#extend-model">extending the model</a>.</p>
+</section>
+
+
+<h2 id="cases-apps">Applications and resources</h2>
+
+<section class="receta">
+<h3 id="new-app">Add an application</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Tuples</span></p>
+<p>Here you define who can use and configure the application. Teaching the application to <em>sign people in</em> is a different task, in <a href="hydra.html#web-app">Hydra: integrate a web application</a>.</p>
+<pre>+ Application:portal#app.use@Role:portal-user
++ Application:portal#app.configure@Role:portal-admin
++ Application:portal#app.manage_members@Role:portal-admin
++ Role:portal-user#members_role@Role:portal-admin
++ Role:portal-admin#members_user@MARTA_ID</pre>
+<div class="tabla"><table>
+<tbody>
+<tr><td><code>Application:portal#configure</code>, Marta</td><td><span class="chip chip--si">allowed</span></td></tr>
+<tr><td><code>Application:portal#use</code>, Marta</td><td><span class="chip chip--si">allowed</span></td></tr>
+<tr><td><code>Application:portal#use</code>, Ana</td><td><span class="chip chip--no">denied</span></td></tr>
+</tbody></table></div>
+<div class="aviso aviso--peligro"><strong>The application has to ask</strong><p>Hydra lets anyone with an account sign in to any application. If the application does not check <code>use</code> in Keto, these tuples protect nothing. How to do it: <a href="#from-code">Check permissions from code</a>. If you cannot change its code, put <a href="oathkeeper.html#protect-web">Oathkeeper in front</a>.</p></div>
+</section>
+
+
+<section class="receta">
+<h3 id="app-company">Give an application to a whole company</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Tuples</span></p>
+<p>A single tuple. Whoever joins or leaves Acme gains or loses the application automatically:</p>
+<pre>+ Application:portal#app.use@Role:acme-member</pre>
+<div class="tabla"><table>
+<tbody>
+<tr><td><code>Application:portal#use</code>, Ana</td><td><span class="chip chip--si">allowed</span></td></tr>
+<tr><td><code>Application:portal#use</code>, Iván</td><td><span class="chip chip--si">allowed</span></td></tr>
+<tr><td><code>Application:portal#configure</code>, Luis</td><td><span class="chip chip--no">denied</span></td></tr>
+</tbody></table></div>
+<p>If only its administrators should use it, change <code>acme-member</code> to <code>acme-admin</code>.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="new-resource">Create resources and organize them in folders</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Tuples</span></p>
+<p><code>Resource</code> works for anything that is read, modified or deleted: a report, an order, a repository. With <code>parents</code> you build a tree and give permissions on whichever branch suits you.</p>
+<pre>+ Resource:acme/reports#parents@Resource:acme
++ Resource:acme/reports/2026-12#parents@Resource:acme/reports
++ Resource:acme#viewers_group@Group:acme
++ Resource:acme#owners_role@Role:acme-admin
++ Resource:acme/reports#editors_user@ANA_ID</pre>
+<div class="tabla"><table>
+<thead><tr><th>Question</th><th>Answer</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><code>Resource:acme/reports/2026-12#update</code>, Ana</td><td><span class="chip chip--si">allowed</span></td><td>She edits the reports folder</td></tr>
+<tr><td><code>Resource:acme/reports/2026-12#read</code>, Iván</td><td><span class="chip chip--si">allowed</span></td><td>Four hops: reports, acme, the acme group and its subgroup. It is the maximum</td></tr>
+<tr><td><code>Resource:acme/reports/2026-12#update</code>, Luis</td><td><span class="chip chip--si">allowed</span></td><td>He is an owner of the root, and modifying is inherited</td></tr>
+<tr><td><code>Resource:acme/reports/2026-12#delete</code>, Luis</td><td><span class="chip chip--no">denied</span></td><td>Deleting is not inherited: he would have to be an owner of that report</td></tr>
+</tbody></table></div>
+<p>When an application creates resources, it is the one that must write the <code>parents</code> and <code>owners_user</code> tuples on creating them, and delete them on removing them.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="share">Share a resource with one specific person</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Tuples</span></p>
+<p>Nuria is an external auditor who should only see one report. She does not join any group:</p>
+<pre>+ Resource:acme/reports/2026-12#viewers_user@NURIA_ID</pre>
+<div class="tabla"><table>
+<tbody>
+<tr><td><code>Resource:acme/reports/2026-12#read</code>, Nuria</td><td><span class="chip chip--si">allowed</span></td></tr>
+<tr><td><code>Resource:acme/reports#read</code>, Nuria</td><td><span class="chip chip--no">denied</span></td></tr>
+</tbody></table></div>
+</section>
+
+
+<section class="receta">
+<h3 id="temporary">Give temporary access</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Tuples</span></p>
+<p><strong>Keto permissions do not expire.</strong> To make them easy to withdraw later, create a group for the occasion and give the permissions to the group, not to each person:</p>
+<pre>+ Resource:acme#viewers_group@Group:audit-2026
++ Group:audit-2026#members_user@NURIA_ID</pre>
+<p>Write the end date in your calendar. On that day, filter in <span class="ruta">Tuples</span> by the set <code>Group:audit-2026</code> and delete whatever comes up: all its members lose access at once.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="clean-up">Retire a company or an application</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Tuples</span></p>
+<p>Keto does not know that Acme no longer exists. If someone reuses the name later, they will inherit the old permissions. To clean up:</p>
+<ol class="pasos">
+<li><p><strong>Cut access first.</strong> Delete the <code>members_*</code> tuples of its group and its roles.</p></li>
+<li><p>Filter by namespace and object, <code>Organization</code> and <code>acme</code>, select them all and click <span class="ruta">Delete selected</span>. Repeat with its <code>Group</code>, <code>Role</code>, <code>Workspace</code> and <code>Resource</code>.</p></li>
+<li><p>Filter by <strong>subject</strong> too, set <code>Role</code> / <code>acme-member</code>: this brings up the permissions it had on other things, such as <code>Application:portal#app.use</code>.</p></li>
+<li><p>Delete its <a href="hydra.html#cut-access">clients in Hydra</a> and the <a href="kratos.html#offboarding">accounts of its people</a>, if they do not work with anyone else.</p></li>
+</ol>
+<p>From a script, one call to the write API deletes all the tuples of an object. <strong>Always include both parameters</strong>: with only one, it deletes far more.</p>
+<pre>curl -X DELETE 'http://keto-write/admin/relation-tuples?namespace=Organization&amp;object=acme'</pre>
+</section>
+
+
+<h2 id="cases-machines">Machines and shared services</h2>
+
+<section class="receta">
+<h3 id="shared-service">Open a shared service to a group</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">once per service</span></p>
+<p>An image registry, a package repository or an internal API is used by many machines. Instead of giving permissions one by one, create two groups: those who read and those who publish.</p>
+<pre>+ Resource:registry#viewers_group@Group:registry-readers
++ Resource:registry#editors_group@Group:registry-publishers
++ Resource:registry/portal#parents@Resource:registry</pre>
+<p>The last line is needed <strong>once per repository</strong>. Without it, <code>registry/portal</code> inherits nothing and the groups do not see it. Whoever publishes a new repository needs it to exist beforehand.</p>
+<p>What asks Keto on every download is <a href="oathkeeper.html#protect-machines">Oathkeeper</a>.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="machine">Give permissions to a machine, a laptop or a pipeline</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Tuples</span></p>
+<p>First the OAuth2 client is created in <a href="hydra.html#credential">Hydra</a>; then it is treated like any other member, written as a set:</p>
+<pre>+ Group:registry-readers#members_user@ServiceAccount:dev-marta
++ Group:registry-publishers#members_user@ServiceAccount:ci-portal</pre>
+<div class="tabla"><table>
+<tbody>
+<tr><td><code>Resource:registry/portal#read</code>, <code>ServiceAccount:dev-marta</code></td><td><span class="chip chip--si">allowed</span></td></tr>
+<tr><td><code>Resource:registry/portal#update</code>, <code>ServiceAccount:dev-marta</code></td><td><span class="chip chip--no">denied</span></td></tr>
+<tr><td><code>Resource:registry/portal#update</code>, <code>ServiceAccount:ci-portal</code></td><td><span class="chip chip--si">allowed</span></td></tr>
+</tbody></table></div>
+<p>With the form, choose <span class="ruta">Set (subject set)</span> and leave the subject's relation empty:</p>
+<figure><a href="img/keto-new-tuple.webp"><img src="img/keto-new-tuple.webp" alt="New tuple form: Group, registry-readers, members_user, and as the subject the set ServiceAccount dev-marta" loading="lazy" width="2360" height="1520"></a></figure>
+<p>Keto does not check that the <code>client_id</code> exists in Hydra. A typo is saved without complaint, so always finish in <span class="ruta">Check permission</span>.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="new-admin">Appoint a Bia administrator</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Tuples</span></p>
+<pre>+ Role:bia-admin#members_user@NURIA_ID</pre>
+<div class="tabla"><table>
+<tbody>
+<tr><td><code>Application:bia#configure</code>, Nuria</td><td><span class="chip chip--si">allowed</span></td></tr>
+</tbody></table></div>
+<p>Immediate effect: the permission is checked on every request. The first administrator of a new installation <a href="installation.html#first-admin">is created with a script</a>, because there is nobody yet who can enter the panel.</p>
+<div class="aviso aviso--peligro"><strong>It is the most powerful permission of all</strong><p>Whoever administers Bia can write any tuple, including the ones that give them access to everything, and see the data of every account. There are no intermediate profiles. Give it to few people, and only to accounts with a <a href="kratos.html#second-factor">second factor</a>.</p></div>
+</section>
+
+
+<section class="receta">
+<h3 id="as-code">Keep tuples in Git</h3>
+<p class="donde"><span class="chip chip--git">Configuration</span></p>
+<p>What defines the platform, such as what each group can do, is best kept in Git: it gets reviewed, there is a history and it can be rebuilt. It is a set of requests to the write API, which a Job or a pipeline makes on deployment:</p>
+<pre>curl -X PATCH http://keto-write/admin/relation-tuples \
+  -H 'Content-Type: application/json' \
+  -d '[
+    {"action": "insert", "relation_tuple": {
+      "namespace": "Resource", "object": "registry", "relation": "viewers_group",
+      "subject_set": {"namespace": "Group", "object": "registry-readers", "relation": ""}}}
+  ]'</pre>
+<div class="aviso aviso--ojo"><strong>Keto does not prevent duplicates</strong><p>If you send the request twice, the tuple appears twice in the list. It does not change any permission, and a single deletion removes all the copies. To keep them from piling up, first check whether it already exists with <code>GET /relation-tuples</code>. Do not combine deleting and adding the same tuple in one request: the result is that it disappears.</p></div>
+<p>Leave people out of Git: they are personal data and change every day.</p>
+<p>To get a copy of everything there is, request <code>http://keto-read/relation-tuples?page_size=500</code> and repeat with <code>page_token</code> as long as the response brings a <code>next_page_token</code>.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="patterns">Other situations and how to express them</h3>
+<p>Combining groups, roles and inheritance covers almost everything without touching the model:</p>
+<div class="tabla" tabindex="0"><table>
+<thead><tr><th>I need…</th><th>Tuples</th></tr></thead>
+<tbody>
+<tr><td>A supplier to work for several companies</td><td><code>Role:acme-technician#members_group@Group:supplier-north</code><br><code>Role:nova-technician#members_group@Group:supplier-north</code></td></tr>
+<tr><td>Support to see the resources of every company</td><td><code>Resource:acme#parents@Resource:companies</code> for each company, and once <code>Resource:companies#viewers_group@Group:support</code></td></tr>
+<tr><td>Someone to audit a company without touching anything</td><td><code>Organization:acme#org.audit@Role:acme-auditor</code></td></tr>
+<tr><td>Billing to manage only payments</td><td><code>Organization:acme#org.manage_billing@Role:acme-billing</code></td></tr>
+<tr><td>A company's bot to read its data</td><td><code>Group:acme#members_user@ServiceAccount:ext-acme-bot</code></td></tr>
+<tr><td>A person to belong to two companies</td><td>One <code>members_user</code> tuple in each group</td></tr>
+<tr><td>All your staff to use an application</td><td><code>Role:portal-user#members_group@Group:staff</code>, with each team as a <code>members_group</code> of <code>staff</code></td></tr>
+<tr><td>Anyone with an account to use an application</td><td>Have the application not ask, or have <a href="kratos.html#default-role">each new account receive a role</a></td></tr>
+<tr><td>An application to have different rules in staging</td><td>Another object, <code>Application:portal-staging</code>, if both environments share Keto</td></tr>
+<tr><td>Someone to be able to delete a single resource</td><td><code>Resource:&lt;resource&gt;#owners_user@&lt;id&gt;</code> on that object</td></tr>
+</tbody></table></div>
+</section>
+
+
+<h2 id="checking">Check and audit</h2>
+
+<section class="receta">
+<h3 id="check">Can X do Y?</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Check permission</span></p>
+<p>It asks Keto the same question the application would. Under <span class="ruta">Relation or permission</span> choose the <strong>permission</strong> (<code>read</code>, <code>use</code>…), not the relation, and the subject in the format of <a href="#rule-subject">rule 1</a>.</p>
+<figure><a href="img/keto-check.webp"><img src="img/keto-check.webp" alt="Check permission: dev-marta can read registry/portal and cannot update it" loading="lazy" width="2360" height="2360"></a><figcaption>Also try something that should be denied: it confirms you have not given too much.</figcaption></figure>
+</section>
+
+
+<section class="receta">
+<h3 id="who-can">Who has access to this?</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Permission tree</span></p>
+<p>Type the object and a <strong>relation</strong> (for example <code>Organization</code>, <code>acme</code>, <code>org.view</code>) and click on the sets to keep going down: role, group, people.</p>
+<figure><a href="img/keto-expand.webp"><img src="img/keto-expand.webp" alt="Permission tree of org.view on the organization acme, which leads to the role acme-member" loading="lazy" width="2360" height="1520"></a></figure>
+</section>
+
+
+<section class="receta">
+<h3 id="what-access">What does this person have access to?</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Users › Identities › Direct permissions</span></p>
+<p>Their groups, roles and individual access are listed there. For a machine, filter in <span class="ruta">Permissions › Tuples</span> by subject <span class="ruta">Set</span>, <code>ServiceAccount</code> and its <code>client_id</code>.</p>
+<p>Keto does not offer the full list of “everything they can do”. You have to look at their groups and roles and, for each one, filter the tuples where that group or role is the subject. It is one more reason to use few groups, with clear names.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="denied">It says DENIED and it should be allowed</h3>
+<p>Go through this in order:</p>
+<ol>
+<li><strong>Permission or relation?</strong> Ask for <code>use</code>, not <code>app.use</code>.</li>
+<li><strong>Is the subject written correctly?</strong> People by Id, machines as a set with the relation empty.</li>
+<li><strong>Any typos?</strong> Keto stores objects and groups that do not exist. Find the tuple in the list and compare it letter by letter.</li>
+<li><strong>Does the suffix match?</strong> A group must be in a <code>_group</code> relation.</li>
+<li><strong>Is the <code>parents</code> line missing?</strong> The slash in the name does not make it inherit.</li>
+<li><strong>Are there more than four hops?</strong> Check the links in between: if <code>Role:acme-member#isMember</code> is allowed and the final resource is not, that is it.</li>
+<li><strong>Is it <code>delete</code>?</strong> It is not inherited.</li>
+<li><strong>Was it there yesterday and not today?</strong> Maybe a script that <a href="#rule-source">writes the same object</a> deleted it.</li>
+</ol>
+</section>
+
+
+<section class="receta">
+<h3 id="from-code">Check permissions from code</h3>
+<p class="donde"><span class="chip">Development</span></p>
+<p>From your application's server, ask Keto's read API:</p>
+<pre>curl -s -X POST http://keto-read/relation-tuples/check \
+  -H 'Content-Type: application/json' \
+  -d '{"namespace":"Application","object":"portal","relation":"use","subject_id":"&lt;identity id&gt;"}'
+
+# 200 {"allowed":true}     403 {"allowed":false}</pre>
+<p>For a machine, replace <code>subject_id</code> with <code>"subject_set": {"namespace": "ServiceAccount", "object": "&lt;client_id&gt;", "relation": ""}</code>. The same in JavaScript, denying on any failure:</p>
+<pre>async function can(userId, namespace, object, relation) {
+    try {
+        const res = await fetch('http://keto-read/relation-tuples/check', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ namespace, object, relation, subject_id: userId }),
+            signal: AbortSignal.timeout(2000)
+        });
+        return res.status === 200;
+    } catch {
+        return false;
+    }
+}</pre>
+<ul>
+<li><strong>Network:</strong> your application needs to reach port 4466, the read one. Do not open 4467, the write one, without thinking it through: with it, the application could give itself any permission.</li>
+<li><strong>If Keto does not answer, deny.</strong> That is what Bia does.</li>
+<li><strong>Do not use <code>/relation-tuples/check/openapi</code></strong> while looking only at the HTTP code: it answers 200 even when it denies.</li>
+<li><strong>Always ask on the server.</strong> Hiding a button in the browser protects nothing.</li>
+<li><strong>If your application is outside the network</strong>, do not expose Keto. Put <a href="oathkeeper.html#protect-web">Oathkeeper in front</a> or an API of yours that asks on its behalf.</li>
+</ul>
+</section>
+
+
+<h2 id="extend-model">Extend the model</h2>
+<p class="donde"><span class="chip chip--git">Configuration</span><span class="chip">namespaces.keto.ts</span></p>
+<p>If something does not fit Bia's types, you add one. Before doing so, check that <code>Resource</code> does not solve it: it covers everything that only needs reading, modifying and deleting. A type of your own is worth it when it has <strong>actions of its own</strong>, such as deploying or approving, or when permissions must <strong>come down from another object</strong>.</p>
+
+<h3 id="environment-example">Example: environments that belong to an application</h3>
+<p>We want whoever configures an application to be able to deploy to its environments, whoever audits it to be able to view them, and on top of that a role just for deploying:</p>
+<pre>class Environment implements Namespace {
+    related: {
+        applications: Application[]
+        deployers_role: Role[]
+    }
+
+    permits = {
+        deploy: (ctx: Context): boolean =>
+            this.related.deployers_role.traverse((role) => role.permits.isMember(ctx)) ||
+            this.related.applications.traverse((app) => app.permits.configure(ctx)),
+
+        view: (ctx: Context): boolean =>
+            this.permits.deploy(ctx) ||
+            this.related.applications.traverse((app) => app.permits.audit(ctx))
+    }
+}</pre>
+<p>The first tuple connects the environment to the application. The rest give deployment permission to the pipeline and audit permission to Nuria:</p>
+<pre>+ Environment:portal-production#applications@Application:portal
++ Environment:portal-production#deployers_role@Role:portal-deploy
++ Role:portal-deploy#members_user@ServiceAccount:ci-portal
++ Application:portal#app.audit@Role:portal-auditor
++ Role:portal-auditor#members_user@NURIA_ID</pre>
+<div class="tabla"><table>
+<tbody>
+<tr><td><code>Environment:portal-production#deploy</code>, Marta</td><td><span class="chip chip--si">allowed</span></td><td>She configures the application</td></tr>
+<tr><td><code>Environment:portal-production#deploy</code>, <code>ServiceAccount:ci-portal</code></td><td><span class="chip chip--si">allowed</span></td><td>It has the deployment role</td></tr>
+<tr><td><code>Environment:portal-production#view</code>, Nuria</td><td><span class="chip chip--si">allowed</span></td><td>She audits the application</td></tr>
+<tr><td><code>Environment:portal-production#deploy</code>, Nuria</td><td><span class="chip chip--no">denied</span></td><td>Auditing is not deploying</td></tr>
+</tbody></table></div>
+<p>The same pattern works for a company's shops, projects or devices, with <code>organizations: Organization[]</code> instead of <code>applications</code>. And added to <code>Workspace</code>, it saves repeating the roles in each one.</p>
+
+<h3 id="deploy-model">Deploy the change</h3>
+<ol class="pasos">
+<li><p>Edit the file and try it locally: in the Bia repository, <code>npm run ory:up</code> starts Ory with <code>ory/namespaces.keto.ts</code>.</p></li>
+<li><p>If the chain grows, raise the hop limit in the Keto configuration. Each extra hop costs a little time on every query:</p>
+<pre>limit:
+    max_read_depth: 10</pre></li>
+<li><p>Take the file to the two places that read it: <strong>Keto</strong>, in <code>namespaces.location</code>, and <strong>Bia</strong>, in <code>KETO_NAMESPACES_FILE</code>. It has to be the same one.</p></li>
+<li><p>Restart both and look in <span class="ruta">Permissions › Namespaces</span> for the new type.</p></li>
+</ol>
+<div class="aviso aviso--ojo"><strong>Adding is safe; renaming or removing is not</strong><p>Tuples already written keep using the old names. If you rename a relation, whoever had it loses access. Add the new one, copy the tuples, and remove the old one at the end. And keep <code>Application</code> with its <code>configure</code>: Bia uses it to know who administers.</p></div>
+
+<h3 id="limits">What this model does not do</h3>
+<ul>
+<li><strong>Forbid one specific person.</strong> Access is only granted. To exclude someone, take them out of the group.</li>
+<li><strong>Conditions</strong> such as time, country or amount. That logic goes in the application, on top of asking Keto.</li>
+<li><strong>Expiry.</strong> There is no end date.</li>
+<li><strong>History.</strong> Keto stores the current state, not who changed what or when, and Bia does not record it either. Whatever is in Git does have a history.</li>
+</ul>
+<p class="pie">The permissions and denials in this guide were checked with Keto 26.2.0 and Bia's model locally, in December 2026.</p>
+    </main>
+</div>
+<script src="../assets/guia.js"></script>
+</body>
+</html>

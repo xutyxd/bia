@@ -1,10 +1,14 @@
 // Mejoras opcionales: sin JavaScript las guías se leen igual.
 (() => {
+    const textos = document.documentElement.lang === 'en'
+        ? { claro: 'Light', oscuro: 'Dark', tema: 'Switch between light and dark theme', copiar: 'Copy', copiado: 'Copied', seleccion: 'Selected' }
+        : { claro: 'Claro', oscuro: 'Oscuro', tema: 'Cambiar entre tema claro y oscuro', copiar: 'Copiar', copiado: 'Copiado', seleccion: 'Selección lista' };
+
     // Mismo ajuste que la aplicación: 'light', 'dark' o 'system', en la clave bia-theme.
     const root = document.documentElement;
     const boton = document.querySelector('.tema');
     const oscuro = () => root.classList.contains('s84-dark') || (!root.classList.contains('s84-light') && matchMedia('(prefers-color-scheme: dark)').matches);
-    const rotular = () => (boton.textContent = oscuro() ? 'Claro' : 'Oscuro');
+    const rotular = () => (boton.textContent = oscuro() ? textos.claro : textos.oscuro);
     const poner = (modo) => {
         root.classList.toggle('s84-dark', modo === 'dark');
         root.classList.toggle('s84-light', modo === 'light');
@@ -12,7 +16,7 @@
     };
 
     boton.hidden = false;
-    boton.setAttribute('aria-label', 'Cambiar entre tema claro y oscuro');
+    boton.setAttribute('aria-label', textos.tema);
     rotular();
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', rotular);
     boton.addEventListener('click', () => {
@@ -35,7 +39,7 @@
         caja.className = 'bloque';
         copiar.className = 'copiar';
         copiar.type = 'button';
-        copiar.textContent = 'Copiar';
+        copiar.textContent = textos.copiar;
         pre.tabIndex = 0;
         pre.replaceWith(caja);
         caja.append(pre, copiar);
@@ -43,12 +47,12 @@
             const texto = pre.textContent.trim();
             try {
                 await navigator.clipboard.writeText(texto);
-                copiar.textContent = 'Copiado';
+                copiar.textContent = textos.copiado;
             } catch {
                 getSelection().selectAllChildren(pre);
-                copiar.textContent = 'Selección lista';
+                copiar.textContent = textos.seleccion;
             }
-            setTimeout(() => (copiar.textContent = 'Copiar'), 1600);
+            setTimeout(() => (copiar.textContent = textos.copiar), 1600);
         });
     });
 

@@ -17,7 +17,7 @@ a { color: var(--s84-primary); text-underline-offset: 3px; }
 }
 
 /* Rótulo serigrafiado: mayúsculas, mono y espaciado. */
-.guias a, .tema, .copiar, .indice summary, thead th, .chip, .grupo th, .piezas em, .marca small, .tupla small {
+.guias a, .idiomas a, .tema, .copiar, .indice summary, thead th, .chip, .grupo th, .piezas em, .marca small, .tupla small {
     font: var(--s84-type-label-mono); letter-spacing: var(--s84-type-label-mono-tracking);
 }
 .guias a, .tema, .copiar, .indice summary, thead th, .grupo th, .marca small { text-transform: uppercase; }
@@ -47,7 +47,11 @@ a { color: var(--s84-primary); text-underline-offset: 3px; }
 }
 :is(.tema, .copiar):hover { background: var(--s84-keycap-hover); }
 :is(.tema, .copiar):active { transform: translateY(2px); box-shadow: none; }
-.tema { margin-inline-start: auto; flex: none; padding: 8px 12px; }
+.idiomas { display: flex; flex: none; gap: var(--s84-space-xs); margin-inline-start: auto; }
+.idiomas a { padding: 4px 6px; border-bottom: 2px solid transparent; color: var(--s84-on-surface-variant); text-decoration: none; }
+.idiomas a:hover { color: var(--s84-on-surface); }
+.idiomas a[aria-current] { border-bottom-color: var(--s84-primary-accent); color: var(--s84-on-surface); }
+.tema { flex: none; padding: 8px 12px; }
 
 /* ── Estructura ───────────────────────────────────────────── */
 .pagina { display: grid; grid-template-columns: 280px minmax(0, 1fr); max-width: 1280px; margin: 0 auto; }

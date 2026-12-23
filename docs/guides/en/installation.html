@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Bia installation · Bia guides</title>
+<meta name="description" content="What to change, deploy and review to use Bia with your own applications, in Kubernetes or outside it.">
+<link rel="canonical" href="https://xutyxd.github.io/bia/en/installation.html">
+<link rel="alternate" hreflang="es" href="https://xutyxd.github.io/bia/instalacion.html">
+<link rel="alternate" hreflang="en" href="https://xutyxd.github.io/bia/en/installation.html">
+<link rel="alternate" hreflang="x-default" href="https://xutyxd.github.io/bia/en/installation.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bia">
+<meta property="og:title" content="Your Bia installation · Bia guides">
+<meta property="og:description" content="What to change, deploy and review to use Bia with your own applications, in Kubernetes or outside it.">
+<meta property="og:url" content="https://xutyxd.github.io/bia/en/installation.html">
+<meta property="og:image" content="https://raw.githubusercontent.com/xutyxd/bia/main/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/bia.svg">
+<link rel="stylesheet" href="../assets/shell-84.css">
+<link rel="stylesheet" href="../assets/guia.css">
+<script>try { const t = localStorage.getItem('bia-theme'); if (t === 'light' || t === 'dark') document.documentElement.classList.add('s84-' + t); } catch {}</script>
+</head>
+<body>
+<a class="saltar" href="#content">Skip to content</a>
+<header class="cabecera">
+    <a class="marca" href="index.html" aria-label="Bia, guides home"><img src="../assets/bia.svg" alt="" width="24" height="24"><b>Bia</b><small>SYS.01 // Guides</small></a>
+    <nav class="guias" aria-label="Guides">
+        <a href="index.html">Home</a>
+        <a href="installation.html" aria-current="page">Installation</a>
+        <a href="kratos.html">Kratos</a>
+        <a href="hydra.html">Hydra</a>
+        <a href="keto.html">Keto</a>
+        <a href="oathkeeper.html">Oathkeeper</a>
+        <a href="https://github.com/xutyxd/bia">GitHub</a>
+    </nav>
+    <nav class="idiomas" aria-label="Language">
+        <a href="../instalacion.html" lang="es" hreflang="es" aria-label="Español">ES</a>
+        <a href="installation.html" aria-current="true" aria-label="English">EN</a>
+    </nav>
+    <button class="tema" type="button" hidden>Theme</button>
+</header>
+<div class="pagina">
+    <nav class="indice" aria-label="On this page">
+        <details open><summary>On this page</summary>
+        <ul>
+            <li><a href="#names">The names in the examples</a></li>
+            <li><a href="#pieces">Which pieces you need</a>
+                <ul>
+                    <li><a href="#where">Where it is deployed</a></li>
+                </ul></li>
+            <li><a href="#getting-started">Getting started</a>
+                <ul>
+                    <li><a href="#steps">From zero to the first session</a></li>
+                    <li><a href="#first-admin">Appoint the first administrator</a></li>
+                </ul></li>
+            <li><a href="#inventory">Take stock of your applications</a>
+                <ul>
+                    <li><a href="#environments">Several environments</a></li>
+                </ul></li>
+            <li><a href="#config-or-panel">What goes in the configuration and what in the panel</a>
+                <ul>
+                    <li><a href="#is-it-deleted">Is what I do in the panel ever deleted?</a></li>
+                </ul></li>
+            <li><a href="#before-opening">Before opening it to more people</a></li>
+            <li><a href="#maintenance">Maintenance</a>
+                <ul>
+                    <li><a href="#backups">Backups</a></li>
+                    <li><a href="#upgrades">Upgrading versions</a></li>
+                </ul></li>
+        </ul></details>
+    </nav>
+    <main id="content">
+<h1>Your Bia installation</h1>
+<p class="entradilla">No two Bia installations are the same: the domain, the cloud and, above all, the applications change. This guide explains what they share, what you have to decide and how to go from the examples to your own setup.</p>
+
+
+<h2 id="names">The names in the examples</h2>
+<p>All the guides use the same ones. Replace them with yours when you copy a command:</p>
+<div class="tabla" tabindex="0"><table>
+<thead><tr><th>In the guides</th><th>What it is</th><th>Where it is set</th></tr></thead>
+<tbody>
+<tr><td><code>example.com</code></td><td>Your domain</td><td><code>cookies.domain</code> in Kratos</td></tr>
+<tr><td><code>https://auth.example.com</code></td><td>Bia</td><td><code>PUBLIC_URL</code> in Bia</td></tr>
+<tr><td><code>https://api-auth.example.com</code></td><td>Kratos public API</td><td><code>serve.public.base_url</code> in Kratos and <code>KRATOS_BROWSER_URL</code> in Bia</td></tr>
+<tr><td><code>https://oauth.example.com/</code></td><td>Hydra, the token issuer</td><td><code>urls.self.issuer</code> in Hydra</td></tr>
+<tr><td><code>http://kratos-admin</code>, <code>http://hydra-admin</code>, <code>http://keto-read</code>, <code>http://keto-write</code></td><td>The internal APIs</td><td><code>KRATOS_ADMIN_URL</code>, <code>HYDRA_ADMIN_URL</code>, <code>KETO_READ_URL</code> and <code>KETO_WRITE_URL</code> in Bia</td></tr>
+<tr><td><code>Application:bia</code></td><td>Bia inside Keto</td><td><code>KETO_APPLICATION</code> in Bia</td></tr>
+</tbody></table></div>
+<p>The characters also repeat. <strong>Acme</strong> is a company: <strong>Ana</strong> works there, <strong>Luis</strong> manages it and <strong>Iván</strong> is on its support team. <strong>Marta</strong> is a developer in your organization, <strong>Nuria</strong> is an external auditor and <strong>Portal</strong> is an application.</p>
+
+<h2 id="pieces">Which pieces you need</h2>
+<div class="tabla" tabindex="0"><table>
+<thead><tr><th>Piece</th><th>Required?</th><th>Visible on the internet?</th><th>Who talks to it</th></tr></thead>
+<tbody>
+<tr><th>Bia</th><td>Yes</td><td>Yes</td><td>Browsers</td></tr>
+<tr><th>Kratos, public API (4433)</th><td>Yes</td><td>Yes</td><td>Browsers and Bia</td></tr>
+<tr><th>Kratos, administration (4434)</th><td>Yes</td><td><span class="chip chip--no">never</span></td><td>Bia</td></tr>
+<tr><th>Hydra, public API (4444)</th><td>Yes</td><td>Yes</td><td>Browsers and applications</td></tr>
+<tr><th>Hydra, administration (4445)</th><td>Yes</td><td><span class="chip chip--no">never</span></td><td>Bia and Oathkeeper</td></tr>
+<tr><th>Keto, read (4466)</th><td>Yes</td><td><span class="chip chip--no">never</span></td><td>Bia, Oathkeeper and your applications</td></tr>
+<tr><th>Keto, write (4467)</th><td>Yes</td><td><span class="chip chip--no">never</span></td><td>Bia and whatever loads permissions</td></tr>
+<tr><th>PostgreSQL or another compatible database</th><td>Yes</td><td><span class="chip chip--no">never</span></td><td>Kratos, Hydra and Keto, each with its own</td></tr>
+<tr><th>Mail server (SMTP)</th><td>Yes</td><td>Not needed</td><td>Kratos, for codes and recovery</td></tr>
+<tr><th>Oathkeeper</th><td>Only to <a href="oathkeeper.html#when">protect services without a login</a></td><td>Depends on the mode</td><td>Your ingress proxy</td></tr>
+</tbody></table></div>
+<div class="aviso aviso--peligro"><strong>The administration APIs do not ask for a password</strong><p>Whoever reaches them can create accounts, issue tokens and give themselves any permission. The network is the only thing protecting them: close it with NetworkPolicies, security groups or an internal network.</p></div>
+
+<h3 id="where">Where it is deployed</h3>
+<div class="tabla" tabindex="0"><table>
+<thead><tr><th>Environment</th><th>How it fits</th></tr></thead>
+<tbody>
+<tr><th>Kubernetes</th><td>A Deployment with the <code>xutyxd/bia</code> image and the Ory charts. Bia's documentation (<a href="https://github.com/xutyxd/bia/blob/main/docs/deploy.md"><code>docs/deploy.md</code></a>) has a complete example deployment, NetworkPolicies included</td></tr>
+<tr><th>One machine with Docker</th><td>A <code>compose.yml</code> with Bia, the three services and PostgreSQL. Only the ports of Bia and the two public APIs are published, behind a proxy with TLS</td></tr>
+<tr><th>Managed containers in the cloud</th><td>Bia listens on port 4000, keeps no state and answers on <code>/health-check</code>, so it can have several replicas. The internal APIs go on a private network</td></tr>
+</tbody></table></div>
+<p>Where the guides say <span class="chip chip--git">Configuration</span> they mean the Ory files (<code>kratos.yml</code>, <code>hydra.yml</code>, <code>keto.yml</code>, <code>oathkeeper.yml</code>). With Helm, that is the <code>config</code> block of each chart; with GitOps, whatever you keep in your repository.</p>
+
+<h2 id="getting-started">Getting started</h2>
+
+<section class="receta">
+<h3 id="steps">From zero to the first session</h3>
+<p class="donde"><span class="chip chip--git">Configuration</span><span class="chip">platform administration</span></p>
+<ol class="pasos">
+<li><p><strong>Choose the domains.</strong> Bia and the Kratos public API must share a parent domain, because they share the session cookie: <code>auth.example.com</code> and <code>api-auth.example.com</code> work; two different domains do not.</p></li>
+<li><p><strong>Tell Kratos where the screens are:</strong></p>
+<pre>cookies:
+  domain: example.com
+selfservice:
+  default_browser_return_url: https://auth.example.com/
+  allowed_return_urls:
+    - https://auth.example.com
+  flows:
+    login: { ui_url: https://auth.example.com/login }
+    registration: { ui_url: https://auth.example.com/registration }
+    settings: { ui_url: https://auth.example.com/settings }
+    recovery: { ui_url: https://auth.example.com/recovery }
+    verification: { ui_url: https://auth.example.com/verification }
+    error: { ui_url: https://auth.example.com/error }</pre></li>
+<li><p><strong>And Hydra:</strong></p>
+<pre>urls:
+  self: { issuer: https://oauth.example.com/ }
+  login: https://auth.example.com/oauth2/login
+  consent: https://auth.example.com/oauth2/consent
+  logout: https://auth.example.com/oauth2/logout
+  registration: https://auth.example.com/oauth2/registration
+  post_logout_redirect: https://auth.example.com/login</pre></li>
+<li><p><strong>Configure Bia</strong> with its environment variables. None of them is secret:</p>
+<pre>PUBLIC_URL=https://auth.example.com
+NG_ALLOWED_HOSTS=auth.example.com
+KRATOS_PUBLIC_URL=http://kratos-public
+KRATOS_BROWSER_URL=https://api-auth.example.com
+KRATOS_ADMIN_URL=http://kratos-admin
+HYDRA_ADMIN_URL=http://hydra-admin:4445
+KETO_READ_URL=http://keto-read
+KETO_WRITE_URL=http://keto-write
+KETO_NAMESPACES_FILE=/etc/keto-opl/namespaces.ts</pre>
+<p>Without <code>NG_ALLOWED_HOSTS</code>, Bia answers 400 to a domain it does not know. <code>KETO_NAMESPACES_FILE</code> is the same file Keto loads: with it, the permission forms offer lists instead of free text.</p></li>
+<li><p><strong>Open the network</strong> from Bia to ports 4433, 4434, 4445, 4466 and 4467, and only from Bia.</p></li>
+<li><p>Create your account at <code>https://auth.example.com/registration</code> and <a href="#first-admin">make it an administrator</a>.</p></li>
+<li><p>Go through <a href="#before-opening">what to decide before opening it to more people</a>.</p></li>
+</ol>
+<p>To try it first without a cluster, the Bia repository brings everything up locally with <code>npm run ory:up</code> and <code>npm start</code>.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="first-admin">Appoint the first administrator</h3>
+<p class="donde"><span class="chip">platform administration</span><span class="chip">once per installation</span></p>
+<p>Nobody can enter the panel yet, so the first one is created from the outside. The account must already exist.</p>
+<ol class="pasos">
+<li><p>Get access to the internal APIs. In Kubernetes, with a tunnel in two terminals:</p>
+<pre>kubectl -n identity port-forward svc/kratos-admin 4434:80</pre>
+<pre>kubectl -n identity port-forward svc/keto-write 4467:80</pre></li>
+<li><p>From the Bia repository:</p>
+<pre>npm run ory:grant-admin -- sara@example.com</pre></li>
+</ol>
+<p>The script writes two tuples: that the role <code>bia-admin</code> can configure <code>Application:bia</code>, and that Sara has that role. From then on, <a href="keto.html#new-admin">Sara appoints the others</a> from the panel.</p>
+</section>
+
+
+<h2 id="inventory">Take stock of your applications</h2>
+<p>Before creating anything, write down which applications there are and who uses them. Once this table is filled in, each row is a recipe:</p>
+<div class="tabla" tabindex="0"><table>
+<thead><tr><th>Application</th><th>Who uses it</th><th>How it connects</th><th>Client in Hydra</th><th>In Keto</th></tr></thead>
+<tbody>
+<tr><td>Portal, built in-house</td><td>Customer companies</td><td><a href="hydra.html#web-app">OIDC</a></td><td><code>portal</code></td><td><code>Application:portal</code></td></tr>
+<tr><td>Grafana</td><td>Technical team</td><td><a href="hydra.html#third-party">OIDC, from its configuration</a></td><td><code>grafana</code></td><td>Controlled in Grafana</td></tr>
+<tr><td>Internal documentation, without a login</td><td>All staff</td><td><a href="oathkeeper.html#protect-web">Oathkeeper</a></td><td>Not needed</td><td><code>Application:docs</code></td></tr>
+<tr><td>Container registry</td><td>Pipelines and developers</td><td><a href="oathkeeper.html#protect-machines">Oathkeeper</a></td><td>One per machine</td><td><code>Resource:registry/…</code></td></tr>
+<tr><td>Nightly reports</td><td>Nobody, it is a cron job</td><td><a href="hydra.html#service-to-service">Client credentials</a></td><td><code>app-reports-nightly</code></td><td><code>ServiceAccount:app-reports-nightly</code></td></tr>
+</tbody></table></div>
+<p>The “How it connects” column comes from <a href="index.html#which-integration">this decision table</a>. For names, use the <a href="keto.html#conventions">Keto conventions</a>: renaming later is costly.</p>
+
+<h3 id="environments">Several environments</h3>
+<p>If you have development, staging and production, the safest choice is <strong>one installation per environment</strong>: a mistake in staging cannot touch the real accounts. If you share one, at least separate the names, <code>portal</code> and <code>portal-staging</code>, in both Hydra and Keto. Never share a client's secret between environments.</p>
+
+<h2 id="config-or-panel">What goes in the configuration and what in the panel</h2>
+<p>The rule: if it is needed to <strong>rebuild</strong> the platform, it goes in the configuration, ideally in Git. If it comes and goes with people and companies, it goes in the panel.</p>
+<div class="tabla"><table>
+<thead><tr><th><span class="chip chip--git">Configuration</span></th><th><span class="chip chip--panel">Bia</span></th></tr></thead>
+<tbody>
+<tr><td>Clients the platform itself depends on</td><td>Clients of developers, companies and applications</td></tr>
+<tr><td>What each group can do in shared services</td><td>Who is in each group</td></tr>
+<tr><td>The permission model and the access rules</td><td>Companies, roles, applications and resources</td></tr>
+<tr><td>Sign-in methods, open or closed registration, emails</td><td>Accounts, sessions, recoveries</td></tr>
+</tbody></table></div>
+
+<h3 id="is-it-deleted">Is what I do in the panel ever deleted?</h3>
+<p><strong>No, unless another tool writes the same thing.</strong> The panel saves to the Kratos, Hydra and Keto databases, and neither restarts nor deployments touch them. Watch out for these cases:</p>
+<div class="tabla" tabindex="0"><table>
+<thead><tr><th>What you do in the panel</th><th>Is it kept?</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Accounts, sessions and credentials</td><td><span class="chip chip--si">yes</span></td><td>They only exist in the database</td></tr>
+<tr><td>Clients created in the panel</td><td><span class="chip chip--si">yes</span></td><td></td></tr>
+<tr><td>Changes to clients managed by hydra-maester or another tool</td><td><span class="chip chip--ojo">for a while</span></td><td>They return to their original version when that tool applies them. <a href="hydra.html#as-code">Change them at the source</a></td></tr>
+<tr><td>Groups, roles, companies and resources</td><td><span class="chip chip--si">yes</span></td><td></td></tr>
+<tr><td>Tuples that a script or a Job also loads</td><td><span class="chip chip--ojo">it depends</span></td><td>If the script deletes before writing, they are lost. <a href="keto.html#rule-source">Choose a single source</a></td></tr>
+</tbody></table></div>
+
+<h2 id="before-opening">Before opening it to more people</h2>
+<p>These are decisions, not errors. The configuration you start with is convenient, and these points need looking at one by one, in order of importance:</p>
+<div class="tabla" tabindex="0"><table>
+<thead><tr><th>Question</th><th>If you ignore it</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Are there backups?</td><td>If the database is lost, so are all accounts, clients and permissions</td><td><a href="#backups">Daily backup</a> off the machine, and test restoring it</td></tr>
+<tr><td>Are the administration APIs internal?</td><td>Anyone who reaches them controls everything</td><td>Test from outside that ports 4434, 4445, 4466 and 4467 do not answer</td></tr>
+<tr><td>Is registration open?</td><td>An application that does not ask Keto is public to anyone who registers</td><td><a href="kratos.html#registration">Close it</a> if it is not needed, and require the <a href="keto.html#from-code">check in Keto</a></td></tr>
+<tr><td>Do administrators have a second factor?</td><td>One stolen password gives full control</td><td>Make it a rule and review it: Bia does not enforce it</td></tr>
+<tr><td>How many administrators are there?</td><td>Administering Bia is all or nothing: whoever creates clients can also give themselves any permission</td><td>Two or three people, with <a href="#first-admin">their own accounts</a></td></tr>
+<tr><td>Are there shared credentials?</td><td>Nobody knows who uses them, and changing them affects everyone</td><td><a href="hydra.html#credential">One per person or machine</a></td></tr>
+<tr><td>Is PKCE mandatory?</td><td>A badly built SPA would be vulnerable without anyone noticing</td><td><a href="hydra.html#spa">Turn it on in Hydra</a></td></tr>
+<tr><td>Who handles offboarding?</td><td>Deactivating an account does not cancel the tokens of its applications</td><td>Follow the <a href="kratos.html#offboarding">full offboarding</a></td></tr>
+<tr><td>Do you need to know who changed a permission?</td><td>Neither Keto nor Bia keeps that history</td><td>Limit the administrators and keep important permissions in Git</td></tr>
+</tbody></table></div>
+
+<h2 id="maintenance">Maintenance</h2>
+
+<section class="receta">
+<h3 id="backups">Backups</h3>
+<p class="donde"><span class="chip">platform administration</span></p>
+<p>Bia stores nothing: everything is in the Ory databases. Back up all three at the same time, because they refer to each other:</p>
+<pre>for db in kratos hydra keto; do
+  pg_dump --format=custom --file="$db-$(date +%F).dump" "$db"
+done</pre>
+<ul>
+<li>Keep the Kratos and Hydra <strong>secrets</strong> separately (<code>secrets.system</code>, <code>secrets.cookie</code> and <code>secrets.cipher</code>). Without Hydra's <code>secrets.system</code>, its signing keys cannot be decrypted and the backup is useless.</li>
+<li>A backup contains personal data and password hashes. Encrypt it.</li>
+<li>A backup that has never been restored is not a backup. Test it on another machine.</li>
+</ul>
+</section>
+
+
+<section class="receta">
+<h3 id="upgrades">Upgrading versions</h3>
+<p class="donde"><span class="chip chip--git">Configuration</span></p>
+<ol class="pasos">
+<li><p>Make a <a href="#backups">backup</a>. Ory migrations change the database and cannot always be undone.</p></li>
+<li><p>Read the release notes of each service and move Kratos, Hydra and Keto to the same version. Each one runs <code>migrate sql</code> before starting; the charts do it on their own with <code>automigration</code>.</p></li>
+<li><p>Upgrade the Bia image. The Ory clients inside it belong to a specific version, shown in its <code>package.json</code>.</p></li>
+<li><p>Check the login, the login from a connected application and a permission in <span class="ruta">Permissions › Check permission</span>.</p></li>
+</ol>
+</section>
+
+<p class="pie">The local start, the first-administrator script and the Kratos and Hydra configuration were tested with version 26.2.0. Backups and upgrades depend on your environment: rehearse them first.</p>
+    </main>
+</div>
+<script src="../assets/guia.js"></script>
+</body>
+</html>

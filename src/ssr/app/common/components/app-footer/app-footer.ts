@@ -14,7 +14,7 @@ import { APP_VERSION } from '../../providers/app-version.provider';
         <s84-toolbar position="bottom" [maxWidth]="maxWidth()">
             <span class="s84-code-sm bia-muted">{{ 'footer.product' | transloco }}</span>
             <span s84ToolbarSpacer></span>
-            @if (version) {
+            @if (version(); as version) {
                 <span class="s84-code-sm bia-muted s84-tabular">BIA v{{ version }}</span>
             }
         </s84-toolbar>

@@ -1,5 +1,7 @@
 {
     "code": 200,
     "timestamp": "2026-04-01T10:09:49.243Z",
-    "uptime": 1
+    "uptime": 1,
+    "version": "1.2.0",
+    "revision": "80f497c2b1f0c3d4e5a6978897a6b5c4d3e2f101"
 }

@@ -25,4 +25,8 @@ export interface IEnvironmentService {
     readonly ketoNamespacesFile: string;
     /** Object of the Keto namespace Application that represents this app */
     readonly ketoApplication: string;
+    /** Release that runs. Only the image has it */
+    readonly appVersion?: string;
+    /** Commit the image was built from */
+    readonly appRevision?: string;
 }

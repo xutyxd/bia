@@ -26,6 +26,9 @@ if (!image) {
     process.exit(1);
 }
 
+// Commit of the build: the workflow says it, by hand it is the current one
+const revision =
+    process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const push = process.env.PUSH !== 'false';
 const tags = [version, channel || 'latest'].map((tag) => `${REPOSITORY}/${name}:${tag}`);
 
@@ -36,6 +39,8 @@ const args = [
     image.dockerfile,
     '--build-arg',
     `VERSION=${version}`,
+    '--build-arg',
+    `REVISION=${revision}`,
     ...tags.flatMap((tag) => ['--tag', tag]),
     // Several platforms can only be pushed: a local build is for this machine
     ...(push ? ['--platform', PLATFORMS, '--push'] : ['--load']),

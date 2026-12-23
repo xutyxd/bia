@@ -24,6 +24,8 @@ export class EnvironmentService implements IEnvironmentService {
     public readonly ketoWriteUrl;
     public readonly ketoNamespacesFile;
     public readonly ketoApplication;
+    public readonly appVersion;
+    public readonly appRevision;
 
     constructor() {
         this.serverPort = process.env['SERVER_PORT'] || '4200';
@@ -39,5 +41,7 @@ export class EnvironmentService implements IEnvironmentService {
         this.ketoWriteUrl = process.env['KETO_WRITE_URL'] || 'http://localhost:4467';
         this.ketoNamespacesFile = process.env['KETO_NAMESPACES_FILE'] || '';
         this.ketoApplication = process.env['KETO_APPLICATION'] || 'bia';
+        this.appVersion = process.env['APP_VERSION'] || undefined;
+        this.appRevision = process.env['APP_REVISION'] || undefined;
     }
 }

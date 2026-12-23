@@ -65,6 +65,8 @@ describe('EnvironmentService', () => {
             ['KRATOS_ADMIN_URL', 'kratosAdminUrl'],
             ['KETO_READ_URL', 'ketoReadUrl'],
             ['KETO_APPLICATION', 'ketoApplication'],
+            ['APP_VERSION', 'appVersion'],
+            ['APP_REVISION', 'appRevision'],
         ] as const)('should read %s', (variable, key) => {
             process.env[variable] = 'https://value';
             const instance = new EnvironmentService();

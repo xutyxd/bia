@@ -18,7 +18,7 @@ describe('HealthCheckController', () => {
             warn: () => {},
             error: () => {},
         };
-        healthCheckService = new HealthCheckService();
+        healthCheckService = new HealthCheckService({});
         request = {} as Request;
         response = {
             status: vi.fn().mockReturnThis(),

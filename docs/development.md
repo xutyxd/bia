@@ -58,6 +58,13 @@ What GitHub publishes:
 
 `main` releases `latest` (npm dist-tag and image tag); `develop` releases prereleases (`1.2.0-next.1`) on `next`. The version is written in `package.json`, `src/package/package.json` and `info.version` of the contract (`scripts/sync-version.mjs`) and everything is built again with it before publishing; nothing is committed back.
 
+**What is running**: the footer of every screen shows the version, and `/health-check` also the commit (`revision`). The images carry both as labels, so one that was only downloaded can be checked too:
+
+```bash
+curl -s https://auth.xuty.dev/health-check
+docker inspect -f '{{json .Config.Labels}}' xutyxd/bia:latest
+```
+
 Secrets of the repository (Settings → Secrets and variables → Actions):
 
 | Secret               | For                                                                                           |

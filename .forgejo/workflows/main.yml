@@ -80,4 +80,5 @@ jobs:
           node scripts/sync-version.mjs "$version" package.json src/package/package.json src/openapi/definition.json
           npm run build
           buildx build --platform linux/amd64,linux/arm64 --build-arg "VERSION=$version" \
+            --build-arg "REVISION=$(git rev-parse HEAD)" \
             --tag "registry.xuty.dev/bia:$version" --push .

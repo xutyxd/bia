@@ -62,6 +62,20 @@ describe('RelationTupleService', () => {
                 pageToken: 'current',
             });
         });
+
+        it('should keep the empty relation of a subject set, which is the object itself', async () => {
+            readApi.getRelationships.mockResolvedValue({ relation_tuples: [] });
+
+            await service.list({ subjectSetNamespace: 'Group', subjectSetObject: 'devs', subjectSetRelation: '' });
+
+            expect(readApi.getRelationships).toHaveBeenCalledWith({
+                subjectSetNamespace: 'Group',
+                subjectSetObject: 'devs',
+                subjectSetRelation: '',
+                pageSize: 50,
+                pageToken: undefined,
+            });
+        });
     });
 
     describe('RelationTupleService create', () => {

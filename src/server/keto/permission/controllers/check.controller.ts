@@ -1,7 +1,12 @@
 import { Request, Response } from 'express';
 import { inject, injectable } from 'inversify';
 
-import { PermissionCheck, PermissionCheckResult } from '../../../../package';
+import {
+    PermissionCheck,
+    PermissionCheckBatch,
+    PermissionCheckBatchResult,
+    PermissionCheckResult,
+} from '../../../../package';
 
 import { BaseError } from '../../../crosscutting/common/errors/base-error';
 
@@ -11,6 +16,7 @@ import { IHTTPResponse, IHTTPRoute } from '../../../crosscutting/http-server/int
 import { IOryErrorService, OryTokens } from '../../../crosscutting/ory';
 
 import { ICheckController, IPermissionService } from '../interfaces';
+import { CheckBatchValidateBody } from '../middlewares/check-batch-validate-body.middleware';
 import { CheckValidateBody } from '../middlewares/check-validate-body.middleware';
 import { PermissionTokens } from '../permission.tokens';
 
@@ -33,6 +39,15 @@ export class CheckController implements ICheckController {
                     before: [new CheckValidateBody()],
                 },
             },
+            {
+                method: EHTTPMethod.POST,
+                action: this.checkBatch.bind(this),
+                path: '/batch',
+                permission: 'tuples:view',
+                middlewares: {
+                    before: [new CheckBatchValidateBody()],
+                },
+            },
         ];
     }
 
@@ -41,6 +56,21 @@ export class CheckController implements ICheckController {
 
         try {
             response = new HTTPResponse(await this.permissionService.check(req.body as PermissionCheck), {});
+        } catch (error) {
+            response = await this.oryErrorService.toResponse(error);
+        }
+
+        response.reply(res);
+    }
+
+    public async checkBatch(req: Request, res: Response) {
+        let response: IHTTPResponse<PermissionCheckBatchResult | BaseError>;
+
+        try {
+            response = new HTTPResponse(
+                await this.permissionService.checkBatch(req.body as PermissionCheckBatch),
+                {},
+            );
         } catch (error) {
             response = await this.oryErrorService.toResponse(error);
         }

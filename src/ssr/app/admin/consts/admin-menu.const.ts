@@ -45,7 +45,8 @@ export const ADMIN_MENU: IAdminMenuGroup[] = [
         group: 'keto',
         code: 'P',
         items: [
-            { path: 'keto/relation-tuples', label: 'relation_tuples', icon: 'account_tree', permission: 'tuples:view' },
+            { path: 'keto/graph', label: 'relation_graph', icon: 'account_tree', permission: 'tuples:view' },
+            { path: 'keto/relation-tuples', label: 'relation_tuples', icon: 'list_alt', permission: 'tuples:view' },
             { path: 'keto/check', label: 'check', icon: 'check_circle', permission: 'tuples:view' },
             { path: 'keto/expand', label: 'expand', icon: 'lan', permission: 'tuples:view' },
             { path: 'keto/namespaces', label: 'namespaces', icon: 'layers', permission: 'tuples:view' },

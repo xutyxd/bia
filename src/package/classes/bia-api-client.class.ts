@@ -43,7 +43,11 @@ import type { OAuth2LoginRequest } from '../types/hydra/oauth2-login-request.typ
 import type { OAuth2LogoutRequest } from '../types/hydra/oauth2-logout-request.type';
 import type { OAuth2Redirect } from '../types/hydra/oauth2-redirect.type';
 import type { PermissionCheck } from '../types/keto/permission-check.type';
+import type { PermissionCheckBatch } from '../types/keto/permission-check-batch.type';
+import type { PermissionCheckBatchResult } from '../types/keto/permission-check-batch-result.type';
 import type { PermissionCheckResult } from '../types/keto/permission-check-result.type';
+import type { RelationGraph } from '../types/keto/relation-graph.type';
+import type { RelationGraphQuery } from '../types/keto/relation-graph-query.type';
 import type { RelationTuple } from '../types/keto/relation-tuple.type';
 import type { RelationTuplePage } from '../types/keto/relation-tuple-page.type';
 import type { RelationTuplePatch } from '../types/keto/relation-tuple-patch.type';
@@ -337,6 +341,12 @@ export class BiaApiClient {
             },
             check: (body: PermissionCheck) =>
                 this.unwrap<PermissionCheckResult>(this.client.POST('/api/admin/keto/check', { body })),
+            /** Up to 200 checks. One answer per check, in the same order */
+            checkBatch: (body: PermissionCheckBatch) =>
+                this.unwrap<PermissionCheckBatchResult>(this.client.POST('/api/admin/keto/check/batch', { body })),
+            /** Every tuple, or what reaches an object or subject and what it reaches */
+            graph: (query: RelationGraphQuery = {}) =>
+                this.unwrap<RelationGraph>(this.client.GET('/api/admin/keto/graph', { params: { query } })),
             expand: (query: ExpandQuery) =>
                 this.unwrap<ExpandTree>(this.client.GET('/api/admin/keto/expand', { params: { query } })),
             namespaces: () => this.unwrap<KetoNamespace[]>(this.client.GET('/api/admin/keto/namespaces')),

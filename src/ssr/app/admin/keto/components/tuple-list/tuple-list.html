@@ -158,7 +158,15 @@
                                             </td>
                                         }
                                         <td>{{ tuple.namespace }}</td>
-                                        <td class="app-code">{{ tuple.object }}</td>
+                                        <td>
+                                            <a
+                                                class="app-code"
+                                                routerLink="/admin/keto/graph"
+                                                [queryParams]="{ namespace: tuple.namespace, object: tuple.object }"
+                                                [title]="'admin.keto.graph.open' | transloco"
+                                                >{{ tuple.object }}</a
+                                            >
+                                        </td>
                                         <td>
                                             <a
                                                 class="app-code"

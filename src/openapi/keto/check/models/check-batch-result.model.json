@@ -1,0 +1,19 @@
+{
+    "type": "array",
+    "description": "One answer per check, in the same order",
+    "items": {
+        "type": "object",
+        "required": [
+            "allowed"
+        ],
+        "properties": {
+            "allowed": {
+                "type": "boolean"
+            },
+            "error": {
+                "type": "string",
+                "description": "Why Keto could not answer: it is not a denial"
+            }
+        }
+    }
+}

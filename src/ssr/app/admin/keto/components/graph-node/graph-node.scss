@@ -1,0 +1,220 @@
+/* Sizes come from GRAPH_SIZE (consts/graph-size.const.ts): the layout counts on them */
+:host {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    box-sizing: border-box;
+    width: var(--graph-width);
+    border-radius: var(--s84-radius);
+    background: var(--s84-surface-container);
+    box-shadow:
+        0 0 0 1px var(--s84-outline),
+        0 3px 0 var(--s84-shadow-color);
+    transition:
+        transform var(--s84-motion-switch),
+        opacity var(--s84-motion-switch);
+}
+
+:host(.graph-node--dim) {
+    opacity: 0.28;
+}
+
+:host(.graph-node--selected) {
+    box-shadow:
+        0 0 0 2px var(--kind),
+        0 4px 0 1px var(--kind);
+}
+
+:host(.graph-node--draft) {
+    outline: 1px dashed var(--s84-on-surface-variant);
+    outline-offset: 3px;
+}
+
+/* A pile of cards */
+:host(.graph-node--fold) {
+    box-shadow:
+        0 0 0 1px var(--s84-outline),
+        4px 4px 0 -1px var(--s84-surface-container-high),
+        4px 4px 0 0 var(--s84-outline),
+        8px 8px 0 -1px var(--s84-surface-container-high),
+        8px 8px 0 0 var(--s84-outline);
+}
+
+:host(.graph-node--open) {
+    z-index: 3;
+}
+
+button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid var(--s84-focus);
+        outline-offset: 1px;
+    }
+}
+
+ul {
+    margin: 0;
+    padding: var(--graph-padding) 0;
+    border-top: 1px solid var(--s84-outline-variant);
+    list-style: none;
+}
+
+span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.graph-node {
+    &__header {
+        display: grid;
+        align-content: center;
+        box-sizing: border-box;
+        width: 100%;
+        height: var(--graph-header);
+        padding: 0 var(--s84-space-md);
+        border-inline-start: 5px solid var(--kind-accent);
+        border-radius: var(--s84-radius) var(--s84-radius) 0 0;
+        background: var(--kind-container);
+        color: var(--s84-on-surface);
+
+        &:only-child,
+        &:nth-last-child(2) {
+            border-radius: var(--s84-radius);
+        }
+    }
+
+    &__namespace {
+        color: var(--kind);
+        font: 600 10px/14px var(--s84-font-code);
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+    }
+
+    &__name {
+        font: var(--s84-type-title-md);
+    }
+
+    &__ports li {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: var(--s84-space-xs);
+        box-sizing: border-box;
+        height: var(--graph-port);
+        padding: 0 var(--s84-space-md);
+        color: var(--s84-on-surface-variant);
+    }
+
+    &__relation {
+        font: var(--s84-type-code-sm);
+    }
+
+    &__port--odd {
+        color: var(--s84-error) !important;
+    }
+
+    /* Socket: a ring with its hole */
+    &__jack {
+        position: absolute;
+        top: 50%;
+        left: -7px;
+        box-sizing: border-box;
+        width: 14px;
+        height: 14px;
+        margin-top: -7px;
+        border: 3px solid var(--s84-surface-container);
+        border-radius: 50%;
+        outline: 1px solid var(--s84-on-surface-variant);
+        background: var(--s84-on-surface);
+
+        &--output {
+            top: calc(var(--graph-header) / 2);
+            right: -7px;
+            left: auto;
+            outline-color: var(--kind);
+            background: var(--kind);
+        }
+
+        &--button {
+            cursor: crosshair;
+            touch-action: none;
+            transition: transform var(--s84-motion-press);
+
+            /* Easier to catch than it looks */
+            &::before {
+                position: absolute;
+                inset: -14px;
+                border-radius: 50%;
+                content: '';
+            }
+
+            &:hover,
+            &:focus-visible {
+                transform: scale(1.5);
+            }
+        }
+    }
+
+    &__lights {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-inline: var(--s84-space-sm);
+    }
+
+    &__light {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        box-sizing: border-box;
+        width: 100%;
+        height: var(--graph-light);
+        padding: 0 2px;
+        border-radius: var(--s84-radius-xs);
+        color: var(--s84-on-surface-variant);
+        font: var(--s84-type-body-sm);
+
+        i {
+            flex: none;
+            box-sizing: border-box;
+            width: 9px;
+            height: 9px;
+            border: 1px solid var(--s84-on-surface-variant);
+            border-radius: 50%;
+        }
+
+        &:hover,
+        &[aria-pressed='true'] {
+            background: var(--s84-surface-container-high);
+            color: var(--s84-on-surface);
+        }
+
+        &[data-light='allowed'] {
+            color: var(--s84-primary);
+
+            i {
+                border-color: var(--s84-primary);
+                background: var(--s84-primary);
+                box-shadow: 0 0 0 2px var(--s84-primary-container);
+            }
+        }
+
+        &[data-light='denied'] {
+            opacity: 0.55;
+        }
+
+        &[data-light='unknown'] i {
+            border-color: var(--s84-tertiary);
+            border-style: dashed;
+        }
+    }
+}

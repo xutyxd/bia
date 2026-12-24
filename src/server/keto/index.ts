@@ -9,6 +9,7 @@ import { IKetoCheck, IKetoController, IKetoService } from './interfaces';
 import { KetoTokens } from './keto.tokens';
 
 import { KetoController } from './controllers/keto.controller';
+import { graphModule } from './graph';
 import { namespaceModule } from './namespace';
 import { permissionModule } from './permission';
 import { relationTupleModule } from './relation-tuple';
@@ -36,6 +37,6 @@ const ketoModule = new ContainerModule(({ bind }) => {
 });
 
 /** Everything of Keto, to load in the container */
-const ketoModules = [ketoModule, relationTupleModule, permissionModule, namespaceModule];
+const ketoModules = [ketoModule, relationTupleModule, permissionModule, graphModule, namespaceModule];
 
 export { IKetoCheck, IKetoController, IKetoService, ketoModules, KetoTokens };

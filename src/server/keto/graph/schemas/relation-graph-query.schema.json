@@ -1,0 +1,29 @@
+{
+    "type": "object",
+    "properties": {
+        "namespace": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+        },
+        "object": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+        },
+        "subjectId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+        }
+    },
+    "dependencies": {
+        "namespace": [
+            "object"
+        ],
+        "object": [
+            "namespace"
+        ]
+    },
+    "additionalProperties": false
+}

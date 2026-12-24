@@ -1,0 +1,185 @@
+:host {
+    position: relative;
+    display: block;
+    min-width: 0;
+}
+
+/* The deck: a recessed board with its grid of holes */
+.graph-canvas {
+    box-sizing: border-box;
+    height: 100%;
+    overflow: auto;
+    background: var(--s84-surface-container-low) radial-gradient(var(--s84-outline-variant) 1px, transparent 1.5px) 0 0 / 24px 24px local;
+    box-shadow: var(--s84-elevation-well);
+    scrollbar-color: var(--s84-outline) transparent;
+    scrollbar-width: thin;
+    cursor: grab;
+    user-select: none;
+
+    &:active {
+        cursor: grabbing;
+    }
+
+    &--plugging,
+    &--plugging * {
+        cursor: crosshair !important;
+    }
+
+    &__content {
+        position: relative;
+        min-width: 100%;
+
+        > svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+    }
+
+    &__section {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        /* Over what goes by when scrolling */
+        z-index: 2;
+        pointer-events: none;
+
+        h2 {
+            position: sticky;
+            top: 0;
+            margin: 0;
+            padding: var(--s84-space-md) 0 6px;
+            border-bottom: 3px solid var(--kind-accent);
+            background: var(--s84-surface-container-low);
+            color: var(--kind);
+            font: var(--s84-type-label-mono);
+            letter-spacing: var(--s84-type-label-mono-tracking);
+            text-transform: uppercase;
+        }
+    }
+
+    .graph-canvas__loose {
+        z-index: 4;
+        pointer-events: none;
+
+        path {
+            fill: none;
+            stroke: var(--kind);
+            stroke-dasharray: 8 5;
+            stroke-linecap: round;
+            stroke-width: 3.5px;
+        }
+    }
+
+    &__chip {
+        position: absolute;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        gap: var(--s84-space-sm);
+        padding: var(--s84-space-xs) var(--s84-space-xs) var(--s84-space-xs) var(--s84-space-sm);
+        border: 1px solid var(--s84-outline);
+        border-radius: var(--s84-radius);
+        background: var(--s84-surface-container);
+        box-shadow: var(--s84-elevation-raised);
+        cursor: default;
+        transform: translate(-50%, -50%);
+        white-space: nowrap;
+    }
+
+    /* What is going on with the cable in the hand */
+    &__hand {
+        position: absolute;
+        bottom: var(--s84-space-md);
+        left: 50%;
+        display: flex;
+        align-items: center;
+        gap: var(--s84-space-sm);
+        width: max-content;
+        max-width: calc(100% - 2 * var(--s84-space-md));
+        box-sizing: border-box;
+        padding: var(--s84-space-xs) var(--s84-space-sm) var(--s84-space-xs) var(--s84-space-md);
+        border: 1px solid var(--s84-outline);
+        border-inline-start: 5px solid var(--kind-accent);
+        border-radius: var(--s84-radius);
+        background: var(--s84-surface-container);
+        box-shadow: var(--s84-elevation-raised);
+        transform: translateX(-50%);
+
+        /* It may be over the node where the cable goes */
+        &--dragging {
+            pointer-events: none;
+        }
+
+        s84-icon {
+            flex: none;
+            color: var(--kind);
+        }
+    }
+
+    &__zoom {
+        position: absolute;
+        bottom: var(--s84-space-md);
+        left: var(--s84-space-md);
+        display: flex;
+        gap: var(--s84-space-xs);
+    }
+}
+
+.cable {
+    cursor: pointer;
+    transition: opacity var(--s84-motion-switch);
+
+    path {
+        fill: none;
+        stroke-linecap: round;
+        transition:
+            d var(--s84-motion-switch),
+            stroke-width var(--s84-motion-switch);
+    }
+
+    /* Where two cables cross, one goes over the other */
+    &__case {
+        stroke: var(--s84-surface-container-low);
+        stroke-width: 6px;
+    }
+
+    &__line {
+        stroke: var(--kind-accent);
+        stroke-width: 2.5px;
+    }
+
+    &__hit {
+        stroke: transparent;
+        stroke-width: 16px;
+    }
+
+    &--fold .cable__line {
+        stroke-width: 5px;
+    }
+
+    &:hover .cable__line,
+    &--lit .cable__line {
+        stroke: var(--kind);
+        stroke-width: 4px;
+    }
+
+    &--fresh .cable__line,
+    &--selected .cable__line {
+        stroke: var(--kind);
+        stroke-width: 6px;
+    }
+
+    &--dim {
+        opacity: 0.18;
+    }
+
+    &--loop .cable__line {
+        stroke-dasharray: 10 7;
+    }
+
+    &--odd .cable__line {
+        stroke: var(--s84-error);
+        stroke-dasharray: 2 7;
+    }
+}

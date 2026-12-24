@@ -1,12 +1,18 @@
 <div class="app-section">
     <header class="app-page-header">
         <p class="app-muted">{{ 'admin.keto.tuples.direct_hint' | transloco }}</p>
-        @if (admin()) {
-            <button s84-button="outlined" (click)="create()">
-                <s84-icon>add</s84-icon>
-                {{ 'admin.keto.tuples.grant' | transloco }}
-            </button>
-        }
+        <div class="app-actions">
+            <a s84-button="outlined" routerLink="/admin/keto/graph" [queryParams]="{ subjectId: subjectId() }">
+                <s84-icon>account_tree</s84-icon>
+                {{ 'admin.keto.graph.open' | transloco }}
+            </a>
+            @if (admin()) {
+                <button s84-button="outlined" (click)="create()">
+                    <s84-icon>add</s84-icon>
+                    {{ 'admin.keto.tuples.grant' | transloco }}
+                </button>
+            }
+        </div>
     </header>
 
     @if (error(); as error) {

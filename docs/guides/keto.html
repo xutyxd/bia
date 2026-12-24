@@ -53,6 +53,12 @@
                 <ul>
                     <li><a href="#namespaces">Qué relaciones y permisos tiene cada tipo</a></li>
                 </ul></li>
+            <li><a href="#grafo">El grafo: verlo todo de un vistazo</a>
+                <ul>
+                    <li><a href="#grafo-seguir">Ver qué puede hacer alguien, y por qué</a></li>
+                    <li><a href="#grafo-conectar">Dar y quitar accesos con cables</a></li>
+                    <li><a href="#grafo-limites">Lo que conviene saber</a></li>
+                </ul></li>
             <li><a href="#reglas">Seis reglas que evitan casi todos los errores</a>
                 <ul>
                     <li><a href="#regla-sujeto">1. Las personas van por Id; las máquinas, por conjunto</a></li>
@@ -182,6 +188,39 @@
 <tr><th>editors</th><td><span class="chip chip--si">sí, se hereda</span></td><td><span class="chip chip--si">sí, se hereda</span></td><td><span class="chip">no</span></td></tr>
 <tr><th>owners</th><td><span class="chip chip--si">sí, se hereda</span></td><td><span class="chip chip--si">sí, se hereda</span></td><td><span class="chip chip--ojo">sí, pero no se hereda</span></td></tr>
 </tbody></table></div>
+
+<h2 id="grafo">El grafo: verlo todo de un vistazo</h2>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permisos › Grafo</span></p>
+<p>Dibuja todas las tuplas como una mesa de conexiones. Cada objeto es un <strong>módulo</strong>, cada tupla es un <strong>cable</strong>, y se lee de izquierda a derecha: <strong>quién</strong> (personas y máquinas), <strong>a través de</strong> qué grupos y roles, y <strong>sobre qué</strong>. El cable entra por la relación, y al pie de cada módulo están los permisos que Keto calcula con ella.</p>
+<p>Se actualiza solo cada pocos segundos: si un script o una aplicación escribe una tupla, el cable aparece sin recargar y queda apuntado en <span class="ruta">Cambios en directo</span>.</p>
+<figure><a href="img/keto-grafo.webp"><img src="img/keto-grafo.webp" alt="Grafo de relaciones con Ana seleccionada: sus cables pasan por el grupo acme y el rol acme-member hasta la organización, los recursos y la aplicación, con los permisos que tiene encendidos" loading="lazy" width="2360" height="1442"></a><figcaption>Ana seleccionada: por dónde le llega cada acceso y, con la luz encendida, lo que puede hacer.</figcaption></figure>
+
+<h3 id="grafo-seguir">Ver qué puede hacer alguien, y por qué</h3>
+<ul>
+<li><strong>Pulsa a una persona o una máquina.</strong> Se encienden sus cables y, en cada objeto, los permisos que tiene. Las luces no son una suposición del dibujo: son las respuestas de Keto a cada pregunta.</li>
+<li><strong>Pulsa un permiso.</strong> Al revés: quién lo tiene y por qué camino.</li>
+<li><strong>Pulsa un grupo o un rol.</strong> Quién llega a él y a qué da acceso.</li>
+<li><strong>Un cable encendido con todas las luces apagadas</strong> es la pista más útil: la tupla existe, pero no da ningún permiso.</li>
+</ul>
+
+<h3 id="grafo-conectar">Dar y quitar accesos con cables</h3>
+<p>Hace falta ser administrador. Cada cambio se guarda al momento, igual que en el listado de tuplas.</p>
+<ol class="pasos">
+<li><p>Arrastra desde la <strong>salida</strong> de un módulo, el punto de su derecha, hasta otro. Se quedan encendidos solo los que lo admiten según el modelo, así que se cumplen solas las reglas <a href="#regla-sufijo">2</a> y <a href="#regla-roles">3</a>. También puedes pulsar la salida y después el destino, sin arrastrar.</p></li>
+<li><p>Si el destino lo admite en varias relaciones, suelta el cable en la que quieras.</p></li>
+<li><p>Para quitar un acceso o cambiarlo de relación, pulsa el cable. Si te equivocas, <span class="ruta">Deshacer</span> está en <span class="ruta">Cambios en directo</span>.</p></li>
+<li><p>Para algo que aún no tiene ninguna tupla, usa <span class="ruta">Añadir módulo</span>. Keto no lo conoce hasta que lo conectas.</p></li>
+</ol>
+<figure><a href="img/keto-grafo-conectar.webp"><img src="img/keto-grafo-conectar.webp" alt="Un cable que sale del grupo acme llega a registry/portal, que ofrece owners_group, editors_group y viewers_group; los módulos que no admiten un grupo están apagados" loading="lazy" width="2360" height="1442"></a><figcaption>El grupo acme sobre registry/portal: solo se ofrecen las relaciones que aceptan un grupo.</figcaption></figure>
+
+<h3 id="grafo-limites">Lo que conviene saber</h3>
+<ul>
+<li><strong>Los bucles se ven.</strong> Si un grupo acaba dentro de sí mismo, el cable que cierra la vuelta va a trazos. Keto lo soporta, pero no da más permisos y gasta <a href="#regla-saltos">saltos</a>.</li>
+<li><strong>Lo que no encaja con el modelo sale punteado</strong> y en <span class="ruta">Avisos</span>. Es el tipo de tupla que Keto guarda sin protestar y nunca da acceso.</li>
+<li><strong>Los iguales se agrupan.</strong> Cinco o más personas con los mismos cables se dibujan como un solo módulo, que se puede desplegar. La búsqueda también las encuentra ahí dentro.</li>
+<li><strong>Se dibujan 1000 tuplas como máximo.</strong> Si hay más, el grafo avisa de que no está completo. Usa <span class="ruta">Aislar…</span> para ver solo lo que rodea a una persona o un objeto, hasta 300 módulos.</li>
+<li><strong>Los módulos se colocan solos</strong>, para que los cables se crucen lo menos posible. No se pueden mover a mano.</li>
+</ul>
 
 <h2 id="reglas">Seis reglas que evitan casi todos los errores</h2>
 <p>Keto acepta casi cualquier cosa que escribas y, si está mal, no avisa: simplemente responde «denegado».</p>
@@ -523,8 +562,9 @@
 
 <section class="receta">
 <h3 id="quien-puede">¿Quién tiene acceso a esto?</h3>
-<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permisos › Árbol de permisos</span></p>
-<p>Escribe el objeto y una <strong>relación</strong> (por ejemplo <code>Organization</code>, <code>acme</code>, <code>org.view</code>) y pulsa en los conjuntos para seguir bajando: rol, grupo, personas.</p>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permisos › Grafo</span><span class="chip">Permisos › Árbol de permisos</span></p>
+<p>Lo más rápido es el <a href="#grafo-seguir">grafo</a>: pulsa el permiso en el módulo del objeto y sale la lista de personas y máquinas que lo tienen.</p>
+<p>Si buscas la respuesta exacta de Keto para una sola relación, usa el árbol. Escribe el objeto y una <strong>relación</strong> (por ejemplo <code>Organization</code>, <code>acme</code>, <code>org.view</code>) y pulsa en los conjuntos para seguir bajando: rol, grupo, personas.</p>
 <figure><a href="img/keto-expand.webp"><img src="img/keto-expand.webp" alt="Árbol de permisos de org.view en la organización acme, que lleva al rol acme-member" loading="lazy" width="2360" height="1520"></a></figure>
 </section>
 
@@ -532,12 +572,12 @@
 <h3 id="que-tiene">¿A qué tiene acceso esta persona?</h3>
 <p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Usuarios › Identidades › Permisos directos</span></p>
 <p>Ahí salen sus grupos, roles y accesos sueltos. Para una máquina, filtra en <span class="ruta">Permisos › Tuplas</span> por sujeto <span class="ruta">Conjunto</span>, <code>ServiceAccount</code> y su <code>client_id</code>.</p>
-<p>Keto no ofrece la lista completa de «todo lo que puede hacer». Hay que mirar sus grupos y roles y, por cada uno, filtrar las tuplas donde ese grupo o rol es el sujeto. Es otro motivo para usar pocos grupos y con nombres claros.</p>
+<p>Para lo que recibe a través de ellos, pulsa <span class="ruta">Ver en el grafo</span>: se abre con lo que rodea a esa persona, ya seleccionada, y en <span class="ruta">Qué puede hacer</span> tienes sus permisos, objeto por objeto. Keto no ofrece esa lista; Bia la compone preguntando por cada permiso de los objetos a los que llegan sus cables.</p>
 </section>
 
 <section class="receta">
 <h3 id="denegado">Sale DENEGADO y debería poder</h3>
-<p>Repasa en este orden:</p>
+<p>Abre el objeto en el <a href="#grafo-seguir">grafo</a> y pulsa a la persona: si sus cables no llegan, falta una tupla; si llegan y la luz sigue apagada, la relación no da ese permiso. Si aún no lo ves, repasa en este orden:</p>
 <ol>
 <li><strong>¿Permiso o relación?</strong> Pregunta por <code>use</code>, no por <code>app.use</code>.</li>
 <li><strong>¿El sujeto está bien escrito?</strong> Personas por Id, máquinas como conjunto con la relación vacía.</li>
@@ -634,7 +674,7 @@
 <li><strong>Prohibir a una persona concreta.</strong> Solo se conceden accesos. Para excluir a alguien, sácalo del grupo.</li>
 <li><strong>Condiciones</strong> como horario, país o importe. Esa lógica va en la aplicación, además de la pregunta a Keto.</li>
 <li><strong>Caducidad.</strong> No hay fecha de fin.</li>
-<li><strong>Historial.</strong> Keto guarda el estado actual, no quién cambió qué ni cuándo, y Bia tampoco lo registra. Lo que esté en Git sí tiene historial.</li>
+<li><strong>Historial.</strong> Keto guarda el estado actual, no quién cambió qué ni cuándo. Bia escribe en su log cada cambio hecho desde el panel, pero no ve quién escribe directamente en Keto. Lo que esté en Git sí tiene historial.</li>
 </ul>
 <p class="pie">Los permisos y denegaciones de esta guía se han comprobado con Keto 26.2.0 y el modelo de Bia en local, en diciembre de 2026.</p>
     </main>

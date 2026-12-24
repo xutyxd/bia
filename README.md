@@ -91,7 +91,7 @@ New to Ory or to Bia? The **[guides](https://xutyxd.github.io/bia/en/)** explain
 | --- | --- | --- |
 | <img alt="" src="https://img.shields.io/badge/-%20-6fa894?style=flat-square" height="16"> | **Kratos** | Self-service flows, account console, identities, sessions, messages |
 | <img alt="" src="https://img.shields.io/badge/-%20-7d74a8?style=flat-square" height="16"> | **Hydra** | Login, consent and logout, clients, consents, keys, trusted issuers, introspection |
-| <img alt="" src="https://img.shields.io/badge/-%20-b8924a?style=flat-square" height="16"> | **Keto** | Relation tuples, permission check, expand tree, namespaces |
+| <img alt="" src="https://img.shields.io/badge/-%20-b8924a?style=flat-square" height="16"> | **Keto** | Live graph of the relations, relation tuples, permission check, expand tree, namespaces |
 | <img alt="" src="https://img.shields.io/badge/-%20-c97a63?style=flat-square" height="16"> | **Oathkeeper** | Not covered yet |
 
 ## Side B: quick start

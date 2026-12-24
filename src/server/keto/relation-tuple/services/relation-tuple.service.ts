@@ -20,8 +20,13 @@ export class RelationTupleService implements IRelationTupleService {
     ) {}
 
     public async list({ pageToken, ...filters }: RelationTuplesQuery) {
-        // Keto filters by what it gets: an empty filter would only match empty values
-        const present = Object.fromEntries(Object.entries(filters).filter(([, value]) => value));
+        // Keto filters by what it gets: an empty filter would only match empty values. For a subject set that is what
+        // is wanted: without relation it is the object itself, and Keto rejects it if the relation is missing
+        const present = Object.fromEntries(
+            Object.entries(filters).filter(
+                ([name, value]) => value || (name === 'subjectSetRelation' && value === '' && filters.subjectSetObject),
+            ),
+        );
         const { relation_tuples = [], next_page_token } = await this.readApi.getRelationships({
             ...present,
             pageSize: PAGE_SIZE,

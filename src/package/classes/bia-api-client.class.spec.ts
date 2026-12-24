@@ -188,6 +188,12 @@ describe('BiaApiClient', () => {
                 [{ action: 'delete', tuple }],
             ],
             ['POST /api/admin/keto/check', (api) => api.admin.keto.check(check), check],
+            ['POST /api/admin/keto/check/batch', (api) => api.admin.keto.checkBatch([check]), [check]],
+            ['GET /api/admin/keto/graph', (api) => api.admin.keto.graph()],
+            [
+                'GET /api/admin/keto/graph?namespace=Group&object=devs',
+                (api) => api.admin.keto.graph({ namespace: 'Group', object: 'devs' }),
+            ],
             [
                 'GET /api/admin/keto/expand?namespace=Group&object=devs&relation=members',
                 (api) => api.admin.keto.expand({ namespace: 'Group', object: 'devs', relation: 'members' }),

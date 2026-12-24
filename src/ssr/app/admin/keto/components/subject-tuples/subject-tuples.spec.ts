@@ -55,6 +55,12 @@ describe('SubjectTuples', () => {
             expect(element.querySelector('[role=alert]')?.textContent).toBe('No se han podido cargar los datos.');
         });
 
+        it('should take to the graph around the identity', async () => {
+            await render();
+
+            expect(element.querySelector('a[href="/admin/keto/graph?subjectId=ada"]')).not.toBeNull();
+        });
+
         it('should say when the identity has no direct permissions', async () => {
             await render([]);
 

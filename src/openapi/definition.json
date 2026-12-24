@@ -190,6 +190,12 @@
         "/api/admin/keto/check": {
             "$ref": "./keto/check/paths/check.path.json"
         },
+        "/api/admin/keto/check/batch": {
+            "$ref": "./keto/check/paths/check-batch.path.json"
+        },
+        "/api/admin/keto/graph": {
+            "$ref": "./keto/graph/paths/relation-graph.path.json"
+        },
         "/api/admin/keto/expand": {
             "$ref": "./keto/expand/paths/expand.path.json"
         },

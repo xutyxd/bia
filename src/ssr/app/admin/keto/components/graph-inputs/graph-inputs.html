@@ -1,0 +1,10 @@
+<p>{{ 'admin.keto.graph.plug_in' | transloco }}</p>
+@for (connection of connections(); track connection.relation) {
+    <button type="button" [attr.data-relation]="connection.relation" (click)="connected.emit(connection)">
+        <i></i>
+        {{ connection.relation }}
+        @if (connection.loop) {
+            <s84-icon [size]="16" [aria-label]="'admin.keto.graph.loop' | transloco">sync</s84-icon>
+        }
+    </button>
+}

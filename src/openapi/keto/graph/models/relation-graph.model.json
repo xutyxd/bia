@@ -1,0 +1,16 @@
+{
+    "type": "object",
+    "required": ["tuples", "truncated"],
+    "properties": {
+        "tuples": {
+            "type": "array",
+            "items": {
+                "$ref": "../../relation-tuple/models/relation-tuple.model.json"
+            }
+        },
+        "truncated": {
+            "type": "boolean",
+            "description": "There are more tuples than the ones one answer brings"
+        }
+    }
+}

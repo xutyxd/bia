@@ -1,0 +1,98 @@
+<div class="app-page app-page--wide">
+    <header class="app-page-header">
+        <h1>{{ 'admin.keto.graph.title' | transloco }}</h1>
+        <div class="app-actions">
+            <button s84-button="outlined" (click)="choose('isolate')">
+                <s84-icon>center_focus_strong</s84-icon>
+                {{ 'admin.keto.graph.isolate' | transloco }}…
+            </button>
+            @if (graphService.editable()) {
+                <button s84-button="filled" (click)="choose('add')">
+                    <s84-icon>add</s84-icon>
+                    {{ 'admin.keto.graph.add' | transloco }}
+                </button>
+            }
+        </div>
+    </header>
+
+    @if (graphService.error(); as error) {
+        <p class="app-message app-message--error" role="alert">{{ error }}</p>
+    }
+    @if (graphService.truncated()) {
+        <p class="app-message" role="status">
+            {{ 'admin.keto.graph.truncated' | transloco: { count: graphService.count() } }}
+        </p>
+    }
+
+    <div class="graph-page" [class.app-expanded]="expanded()">
+        <div class="graph-page__strip">
+            <form class="graph-page__search" role="search" (submit)="next($event)">
+                <app-search-field
+                    [placeholder]="'admin.keto.graph.search' | transloco"
+                    (valueChange)="search.set($event)"
+                />
+                @if (search().trim()) {
+                    <span class="app-code" role="status">{{
+                        'admin.keto.graph.found' | transloco: { count: found().length }
+                    }}</span>
+                }
+            </form>
+            @if (around()) {
+                <s84-badge color="secondary">{{ 'admin.keto.graph.around' | transloco: { name: aroundName() } }}</s84-badge>
+                <a s84-button="text" size="sm" routerLink=".">{{ 'admin.keto.graph.everything' | transloco }}</a>
+            }
+            @if (graphService.hasUnfolded()) {
+                <button s84-button="text" size="sm" (click)="graphService.fold()">
+                    <s84-icon [size]="18">unfold_less</s84-icon>
+                    {{ 'admin.keto.graph.fold' | transloco }}
+                </button>
+            }
+            <span class="bia-spacer"></span>
+            <span class="app-code app-muted">{{
+                'admin.keto.graph.count' | transloco: { count: graphService.count() }
+            }}</span>
+            <s84-badge [color]="graphService.failed() ? 'error' : graphService.live() ? 'primary' : 'neutral'" led>{{
+                'admin.keto.graph.' + (graphService.failed() ? 'offline' : graphService.live() ? 'live' : 'paused')
+                    | transloco
+            }}</s84-badge>
+            <button
+                s84-icon-button
+                size="sm"
+                [attr.aria-label]="'admin.keto.graph.' + (graphService.live() ? 'pause' : 'resume') | transloco"
+                [title]="'admin.keto.graph.' + (graphService.live() ? 'pause' : 'resume') | transloco"
+                (click)="graphService.live.set(!graphService.live())"
+            >
+                <s84-icon [size]="18">{{ graphService.live() ? 'pause' : 'play_arrow' }}</s84-icon>
+            </button>
+            <button
+                s84-icon-button
+                size="sm"
+                [attr.aria-label]="'admin.keto.graph.' + (expanded() ? 'collapse' : 'expand') | transloco"
+                [title]="'admin.keto.graph.' + (expanded() ? 'collapse' : 'expand') | transloco"
+                (click)="expand(!expanded())"
+            >
+                <s84-icon [size]="18">{{ expanded() ? 'fullscreen_exit' : 'fullscreen' }}</s84-icon>
+            </button>
+        </div>
+
+        <div class="graph-page__body">
+            @if (graphService.loaded()) {
+                @if (graphService.graph().nodes.length) {
+                    <app-graph-canvas />
+                } @else {
+                    <p class="graph-page__empty">
+                        {{ (around() ? 'admin.keto.graph.empty_around' : 'admin.keto.graph.empty') | transloco }}
+                    </p>
+                }
+            } @else if (graphService.failed()) {
+                <p class="graph-page__empty" role="alert">
+                    {{ 'common.load_error' | transloco }}
+                    <button s84-button (click)="graphService.refresh()">{{ 'common.retry' | transloco }}</button>
+                </p>
+            } @else {
+                <p class="graph-page__empty">{{ 'common.loading' | transloco }}</p>
+            }
+            <app-graph-panel />
+        </div>
+    </div>
+</div>

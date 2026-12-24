@@ -30,6 +30,7 @@ describe('AdminLayout', () => {
                 'Claves de firma',
                 'Emisores de confianza',
                 'Tokens',
+                'Grafo',
                 'Tuplas',
                 'Comprobar permiso',
                 'Árbol de permisos',

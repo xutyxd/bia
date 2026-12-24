@@ -11,7 +11,7 @@ What each screen does, how a request travels and the rules behind it.
 - **Administration** (`/admin`), one section per service of Ory:
     - **Kratos** (`/admin/kratos`): identities (search, create, edit, deactivate, delete, recovery code), sessions (list, revoke) and messages sent by Kratos. The detail of an identity also shows its connected applications (Hydra consents) and its direct permissions (Keto tuples).
     - **Hydra** (`/admin/hydra`): OAuth2 clients (filter, create, edit, rotate secret, revoke tokens, delete), consents of a subject (revoke one or all, close its OAuth2 login session), signing keys (rotate, delete, public JSON), trusted JWT issuers and token introspection.
-    - **Keto** (`/admin/keto`): relation tuples (combinable filters, create with subject id or subject set, batch changes, delete), permission check with its time, expand tree and the namespaces of the OPL, which feed every dropdown.
+    - **Keto** (`/admin/keto`): a live graph of every relation, where tuples are cables that can be plugged, unplugged and moved, with the permissions Keto gives to whoever is selected; relation tuples (combinable filters, create with subject id or subject set, batch changes, delete), permission check with its time, expand tree and the namespaces of the OPL, which feed every dropdown.
     - Ids of identities that Hydra (subject) and Keto (subject id) show are resolved to their email, with a link to the identity.
 - **OAuth2 provider** (`/oauth2/login`, `/oauth2/consent`, `/oauth2/logout`, `/oauth2/registration`): the screens Hydra has configured as `urls.*`, so OAuth2 clients registered in Hydra can complete the `authorization_code` flow with the accounts of Kratos.
 - **Client** (`@xutyxd/bia`): the API as a TypeScript package, for this app and any other frontend.
@@ -94,7 +94,7 @@ browser ──POST /api/oauth2/consent/accept ▶ BFF ──▶ { redirectTo } �
 | `Resource:bia/keys`            | Public part of the signing keys              | Rotate and delete                                                  |
 | `Resource:bia/trusted-issuers` | Trusted JWT issuers                          | Create and delete                                                  |
 | `Resource:bia/tokens`          | Introspect a token                           | -                                                                  |
-| `Resource:bia/tuples`          | Tuples, permission check, tree, namespaces   | -                                                                  |
+| `Resource:bia/tuples`          | Graph, tuples, permission check, tree, namespaces | -                                                                  |
 
 ```
 Resource:bia/clients#viewers_user@<identity id>        one person views the clients

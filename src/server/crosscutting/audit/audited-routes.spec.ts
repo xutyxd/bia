@@ -30,8 +30,11 @@ describe('Audited routes', () => {
     it('should have everything that changes something', () => {
         const forgotten = routes.filter(({ method, audit }) => method !== EHTTPMethod.GET && !audit);
 
-        // Only asks Keto: it is a POST because of its body
-        expect(forgotten.map(({ name }) => name)).toStrictEqual(['post /api/admin/keto/check']);
+        // Only ask Keto: they are a POST because of their body
+        expect(forgotten.map(({ name }) => name)).toStrictEqual([
+            'post /api/admin/keto/check',
+            'post /api/admin/keto/check/batch',
+        ]);
     });
 
     it('should have the reads of sensitive data', () => {

@@ -1,0 +1,142 @@
+@let selection = graphService.selection();
+
+<div
+    #viewport
+    class="graph-canvas"
+    [class.graph-canvas--plugging]="source()"
+    (pointerdown)="press($event)"
+    (click)="click($event)"
+    (wheel)="wheel($event)"
+>
+    <div
+        class="graph-canvas__content"
+        [style.zoom]="zoom()"
+        [style.width.px]="layout().width"
+        [style.height.px]="layout().height"
+    >
+        @for (section of layout().sections; track $index) {
+            <div
+                class="graph-canvas__section"
+                [attr.data-kind]="section.kind"
+                [style.left.px]="section.x"
+                [style.width.px]="section.width"
+            >
+                <h2>0{{ $index + 1 }} // {{ 'admin.keto.graph.kinds.' + section.kind | transloco }}</h2>
+            </div>
+        }
+
+        <svg [attr.width]="layout().width" [attr.height]="layout().height" aria-hidden="true">
+            @for (cable of cables(); track cable.edge.key) {
+                <g
+                    class="cable"
+                    [attr.data-cable]="cable.edge.key"
+                    [attr.data-kind]="cable.kind"
+                    [class.cable--lit]="cable.lit"
+                    [class.cable--dim]="cable.dim"
+                    [class.cable--selected]="cable.selected"
+                    [class.cable--fresh]="cable.fresh"
+                    [class.cable--fold]="cable.edge.tuples.length > 1"
+                    [class.cable--loop]="cable.edge.loop"
+                    [class.cable--odd]="!cable.edge.expected"
+                    (click)="graphService.select({ edge: cable.edge.key })"
+                >
+                    <title>{{ cable.text }}</title>
+                    <path class="cable__case" [attr.d]="cable.path" />
+                    <path class="cable__line" [attr.d]="cable.path" />
+                    <path class="cable__hit" [attr.d]="cable.path" />
+                </g>
+            }
+        </svg>
+
+        @for (node of graphService.graph().nodes; track node.key) {
+            @let box = layout().boxes.get(node.key)!;
+            <app-graph-node
+                [style.transform]="'translate(' + box.x + 'px, ' + box.y + 'px)'"
+                [node]="node"
+                [names]="graphService.names()"
+                [editable]="graphService.editable()"
+                [selected]="selection.node === node.key"
+                [permission]="selection.node === node.key ? selection.permission : undefined"
+                [dim]="dimmed(node)"
+                [lights]="graphService.lights()"
+                [odd]="odd().get(node.key) ?? none"
+                [connections]="opened() === node.key ? connections()?.get(node.key) : undefined"
+                (chosen)="choose(node)"
+                (permissionChosen)="choose(node, $event)"
+                (started)="start(node)"
+                (connected)="connect($event)"
+            />
+        }
+
+        @if (loose(); as loose) {
+            <svg
+                class="graph-canvas__loose"
+                aria-hidden="true"
+                [attr.width]="layout().width"
+                [attr.height]="layout().height"
+                [attr.data-kind]="source()?.kind"
+            >
+                <path [attr.d]="loose" />
+            </svg>
+        }
+
+        @if (graphService.selectedEdge(); as edge) {
+            @if (middle(); as middle) {
+                <div
+                    class="graph-canvas__chip"
+                    [style.zoom]="1 / zoom()"
+                    [style.left.px]="middle.x * zoom()"
+                    [style.top.px]="middle.y * zoom()"
+                >
+                    <span class="app-code">{{ edge.relation }}</span>
+                    @if (graphService.editable() && edge.tuples.length === 1) {
+                        <button
+                            s84-button="tonal"
+                            size="sm"
+                            color="error"
+                            [disabled]="graphService.busy()"
+                            (click)="unplug(edge)"
+                        >
+                            <s84-icon [size]="16">link_off</s84-icon>
+                            {{ 'admin.keto.graph.unplug' | transloco }}
+                        </button>
+                    }
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@if (source(); as source) {
+    <div
+        class="graph-canvas__hand"
+        role="status"
+        [class.graph-canvas__hand--dragging]="dragging()"
+        [attr.data-kind]="source.kind"
+    >
+        <s84-icon [size]="18">{{ refused() ? 'block' : 'cable' }}</s84-icon>
+        <span>
+            @if (refused(); as refused) {
+                {{
+                    'admin.keto.graph.refused'
+                        | transloco: { source: graphService.title(source), target: titleOf(refused) }
+                }}
+            } @else {
+                {{ 'admin.keto.graph.in_hand' | transloco: { source: graphService.title(source) } }}
+            }
+        </span>
+        <button s84-button="text" size="sm" (click)="cancel()">{{ 'common.cancel' | transloco }}</button>
+    </div>
+}
+
+<div class="graph-canvas__zoom">
+    <button s84-icon-button size="sm" [attr.aria-label]="'admin.keto.graph.zoom_out' | transloco" (click)="scale(1 / 1.2)">
+        <s84-icon [size]="18">remove</s84-icon>
+    </button>
+    <button s84-button size="sm" mono [attr.aria-label]="'admin.keto.graph.fit' | transloco" [title]="'admin.keto.graph.fit' | transloco" (click)="fit()">
+        {{ (zoom() * 100).toFixed(0) }}%
+    </button>
+    <button s84-icon-button size="sm" [attr.aria-label]="'admin.keto.graph.zoom_in' | transloco" (click)="scale(1.2)">
+        <s84-icon [size]="18">add</s84-icon>
+    </button>
+</div>

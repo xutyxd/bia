@@ -235,6 +235,37 @@ a {
     }
 }
 
+/* Screens that need every pixel */
+.admin__content:has(> * > .app-page.app-page--wide) {
+    max-width: none;
+}
+
+/* Relation graph: the color of who, through what and on what, for its nodes, its cables and its words */
+.graph-page {
+    [data-kind='who'] {
+        --kind: var(--s84-secondary);
+        --kind-accent: var(--s84-secondary-accent);
+        --kind-container: var(--s84-secondary-container);
+    }
+
+    [data-kind='via'] {
+        --kind: var(--s84-tertiary);
+        --kind-accent: var(--s84-tertiary-accent);
+        --kind-container: var(--s84-tertiary-container);
+    }
+
+    [data-kind='what'] {
+        --kind: var(--s84-primary);
+        --kind-accent: var(--s84-primary-accent);
+        --kind-container: var(--s84-primary-container);
+    }
+}
+
+/* A screen that fills the window goes over the menu */
+s84-sidenav-content.s84-sidenav-content:has(.app-expanded) {
+    z-index: 10;
+}
+
 .app-page-header {
     display: flex;
     flex-wrap: wrap;

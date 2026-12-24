@@ -56,4 +56,26 @@ describe('CheckController', () => {
             expect(response.send).toHaveBeenCalledWith({ allowed: true, took: 4.5 });
         });
     });
+
+    describe('CheckController checkBatch', () => {
+        it('should answer the error of Keto', async () => {
+            const response = getResponse();
+            permissionService.checkBatch.mockRejectedValue(getKetoError(400));
+
+            await controller.checkBatch(getRequest({ body: [CHECK] }), response);
+
+            expect(response.status).toHaveBeenCalledWith(400);
+        });
+
+        it('should answer every check', async () => {
+            const response = getResponse();
+            permissionService.checkBatch.mockResolvedValue([{ allowed: true }]);
+
+            await controller.checkBatch(getRequest({ body: [CHECK] }), response);
+
+            expect(permissionService.checkBatch).toHaveBeenCalledWith([CHECK]);
+            expect(response.status).toHaveBeenCalledWith(200);
+            expect(response.send).toHaveBeenCalledWith([{ allowed: true }]);
+        });
+    });
 });

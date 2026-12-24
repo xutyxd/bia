@@ -1,0 +1,73 @@
+@let node = this.node();
+
+<button type="button" class="graph-node__header" [attr.aria-pressed]="selected()" (click)="chosen.emit()">
+    <span class="graph-node__namespace">
+        @if (node.draft) {
+            {{ 'admin.keto.graph.draft' | transloco }} ·
+        }
+        {{ node.namespace ?? ((identity() || node.members.length ? 'admin.keto.graph.identity' : 'admin.keto.tuple.subject_id') | transloco) }}
+        @if (node.members.length) {
+            <b>×{{ node.members.length }}</b>
+        }
+    </span>
+    <span class="graph-node__name" [title]="node.members.length ? preview() : node.name">
+        {{ node.members.length ? preview() : name() }}
+    </span>
+</button>
+
+@if (node.output) {
+    @if (editable() && !node.members.length) {
+        <button
+            type="button"
+            class="graph-node__jack graph-node__jack--output graph-node__jack--button"
+            data-output
+            [title]="'admin.keto.graph.plug_hint' | transloco"
+            [attr.aria-label]="'admin.keto.graph.plug' | transloco: { name: name() }"
+            (click)="started.emit()"
+        ></button>
+    } @else {
+        <span class="graph-node__jack graph-node__jack--output"></span>
+    }
+}
+
+@if (node.ports.length) {
+    <ul class="graph-node__ports">
+        @for (port of node.ports; track port) {
+            <li [attr.data-relation]="port" [class.graph-node__port--odd]="odd().has(port)">
+                <span class="graph-node__jack"></span>
+                <span class="graph-node__relation" [title]="port">{{ port }}</span>
+                @if (odd().has(port)) {
+                    <s84-icon [size]="16" [aria-label]="'admin.keto.graph.odd' | transloco">warning</s84-icon>
+                }
+            </li>
+        }
+    </ul>
+}
+
+@if (node.permissions.length) {
+    <ul class="graph-node__lights">
+        @for (name of node.permissions; track name) {
+            @let state = light(name);
+            <li>
+                <button
+                    type="button"
+                    class="graph-node__light"
+                    [attr.data-light]="state"
+                    [attr.aria-pressed]="permission() === name"
+                    [title]="(state ? 'admin.keto.graph.lights.' + state : 'admin.keto.graph.who_can_hint') | transloco: { permission: name }"
+                    (click)="permissionChosen.emit(name)"
+                >
+                    <i></i>
+                    <span>{{ name }}</span>
+                    @if (state) {
+                        <span class="app-visually-hidden">{{ 'admin.keto.graph.states.' + state | transloco }}</span>
+                    }
+                </button>
+            </li>
+        }
+    </ul>
+}
+
+@if (connections(); as connections) {
+    <app-graph-inputs data-free [connections]="connections" (connected)="connected.emit($event)" />
+}

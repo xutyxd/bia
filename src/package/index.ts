@@ -61,6 +61,10 @@ export type { RelationTuplesQuery } from './types/keto/relation-tuples-query.typ
 export type { SubjectSet } from './types/keto/subject-set.type';
 export type { PermissionCheck } from './types/keto/permission-check.type';
 export type { PermissionCheckResult } from './types/keto/permission-check-result.type';
+export type { PermissionCheckBatch } from './types/keto/permission-check-batch.type';
+export type { PermissionCheckBatchResult } from './types/keto/permission-check-batch-result.type';
+export type { RelationGraph } from './types/keto/relation-graph.type';
+export type { RelationGraphQuery } from './types/keto/relation-graph-query.type';
 export type { ExpandQuery } from './types/keto/expand-query.type';
 export type { ExpandTree } from './types/keto/expand-tree.type';
 export type { KetoNamespace } from './types/keto/keto-namespace.type';

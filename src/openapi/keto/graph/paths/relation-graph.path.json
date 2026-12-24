@@ -1,0 +1,73 @@
+{
+    "get": {
+        "tags": [
+            "Permissions"
+        ],
+        "operationId": "getRelationGraph",
+        "summary": "Tuples to draw as a graph: all of them, or the ones that lead to a node and the ones that start in it",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "parameters": [
+            {
+                "name": "namespace",
+                "in": "query",
+                "required": false,
+                "description": "Node: an object, with `object`",
+                "schema": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                }
+            },
+            {
+                "name": "object",
+                "in": "query",
+                "required": false,
+                "description": "Node: an object, with `namespace`",
+                "schema": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                }
+            },
+            {
+                "name": "subjectId",
+                "in": "query",
+                "required": false,
+                "description": "Node: a subject id",
+                "schema": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Tuples, without repeating any",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/relation-graph.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

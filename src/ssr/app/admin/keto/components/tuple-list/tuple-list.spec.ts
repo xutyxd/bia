@@ -77,6 +77,14 @@ describe('TupleList', () => {
             expect(element.querySelectorAll('tbody tr')).toHaveLength(2);
         });
 
+        it('should take to the graph around an object', async () => {
+            await render();
+
+            expect(element.querySelector('td:nth-child(3) a')?.getAttribute('href')).toBe(
+                '/admin/keto/graph?namespace=Group&object=devs',
+            );
+        });
+
         it('should say when there are no tuples', async () => {
             await render([]);
 

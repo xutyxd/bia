@@ -1,0 +1,12 @@
+.graph-node-dialog {
+    display: grid;
+    gap: var(--s84-space-md);
+
+    p {
+        margin: 0;
+    }
+
+    s84-button-toggle-group {
+        justify-self: start;
+    }
+}

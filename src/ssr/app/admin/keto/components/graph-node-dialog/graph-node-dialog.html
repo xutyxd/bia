@@ -1,0 +1,48 @@
+<form novalidate (submit)="save($event)">
+    <s84-dialog-header>
+        <span s84DialogTitle>{{ 'admin.keto.graph.' + data.action | transloco }}</span>
+    </s84-dialog-header>
+    <s84-dialog-content>
+        <div class="graph-node-dialog">
+            <p class="app-muted">{{ 'admin.keto.graph.' + data.action + '_hint' | transloco }}</p>
+            <s84-button-toggle-group name="mode" [ngModel]="mode()" (ngModelChange)="mode.set($event)">
+                <s84-button-toggle value="object">{{ 'admin.keto.tuple.object' | transloco }}</s84-button-toggle>
+                @if (searchable) {
+                    <s84-button-toggle value="identity">{{ 'admin.keto.graph.identity' | transloco }}</s84-button-toggle>
+                }
+                <s84-button-toggle value="id">{{ 'admin.keto.tuple.subject_id' | transloco }}</s84-button-toggle>
+            </s84-button-toggle-group>
+
+            @if (mode() === 'identity') {
+                <app-identity-picker (picked)="choose($event.id)" />
+            } @else {
+                @if (mode() === 'object') {
+                    <s84-form-field>
+                        <s84-label>{{ 'admin.keto.tuple.namespace' | transloco }}</s84-label>
+                        @if (namespaces().length) {
+                            <s84-select name="namespace" [(ngModel)]="namespace">
+                                @for (option of namespaces(); track option) {
+                                    <s84-option [value]="option">{{ option }}</s84-option>
+                                }
+                            </s84-select>
+                        } @else {
+                            <input s84Input name="namespace" required [(ngModel)]="namespace" />
+                        }
+                    </s84-form-field>
+                }
+                <s84-form-field>
+                    <s84-label>{{
+                        (mode() === 'object' ? 'admin.keto.tuple.object' : 'admin.keto.tuple.subject_id') | transloco
+                    }}</s84-label>
+                    <input s84Input name="name" required autocomplete="off" [(ngModel)]="name" />
+                </s84-form-field>
+            }
+        </div>
+    </s84-dialog-content>
+    <s84-dialog-actions>
+        <button s84-button type="button" s84DialogClose>{{ 'common.cancel' | transloco }}</button>
+        @if (mode() !== 'identity') {
+            <button s84-button="filled" type="submit">{{ 'admin.keto.graph.' + data.action | transloco }}</button>
+        }
+    </s84-dialog-actions>
+</form>

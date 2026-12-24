@@ -10,7 +10,7 @@ const CHECK = { namespace: 'Application', object: 'bia', relation: 'configure', 
 const EXPAND = { namespace: 'Role', object: 'admin', relation: 'members_user' };
 
 describe('PermissionService', () => {
-    const permissionApi = { postCheckPermission: vi.fn(), expandPermissions: vi.fn() };
+    const permissionApi = { postCheckPermission: vi.fn(), batchCheckPermission: vi.fn(), expandPermissions: vi.fn() };
     const service = new PermissionService(permissionApi as unknown as PermissionApi);
 
     describe('PermissionService check', () => {
@@ -62,6 +62,43 @@ describe('PermissionService', () => {
                     subject_set: subjectSet,
                 },
             });
+        });
+    });
+
+    describe('PermissionService checkBatch', () => {
+        it('should throw the error of Keto', async () => {
+            const error = getKetoError(400);
+            permissionApi.batchCheckPermission.mockRejectedValue(error);
+
+            await expect(service.checkBatch([CHECK])).rejects.toBe(error);
+        });
+
+        it('should tell a denial from a question Keto does not understand', async () => {
+            permissionApi.batchCheckPermission.mockResolvedValue({
+                results: [{ allowed: true }, { allowed: false }, { allowed: false, error: 'unknown relation' }],
+            });
+
+            const results = await service.checkBatch([CHECK, CHECK, CHECK]);
+
+            expect(results).toStrictEqual([
+                { allowed: true },
+                { allowed: false },
+                { allowed: false, error: 'unknown relation' },
+            ]);
+        });
+
+        it('should split what Keto does not answer in one call, keeping the order', async () => {
+            permissionApi.batchCheckPermission.mockImplementation(async ({ batchCheckPermissionBody: { tuples } }) => ({
+                results: tuples.map(({ object }: { object: string }) => ({ allowed: object === '11' })),
+            }));
+
+            const results = await service.checkBatch(
+                Array.from({ length: 12 }, (_, index) => ({ ...CHECK, object: String(index) })),
+            );
+
+            expect(permissionApi.batchCheckPermission).toHaveBeenCalledTimes(2);
+            expect(results.map(({ allowed }) => allowed).lastIndexOf(true)).toBe(11);
+            expect(results.filter(({ allowed }) => allowed)).toHaveLength(1);
         });
     });
 

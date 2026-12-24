@@ -11,6 +11,7 @@ export function getRelationTupleService() {
 export function getPermissionService() {
     return {
         check: vi.fn(),
+        checkBatch: vi.fn(),
         expand: vi.fn(),
     };
 }
@@ -18,5 +19,11 @@ export function getPermissionService() {
 export function getNamespaceService() {
     return {
         list: vi.fn(),
+    };
+}
+
+export function getGraphService() {
+    return {
+        get: vi.fn(),
     };
 }

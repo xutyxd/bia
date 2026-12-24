@@ -35,7 +35,7 @@ describe('firstScreenGuard', () => {
     });
 
     it('should stay in the group', () => {
-        expect(run(firstScreenGuard('keto'), ['keys:view', 'tuples:view'])).toBe('/admin/keto/relation-tuples');
+        expect(run(firstScreenGuard('keto'), ['keys:view', 'tuples:view'])).toBe('/admin/keto/graph');
     });
 
     it('should say when there is nothing to see in the group', () => {

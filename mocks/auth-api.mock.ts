@@ -45,6 +45,8 @@ export function getAuthApi() {
             keto: {
                 relationTuples: { list: vi.fn(), create: vi.fn(), patch: vi.fn(), delete: vi.fn() },
                 check: vi.fn(),
+                checkBatch: vi.fn(),
+                graph: vi.fn(),
                 expand: vi.fn(),
                 namespaces: vi.fn(),
             },

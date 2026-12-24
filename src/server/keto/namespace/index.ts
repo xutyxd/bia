@@ -12,4 +12,4 @@ const namespaceModule = new ContainerModule(({ bind }) => {
     bind<INamespacesController>(NamespaceTokens.INamespacesController).to(NamespacesController);
 });
 
-export { INamespacesController, namespaceModule, NamespaceTokens };
+export { INamespacesController, INamespaceService, namespaceModule, NamespaceTokens };

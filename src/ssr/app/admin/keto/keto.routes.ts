@@ -10,6 +10,11 @@ export const KETO_ROUTES: Routes = [
         children: [],
     },
     {
+        path: 'graph',
+        canActivate: [permissionGuard('tuples:view')],
+        loadComponent: () => import('./components/graph-page/graph-page').then((c) => c.GraphPage),
+    },
+    {
         path: 'relation-tuples',
         canActivate: [permissionGuard('tuples:view')],
         loadComponent: () => import('./components/tuple-list/tuple-list').then((c) => c.TupleList),

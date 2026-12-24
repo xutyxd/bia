@@ -53,6 +53,12 @@
                 <ul>
                     <li><a href="#namespaces">Which relations and permissions each type has</a></li>
                 </ul></li>
+            <li><a href="#graph">The graph: see everything at a glance</a>
+                <ul>
+                    <li><a href="#graph-follow">See what someone can do, and why</a></li>
+                    <li><a href="#graph-connect">Give and remove access with cables</a></li>
+                    <li><a href="#graph-limits">Good to know</a></li>
+                </ul></li>
             <li><a href="#rules">Six rules that avoid almost every mistake</a>
                 <ul>
                     <li><a href="#rule-subject">1. People go by Id; machines, by set</a></li>
@@ -183,6 +189,39 @@
 <tr><th>editors</th><td><span class="chip chip--si">yes, inherited</span></td><td><span class="chip chip--si">yes, inherited</span></td><td><span class="chip">no</span></td></tr>
 <tr><th>owners</th><td><span class="chip chip--si">yes, inherited</span></td><td><span class="chip chip--si">yes, inherited</span></td><td><span class="chip chip--ojo">yes, but not inherited</span></td></tr>
 </tbody></table></div>
+
+<h2 id="graph">The graph: see everything at a glance</h2>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Graph</span></p>
+<p>It draws every tuple as a patch bay. Each object is a <strong>module</strong>, each tuple is a <strong>cable</strong>, and it reads from left to right: <strong>who</strong> (people and machines), <strong>through</strong> which groups and roles, and <strong>on what</strong>. The cable goes in through the relation, and at the foot of each module are the permissions Keto computes from it.</p>
+<p>It updates by itself every few seconds: if a script or an application writes a tuple, the cable shows up without reloading and is noted under <span class="ruta">Live changes</span>.</p>
+<figure><a href="img/keto-graph.webp"><img src="img/keto-graph.webp" alt="Relation graph with Ana selected: her cables go through the group acme and the role acme-member to the organization, the resources and the application, with the permissions she has lit up" loading="lazy" width="2360" height="1442"></a><figcaption>Ana selected: which way each access reaches her and, with the light on, what she can do.</figcaption></figure>
+
+<h3 id="graph-follow">See what someone can do, and why</h3>
+<ul>
+<li><strong>Press a person or a machine.</strong> Their cables light up and, in each object, the permissions they have. The lights are not a guess of the drawing: they are the answers of Keto to each question.</li>
+<li><strong>Press a permission.</strong> The other way round: who has it and through which path.</li>
+<li><strong>Press a group or a role.</strong> Who gets to it and what it gives access to.</li>
+<li><strong>A lit cable with every light off</strong> is the most useful clue: the tuple exists, but it gives no permission.</li>
+</ul>
+
+<h3 id="graph-connect">Give and remove access with cables</h3>
+<p>You have to be an administrator. Each change is saved at once, the same as in the list of tuples.</p>
+<ol class="pasos">
+<li><p>Drag from the <strong>output</strong> of a module, the dot on its right, onto another one. Only the ones that take it according to the model stay lit, so rules <a href="#rule-suffix">2</a> and <a href="#rule-roles">3</a> are met by themselves. You can also press the output and then the target, without dragging.</p></li>
+<li><p>If the target takes it in several relations, drop the cable on the one you want.</p></li>
+<li><p>To remove an access or move it to another relation, press the cable. If you make a mistake, <span class="ruta">Undo</span> is under <span class="ruta">Live changes</span>.</p></li>
+<li><p>For something that has no tuple yet, use <span class="ruta">Add module</span>. Keto does not know it until you connect it.</p></li>
+</ol>
+<figure><a href="img/keto-graph-plug.webp"><img src="img/keto-graph-plug.webp" alt="A cable from the group acme reaches registry/portal, which offers owners_group, editors_group and viewers_group; the modules that do not take a group are dimmed" loading="lazy" width="2360" height="1442"></a><figcaption>The group acme over registry/portal: only the relations that accept a group are offered.</figcaption></figure>
+
+<h3 id="graph-limits">Good to know</h3>
+<ul>
+<li><strong>Loops can be seen.</strong> If a group ends up inside itself, the cable that closes the loop is dashed. Keto copes with it, but it gives no more permissions and uses up <a href="#rule-hops">hops</a>.</li>
+<li><strong>What does not fit the model is dotted</strong> and listed under <span class="ruta">Warnings</span>. It is the kind of tuple Keto stores without complaint and never gives access.</li>
+<li><strong>Equal ones are grouped.</strong> Five or more people with the same cables are drawn as a single module, which can be unfolded. The search finds them in there too.</li>
+<li><strong>At most 1000 tuples are drawn.</strong> If there are more, the graph warns that it is not complete. Use <span class="ruta">Isolate…</span> to see only what surrounds a person or an object, up to 300 modules.</li>
+<li><strong>Modules are placed automatically</strong>, so that cables cross as little as possible. They cannot be moved by hand.</li>
+</ul>
 
 <h2 id="rules">Six rules that avoid almost every mistake</h2>
 <p>Keto accepts almost anything you write and, if it is wrong, it does not warn you: it simply answers “denied”.</p>
@@ -552,8 +591,9 @@
 
 <section class="receta">
 <h3 id="who-can">Who has access to this?</h3>
-<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Permission tree</span></p>
-<p>Type the object and a <strong>relation</strong> (for example <code>Organization</code>, <code>acme</code>, <code>org.view</code>) and click on the sets to keep going down: role, group, people.</p>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Graph</span><span class="chip">Permissions › Permission tree</span></p>
+<p>The quickest way is the <a href="#graph-follow">graph</a>: press the permission in the module of the object and you get the list of people and machines that have it.</p>
+<p>If you want the exact answer of Keto for a single relation, use the tree. Type the object and a <strong>relation</strong> (for example <code>Organization</code>, <code>acme</code>, <code>org.view</code>) and click on the sets to keep going down: role, group, people.</p>
 <figure><a href="img/keto-expand.webp"><img src="img/keto-expand.webp" alt="Permission tree of org.view on the organization acme, which leads to the role acme-member" loading="lazy" width="2360" height="1520"></a></figure>
 </section>
 
@@ -562,13 +602,13 @@
 <h3 id="what-access">What does this person have access to?</h3>
 <p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Users › Identities › Direct permissions</span></p>
 <p>Their groups, roles and individual access are listed there. For a machine, filter in <span class="ruta">Permissions › Tuples</span> by subject <span class="ruta">Set</span>, <code>ServiceAccount</code> and its <code>client_id</code>.</p>
-<p>Keto does not offer the full list of “everything they can do”. You have to look at their groups and roles and, for each one, filter the tuples where that group or role is the subject. It is one more reason to use few groups, with clear names.</p>
+<p>For what they receive through them, press <span class="ruta">See in the graph</span>: it opens with what surrounds that person, already selected, and under <span class="ruta">What it can do</span> you have their permissions, object by object. Keto does not offer that list; Bia puts it together by asking for each permission of the objects their cables reach.</p>
 </section>
 
 
 <section class="receta">
 <h3 id="denied">It says DENIED and it should be allowed</h3>
-<p>Go through this in order:</p>
+<p>Open the object in the <a href="#graph-follow">graph</a> and press the person: if their cables do not reach it, a tuple is missing; if they do and the light stays off, the relation does not give that permission. If you still cannot see it, go through this in order:</p>
 <ol>
 <li><strong>Permission or relation?</strong> Ask for <code>use</code>, not <code>app.use</code>.</li>
 <li><strong>Is the subject written correctly?</strong> People by Id, machines as a set with the relation empty.</li>
@@ -668,7 +708,7 @@
 <li><strong>Forbid one specific person.</strong> Access is only granted. To exclude someone, take them out of the group.</li>
 <li><strong>Conditions</strong> such as time, country or amount. That logic goes in the application, on top of asking Keto.</li>
 <li><strong>Expiry.</strong> There is no end date.</li>
-<li><strong>History.</strong> Keto stores the current state, not who changed what or when, and Bia does not record it either. Whatever is in Git does have a history.</li>
+<li><strong>History.</strong> Keto stores the current state, not who changed what or when. Bia writes to its log every change made from the panel, but it does not see who writes directly to Keto. Whatever is in Git does have a history.</li>
 </ul>
 <p class="pie">The permissions and denials in this guide were checked with Keto 26.2.0 and Bia's model locally, in December 2026.</p>
     </main>

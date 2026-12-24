@@ -1,0 +1,292 @@
+@let selection = graphService.selection();
+
+<div class="graph-panel__body">
+    @if (node(); as node) {
+        <header>
+            <span class="graph-panel__label" [attr.data-kind]="node.kind">
+                {{ 'admin.keto.graph.kinds.' + node.kind | transloco }}
+            </span>
+            <button
+                s84-icon-button="text"
+                size="sm"
+                [attr.aria-label]="'common.close' | transloco"
+                (click)="graphService.select({})"
+            >
+                <s84-icon [size]="18">close</s84-icon>
+            </button>
+            <h2>
+                @if (node.namespace === undefined && !node.members.length) {
+                    <app-identity-ref [id]="node.name" />
+                } @else {
+                    {{ title(node.key) }}
+                }
+            </h2>
+        </header>
+
+        @if (node.draft) {
+            <p class="app-muted">{{ 'admin.keto.graph.draft_hint' | transloco }}</p>
+        }
+
+        @if (node.members.length) {
+            <p class="app-muted">{{ 'admin.keto.graph.fold_hint' | transloco }}</p>
+            <button s84-button="outlined" size="sm" (click)="graphService.unfold(node.key)">
+                <s84-icon [size]="18">unfold_more</s84-icon>
+                {{ 'admin.keto.graph.unfold' | transloco: { count: node.members.length } }}
+            </button>
+        }
+
+        @if (selection.permission; as permission) {
+            <section>
+                <h3>{{ 'admin.keto.graph.who_can' | transloco: { permission } }}</h3>
+                @if (graphService.checking()) {
+                    <p class="app-muted">{{ 'admin.keto.graph.checking' | transloco }}</p>
+                } @else if (!people().length) {
+                    <p>{{ 'admin.keto.graph.nobody' | transloco }}</p>
+                }
+            </section>
+        } @else if (node.kind === 'who') {
+            <section>
+                <h3>{{ 'admin.keto.graph.can' | transloco }}</h3>
+                @for (ability of abilities(); track ability.what.key) {
+                    <div class="graph-panel__ability">
+                        <button type="button" (click)="graphService.reveal(ability.what.key)">
+                            {{ title(ability.what.key) }}
+                        </button>
+                        <div class="app-badges">
+                            @for (permission of ability.permissions; track permission) {
+                                <s84-badge color="primary" led>{{ permission }}</s84-badge>
+                            } @empty {
+                                <span class="app-muted">{{
+                                    (graphService.checking() ? 'admin.keto.graph.checking' : 'admin.keto.graph.nothing')
+                                        | transloco
+                                }}</span>
+                            }
+                        </div>
+                    </div>
+                } @empty {
+                    <p class="app-muted">{{ 'admin.keto.graph.reaches_nothing' | transloco }}</p>
+                }
+            </section>
+        } @else if (node.kind === 'via') {
+            <section>
+                <h3>{{ 'admin.keto.graph.leads_to' | transloco }}</h3>
+                <ul class="graph-panel__list">
+                    @for (target of targets(); track target.key) {
+                        <li>
+                            <button type="button" (click)="graphService.reveal(target.key)">{{ title(target.key) }}</button>
+                        </li>
+                    } @empty {
+                        <li class="app-muted">{{ 'admin.keto.graph.leads_nowhere' | transloco }}</li>
+                    }
+                </ul>
+            </section>
+        }
+
+        @if (node.kind !== 'who') {
+            <section>
+                @if (!selection.permission) {
+                    <h3>{{ 'admin.keto.graph.people' | transloco }}</h3>
+                }
+                <ul class="graph-panel__list">
+                    @for (who of people(); track who.key) {
+                        <li>
+                            <button type="button" (click)="graphService.reveal(who.key)">{{ title(who.key) }}</button>
+                        </li>
+                    } @empty {
+                        @if (!selection.permission) {
+                            <li class="app-muted">{{ 'admin.keto.graph.nobody_reaches' | transloco }}</li>
+                        }
+                    }
+                </ul>
+            </section>
+        }
+
+        @if (graphService.unasked(); as count) {
+            <p class="app-message">{{ 'admin.keto.graph.unasked' | transloco: { count } }}</p>
+        }
+
+        @if (inputs().length || outputs().length) {
+            <section>
+                <h3>{{ 'admin.keto.graph.cables' | transloco }}</h3>
+                <ul class="graph-panel__list">
+                    @for (edge of inputs(); track edge.key) {
+                        <li>
+                            <button type="button" (click)="graphService.select({ edge: edge.key })">
+                                {{ title(edge.source) }} <s84-icon [size]="14">arrow_forward</s84-icon>
+                                <span class="app-code">{{ edge.relation }}</span>
+                            </button>
+                        </li>
+                    }
+                    @for (edge of outputs(); track edge.key) {
+                        <li>
+                            <button type="button" (click)="graphService.select({ edge: edge.key })">
+                                <span class="app-code">{{ edge.relation }}</span>
+                                <s84-icon [size]="14">arrow_forward</s84-icon> {{ title(edge.target) }}
+                            </button>
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
+
+        @if (!node.members.length) {
+            <div class="app-actions">
+                @if (!isolated()) {
+                    <a
+                        s84-button="outlined"
+                        size="sm"
+                        routerLink="."
+                        [queryParams]="focusOf(node)"
+                        [title]="'admin.keto.graph.isolate_hint' | transloco"
+                    >
+                        <s84-icon [size]="18">center_focus_strong</s84-icon>
+                        {{ 'admin.keto.graph.isolate' | transloco }}
+                    </a>
+                }
+                @if (graphService.editable()) {
+                    @if (node.output) {
+                        <button s84-button="outlined" size="sm" (click)="plug(node, 'source')">
+                            <s84-icon [size]="18">logout</s84-icon>
+                            {{ 'admin.keto.graph.plug_out' | transloco }}
+                        </button>
+                    }
+                    @if (node.kind !== 'who') {
+                        <button s84-button="outlined" size="sm" (click)="plug(node, 'target')">
+                            <s84-icon [size]="18">login</s84-icon>
+                            {{ 'admin.keto.graph.plug_into' | transloco }}
+                        </button>
+                    }
+                    @if (node.draft) {
+                        <button s84-button="text" size="sm" (click)="graphService.discard(node)">
+                            {{ 'admin.keto.graph.discard' | transloco }}
+                        </button>
+                    }
+                }
+            </div>
+        }
+    } @else if (edge(); as edge) {
+        <header>
+            <span class="graph-panel__label">{{ 'admin.keto.graph.cable' | transloco }}</span>
+            <button
+                s84-icon-button="text"
+                size="sm"
+                [attr.aria-label]="'common.close' | transloco"
+                (click)="graphService.select({})"
+            >
+                <s84-icon [size]="18">close</s84-icon>
+            </button>
+            <h2>
+                {{
+                    'admin.keto.graph.sentence'
+                        | transloco: { subject: title(edge.source), relation: edge.relation, object: title(edge.target) }
+                }}
+            </h2>
+        </header>
+        @if (!edge.expected) {
+            <p class="app-message app-message--error">{{ 'admin.keto.graph.odd_hint' | transloco }}</p>
+        }
+        @if (edge.loop) {
+            <p class="app-message">{{ 'admin.keto.graph.loop_hint' | transloco }}</p>
+        }
+        @if (edge.tuples.length === 1) {
+            <p class="app-code">{{ tupleText(edge.tuples[0]) }}</p>
+            @if (graphService.editable() && relations().length) {
+                <s84-form-field>
+                    <s84-label>{{ 'admin.keto.graph.move' | transloco }}</s84-label>
+                    <s84-select
+                        name="relation"
+                        [disabled]="graphService.busy()"
+                        [ngModel]="edge.relation"
+                        (ngModelChange)="move(edge, $event)"
+                    >
+                        @for (relation of relations(); track relation) {
+                            <s84-option [value]="relation">{{ relation }}</s84-option>
+                        }
+                    </s84-select>
+                </s84-form-field>
+            }
+        } @else {
+            <p class="app-muted">{{ 'admin.keto.graph.fold_cable_hint' | transloco: { count: edge.tuples.length } }}</p>
+        }
+        <ul class="graph-panel__list">
+            @for (key of [edge.source, edge.target]; track key) {
+                <li>
+                    <button type="button" (click)="graphService.reveal(key)">{{ title(key) }}</button>
+                </li>
+            }
+        </ul>
+    } @else {
+        <h2>{{ 'admin.keto.graph.how' | transloco }}</h2>
+        <dl class="graph-panel__legend">
+            @for (kind of kinds; track kind) {
+                <div [attr.data-kind]="kind">
+                    <dt>{{ 'admin.keto.graph.kinds.' + kind | transloco }}</dt>
+                    <dd>{{ 'admin.keto.graph.legend.' + kind | transloco }}</dd>
+                </div>
+            }
+        </dl>
+        <ul class="graph-panel__tips">
+            <li>{{ 'admin.keto.graph.tips.who' | transloco }}</li>
+            <li>{{ 'admin.keto.graph.tips.permission' | transloco }}</li>
+            @if (graphService.editable()) {
+                <li>{{ 'admin.keto.graph.tips.plug' | transloco }}</li>
+                <li>{{ 'admin.keto.graph.tips.unplug' | transloco }}</li>
+            }
+        </ul>
+        @if (graphService.warnings(); as warnings) {
+            @if (warnings.length) {
+                <section>
+                    <h3>{{ 'admin.keto.graph.warnings' | transloco: { count: warnings.length } }}</h3>
+                    <ul class="graph-panel__list graph-panel__list--warnings">
+                        @for (edge of warnings; track edge.key) {
+                            <li>
+                                <button type="button" (click)="graphService.select({ edge: edge.key })">
+                                    <s84-icon [size]="16">{{ edge.expected ? 'sync' : 'warning' }}</s84-icon>
+                                    <span>
+                                        {{ (edge.expected ? 'admin.keto.graph.loop' : 'admin.keto.graph.odd') | transloco }}
+                                        <span class="app-code">{{ tupleText(edge.tuples[0]) }}</span>
+                                    </span>
+                                </button>
+                            </li>
+                        }
+                    </ul>
+                </section>
+            }
+        }
+    }
+</div>
+
+@if (graphService.changes().length) {
+    <section class="graph-panel__changes" aria-live="polite">
+        <h3>{{ 'admin.keto.graph.changes' | transloco }}</h3>
+        <ul>
+            @for (change of graphService.changes(); track change.id) {
+                @let ends = this.ends(change.tuple);
+                <li [attr.data-action]="change.action">
+                    <time>{{ change.time | date: 'HH:mm:ss' }}</time>
+                    <span class="app-visually-hidden">{{
+                        'admin.keto.batch.' + change.action | transloco
+                    }}</span>
+                    <p [title]="tupleText(change.tuple)">
+                        <span>{{ ends.subject }}</span>
+                        <s84-icon [size]="14">{{ change.action === 'insert' ? 'arrow_forward' : 'link_off' }}</s84-icon>
+                        <span>{{ ends.object }}</span>
+                        <span class="app-code">{{ change.tuple.relation }}</span>
+                    </p>
+                    @if (graphService.editable()) {
+                        <button
+                            s84-icon-button="text"
+                            size="sm"
+                            [disabled]="graphService.busy()"
+                            [title]="'admin.keto.graph.undo' | transloco"
+                            [attr.aria-label]="'admin.keto.graph.undo_change' | transloco: { tuple: tupleText(change.tuple) }"
+                            (click)="graphService.undo(change)"
+                        >
+                            <s84-icon [size]="16">undo</s84-icon>
+                        </button>
+                    }
+                </li>
+            }
+        </ul>
+    </section>
+}

@@ -17,6 +17,8 @@ export class HTTPResponse<T> implements IHTTPResponse<T> {
     ) {}
 
     reply(response: Response): Promise<void> | void {
+        // For the audit: what is answered, even if the browser is not there anymore
+        response.emit('reply', this);
         response.status(this.code);
         this.headers.forEach(({ key, value }) => {
             response.header(key, value);

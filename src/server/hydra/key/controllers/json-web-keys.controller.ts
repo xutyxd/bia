@@ -3,6 +3,7 @@ import { inject, injectable } from 'inversify';
 
 import { JsonWebKey, JsonWebKeyCreate, JsonWebKeySet } from '../../../../package';
 
+import { audit } from '../../../crosscutting/audit';
 import { BaseError } from '../../../crosscutting/common/errors/base-error';
 
 import {
@@ -40,6 +41,7 @@ export class JsonWebKeysController implements IJsonWebKeysController {
                 method: EHTTPMethod.POST,
                 action: this.create.bind(this),
                 path: '/:set',
+                audit: 'key.create',
                 permission: 'keys:manage',
                 middlewares: {
                     before: [new JsonWebKeySetValidateParams(), new JsonWebKeyCreateValidateBody()],
@@ -49,6 +51,7 @@ export class JsonWebKeysController implements IJsonWebKeysController {
                 method: EHTTPMethod.DELETE,
                 action: this.delete.bind(this),
                 path: '/:set/:kid',
+                audit: 'key.delete',
                 permission: 'keys:manage',
                 middlewares: {
                     before: [new JsonWebKeyValidateParams()],
@@ -75,6 +78,8 @@ export class JsonWebKeysController implements IJsonWebKeysController {
 
         try {
             const key = await this.jsonWebKeyService.create(set, req.body as JsonWebKeyCreate);
+
+            audit(res, { target_key_id: key.kid });
             response = new CreatedHTTPResponse(key);
         } catch (error) {
             response = await this.oryErrorService.toResponse(error);

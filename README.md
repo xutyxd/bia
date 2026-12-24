@@ -82,6 +82,8 @@ New to Ory or to Bia? The **[guides](https://xutyxd.github.io/bia/en/)** explain
   permission checks and expand trees, with ids resolved to emails.
 - **Safe by default.** Passwords go straight to Kratos and never through Bia. Administrators are a permission
   in Keto, checked on every request, and each area can be granted apart, to view or to manage.
+- **Accountable.** Every change and every look at sensitive data is written with who, when and from where, as JSON
+  lines for Loki, VictoriaLogs or whatever you use.
 - **Yours to extend.** The API is a typed [TypeScript client](src/package/README.md) for any frontend.
 - **Light, dark, Spanish and English.** Chosen on the server, so the HTML already comes right.
 
@@ -166,6 +168,7 @@ The whole path of a request, the OAuth2 flow and the security rules are in [Arch
 | [Architecture](docs/architecture.md) | Screens, sign-in methods, how a request travels, security rules, design and translations |
 | [Development](docs/development.md) | Scripts, folders, client and releases |
 | [Deploy](docs/deploy.md) | Environment variables and a Kubernetes deployment |
+| [Logs and audit](docs/logs.md) | What Bia writes, who did what, and queries for Loki and VictoriaLogs |
 | [TypeScript client](src/package/README.md) | `@xutyxd/bia`: install, examples and methods |
 
 ## License

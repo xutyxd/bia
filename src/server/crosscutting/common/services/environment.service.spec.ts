@@ -52,6 +52,10 @@ describe('EnvironmentService', () => {
             ['kratosAdminUrl', 'http://localhost:4434'],
             ['ketoReadUrl', 'http://localhost:4466'],
             ['ketoApplication', 'bia'],
+            ['logLevel', 'info'],
+            ['logFormat', 'json'],
+            ['auditPersonalData', true],
+            ['clientIpHeader', undefined],
         ] as const)('should set default value for %s', (key, expected) => {
             const instance = new EnvironmentService();
 
@@ -65,6 +69,9 @@ describe('EnvironmentService', () => {
             ['KRATOS_ADMIN_URL', 'kratosAdminUrl'],
             ['KETO_READ_URL', 'ketoReadUrl'],
             ['KETO_APPLICATION', 'ketoApplication'],
+            ['LOG_LEVEL', 'logLevel'],
+            ['LOG_FORMAT', 'logFormat'],
+            ['CLIENT_IP_HEADER', 'clientIpHeader'],
             ['APP_VERSION', 'appVersion'],
             ['APP_REVISION', 'appRevision'],
         ] as const)('should read %s', (variable, key) => {
@@ -72,6 +79,12 @@ describe('EnvironmentService', () => {
             const instance = new EnvironmentService();
 
             expect(instance[key]).toBe('https://value');
+        });
+
+        it('should leave personal data out of the audit', () => {
+            process.env['AUDIT_PERSONAL_DATA'] = 'false';
+
+            expect(new EnvironmentService().auditPersonalData).toBe(false);
         });
 
         it('should not allow other origins by default', () => {

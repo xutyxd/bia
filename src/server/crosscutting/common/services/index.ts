@@ -1,4 +1,4 @@
-import { ConsoleLoggerService } from './console-logger.service';
 import { EnvironmentService } from './environment.service';
+import { LoggerService } from './logger.service';
 
-export { ConsoleLoggerService, EnvironmentService };
+export { EnvironmentService, LoggerService };

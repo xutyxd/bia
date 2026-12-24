@@ -3,6 +3,7 @@ import { inject, injectable } from 'inversify';
 
 import { OAuth2Client, OAuth2ClientInput, OAuth2ClientSecret } from '../../../../package';
 
+import { audit, changedFields } from '../../../crosscutting/audit';
 import { BaseError } from '../../../crosscutting/common/errors/base-error';
 
 import { HTTPResponse, NoContentHTTPResponse } from '../../../crosscutting/http-server/classes/responses';
@@ -38,6 +39,7 @@ export class OAuth2ClientController implements IOAuth2ClientController {
                 method: EHTTPMethod.PUT,
                 action: this.update.bind(this),
                 path: '',
+                audit: 'client.update',
                 permission: 'clients:manage',
                 middlewares: {
                     before: [new OAuth2ClientValidateBody()],
@@ -47,18 +49,21 @@ export class OAuth2ClientController implements IOAuth2ClientController {
                 method: EHTTPMethod.DELETE,
                 action: this.delete.bind(this),
                 path: '',
+                audit: 'client.delete',
                 permission: 'clients:manage',
             },
             {
                 method: EHTTPMethod.POST,
                 action: this.rotateSecret.bind(this),
                 path: '/secret',
+                audit: 'client.rotate_secret',
                 permission: 'clients:manage',
             },
             {
                 method: EHTTPMethod.DELETE,
                 action: this.revokeTokens.bind(this),
                 path: '/tokens',
+                audit: 'client.revoke_tokens',
                 permission: 'clients:manage',
             },
         ];
@@ -86,7 +91,11 @@ export class OAuth2ClientController implements IOAuth2ClientController {
         const { clientId: _clientId, ...input } = req.body as OAuth2ClientInput;
 
         try {
-            response = new HTTPResponse(await this.oauth2ClientService.update(this.clientId(req), input), {});
+            const before = await this.oauth2ClientService.get(this.clientId(req));
+            const client = await this.oauth2ClientService.update(this.clientId(req), input);
+
+            audit(res, { changed: changedFields(before, client) });
+            response = new HTTPResponse(client, {});
         } catch (error) {
             response = await this.oryErrorService.toResponse(error);
         }

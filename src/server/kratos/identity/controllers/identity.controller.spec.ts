@@ -1,3 +1,4 @@
+import { getIdentity } from '@mocks/identity.mock';
 import { getIdentityService } from '@mocks/identity-service.mock';
 import { getOryErrorService } from '@mocks/ory-error-service.mock';
 import { getOryError } from '@mocks/ory.mock';
@@ -75,6 +76,8 @@ describe('IdentityController', () => {
         it('should allow an administrator to change its own data', async () => {
             const response = getAdminResponse();
             const body = { traits: {}, state: 'active' };
+            identityService.get.mockResolvedValue(getIdentity());
+            identityService.update.mockResolvedValue(getIdentity());
 
             await controller.update(getRequest({ params: { identityId: 'admin' }, body }), response);
 
@@ -85,11 +88,25 @@ describe('IdentityController', () => {
         it('should deactivate other identities', async () => {
             const response = getAdminResponse();
             const body = { traits: {}, state: 'inactive' };
+            identityService.get.mockResolvedValue(getIdentity());
+            identityService.update.mockResolvedValue(getIdentity({ state: 'inactive' }));
 
             await controller.update(getRequest({ params: { identityId: 'user' }, body }), response);
 
             expect(identityService.update).toHaveBeenCalledWith('user', body);
             expect(response.status).toHaveBeenCalledWith(200);
+        });
+
+        it('should audit what changed, without the values', async () => {
+            const response = getAdminResponse();
+            identityService.get.mockResolvedValue(getIdentity());
+            identityService.update.mockResolvedValue(
+                getIdentity({ traits: { email: 'eve@example.com', username: 'ada' }, updatedAt: 'now' }),
+            );
+
+            await controller.update(getRequest({ params: { identityId: 'user' } }), response);
+
+            expect(response.locals['audit']).toStrictEqual([{ state: 'active', changed: 'email' }]);
         });
     });
 

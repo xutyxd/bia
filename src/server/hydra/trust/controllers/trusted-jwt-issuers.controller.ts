@@ -3,6 +3,7 @@ import { inject, injectable } from 'inversify';
 
 import { TrustedJwtIssuer, TrustedJwtIssuerCreate, TrustedJwtIssuerPage } from '../../../../package';
 
+import { audit } from '../../../crosscutting/audit';
 import { BaseError } from '../../../crosscutting/common/errors/base-error';
 
 import { CreatedHTTPResponse, HTTPResponse } from '../../../crosscutting/http-server/classes/responses';
@@ -47,6 +48,7 @@ export class TrustedJwtIssuersController implements ITrustedJwtIssuersController
                 method: EHTTPMethod.POST,
                 action: this.create.bind(this),
                 path: '',
+                audit: 'trusted_issuer.create',
                 permission: 'trusted-issuers:manage',
                 middlewares: {
                     before: [new TrustedJwtIssuerCreateValidateBody()],
@@ -74,6 +76,8 @@ export class TrustedJwtIssuersController implements ITrustedJwtIssuersController
 
         try {
             const issuer = await this.trustedJwtIssuerService.create(req.body as TrustedJwtIssuerCreate);
+
+            audit(res, { target_issuer_id: issuer.id });
             response = new CreatedHTTPResponse(issuer);
         } catch (error) {
             response = await this.oryErrorService.toResponse(error);

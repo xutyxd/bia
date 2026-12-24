@@ -25,6 +25,14 @@ export interface IEnvironmentService {
     readonly ketoNamespacesFile: string;
     /** Object of the Keto namespace Application that represents this app */
     readonly ketoApplication: string;
+    /** Least important level that is written: info, warn or error. The audit does not depend on it */
+    readonly logLevel: string;
+    /** `json` for whatever collects the logs, `text` for a terminal */
+    readonly logFormat: string;
+    /** Whether the audit has the email, address and browser of who acts, besides its id */
+    readonly auditPersonalData: boolean;
+    /** Header (lowercase) where the proxy leaves the address of the user. Without it, the one of the connection */
+    readonly clientIpHeader?: string;
     /** Release that runs. Only the image has it */
     readonly appVersion?: string;
     /** Commit the image was built from */

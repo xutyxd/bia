@@ -3,6 +3,7 @@ import { inject, injectable } from 'inversify';
 
 import { OAuth2ClientCreated, OAuth2ClientInput, OAuth2ClientPage } from '../../../../package';
 
+import { audit } from '../../../crosscutting/audit';
 import { BaseError } from '../../../crosscutting/common/errors/base-error';
 
 import { CreatedHTTPResponse, HTTPResponse } from '../../../crosscutting/http-server/classes/responses';
@@ -45,6 +46,7 @@ export class OAuth2ClientsController implements IOAuth2ClientsController {
                 method: EHTTPMethod.POST,
                 action: this.create.bind(this),
                 path: '',
+                audit: 'client.create',
                 permission: 'clients:manage',
                 middlewares: {
                     before: [new OAuth2ClientValidateBody()],
@@ -72,6 +74,8 @@ export class OAuth2ClientsController implements IOAuth2ClientsController {
 
         try {
             const created = await this.oauth2ClientService.create(req.body as OAuth2ClientInput);
+
+            audit(res, { target_client_id: created.client.clientId });
             response = new CreatedHTTPResponse(created);
         } catch (error) {
             response = await this.oryErrorService.toResponse(error);

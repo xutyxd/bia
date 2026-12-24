@@ -40,7 +40,7 @@ export class NamespacesController implements INamespacesController {
             response = new HTTPResponse(await this.namespaceService.list(), {});
         } catch (error) {
             // The file is ours, not Ory's: KETO_NAMESPACES_FILE is wrong
-            this.loggerService.error(error);
+            this.loggerService.error('KETO_NAMESPACES_FILE can not be read', { error });
             response = new ErrorHTTPResponse(new InternalServerError());
         }
 

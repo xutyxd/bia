@@ -38,6 +38,7 @@ export class TrustedJwtIssuerController implements ITrustedJwtIssuerController {
                 method: EHTTPMethod.DELETE,
                 action: this.delete.bind(this),
                 path: '',
+                audit: 'trusted_issuer.delete',
                 permission: 'trusted-issuers:manage',
             },
         ];

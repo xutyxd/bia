@@ -3,6 +3,7 @@ import { inject, injectable } from 'inversify';
 
 import { RelationTuple, RelationTuplePage, RelationTuplePatch, RelationTuplesQuery } from '../../../../package';
 
+import { audit } from '../../../crosscutting/audit';
 import { BaseError } from '../../../crosscutting/common/errors/base-error';
 
 import {
@@ -14,6 +15,7 @@ import { EHTTPMethod } from '../../../crosscutting/http-server/enums/http-method
 import { IHTTPResponse, IHTTPRoute } from '../../../crosscutting/http-server/interfaces';
 import { IOryErrorService, OryTokens } from '../../../crosscutting/ory';
 
+import { toAuditTuple } from '../functions/to-audit-tuple.function';
 import { IRelationTuplesController, IRelationTupleService } from '../interfaces';
 import { RelationTuplePatchValidateBody } from '../middlewares/relation-tuple-patch-validate-body.middleware';
 import { RelationTupleValidateBody } from '../middlewares/relation-tuple-validate-body.middleware';
@@ -44,6 +46,7 @@ export class RelationTuplesController implements IRelationTuplesController {
                 method: EHTTPMethod.POST,
                 action: this.create.bind(this),
                 path: '',
+                audit: 'tuple.create',
                 // Only administrators: whoever writes tuples can give itself any permission
                 middlewares: {
                     before: [new RelationTupleValidateBody()],
@@ -53,6 +56,7 @@ export class RelationTuplesController implements IRelationTuplesController {
                 method: EHTTPMethod.PATCH,
                 action: this.patch.bind(this),
                 path: '',
+                audit: 'tuple.patch',
                 // Only administrators: whoever writes tuples can give itself any permission
                 middlewares: {
                     before: [new RelationTuplePatchValidateBody()],
@@ -76,8 +80,12 @@ export class RelationTuplesController implements IRelationTuplesController {
     public async create(req: Request, res: Response) {
         let response: IHTTPResponse<RelationTuple | BaseError>;
 
+        const tuple = req.body as RelationTuple;
+
+        audit(res, toAuditTuple(tuple));
+
         try {
-            response = new CreatedHTTPResponse(await this.relationTupleService.create(req.body as RelationTuple));
+            response = new CreatedHTTPResponse(await this.relationTupleService.create(tuple));
         } catch (error) {
             response = await this.oryErrorService.toResponse(error);
         }
@@ -88,8 +96,19 @@ export class RelationTuplesController implements IRelationTuplesController {
     public async patch(req: Request, res: Response) {
         let response: IHTTPResponse<undefined | BaseError>;
 
+        const changes = req.body as RelationTuplePatch;
+
+        // Each tuple gives or takes a permission: each one has its line
+        audit(
+            res,
+            ...changes.map(({ action, tuple }) => ({
+                action: action === 'insert' ? ('tuple.create' as const) : ('tuple.delete' as const),
+                ...toAuditTuple(tuple),
+            })),
+        );
+
         try {
-            await this.relationTupleService.patch(req.body as RelationTuplePatch);
+            await this.relationTupleService.patch(changes);
             response = new NoContentHTTPResponse();
         } catch (error) {
             response = await this.oryErrorService.toResponse(error);

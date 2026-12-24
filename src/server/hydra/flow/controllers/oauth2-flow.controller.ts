@@ -10,6 +10,7 @@ import {
 } from '../../../../package';
 
 import { AuthTokens, IAuthService, ICurrentSession } from '../../../auth';
+import { audit, redirectClient } from '../../../crosscutting/audit';
 import { CommonTokens } from '../../../crosscutting/common';
 import { BaseError } from '../../../crosscutting/common/errors/base-error';
 
@@ -58,12 +59,14 @@ export class OAuth2FlowController implements IOAuth2FlowController {
                 method: EHTTPMethod.POST,
                 path: '/login/accept',
                 action: this.acceptLogin.bind(this),
+                audit: 'oauth2.login.accept',
                 middlewares: { before: [body, validateSession] },
             },
             {
                 method: EHTTPMethod.POST,
                 path: '/login/reject',
                 action: this.rejectLogin.bind(this),
+                audit: 'oauth2.login.reject',
                 middlewares: { before: [body] },
             },
             {
@@ -76,12 +79,14 @@ export class OAuth2FlowController implements IOAuth2FlowController {
                 method: EHTTPMethod.POST,
                 path: '/consent/accept',
                 action: this.acceptConsent.bind(this),
+                audit: 'oauth2.consent.accept',
                 middlewares: { before: [new OAuth2ConsentAcceptValidateBody(), validateSession] },
             },
             {
                 method: EHTTPMethod.POST,
                 path: '/consent/reject',
                 action: this.rejectConsent.bind(this),
+                audit: 'oauth2.consent.reject',
                 middlewares: { before: [body] },
             },
             {
@@ -94,12 +99,14 @@ export class OAuth2FlowController implements IOAuth2FlowController {
                 method: EHTTPMethod.POST,
                 path: '/logout/accept',
                 action: this.acceptLogout.bind(this),
+                audit: 'oauth2.logout.accept',
                 middlewares: { before: [body] },
             },
             {
                 method: EHTTPMethod.POST,
                 path: '/logout/reject',
                 action: this.rejectLogout.bind(this),
+                audit: 'oauth2.logout.reject',
                 middlewares: { before: [body] },
             },
         ];
@@ -119,7 +126,10 @@ export class OAuth2FlowController implements IOAuth2FlowController {
         await response.reply(res);
     }
 
-    private redirect(redirectTo: string): OAuth2Redirect {
+    /** Hydra took the answer of the user: the audit says for which application */
+    private redirect(res: Response, redirectTo: string, details: object = {}): OAuth2Redirect {
+        audit(res, { target_client_id: redirectClient(redirectTo), ...details });
+
         return { redirectTo };
     }
 
@@ -141,13 +151,13 @@ export class OAuth2FlowController implements IOAuth2FlowController {
 
     public async acceptLogin(req: Request, res: Response) {
         await this.reply<OAuth2Redirect>(res, async () =>
-            this.redirect(await this.flowService.acceptLogin(this.challenge(req), this.session(res))),
+            this.redirect(res, await this.flowService.acceptLogin(this.challenge(req), this.session(res))),
         );
     }
 
     public async rejectLogin(req: Request, res: Response) {
         await this.reply<OAuth2Redirect>(res, async () =>
-            this.redirect(await this.flowService.rejectLogin(this.challenge(req))),
+            this.redirect(res, await this.flowService.rejectLogin(this.challenge(req))),
         );
     }
 
@@ -170,13 +180,20 @@ export class OAuth2FlowController implements IOAuth2FlowController {
                 return new ForbiddenHTTPResponse(NOT_YOURS);
             }
 
-            return this.redirect(await this.flowService.acceptConsent(request, identity, grantScope, remember));
+            const redirectTo = await this.flowService.acceptConsent(request, identity, grantScope, remember);
+            const scopes = request.requestedScopes.filter((scope) => grantScope.includes(scope));
+
+            return this.redirect(res, redirectTo, {
+                target_client_id: request.client.clientId,
+                scopes: scopes.join(' '),
+                remember,
+            });
         });
     }
 
     public async rejectConsent(req: Request, res: Response) {
         await this.reply<OAuth2Redirect>(res, async () =>
-            this.redirect(await this.flowService.rejectConsent(this.challenge(req))),
+            this.redirect(res, await this.flowService.rejectConsent(this.challenge(req))),
         );
     }
 
@@ -189,13 +206,15 @@ export class OAuth2FlowController implements IOAuth2FlowController {
             // There may be no session anymore: Hydra is logged out anyway
             const session = await this.authService.session(req.headers.cookie);
 
-            return this.redirect(await this.flowService.acceptLogout(this.challenge(req), session));
+            res.locals['session'] = session;
+
+            return this.redirect(res, await this.flowService.acceptLogout(this.challenge(req), session));
         });
     }
 
     public async rejectLogout(req: Request, res: Response) {
         await this.reply<OAuth2Redirect>(res, async () =>
-            this.redirect(await this.flowService.rejectLogout(this.challenge(req))),
+            this.redirect(res, await this.flowService.rejectLogout(this.challenge(req))),
         );
     }
 }

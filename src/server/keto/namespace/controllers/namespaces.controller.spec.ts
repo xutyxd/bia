@@ -28,7 +28,7 @@ describe('NamespacesController', () => {
 
             await controller.list(getRequest(), response);
 
-            expect(loggerService.error).toHaveBeenCalledWith(error);
+            expect(loggerService.error).toHaveBeenCalledWith('KETO_NAMESPACES_FILE can not be read', { error });
             expect(response.status).toHaveBeenCalledWith(500);
             expect(response.send).toHaveBeenCalledWith(new InternalServerError());
         });

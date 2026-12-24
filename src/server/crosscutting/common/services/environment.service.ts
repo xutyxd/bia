@@ -24,6 +24,10 @@ export class EnvironmentService implements IEnvironmentService {
     public readonly ketoWriteUrl;
     public readonly ketoNamespacesFile;
     public readonly ketoApplication;
+    public readonly logLevel;
+    public readonly logFormat;
+    public readonly auditPersonalData;
+    public readonly clientIpHeader;
     public readonly appVersion;
     public readonly appRevision;
 
@@ -41,6 +45,10 @@ export class EnvironmentService implements IEnvironmentService {
         this.ketoWriteUrl = process.env['KETO_WRITE_URL'] || 'http://localhost:4467';
         this.ketoNamespacesFile = process.env['KETO_NAMESPACES_FILE'] || '';
         this.ketoApplication = process.env['KETO_APPLICATION'] || 'bia';
+        this.logLevel = (process.env['LOG_LEVEL'] || 'info').toLowerCase();
+        this.logFormat = (process.env['LOG_FORMAT'] || 'json').toLowerCase();
+        this.auditPersonalData = process.env['AUDIT_PERSONAL_DATA'] !== 'false';
+        this.clientIpHeader = process.env['CLIENT_IP_HEADER']?.toLowerCase() || undefined;
         this.appVersion = process.env['APP_VERSION'] || undefined;
         this.appRevision = process.env['APP_REVISION'] || undefined;
     }

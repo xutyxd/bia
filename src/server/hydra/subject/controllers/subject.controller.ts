@@ -3,6 +3,7 @@ import { inject, injectable } from 'inversify';
 
 import { ConsentSessionPage } from '../../../../package';
 
+import { audit } from '../../../crosscutting/audit';
 import { BaseError } from '../../../crosscutting/common/errors/base-error';
 
 import { HTTPResponse, NoContentHTTPResponse } from '../../../crosscutting/http-server/classes/responses';
@@ -43,6 +44,7 @@ export class SubjectController implements ISubjectController {
                 method: EHTTPMethod.DELETE,
                 action: this.revokeConsents.bind(this),
                 path: '/consents',
+                audit: 'consent.revoke',
                 permission: 'consents:manage',
                 middlewares: {
                     before: [new SubjectRevokeConsentsValidateQuery()],
@@ -52,6 +54,7 @@ export class SubjectController implements ISubjectController {
                 method: EHTTPMethod.DELETE,
                 action: this.revokeLoginSessions.bind(this),
                 path: '/login-sessions',
+                audit: 'login_session.revoke',
                 permission: 'consents:manage',
             },
         ];
@@ -77,6 +80,9 @@ export class SubjectController implements ISubjectController {
     public async revokeConsents(req: Request, res: Response) {
         let response: IHTTPResponse<undefined | BaseError>;
         const { clientId } = req.query as { clientId?: string };
+
+        // Without it, the ones of every application
+        audit(res, { target_client_id: clientId });
 
         try {
             await this.subjectService.revokeConsents(this.subject(req), clientId);

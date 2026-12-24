@@ -29,6 +29,7 @@ export class IdentitySessionsController implements IIdentitySessionsController {
                 method: EHTTPMethod.GET,
                 action: this.list.bind(this),
                 path: '',
+                audit: 'session.list',
                 permission: 'sessions:view',
                 middlewares: {
                     before: [new IdentitySessionsValidateQuery()],
@@ -38,6 +39,7 @@ export class IdentitySessionsController implements IIdentitySessionsController {
                 method: EHTTPMethod.DELETE,
                 action: this.revoke.bind(this),
                 path: '',
+                audit: 'session.revoke_all',
                 permission: 'sessions:manage',
             },
         ];

@@ -46,7 +46,7 @@ export class HealthCheckController implements IHealthCheckController {
             const healthCheck = this.healthCheckService.get();
             response = new HTTPResponse({ code: 200, ...healthCheck }, {});
         } catch (error) {
-            this.loggerService.error(error);
+            this.loggerService.error('Health check failed', { error });
 
             const err = new InternalServerError();
             response = new ErrorHTTPResponse(err);

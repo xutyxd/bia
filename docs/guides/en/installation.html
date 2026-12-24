@@ -155,7 +155,8 @@ HYDRA_ADMIN_URL=http://hydra-admin:4445
 KETO_READ_URL=http://keto-read
 KETO_WRITE_URL=http://keto-write
 KETO_NAMESPACES_FILE=/etc/keto-opl/namespaces.ts</pre>
-<p>Without <code>NG_ALLOWED_HOSTS</code>, Bia answers 400 to a domain it does not know. <code>KETO_NAMESPACES_FILE</code> is the same file Keto loads: with it, the permission forms offer lists instead of free text.</p></li>
+<p>Without <code>NG_ALLOWED_HOSTS</code>, Bia answers 400 to a domain it does not know. <code>KETO_NAMESPACES_FILE</code> is the same file Keto loads: with it, the permission forms offer lists instead of free text.</p>
+<p>Bia writes who makes each change to its output, as lines of JSON. To have the address of the user and not the one of your proxy, set <code>CLIENT_IP_HEADER</code> to the header where the proxy leaves it, for example <code>x-forwarded-for</code>. More in <a href="https://github.com/xutyxd/bia/blob/main/docs/logs.md">Logs and audit</a>.</p></li>
 <li><p><strong>Open the network</strong> from Bia to ports 4433, 4434, 4445, 4466 and 4467, and only from Bia.</p></li>
 <li><p>Create your account at <code>https://auth.example.com/registration</code> and <a href="#first-admin">make it an administrator</a>.</p></li>
 <li><p>Go through <a href="#before-opening">what to decide before opening it to more people</a>.</p></li>

@@ -2,6 +2,7 @@ import { NextFunction, Request, Response } from 'express';
 import { inject, injectable } from 'inversify';
 
 import { AuthTokens, IAuthService } from '../../../auth';
+import { audit, redirectClient } from '../../../crosscutting/audit';
 import { CommonTokens, ILoggerService } from '../../../crosscutting/common';
 
 import { RedirectHTTPResponse } from '../../../crosscutting/http-server/classes/responses';
@@ -27,9 +28,9 @@ export class OAuth2PageController implements IOAuth2PageController {
         @inject(FlowTokens.IOAuth2FlowService) private readonly flowService: IOAuth2FlowService,
     ) {
         this.routes = [
-            { method: EHTTPMethod.GET, path: '/login', action: this.login.bind(this) },
+            { method: EHTTPMethod.GET, path: '/login', action: this.login.bind(this), audit: 'oauth2.login.accept' },
             { method: EHTTPMethod.GET, path: '/registration', action: this.registration.bind(this) },
-            { method: EHTTPMethod.GET, path: '/consent', action: this.consent.bind(this) },
+            { method: EHTTPMethod.GET, path: '/consent', action: this.consent.bind(this), audit: 'oauth2.consent.accept' },
         ];
     }
 
@@ -39,16 +40,24 @@ export class OAuth2PageController implements IOAuth2PageController {
         return typeof value === 'string' && value ? value : undefined;
     }
 
+    /** Goes where the flow continues. Only the addresses of Hydra mean that something was accepted, ours ask for a login */
+    private redirect(redirectTo: string, res: Response) {
+        audit(res, ...(redirectTo.startsWith('/') ? [] : [{ target_client_id: redirectClient(redirectTo) }]));
+        new RedirectHTTPResponse(redirectTo).reply(res);
+    }
+
     /** Hydra already answered this request: continue where it says. Anything else, Angular explains it */
     private async fail(error: unknown, res: Response, next: NextFunction) {
         const redirectTo = await handledRedirect(error);
 
         if (redirectTo) {
+            // It was accepted, and written, before
+            audit(res);
             new RedirectHTTPResponse(redirectTo).reply(res);
             return;
         }
 
-        this.loggerService.warn(error);
+        this.loggerService.warn('OAuth2 request failed', { error });
         next();
     }
 
@@ -62,7 +71,8 @@ export class OAuth2PageController implements IOAuth2PageController {
 
         try {
             const session = await this.authService.session(req.headers.cookie);
-            new RedirectHTTPResponse(await this.flowService.login(challenge, session)).reply(res);
+            res.locals['session'] = session;
+            this.redirect(await this.flowService.login(challenge, session), res);
         } catch (error) {
             await this.fail(error, res, next);
         }
@@ -83,10 +93,11 @@ export class OAuth2PageController implements IOAuth2PageController {
 
         try {
             const session = await this.authService.session(req.headers.cookie);
+            res.locals['session'] = session;
             const redirectTo = await this.flowService.consent(challenge, session);
 
             if (redirectTo) {
-                new RedirectHTTPResponse(redirectTo).reply(res);
+                this.redirect(redirectTo, res);
                 return;
             }
 

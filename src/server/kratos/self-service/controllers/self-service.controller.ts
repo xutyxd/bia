@@ -58,7 +58,7 @@ export class SelfServiceController implements ISelfServiceController {
             response = new RedirectHTTPResponse(url);
         } catch (error) {
             // Usually there is no session to close, so login is the right place to be
-            this.loggerService.warn(error);
+            this.loggerService.warn('Logout without a session to close', { error });
             response = new RedirectHTTPResponse('/login');
         }
 

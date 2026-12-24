@@ -6,6 +6,7 @@ import { Identity, IdentityUpdate } from '../../../../package';
 import { ICurrentSession } from '../../../auth';
 import { AuthTokens } from '../../../auth/auth.tokens';
 
+import { audit, changedFields } from '../../../crosscutting/audit';
 import { BaseError } from '../../../crosscutting/common/errors/base-error';
 
 import {
@@ -55,12 +56,14 @@ export class IdentityController implements IIdentityController {
                 method: EHTTPMethod.GET,
                 action: this.get.bind(this),
                 path: '',
+                audit: 'identity.view',
                 permission: 'identities:view',
             },
             {
                 method: EHTTPMethod.PUT,
                 action: this.update.bind(this),
                 path: '',
+                audit: 'identity.update',
                 permission: 'identities:manage',
                 middlewares: {
                     before: [new IdentityUpdateValidateBody(), validateTarget],
@@ -70,6 +73,7 @@ export class IdentityController implements IIdentityController {
                 method: EHTTPMethod.DELETE,
                 action: this.delete.bind(this),
                 path: '',
+                audit: 'identity.delete',
                 permission: 'identities:manage',
                 middlewares: {
                     before: [validateTarget],
@@ -82,6 +86,10 @@ export class IdentityController implements IIdentityController {
     /** Administrators can not lock themselves out */
     private isCurrent(identityId: string, res: Response) {
         return (res.locals['session'] as ICurrentSession).identity.id === identityId;
+    }
+
+    private changed(before: Identity, after: Identity) {
+        return changedFields({ ...before.traits, state: before.state }, { ...after.traits, state: after.state });
     }
 
     public async get(req: Request, res: Response) {
@@ -109,7 +117,10 @@ export class IdentityController implements IIdentityController {
         }
 
         try {
+            const before = await this.identityService.get(identityId);
             const identity = await this.identityService.update(identityId, body);
+
+            audit(res, { state: identity.state, changed: this.changed(before, identity) });
             response = new HTTPResponse(identity, {});
         } catch (error) {
             response = await this.oryErrorService.toResponse(error);

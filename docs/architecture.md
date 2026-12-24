@@ -1,6 +1,6 @@
 # Architecture
 
-[← Bia](../README.md) · **Architecture** · [Development](development.md) · [Deploy](deploy.md)
+[← Bia](../README.md) · **Architecture** · [Development](development.md) · [Deploy](deploy.md) · [Logs](logs.md)
 
 What each screen does, how a request travels and the rules behind it.
 

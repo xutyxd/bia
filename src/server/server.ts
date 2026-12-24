@@ -12,9 +12,17 @@ import { join } from 'node:path';
 
 // HTTP
 import { HTTPServer } from './crosscutting/http-server/classes/http-server.class';
-import { IHTTPMiddleware } from './crosscutting/http-server/interfaces';
+import { IHTTPController, IHTTPMiddleware } from './crosscutting/http-server/interfaces';
 // Modules
-import { commonModule, CommonTokens, IEnvironmentService } from './crosscutting/common';
+import { auditModule, AuditTokens, IAuditTrail } from './crosscutting/audit';
+import {
+    commonModule,
+    CommonTokens,
+    IEnvironmentService,
+    IErrorHandler,
+    ILoggerService,
+} from './crosscutting/common';
+import { captureConsole } from './crosscutting/common/functions/capture-console.function';
 import { oryModule } from './crosscutting/ory';
 import { FlowTokens, hydraModules, IOAuth2FlowController, IOAuth2PageController } from './hydra';
 import { ketoModules } from './keto';
@@ -40,6 +48,7 @@ const angularApp = new AngularNodeAppEngine();
 const appContainer = new Container();
 appContainer.load(
     commonModule,
+    auditModule,
     oryModule,
     healthCheckModule,
     authModule,
@@ -50,6 +59,10 @@ appContainer.load(
 );
 
 const environment = appContainer.get<IEnvironmentService>(CommonTokens.IEnvironmentService);
+const logger = appContainer.get<ILoggerService>(CommonTokens.ILoggerService);
+const errorHandler = appContainer.get<IErrorHandler>(CommonTokens.IErrorHandler);
+const auditTrail = appContainer.get<IAuditTrail>(AuditTokens.IAuditTrail);
+const requestId = appContainer.get<IHTTPMiddleware>(CommonTokens.IRequestId);
 const cors = appContainer.get<IHTTPMiddleware>(CommonTokens.ICORS);
 const securityHeaders = appContainer.get<IHTTPMiddleware>(CommonTokens.ISecurityHeaders);
 const language = appContainer.get<IHTTPMiddleware>(CommonTokens.ILanguage);
@@ -65,18 +78,27 @@ const oauth2PageController = appContainer.get<IOAuth2PageController>(FlowTokens.
 
 const server = new HTTPServer(Number(environment.serverPort));
 
+server.middleware.add(requestId);
 server.middleware.add(securityHeaders);
 server.middleware.add(cors);
 server.middleware.add(language);
 
-server.controller.add(healthCheckController);
-server.controller.add(meController);
-server.controller.add(flowController);
-server.controller.add(flowErrorController);
-server.controller.add(adminController);
-server.controller.add(oauth2FlowController);
-server.controller.add(oauth2PageController);
-server.controller.add(selfServiceController);
+const controllers: IHTTPController[] = [
+    healthCheckController,
+    meController,
+    flowController,
+    flowErrorController,
+    adminController,
+    oauth2FlowController,
+    oauth2PageController,
+    selfServiceController,
+];
+
+controllers.forEach((controller) => {
+    // Before it, to also see what it rejects
+    server.controller.add(auditTrail.for(controller));
+    server.controller.add(controller);
+});
 
 /**
  * Serve static files from /browser
@@ -99,16 +121,21 @@ server.app.use((req, res, next) => {
         .catch(next);
 });
 
+/** Whatever failed above */
+server.app.use(errorHandler.handle.bind(errorHandler));
+
 /**
  * Start the server if this module is the main entry point, or it is ran via PM2.
  * The server listens on the port defined by the `SERVER_PORT` environment variable, or defaults to 4200.
  */
 if (isMainModule(import.meta.url) || process.env['pm_id']) {
+    captureConsole(logger);
+
     try {
         server.start();
-        console.log(`Node Express server listening on http://localhost:${server.port}`);
+        logger.info('Server listening', { port: server.port });
     } catch (error) {
-        console.log('Error:', error);
+        logger.error('Server can not start', { error });
         throw error;
     }
 }

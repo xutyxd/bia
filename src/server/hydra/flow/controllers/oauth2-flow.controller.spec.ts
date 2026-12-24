@@ -152,6 +152,9 @@ describe('OAuth2FlowController', () => {
 
             expect(flowService.acceptConsent).toHaveBeenCalledWith(consentRequest, session.identity, ['openid'], true);
             expect(response.send).toHaveBeenCalledWith({ redirectTo: HYDRA });
+            expect(response.locals['audit']).toStrictEqual([
+                { target_client_id: consentRequest.client.clientId, scopes: 'openid', remember: true },
+            ]);
         });
     });
 

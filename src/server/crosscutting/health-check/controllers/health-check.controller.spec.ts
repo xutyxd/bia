@@ -17,6 +17,7 @@ describe('HealthCheckController', () => {
             info: () => {},
             warn: () => {},
             error: () => {},
+            audit: () => {},
         };
         healthCheckService = new HealthCheckService({});
         request = {} as Request;
@@ -25,6 +26,7 @@ describe('HealthCheckController', () => {
             json: vi.fn().mockReturnThis(),
             header: vi.fn().mockReturnThis(),
             send: vi.fn().mockReturnThis(),
+            emit: vi.fn(),
         } as Partial<Response> as Response;
     });
 

@@ -3,6 +3,7 @@ import { inject, injectable } from 'inversify';
 
 import { IntrospectedToken, TokenIntrospection } from '../../../../package';
 
+import { audit } from '../../../crosscutting/audit';
 import { BaseError } from '../../../crosscutting/common/errors/base-error';
 
 import { HTTPResponse } from '../../../crosscutting/http-server/classes/responses';
@@ -29,6 +30,7 @@ export class TokensController implements ITokensController {
                 method: EHTTPMethod.POST,
                 action: this.introspect.bind(this),
                 path: '/introspect',
+                audit: 'token.introspect',
                 permission: 'tokens:view',
                 middlewares: {
                     before: [new TokenIntrospectionValidateBody()],
@@ -41,7 +43,13 @@ export class TokensController implements ITokensController {
         let response: IHTTPResponse<IntrospectedToken | BaseError>;
 
         try {
-            response = new HTTPResponse(await this.tokenService.introspect(req.body as TokenIntrospection), {});
+            const token = await this.tokenService.introspect(req.body as TokenIntrospection);
+
+            const { clientId, subject } = token;
+
+            // An application acting on its own is also the subject: nobody is behind the token
+            audit(res, { target_client_id: clientId, target_identity_id: subject === clientId ? undefined : subject });
+            response = new HTTPResponse(token, {});
         } catch (error) {
             response = await this.oryErrorService.toResponse(error);
         }

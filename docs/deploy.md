@@ -1,6 +1,6 @@
 # Deploy
 
-[← Bia](../README.md) · [Architecture](architecture.md) · [Development](development.md) · **Deploy**
+[← Bia](../README.md) · [Architecture](architecture.md) · [Development](development.md) · **Deploy** · [Logs](logs.md)
 
 ## Environment
 
@@ -20,6 +20,10 @@
 | `HYDRA_ADMIN_URL`      | `http://localhost:4445`                        | `http://hydra-admin.identity.svc.cluster.local:4445`                               |
 | `HYDRA_KEY_SETS`       | `hydra.openid.id-token,hydra.jwt.access-token` | default: the sets Hydra signs with. Separated by commas                            |
 | `NG_ALLOWED_HOSTS`     | `localhost` and `auth.xuty.dev` (angular.json) | only for other hosts. Angular answers 400 to hosts it does not know                |
+| `LOG_LEVEL`            | `info`                                         | default. `info`, `warn` or `error`: see [Logs](logs.md)                            |
+| `LOG_FORMAT`           | `json`                                         | default. `text` for a terminal                                                     |
+| `CLIENT_IP_HEADER`     | none (the one of the connection)               | `cf-connecting-ip`, set by Cloudflare: address of the user in the audit            |
+| `AUDIT_PERSONAL_DATA`  | `true`                                         | default. `false` leaves email, address and browser out of the audit                |
 | `APP_VERSION`          | none                                           | set by the image: the version of the release, shown in the footer and in `/health-check` |
 | `APP_REVISION`         | none                                           | set by the image: the commit it was built from, in `/health-check`                 |
 

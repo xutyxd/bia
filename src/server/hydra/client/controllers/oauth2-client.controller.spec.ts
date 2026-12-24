@@ -54,6 +54,7 @@ describe('OAuth2ClientController', () => {
 
         it('should update the client of the path, never the one of the body', async () => {
             const response = getResponse();
+            oauth2ClientService.get.mockResolvedValue({ clientId: CLIENT_ID, clientName: 'Name' });
             oauth2ClientService.update.mockResolvedValue({ clientId: CLIENT_ID, clientName: 'Renamed' });
 
             await controller.update(
@@ -64,6 +65,7 @@ describe('OAuth2ClientController', () => {
             expect(oauth2ClientService.update).toHaveBeenCalledWith(CLIENT_ID, { clientName: 'Renamed' });
             expect(response.status).toHaveBeenCalledWith(200);
             expect(response.send).toHaveBeenCalledWith({ clientId: CLIENT_ID, clientName: 'Renamed' });
+            expect(response.locals['audit']).toStrictEqual([{ changed: 'clientName' }]);
         });
     });
 

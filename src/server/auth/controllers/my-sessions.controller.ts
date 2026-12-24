@@ -33,11 +33,13 @@ export class MySessionsController implements IMySessionsController {
                 method: EHTTPMethod.DELETE,
                 action: this.revokeOthers.bind(this),
                 path: '',
+                audit: 'my_session.revoke_others',
             },
             {
                 method: EHTTPMethod.DELETE,
                 action: this.revoke.bind(this),
                 path: '/:sessionId',
+                audit: 'my_session.revoke',
                 middlewares: {
                     before: [new SessionValidateParams()],
                 },

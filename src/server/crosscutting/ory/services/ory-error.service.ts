@@ -35,8 +35,10 @@ export class OryErrorService implements IOryErrorService {
     }
 
     public async toResponse(error: unknown): Promise<ErrorHTTPResponse> {
+        let reason: string | undefined;
+
         if (this.isResponseError(error)) {
-            const reason = await this.reason(error.response);
+            reason = await this.reason(error.response);
 
             switch (error.response.status) {
                 case 400:
@@ -58,7 +60,7 @@ export class OryErrorService implements IOryErrorService {
             }
         }
 
-        this.loggerService.error(error);
+        this.loggerService.error('Request to Ory failed', { reason, error });
 
         return new ErrorHTTPResponse(new InternalServerError());
     }

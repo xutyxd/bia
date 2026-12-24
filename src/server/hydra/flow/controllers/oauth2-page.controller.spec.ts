@@ -48,6 +48,19 @@ describe('OAuth2PageController', () => {
 
             expect(response.header).toHaveBeenCalledWith('Location', 'http://hydra/next');
             expect(next).not.toHaveBeenCalled();
+            expect(response.locals['audit']).toStrictEqual([]);
+        });
+
+        it.each([
+            ['/login?return_to=x', []],
+            ['http://hydra/next?client_id=app', [{ target_client_id: 'app' }]],
+        ])('should only audit a login that Hydra took (%s)', async (redirectTo, expected) => {
+            const response = getResponse();
+            flowService.login.mockResolvedValue(redirectTo);
+
+            await controller.login(getRequest({ query: { login_challenge: CHALLENGE } }), response, vi.fn());
+
+            expect(response.locals['audit']).toStrictEqual(expected);
         });
 
         it('should go where the login of the session takes', async () => {

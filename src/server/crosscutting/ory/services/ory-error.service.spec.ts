@@ -15,7 +15,7 @@ describe('OryErrorService', () => {
 
             expect(response.code).toBe(500);
             expect(JSON.stringify(response.data)).not.toContain('10.0.0.1');
-            expect(loggerService.error).toHaveBeenCalledWith(error);
+            expect(loggerService.error).toHaveBeenCalledWith('Request to Ory failed', { error });
         });
 
         it('should log and hide server errors of Ory', async () => {

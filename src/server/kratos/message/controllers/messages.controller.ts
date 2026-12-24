@@ -28,6 +28,7 @@ export class MessagesController implements IMessagesController {
                 method: EHTTPMethod.GET,
                 action: this.list.bind(this),
                 path: '',
+                audit: 'message.list',
                 permission: 'messages:view',
                 middlewares: {
                     before: [new MessagesValidateQuery()],

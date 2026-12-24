@@ -10,6 +10,8 @@ export function getResponse(locals: Record<string, unknown> = {}): Response {
     response.send = vi.fn();
     response.cookie = vi.fn();
     response.redirect = vi.fn();
+    response.emit = vi.fn();
+    response.sendStatus = vi.fn();
     response.locals = locals;
 
     return response as Response;

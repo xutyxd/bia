@@ -3,6 +3,7 @@ import { inject, injectable } from 'inversify';
 
 import { Identity, IdentityCreate, IdentityPage } from '../../../../package';
 
+import { audit } from '../../../crosscutting/audit';
 import { BaseError } from '../../../crosscutting/common/errors/base-error';
 
 import { CreatedHTTPResponse, HTTPResponse } from '../../../crosscutting/http-server/classes/responses';
@@ -40,6 +41,7 @@ export class IdentitiesController implements IIdentitiesController {
                 method: EHTTPMethod.POST,
                 action: this.create.bind(this),
                 path: '',
+                audit: 'identity.create',
                 permission: 'identities:manage',
                 middlewares: {
                     before: [new IdentityCreateValidateBody()],
@@ -67,6 +69,8 @@ export class IdentitiesController implements IIdentitiesController {
 
         try {
             const identity = await this.identityService.create(req.body as IdentityCreate);
+
+            audit(res, { target_identity_id: identity.id });
             response = new CreatedHTTPResponse(identity);
         } catch (error) {
             response = await this.oryErrorService.toResponse(error);

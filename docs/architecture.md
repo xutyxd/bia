@@ -11,7 +11,8 @@ What each screen does, how a request travels and the rules behind it.
 - **Administration** (`/admin`), one section per service of Ory:
     - **Kratos** (`/admin/kratos`): identities (search, create, edit, deactivate, delete, recovery code), sessions (list, revoke) and messages sent by Kratos. The detail of an identity also shows its connected applications (Hydra consents) and its direct permissions (Keto tuples).
     - **Hydra** (`/admin/hydra`): OAuth2 clients (filter, create, edit, rotate secret, revoke tokens, delete), consents of a subject (revoke one or all, close its OAuth2 login session), signing keys (rotate, delete, public JSON), trusted JWT issuers and token introspection.
-    - **Keto** (`/admin/keto`): a live graph of every relation, where tuples are cables that can be plugged, unplugged and moved, with the permissions Keto gives to whoever is selected; relation tuples (combinable filters, create with subject id or subject set, batch changes, delete), permission check with its time, expand tree and the namespaces of the OPL, which feed every dropdown.
+    - **Keto** (`/admin/keto`): a live graph of every relation, where tuples are cables that can be plugged, unplugged and moved, with the permissions Keto gives to whoever is selected (administrators also see the areas of Bia no tuple names yet, ready to be plugged); relation tuples (combinable filters, create with subject id or subject set, batch changes, delete), permission check with its time, expand tree and the namespaces of the OPL, which feed every dropdown.
+    - **Access** (`/admin/access`): who can use each area of this administration, in words and without tuples. Every area is there, also the ones nobody has. See [Permissions of the administration](#permissions-of-the-administration).
     - Ids of identities that Hydra (subject) and Keto (subject id) show are resolved to their email, with a link to the identity.
 - **OAuth2 provider** (`/oauth2/login`, `/oauth2/consent`, `/oauth2/logout`, `/oauth2/registration`): the screens Hydra has configured as `urls.*`, so OAuth2 clients registered in Hydra can complete the `authorization_code` flow with the accounts of Kratos.
 - **Client** (`@xutyxd/bia`): the API as a TypeScript package, for this app and any other frontend.
@@ -71,7 +72,7 @@ browser ──POST /api/oauth2/consent/accept ▶ BFF ──▶ { redirectTo } �
 
 - **Forms are whatever Kratos sends**: a new trait or method shows up without code (see [Sign-in methods](#sign-in-methods)). Texts are translated by message id in `src/ssr/app/i18n/es.json`, falling back to the text of Kratos.
 - **Administrators** have the permission `configure` on `Application:bia` in Keto. It is checked on every request; if Keto does not answer, nobody gets in.
-- **Areas** can be granted apart, to who is not an administrator: `read` (view) and `update` (manage) on `Resource:bia/<area>`. See [Permissions of the administration](#permissions-of-the-administration).
+- **Areas** can be granted apart, to who is not an administrator: `read` (view), `update` (manage) and `share` (give it to others) on `Resource:bia/<area>`, from `/admin/access` or with tuples. See [Permissions of the administration](#permissions-of-the-administration).
 - **CSRF**: the session cookie is shared by every subdomain, so `/api/admin` and `/api/me` only accept changes whose `Origin` is `PUBLIC_URL` or one of `ALLOWED_ORIGINS`. An allowed origin can do whatever its user can, administration included: add only our own frontends.
 - **One-time codes** sent to users are never shown: the body of the messages is left out and the codes of the subject are masked.
 - An administrator can not deactivate or delete itself.
@@ -98,15 +99,31 @@ browser ──POST /api/oauth2/consent/accept ▶ BFF ──▶ { redirectTo } �
 
 ```
 Resource:bia/clients#viewers_user@<identity id>        one person views the clients
+Resource:bia/clients#owners_user@<identity id>         one person manages them and decides who else does
 Resource:bia/identities#editors_group@Group:support#   a group manages the identities
 Resource:bia/clients#parents@Resource:bia#             the area inherits what is given on Resource:bia
+Resource:bia/sessions#editors_role@Role:bia/support#   what a profile gives
+Role:bia/support#members_user@<identity id>            who has the profile
 ```
 
+`/admin/access` writes these tuples:
+
+| Who                                     | What it can do there                                                                       |
+| --------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Administrators                          | Everything: any level of any area, profiles, and naming who is responsible for an area      |
+| Responsible for an area (`share` on it) | Only sees its areas. Gives and takes away viewing and managing them, person by person      |
+
+- **Levels** include each other: view (`viewers_*`), manage (`editors_*`) and responsible (`owners_*`). The permission in the API is `<area>:view`, `<area>:manage` and `<area>:grant`. `share` is not inherited from `Resource:bia`.
+- **Profiles** are the roles `Role:bia/<profile>`: a set of areas with a name. Keto only stores tuples, so a profile exists while it gives something. Deleting it deletes every tuple that names it.
+- **Who is not an administrator** is checked tuple by tuple: only `viewers_user` and `editors_user` of its areas, and all the changes of a request or none.
+- **Searching people** there answers only id and email or username, and does not need `identities:view`. Whoever is responsible for an area can therefore find out who has an account.
+- Groups, other roles and `parents` are shown but changed in their tuples.
+
 - `bia` is `KETO_APPLICATION`. Whoever manages an area can view it. Areas only inherit from `Resource:bia` with their tuple `parents`, one per area.
-- **Only for administrators**: writing tuples (it would be enough to give oneself any permission) and creating recovery codes (they open any account).
+- **Only for administrators**: writing tuples by hand (it would be enough to give oneself any permission), profiles, naming who is responsible for an area and creating recovery codes (they open any account).
 - **Nobody edits or deletes an identity that can do more than itself in Bia** (403). Bia only knows its own permissions: whoever manages identities can change the email of an account and recover it, and with it whatever it can do in **other** applications. Grant it as a position of trust.
 - `clients`, `keys` and `trusted-issuers` do not open the administration, but they do affect the applications that trust Hydra: a client can skip the consent, and a trusted issuer can ask for tokens of other users.
-- **In the code**, each route says its `permission` (`IHTTPRoute`) and `AdminController` checks it. A route that does not say it is only for administrators. `GET /api/me` answers the list, and the screens use it (`MeService.can`) to hide what is not allowed.
+- **In the code**, each route says its `permission`, or several when any of them is enough (`IHTTPRoute`), and `AdminController` checks it. A route that does not say it is only for administrators. `GET /api/me` answers the list, and the screens use it (`MeService.can`) to hide what is not allowed.
 
 ## Try OAuth2 locally
 

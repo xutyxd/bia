@@ -82,6 +82,8 @@ New to Ory or to Bia? The **[guides](https://xutyxd.github.io/bia/en/)** explain
   permission checks and expand trees, with ids resolved to emails.
 - **Safe by default.** Passwords go straight to Kratos and never through Bia. Administrators are a permission
   in Keto, checked on every request, and each area can be granted apart, to view or to manage.
+- **Not only for administrators.** Give each section to whoever needs it, by person or by profile, from a screen
+  without tuples, and let someone responsible for a section decide who else gets in.
 - **Accountable.** Every change and every look at sensitive data is written with who, when and from where, as JSON
   lines for Loki, VictoriaLogs or whatever you use.
 - **Yours to extend.** The API is a typed [TypeScript client](src/package/README.md) for any frontend.

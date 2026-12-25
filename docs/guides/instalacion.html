@@ -86,7 +86,7 @@
 <tr><td><code>http://kratos-admin</code>, <code>http://hydra-admin</code>, <code>http://keto-read</code>, <code>http://keto-write</code></td><td>Las API internas</td><td><code>KRATOS_ADMIN_URL</code>, <code>HYDRA_ADMIN_URL</code>, <code>KETO_READ_URL</code> y <code>KETO_WRITE_URL</code> de Bia</td></tr>
 <tr><td><code>Application:bia</code></td><td>Bia dentro de Keto</td><td><code>KETO_APPLICATION</code> de Bia</td></tr>
 </tbody></table></div>
-<p>Los personajes también se repiten. <strong>Acme</strong> es una empresa: <strong>Ana</strong> trabaja en ella, <strong>Luis</strong> la administra e <strong>Iván</strong> está en su equipo de soporte. <strong>Marta</strong> desarrolla en tu organización, <strong>Nuria</strong> es una auditora externa y <strong>Portal</strong> es una aplicación.</p>
+<p>Los personajes también se repiten. <strong>Acme</strong> es una empresa: <strong>Ana</strong> trabaja en ella, <strong>Luis</strong> la administra e <strong>Iván</strong> está en su equipo de soporte. <strong>Marta</strong> desarrolla en tu organización, <strong>Nuria</strong> es una auditora externa y <strong>Portal</strong> es una aplicación. Bia la administra <strong>Sara</strong>, con <strong>Leo</strong> y <strong>Eva</strong> en soporte.</p>
 
 <h2 id="piezas">Qué piezas hacen falta</h2>
 <div class="tabla" tabindex="0"><table>
@@ -175,7 +175,7 @@ KETO_NAMESPACES_FILE=/etc/keto-opl/namespaces.ts</pre>
 <li><p>Desde el repositorio de Bia:</p>
 <pre>npm run ory:grant-admin -- sara@example.com</pre></li>
 </ol>
-<p>El script escribe dos tuplas: que el rol <code>bia-admin</code> puede configurar <code>Application:bia</code>, y que Sara tiene ese rol. A partir de ahí, <a href="keto.html#admin-nuevo">ella nombra a los demás</a> desde el panel.</p>
+<p>El script escribe dos tuplas: que el rol <code>bia-admin</code> puede configurar <code>Application:bia</code>, y que Sara tiene ese rol. A partir de ahí, <a href="keto.html#admin-nuevo">ella nombra a los demás</a> desde el panel. A la mayoría le basta con <a href="keto.html#bia-areas">unas secciones</a>, sin ser administrador.</p>
 </section>
 
 <h2 id="inventario">Haz el inventario de tus aplicaciones</h2>
@@ -230,7 +230,7 @@ KETO_NAMESPACES_FILE=/etc/keto-opl/namespaces.ts</pre>
 <tr><td>¿Hay credenciales compartidas?</td><td>No se sabe quién las usa, y cambiarlas afecta a todos</td><td><a href="hydra.html#credencial">Una por persona o máquina</a></td></tr>
 <tr><td>¿Es obligatorio PKCE?</td><td>Una SPA mal hecha sería vulnerable sin que nadie lo note</td><td><a href="hydra.html#spa">Activarlo en Hydra</a></td></tr>
 <tr><td>¿Quién da las bajas?</td><td>Desactivar una cuenta no anula los tokens de sus aplicaciones</td><td>Seguir la <a href="kratos.html#baja">baja completa</a></td></tr>
-<tr><td>¿Hace falta saber quién cambió un permiso?</td><td>Ni Keto ni Bia guardan ese historial</td><td>Limitar los administradores y llevar los permisos importantes en Git</td></tr>
+<tr><td>¿Hace falta saber quién cambió un permiso?</td><td>Keto no guarda historial. Bia escribe cada cambio del panel en su registro, que se pierde si nadie lo recoge</td><td><a href="https://github.com/xutyxd/bia/blob/main/docs/logs.md">Recoger ese registro</a> (en inglés) y llevar los permisos importantes en Git</td></tr>
 </tbody></table></div>
 
 <h2 id="mantenimiento">Mantenimiento</h2>

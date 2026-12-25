@@ -50,7 +50,7 @@ Written when it is known how the action ended, whatever `LOG_LEVEL` says:
 | Consents             | `consent.revoke`, `login_session.revoke`                                                                               |
 | Keys and issuers     | `key.create`, `key.delete`, `trusted_issuer.create`, `trusted_issuer.delete`                                           |
 | Tokens               | `token.introspect`                                                                                                     |
-| Permissions          | `tuple.create`, `tuple.delete`. A batch writes one line per tuple, and `tuple.patch` if it is rejected before reading it |
+| Permissions          | `tuple.create`, `tuple.delete`. A batch writes one line per tuple, and `tuple.patch` if it is rejected before reading it. `/admin/access` writes the same lines, and `access.update` if it is rejected before knowing the tuples |
 | OAuth2 provider      | `oauth2.login.accept`, `oauth2.consent.accept`, `oauth2.logout.accept`, and their `.reject`                            |
 | Account of the user  | `my_session.revoke`, `my_session.revoke_others`                                                                        |
 

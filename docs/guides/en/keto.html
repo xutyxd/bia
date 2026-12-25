@@ -48,6 +48,7 @@
                 <ul>
                     <li><a href="#tuple">How to read a tuple</a></li>
                     <li><a href="#relation-permission">Relation and permission are not the same</a></li>
+                    <li><a href="#what-shows">Why I cannot see a role or a permission</a></li>
                 </ul></li>
             <li><a href="#model">The model Bia comes with</a>
                 <ul>
@@ -90,10 +91,18 @@
                 <ul>
                     <li><a href="#shared-service">Open a shared service to a group</a></li>
                     <li><a href="#machine">Give permissions to a machine, a laptop or a pipeline</a></li>
-                    <li><a href="#new-admin">Appoint a Bia administrator</a></li>
-                    <li><a href="#bia-areas">Give access to only a part of Bia</a></li>
                     <li><a href="#as-code">Keep tuples in Git</a></li>
                     <li><a href="#patterns">Other situations and how to express them</a></li>
+                </ul></li>
+            <li><a href="#bia-areas">Share out the administration of Bia</a>
+                <ul>
+                    <li><a href="#access-view">See which sections there are and who has them</a></li>
+                    <li><a href="#access-person">Give access to a person</a></li>
+                    <li><a href="#access-profile">Give the same to several people</a></li>
+                    <li><a href="#access-responsible">Let someone else share out a section</a></li>
+                    <li><a href="#new-admin">Appoint a Bia administrator</a></li>
+                    <li><a href="#access-sections">What each section includes</a></li>
+                    <li><a href="#access-tuples">The same, with tuples</a></li>
                 </ul></li>
             <li><a href="#checking">Check and audit</a>
                 <ul>
@@ -143,6 +152,17 @@
 <tr><th>Examples</th><td><code>viewers_user</code>, <code>members_group</code>, <code>app.use</code></td><td><code>read</code>, <code>isMember</code>, <code>use</code></td></tr>
 <tr><th>Used in</th><td><span class="ruta">Permissions › Tuples</span></td><td><span class="ruta">Permissions › Check permission</span> and the applications' code</td></tr>
 <tr><th>Who changes it</th><td>Administrators, every day</td><td>Developers, by changing the model</td></tr>
+</tbody></table></div>
+
+<h3 id="what-shows">Why I cannot see a role or a permission</h3>
+<p>Keto only stores tuples. There is no list of roles, groups or resources: they exist from the moment a tuple names them and disappear when the last one is deleted. That is why the graph and the tuples do not show what you <em>could</em> give, only what you have already given.</p>
+<div class="tabla"><table>
+<thead><tr><th>What you are looking for</th><th>Where it is</th></tr></thead>
+<tbody>
+<tr><td>Which types, relations and permissions exist</td><td>In the model: <span class="ruta">Permissions › Namespaces</span>. They always show</td></tr>
+<tr><td>Which roles, groups and resources are in use</td><td>In the tuples: <span class="ruta">Permissions › Graph</span></td></tr>
+<tr><td>Which sections of Bia you can give</td><td>In <a href="#bia-areas"><span class="ruta">Bia › Access</span></a>. Bia knows its own, even if nobody has them</td></tr>
+<tr><td>Which objects another application uses</td><td>In its code or its documentation. Neither Keto nor Bia can know: write it down in <a href="installation.html#inventory">your inventory</a></td></tr>
 </tbody></table></div>
 
 <h2 id="model">The model Bia comes with</h2>
@@ -216,12 +236,14 @@
 
 <h3 id="graph-limits">Good to know</h3>
 <ul>
+<li><strong>The sections of Bia always show</strong> if you are an administrator. The ones nobody has are dashed and say <span class="ruta">Unplugged</span>: you can connect them right there. <span class="ruta">Hide sections of Bia</span> gets them out of the way.</li>
 <li><strong>Loops can be seen.</strong> If a group ends up inside itself, the cable that closes the loop is dashed. Keto copes with it, but it gives no more permissions and uses up <a href="#rule-hops">hops</a>.</li>
 <li><strong>What does not fit the model is dotted</strong> and listed under <span class="ruta">Warnings</span>. It is the kind of tuple Keto stores without complaint and never gives access.</li>
 <li><strong>Equal ones are grouped.</strong> Five or more people with the same cables are drawn as a single module, which can be unfolded. The search finds them in there too.</li>
 <li><strong>At most 1000 tuples are drawn.</strong> If there are more, the graph warns that it is not complete. Use <span class="ruta">Isolate…</span> to see only what surrounds a person or an object, up to 300 modules.</li>
 <li><strong>Modules are placed automatically</strong>, so that cables cross as little as possible. They cannot be moved by hand.</li>
 </ul>
+<figure><a href="img/keto-graph-sections.webp"><img src="img/keto-graph-sections.webp" alt="Graph with several sections of Bia drawn with dashes and marked as Unplugged, below the objects that already have cables" loading="lazy" width="2360" height="1442"></a><figcaption>The sections of Bia nobody has yet, ready to connect.</figcaption></figure>
 
 <h2 id="rules">Six rules that avoid almost every mistake</h2>
 <p>Keto accepts almost anything you write and, if it is wrong, it does not warn you: it simply answers “denied”.</p>
@@ -497,52 +519,6 @@
 
 
 <section class="receta">
-<h3 id="new-admin">Appoint a Bia administrator</h3>
-<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Tuples</span></p>
-<pre>+ Role:bia-admin#members_user@NURIA_ID</pre>
-<div class="tabla"><table>
-<tbody>
-<tr><td><code>Application:bia#configure</code>, Nuria</td><td><span class="chip chip--si">allowed</span></td></tr>
-</tbody></table></div>
-<p>Immediate effect: the permission is checked on every request. The first administrator of a new installation <a href="installation.html#first-admin">is created with a script</a>, because there is nobody yet who can enter the panel.</p>
-<div class="aviso aviso--peligro"><strong>It is the most powerful permission of all</strong><p>Whoever administers Bia can write any tuple, including the ones that give them access to everything, and see the data of every account. If they only need one part, <a href="#bia-areas">give them only that</a>. Give it to few people, and only to accounts with a <a href="kratos.html#second-factor">second factor</a>.</p></div>
-</section>
-
-<section class="receta">
-<h3 id="bia-areas">Give access to only a part of Bia</h3>
-<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Tuples</span></p>
-<p>Whoever takes care of one part does not need to be an administrator. Each area is an object <code>Resource:bia/…</code> with two levels: <strong>view</strong> (<code>viewers_*</code>) and <strong>manage</strong> (<code>editors_*</code>), which includes viewing. Here support manages the identities and Leo only views the clients:</p>
-<pre>+ Resource:bia/identities#editors_group@Group:support
-+ Resource:bia/clients#viewers_user@LEO_ID</pre>
-<div class="tabla"><table><tbody>
-<tr><td><code>Resource:bia/identities#update</code>, someone in support</td><td><span class="chip chip--si">allowed</span></td></tr>
-<tr><td><code>Resource:bia/clients#read</code>, Leo</td><td><span class="chip chip--si">allowed</span></td></tr>
-<tr><td><code>Resource:bia/clients#update</code>, Leo</td><td><span class="chip chip--no">denied</span></td></tr>
-</tbody></table></div>
-<div class="tabla"><table>
-<thead><tr><th>Object</th><th>Screens they see</th><th>What managing adds</th></tr></thead>
-<tbody>
-<tr><td><code>Resource:bia/identities</code></td><td>Identities</td><td>Create, edit, deactivate and delete</td></tr>
-<tr><td><code>Resource:bia/sessions</code></td><td>Sessions</td><td>Revoke them</td></tr>
-<tr><td><code>Resource:bia/messages</code></td><td>Messages</td><td>—</td></tr>
-<tr><td><code>Resource:bia/clients</code></td><td>Clients</td><td>Create, edit, delete, rotate the secret and revoke tokens</td></tr>
-<tr><td><code>Resource:bia/consents</code></td><td>Consents</td><td>Revoke them and close their Hydra sessions</td></tr>
-<tr><td><code>Resource:bia/keys</code></td><td>Signing keys</td><td>Rotate and delete</td></tr>
-<tr><td><code>Resource:bia/trusted-issuers</code></td><td>Trusted issuers</td><td>Create and delete</td></tr>
-<tr><td><code>Resource:bia/tokens</code></td><td>Tokens</td><td>—</td></tr>
-<tr><td><code>Resource:bia/tuples</code></td><td>Tuples, permission check, tree and namespaces</td><td>—</td></tr>
-</tbody></table></div>
-<p>They will only see their own screens in the menu. To give <strong>the whole panel, read only</strong>, hang each area from <code>Resource:bia</code> (one tuple per area, only once) and give the permission above:</p>
-<pre>+ Resource:bia/identities#parents@Resource:bia
-+ Resource:bia/clients#parents@Resource:bia
-  …and the same with the other areas
-+ Resource:bia#viewers_group@Group:auditors</pre>
-<div class="aviso aviso--ojo"><strong>Two things are always for administrators</strong><p>Writing tuples, because it would be enough to give oneself any permission, and creating recovery codes, because they open any account.</p></div>
-<div class="aviso aviso--peligro"><strong>Managing identities is a position of trust</strong><p>Bia does not let you edit or delete who has permissions in Bia that you do not have. But it does not know the permissions of other applications: whoever manages identities can change the email of an account, recover it and enter them with its permissions.</p></div>
-</section>
-
-
-<section class="receta">
 <h3 id="as-code">Keep tuples in Git</h3>
 <p class="donde"><span class="chip chip--git">Configuration</span></p>
 <p>What defines the platform, such as what each group can do, is best kept in Git: it gets reviewed, there is a history and it can be rebuilt. It is a set of requests to the write API, which a Job or a pipeline makes on deployment:</p>
@@ -576,6 +552,136 @@
 <tr><td>An application to have different rules in staging</td><td>Another object, <code>Application:portal-staging</code>, if both environments share Keto</td></tr>
 <tr><td>Someone to be able to delete a single resource</td><td><code>Resource:&lt;resource&gt;#owners_user@&lt;id&gt;</code> on that object</td></tr>
 </tbody></table></div>
+</section>
+
+
+<h2 id="bia-areas">Share out the administration of Bia</h2>
+<p>Bia protects itself with Keto, like any other application. You do not have to choose between administrator and nothing: the panel is divided into nine sections, and you give each person only the ones they need. Whoever comes in sees only their own in the menu.</p>
+<div class="tabla"><table>
+<thead><tr><th>Level</th><th>What they can do</th><th>Who gives it</th></tr></thead>
+<tbody>
+<tr><th>View</th><td>Open the section and look at it</td><td>Whoever is responsible for it, or an administrator</td></tr>
+<tr><th>Manage</th><td>View and also make changes</td><td>Whoever is responsible for it, or an administrator</td></tr>
+<tr><th>Responsible</th><td>Manage and also decide who else views or manages that section</td><td>An administrator</td></tr>
+<tr><th>Administrator</th><td>Everything, in every section</td><td><a href="#new-admin">Another administrator</a>, with a tuple</td></tr>
+</tbody></table></div>
+<p>In the examples, <strong>Sara</strong> administers Bia, <strong>Leo</strong> and <strong>Eva</strong> help people from your support desk, and <strong>Marta</strong> looks after the connected applications.</p>
+
+
+<section class="receta">
+<h3 id="access-view">See which sections there are and who has them</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Bia › Access</span></p>
+<p>The screen has three tabs: <span class="ruta">Sections</span>, with all of them, even if nobody has them; <span class="ruta">People</span>, with what each person has; and <span class="ruta">Profiles</span>. Administrators and whoever is responsible for a section can see it.</p>
+<figure><a href="img/bia-access.webp"><img src="img/bia-access.webp" alt="Access screen with the administrators and each section, what each level allows and who has it" loading="lazy" width="2360" height="1800"></a><figcaption>Each section explains what each level allows and who has it.</figcaption></figure>
+</section>
+
+
+<section class="receta">
+<h3 id="access-person">Give access to a person</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Bia › Access</span></p>
+<ol class="pasos">
+<li><p>Click <span class="ruta">Give access</span> and search for the person by email or username. They need to have an <a href="kratos.html#new-person">account</a> already.</p></li>
+<li><p>Tick their profiles, if there are any, and choose the level of each section. If a profile already gives them something, it says so next to it: the highest level always counts.</p>
+<figure><a href="img/bia-access-person.webp"><img src="img/bia-access-person.webp" alt="Access dialog for Leo: he has the support profile and, apart from it, can view the OAuth2 clients" loading="lazy" width="2360" height="2200"></a><figcaption>Leo has what the support profile gives and also views the clients.</figcaption></figure></li>
+<li><p>Save. It applies at once; if the person had the panel open, ask them to reload the page to see the new menu.</p></li>
+</ol>
+<p>The person signs in with their usual account and clicks <span class="ruta">Administration</span>, which now appears at the top of <span class="ruta">My account</span>.</p>
+<p><strong>To change or remove access</strong>, find them on the <span class="ruta">People</span> tab and click <span class="ruta">Change</span>. To remove everything, untick their profiles and leave each section on <span class="ruta">No access</span>. Each change stays in the <a href="installation.html#before-opening">log of Bia</a>, with who made it.</p>
+<figure><a href="img/bia-access-people.webp"><img src="img/bia-access-people.webp" alt="People tab with Eva, Leo, Marta and Nuria, their profiles and their sections" loading="lazy" width="2360" height="1400"></a><figcaption>People: what each one has, through a profile and on their own.</figcaption></figure>
+</section>
+
+
+<section class="receta">
+<h3 id="access-profile">Give the same to several people</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Bia › Access › Profiles</span></p>
+<p>A profile is a set of sections with a name. Create one as soon as two people do the same job: when you change it, it changes for all of them.</p>
+<ol class="pasos">
+<li><p>Click <span class="ruta">New profile</span>, name it and choose its sections.</p></li>
+<li><p>Give it to each person from <span class="ruta">Give access</span>.</p></li>
+</ol>
+<figure><a href="img/bia-access-profiles.webp"><img src="img/bia-access-profiles.webp" alt="Profiles tab with the support profile, which manages identities and sessions and views messages, and which Eva and Leo have" loading="lazy" width="2360" height="1400"></a><figcaption>The support profile, with what it gives and who has it.</figcaption></figure>
+<p>To get started, these three cover the most common cases:</p>
+<div class="tabla"><table>
+<thead><tr><th>Profile</th><th>For whom</th><th>Sections</th></tr></thead>
+<tbody>
+<tr><th>support</th><td>Whoever helps people</td><td>Manage Identities and Sessions, view Messages</td></tr>
+<tr><th>integrations</th><td>Whoever connects applications</td><td>Manage OAuth2 clients, view Consents and Tokens</td></tr>
+<tr><th>audit</th><td>Whoever reviews and touches nothing</td><td>View all of them</td></tr>
+</tbody></table></div>
+<p>Deleting a profile takes away from its members what it gave them. What they have on their own stays.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="access-responsible">Let someone else share out a section</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Bia › Access</span></p>
+<p>Give them the <span class="ruta">Responsible</span> level in that section. From then on they decide who views it and who manages it, without asking you. Marta is responsible for the clients, and this is what she sees when she comes in:</p>
+<figure><a href="img/bia-access-responsible.webp"><img src="img/bia-access-responsible.webp" alt="Access as Marta sees it: only the OAuth2 clients section appears, and the menu only has Clients and Access" loading="lazy" width="2360" height="1520"></a><figcaption>Marta only sees her section, in the menu and in Access.</figcaption></figure>
+<p>Someone responsible <strong>cannot</strong> give other sections, make anyone else responsible, touch the profiles or write tuples. They can search for anyone with an account to give them access, but they only see their email or username and their id.</p>
+</section>
+
+
+<section class="receta">
+<h3 id="new-admin">Appoint a Bia administrator</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Tuples</span></p>
+<p><span class="ruta">Access</span> shows who is an administrator, but does not appoint them. That takes this tuple:</p>
+<pre>+ Role:bia-admin#members_user@EVA_ID</pre>
+<div class="tabla"><table>
+<tbody>
+<tr><td><code>Application:bia#configure</code>, Eva</td><td><span class="chip chip--si">allowed</span></td></tr>
+</tbody></table></div>
+<p>Immediate effect: the permission is checked on every request. The first administrator of a new installation <a href="installation.html#first-admin">is created with a script</a>, because there is nobody yet who can enter the panel.</p>
+<div class="aviso aviso--peligro"><strong>It is the most powerful permission of all</strong><p>Whoever administers Bia can write any tuple, including the ones that give them access to everything, and see the data of every account. If they only need one part, <a href="#access-person">give them only that</a>. Give it to few people, and only to accounts with a <a href="kratos.html#second-factor">second factor</a>.</p></div>
+</section>
+
+
+<h3 id="access-sections">What each section includes</h3>
+<div class="tabla" tabindex="0"><table>
+<thead><tr><th>Section</th><th>What they see</th><th>What managing adds</th><th>Object in Keto</th></tr></thead>
+<tbody>
+<tr><th>Identities</th><td>Accounts and their record</td><td>Create, edit, deactivate and delete</td><td><code>bia/identities</code></td></tr>
+<tr><th>Sessions</th><td>Who is signed in</td><td>Revoke them</td><td><code>bia/sessions</code></td></tr>
+<tr><th>Messages</th><td>The emails sent</td><td>—</td><td><code>bia/messages</code></td></tr>
+<tr><th>OAuth2 clients</th><td>The connected applications</td><td>Create, edit, delete, rotate the secret and revoke tokens</td><td><code>bia/clients</code></td></tr>
+<tr><th>Consents</th><td>What each person has allowed</td><td>Revoke them and close their Hydra sessions</td><td><code>bia/consents</code></td></tr>
+<tr><th>Signing keys</th><td>The public part of the keys</td><td>Rotate and delete</td><td><code>bia/keys</code></td></tr>
+<tr><th>Trusted issuers</th><td>The accepted issuers</td><td>Create and delete</td><td><code>bia/trusted-issuers</code></td></tr>
+<tr><th>Tokens</th><td>Whether a token is valid and whose it is</td><td>—</td><td><code>bia/tokens</code></td></tr>
+<tr><th>Keto permissions</th><td>Graph, tuples, permission check, tree and namespaces</td><td>—</td><td><code>bia/tuples</code></td></tr>
+</tbody></table></div>
+<div class="aviso aviso--ojo"><strong>What is always for administrators</strong><p>Creating profiles and naming who is responsible; writing tuples, because it would be enough to give oneself any permission; and creating recovery codes, because they open any account. If support needs one, they have to ask for it, or the person can <a href="kratos.html#forgotten">recover the account themselves by email</a>.</p></div>
+<div class="aviso aviso--peligro"><strong>Managing identities is a position of trust</strong><p>Bia does not let you edit or delete who has permissions in Bia that you do not have. But it does not know the permissions of other applications: whoever manages identities can change the email of an account, recover it and enter them with its permissions.</p></div>
+
+
+<section class="receta">
+<h3 id="access-tuples">The same, with tuples</h3>
+<p class="donde"><span class="chip chip--panel">Bia</span><span class="chip">Permissions › Tuples</span></p>
+<p>Access writes ordinary tuples, so you can also give it from a script or keep it in Git. Each section is an object <code>Resource:bia/…</code> and each profile, a role <code>Role:bia/…</code>:</p>
+<div class="tabla"><table>
+<thead><tr><th>Level</th><th>Relation</th><th>Permission Bia checks</th></tr></thead>
+<tbody>
+<tr><th>View</th><td><code>viewers_*</code></td><td><code>read</code></td></tr>
+<tr><th>Manage</th><td><code>editors_*</code></td><td><code>update</code></td></tr>
+<tr><th>Responsible</th><td><code>owners_*</code></td><td><code>share</code></td></tr>
+</tbody></table></div>
+<p>The support profile and Leo's access from the examples are this:</p>
+<pre>+ Resource:bia/identities#editors_role@Role:bia/support
++ Resource:bia/sessions#editors_role@Role:bia/support
++ Resource:bia/messages#viewers_role@Role:bia/support
++ Role:bia/support#members_user@LEO_ID
++ Resource:bia/clients#viewers_user@LEO_ID</pre>
+<div class="tabla"><table><tbody>
+<tr><td><code>Resource:bia/identities#update</code>, Leo</td><td><span class="chip chip--si">allowed</span></td><td>Through the profile</td></tr>
+<tr><td><code>Resource:bia/clients#read</code>, Leo</td><td><span class="chip chip--si">allowed</span></td><td>On his own</td></tr>
+<tr><td><code>Resource:bia/clients#update</code>, Leo</td><td><span class="chip chip--no">denied</span></td><td>He only views it</td></tr>
+</tbody></table></div>
+<p>With tuples you can do two things the screen does not do, although it shows them. One is <strong>giving a section to a group</strong> you already have:</p>
+<pre>+ Resource:bia/messages#viewers_group@Group:support</pre>
+<p>The other is <strong>giving the whole panel, read only</strong>, in one go. Hang each section from <code>Resource:bia</code>, only once, and give the permission above:</p>
+<pre>+ Resource:bia/identities#parents@Resource:bia
++ Resource:bia/clients#parents@Resource:bia
+  …and the same with the other sections
++ Resource:bia#viewers_group@Group:auditors</pre>
 </section>
 
 

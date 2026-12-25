@@ -131,11 +131,11 @@
 <ol class="pasos">
 <li><p>Click <span class="ruta">Create identity</span> and fill in their data. With the example schema that means email, username, first and last name; the username takes 3 to 32 unaccented letters, numbers, dots, hyphens and underscores.</p>
 <figure><a href="img/kratos-create.webp"><img src="img/kratos-create.webp" alt="Create identity form with email, username, first and last name" loading="lazy" width="2360" height="1520"></a></figure></li>
-<li><p>The account starts <strong>without a password</strong>. In its record, on the <span class="ruta">Account</span> tab, click <span class="ruta">Create recovery code</span>.</p>
+<li><p>The account starts <strong>without a password</strong>. In its record, on the <span class="ruta">Account</span> tab, click <span class="ruta">Create recovery code</span>. Only administrators can.</p>
 <figure><a href="img/kratos-recovery-code.webp"><img src="img/kratos-recovery-code.webp" alt="Dialog with the recovery code and link, both blurred" loading="lazy" width="2360" height="1520"></a></figure></li>
 <li><p>Send the link and the code to the person, ideally through different channels. They are valid for one hour and can be used once.</p></li>
 <li><p>When they open it, they choose their password. Ask them to turn on the <a href="#second-factor">second factor</a> right away.</p></li>
-<li><p>Finally, give them what they need: <a href="keto.html#person-company">their company or team</a> in Keto and, if they will use command-line tools, <a href="hydra.html#credential">a credential of their own</a> in Hydra.</p></li>
+<li><p>Finally, give them what they need: <a href="keto.html#person-company">their company or team</a> in Keto and, if they will use command-line tools, <a href="hydra.html#credential">a credential of their own</a> in Hydra. If they will help administer Bia, give them <a href="keto.html#access-person">only their sections</a>.</p></li>
 </ol>
 <p>A newly created account cannot do anything special. Without permissions in Keto, it only manages its own profile.</p>
 </section>
@@ -277,7 +277,7 @@ done</pre>
 <ol class="pasos">
 <li><p><strong>Deactivate it.</strong> In their record, turn off <span class="ruta">Active identity</span> and save. Their sessions stop working and they cannot sign in again.</p></li>
 <li><p><strong>Disconnect their applications.</strong> <span class="ruta">Connected applications</span> tab: <span class="ruta">Revoke all</span> and <span class="ruta">Close their OAuth2 session</span>. This cancels the tokens.</p></li>
-<li><p><strong>Remove their permissions.</strong> <span class="ruta">Direct permissions</span> tab: remove them all. If they ever come back, they will not regain access by surprise.</p></li>
+<li><p><strong>Remove their permissions.</strong> <span class="ruta">Direct permissions</span> tab: remove them all. Their access to Bia is there too, on the lines that start with <code>bia</code>. If they ever come back, they will not regain access by surprise.</p></li>
 <li><p><strong>Delete their machine credentials</strong>, if they have any, following <a href="hydra.html#cut-access">these steps</a>. They are separate: <code>dev-marta</code> is not linked to Marta's account, and would keep working.</p></li>
 <li><p><strong>Change the shared secrets</strong> they knew.</p></li>
 </ol>
@@ -310,7 +310,7 @@ curl -s "http://127.0.0.1:4466/relation-tuples?subject_id=$ID"</pre>
 <p class="donde"><span class="chip chip--panel">Bia</span></p>
 <ol class="pasos">
 <li><p>Turn off <span class="ruta">Active identity</span> and revoke all their applications, as in offboarding.</p></li>
-<li><p>Look in <span class="ruta">Users › Sessions</span> at which devices they signed in from, and in <span class="ruta">Direct permissions</span> for anything you do not recognize. If they are an administrator, also review the Hydra clients, the trusted issuers and the Keto tuples: other ways in may have been created.</p></li>
+<li><p>Look in <span class="ruta">Users › Sessions</span> at which devices they signed in from, and in <span class="ruta">Direct permissions</span> for anything you do not recognize. If they are an administrator or <a href="keto.html#access-responsible">responsible for a section</a>, also review who they gave access to in <span class="ruta">Bia › Access</span>, the Hydra clients, the trusted issuers and the Keto tuples: other ways in may have been created.</p></li>
 <li><p>Talk to the person through another channel. Check that the email in their record is still theirs.</p></li>
 <li><p>Close all their sessions, activate the account and create a recovery code. <strong>Changing the password does not close open sessions</strong>: that is why they are closed first.</p></li>
 <li><p>Have them review the sign-in methods in their account and delete any passkeys, keys, linked accounts or apps that are not theirs.</p></li>

@@ -168,8 +168,9 @@ KETO_NAMESPACES_FILE=/etc/keto-opl/namespaces.ts</pre>
 <p class="donde"><span class="chip">administración de la plataforma</span><span class="chip">una vez por instalación</span></p>
 <p>Todavía no hay nadie que pueda entrar en el panel, así que el primero se crea por fuera. La cuenta tiene que existir ya.</p>
 <ol class="pasos">
-<li><p>Consigue acceso a las API internas. En Kubernetes, con un túnel en dos terminales:</p>
+<li><p>Consigue acceso a las API internas. En Kubernetes, con un túnel en tres terminales:</p>
 <pre>kubectl -n identity port-forward svc/kratos-admin 4434:80</pre>
+<pre>kubectl -n identity port-forward svc/keto-read 4466:80</pre>
 <pre>kubectl -n identity port-forward svc/keto-write 4467:80</pre></li>
 <li><p>Desde el repositorio de Bia:</p>
 <pre>npm run ory:grant-admin -- sara@example.com</pre></li>

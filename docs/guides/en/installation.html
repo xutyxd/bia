@@ -170,8 +170,9 @@ KETO_NAMESPACES_FILE=/etc/keto-opl/namespaces.ts</pre>
 <p class="donde"><span class="chip">platform administration</span><span class="chip">once per installation</span></p>
 <p>Nobody can enter the panel yet, so the first one is created from the outside. The account must already exist.</p>
 <ol class="pasos">
-<li><p>Get access to the internal APIs. In Kubernetes, with a tunnel in two terminals:</p>
+<li><p>Get access to the internal APIs. In Kubernetes, with a tunnel in three terminals:</p>
 <pre>kubectl -n identity port-forward svc/kratos-admin 4434:80</pre>
+<pre>kubectl -n identity port-forward svc/keto-read 4466:80</pre>
 <pre>kubectl -n identity port-forward svc/keto-write 4467:80</pre></li>
 <li><p>From the Bia repository:</p>
 <pre>npm run ory:grant-admin -- sara@example.com</pre></li>

@@ -62,6 +62,7 @@ In `xuty-dev` (`~/Documentos/dev/infra/xuty-dev`), with the image `xutyxd/bia:<v
 
     ```bash
     kubectl -n identity port-forward svc/kratos-admin 4434:80
+    kubectl -n identity port-forward svc/keto-read 4466:80
     kubectl -n identity port-forward svc/keto-write 4467:80
     npm run ory:grant-admin -- user@example.com
     ```

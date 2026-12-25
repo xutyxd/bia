@@ -4,10 +4,11 @@
  *
  *   npm run ory:grant-admin -- user@example.com
  *
- * Uses the admin API of Kratos and the write API of Keto, both private: locally the ones of docker-compose,
+ * Uses the admin API of Kratos and the read and write APIs of Keto, all private: locally the ones of docker-compose,
  * in the cluster through `kubectl port-forward` (see docs/deploy.md).
  */
 const kratosAdminUrl = process.env.KRATOS_ADMIN_URL || 'http://localhost:4434';
+const ketoReadUrl = process.env.KETO_READ_URL || 'http://localhost:4466';
 const ketoWriteUrl = process.env.KETO_WRITE_URL || 'http://localhost:4467';
 const application = process.env.KETO_APPLICATION || 'bia';
 const role = `${application}-admin`;
@@ -29,12 +30,22 @@ async function call(url, options) {
     return response.json();
 }
 
-const createRelation = (relation) =>
-    call(`${ketoWriteUrl}/admin/relation-tuples`, {
+/** Keto does not prevent duplicates: every PUT adds a copy, so an existing tuple is not written again */
+async function ensureRelation({ subject_set, ...relation }) {
+    const subject = Object.entries(subject_set ?? {}).map(([name, value]) => [`subject_set.${name}`, value]);
+    const query = new URLSearchParams([...Object.entries(relation), ...subject]);
+    const { relation_tuples } = await call(`${ketoReadUrl}/relation-tuples?${query}`);
+
+    if (relation_tuples.length) {
+        return;
+    }
+
+    await call(`${ketoWriteUrl}/admin/relation-tuples`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(relation),
+        body: JSON.stringify({ ...relation, subject_set }),
     });
+}
 
 const params = new URLSearchParams({ credentials_identifier: identifier });
 const [identity] = await call(`${kratosAdminUrl}/admin/identities?${params}`);
@@ -44,12 +55,12 @@ if (!identity) {
     process.exit(1);
 }
 
-await createRelation({
+await ensureRelation({
     namespace: 'Application',
     object: application,
     relation: 'app.configure',
     subject_set: { namespace: 'Role', object: role, relation: '' },
 });
-await createRelation({ namespace: 'Role', object: role, relation: 'members_user', subject_id: identity.id });
+await ensureRelation({ namespace: 'Role', object: role, relation: 'members_user', subject_id: identity.id });
 
 console.log(`${identifier} (${identity.id}) can administrate ${application}`);

@@ -156,7 +156,7 @@
                             {{ 'admin.keto.graph.plug_into' | transloco }}
                         </button>
                     }
-                    @if (node.draft) {
+                    @if (node.draft && graphService.discardable(node)) {
                         <button s84-button="text" size="sm" (click)="graphService.discard(node)">
                             {{ 'admin.keto.graph.discard' | transloco }}
                         </button>

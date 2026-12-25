@@ -1,21 +1,30 @@
 {
     "type": "string",
-    "description": "What it can do in an area of the administration",
+    "description": "What it can do in an area of the administration: see it, change it, or give others access to it",
     "enum": [
         "identities:view",
         "identities:manage",
+        "identities:grant",
         "sessions:view",
         "sessions:manage",
+        "sessions:grant",
         "messages:view",
+        "messages:grant",
         "clients:view",
         "clients:manage",
+        "clients:grant",
         "consents:view",
         "consents:manage",
+        "consents:grant",
         "keys:view",
         "keys:manage",
+        "keys:grant",
         "trusted-issuers:view",
         "trusted-issuers:manage",
+        "trusted-issuers:grant",
         "tokens:view",
-        "tuples:view"
+        "tokens:grant",
+        "tuples:view",
+        "tuples:grant"
     ]
 }

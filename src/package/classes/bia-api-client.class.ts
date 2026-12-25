@@ -4,6 +4,10 @@ import type { paths } from '../../openapi/specification';
 
 import type { IBiaApiClientOptions } from '../interfaces/bia-api-client-options.interface';
 
+import type { Access } from '../types/access/access.type';
+import type { AccessIdentity } from '../types/access/access-identity.type';
+import type { AccessProfileSave } from '../types/access/access-profile-save.type';
+import type { AccessUpdate } from '../types/access/access-update.type';
 import type { Flow } from '../types/kratos/flow.type';
 import type { FlowError } from '../types/kratos/flow-error.type';
 import type { FlowType } from '../types/kratos/flow-type.type';
@@ -350,6 +354,32 @@ export class BiaApiClient {
             expand: (query: ExpandQuery) =>
                 this.unwrap<ExpandTree>(this.client.GET('/api/admin/keto/expand', { params: { query } })),
             namespaces: () => this.unwrap<KetoNamespace[]>(this.client.GET('/api/admin/keto/namespaces')),
+        },
+        /** Who can use each area of the administration. For administrators and who can grant some area */
+        access: {
+            get: () => this.unwrap<Access>(this.client.GET('/api/admin/access')),
+            /** Only id and name: it does not need the permission to view identities */
+            search: (search: string) =>
+                this.unwrap<AccessIdentity[]>(
+                    this.client.GET('/api/admin/access/identities', { params: { query: { search } } }),
+                ),
+            /** The areas that are not named stay as they are */
+            update: (identityId: string, body: AccessUpdate) =>
+                this.unwrap<void>(
+                    this.client.PUT('/api/admin/access/identities/{identityId}', {
+                        params: { path: { identityId } },
+                        body,
+                    }),
+                ),
+            /** Creates it or replaces its levels */
+            saveProfile: (profile: string, body: AccessProfileSave) =>
+                this.unwrap<void>(
+                    this.client.PUT('/api/admin/access/profiles/{profile}', { params: { path: { profile } }, body }),
+                ),
+            deleteProfile: (profile: string) =>
+                this.unwrap<void>(
+                    this.client.DELETE('/api/admin/access/profiles/{profile}', { params: { path: { profile } } }),
+                ),
         },
     };
 }

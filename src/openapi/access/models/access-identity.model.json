@@ -1,0 +1,15 @@
+{
+    "type": "object",
+    "required": [
+        "id"
+    ],
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "name": {
+            "type": "string",
+            "description": "Email or username. Missing when Kratos does not know the id"
+        }
+    }
+}

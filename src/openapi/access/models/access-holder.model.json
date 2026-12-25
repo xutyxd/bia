@@ -1,0 +1,17 @@
+{
+    "type": "object",
+    "description": "Who has something: one of the three",
+    "properties": {
+        "identity": {
+            "$ref": "access-identity.model.json"
+        },
+        "profile": {
+            "type": "string",
+            "description": "Name of a profile"
+        },
+        "subject": {
+            "type": "string",
+            "description": "Any other subject of Keto, like a group (`Group:support`). It is changed in its tuples"
+        }
+    }
+}

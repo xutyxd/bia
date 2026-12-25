@@ -1,0 +1,31 @@
+{
+    "type": "object",
+    "required": [
+        "areas",
+        "profiles",
+        "administrators"
+    ],
+    "properties": {
+        "areas": {
+            "type": "array",
+            "description": "Every area, also the ones nobody has. Who is not an administrator only gets the ones it can grant",
+            "items": {
+                "$ref": "access-area.model.json"
+            }
+        },
+        "profiles": {
+            "type": "array",
+            "description": "Only for administrators, empty for the rest",
+            "items": {
+                "$ref": "access-profile.model.json"
+            }
+        },
+        "administrators": {
+            "type": "array",
+            "description": "Who has everything. Only for administrators, empty for the rest",
+            "items": {
+                "$ref": "access-holder.model.json"
+            }
+        }
+    }
+}

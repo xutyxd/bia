@@ -1,5 +1,6 @@
 /** What someone did: `<what>.<verb>`. They are searched in the logs: renaming one breaks the queries of who uses them */
 export type AuditAction =
+    | 'access.update'
     | 'client.create'
     | 'client.delete'
     | 'client.revoke_tokens'

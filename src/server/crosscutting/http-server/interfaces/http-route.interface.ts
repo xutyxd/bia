@@ -10,8 +10,8 @@ export interface IHTTPRoute {
     path?: string;
     method: EHTTPMethod;
     action: (request: Request, response: Response, next: NextFunction) => void;
-    /** Who can call it, below /api/admin. Without it, only administrators */
-    permission?: Permission;
+    /** Who can call it, below /api/admin: any of them is enough. Without it, only administrators */
+    permission?: Permission | Permission[];
     /** What it does, when who calls it has to be written in the logs */
     audit?: AuditAction;
     middlewares?: {

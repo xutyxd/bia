@@ -70,6 +70,7 @@ describe('AuthService', () => {
         it.each([
             ['clients:view', 'read'],
             ['clients:manage', 'update'],
+            ['clients:grant', 'share'],
         ] as const)('should check %s as %s on the area', async (permission, relation) => {
             ketoService.check.mockResolvedValue(false);
             ketoService.checkAll.mockResolvedValue([true]);
@@ -78,6 +79,16 @@ describe('AuthService', () => {
             expect(ketoService.checkAll).toHaveBeenCalledWith([
                 { namespace: 'Resource', object: 'bia/clients', relation, subjectId: IDENTITY_ID },
             ]);
+        });
+
+        it.each([
+            [[false, true], true],
+            [[false, false], false],
+        ])('should be enough with any of several permissions (%j)', async (answers, expected) => {
+            ketoService.check.mockResolvedValue(false);
+            ketoService.checkAll.mockResolvedValue(answers);
+
+            await expect(service.can(IDENTITY_ID, ['clients:grant', 'keys:grant'])).resolves.toBe(expected);
         });
 
         it('should throw when Keto fails', async () => {
@@ -129,6 +140,7 @@ describe('AuthService', () => {
             [['identities:manage'], [], true],
             [['identities:manage', 'keys:view'], ['keys:view'], true],
             [['identities:manage'], ['keys:view'], false],
+            [['identities:manage'], ['identities:manage', 'identities:grant'], false],
             [PERMISSIONS, 'admin', false],
         ] as [string[] | 'admin', string[] | 'admin', boolean][])(
             'should compare %j with %j',

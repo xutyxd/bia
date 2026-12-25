@@ -1,3 +1,4 @@
+import { IAccessController } from '../../access';
 import { IHTTPController, IHTTPMiddleware } from '../../crosscutting/http-server/interfaces';
 
 import { HTTPServer } from '../../crosscutting/http-server/classes/http-server.class';
@@ -41,6 +42,7 @@ describe('AdminController', () => {
                 getController('/kratos') as IKratosController,
                 getController('/hydra') as IHydraController,
                 getController('/keto') as IKetoController,
+                getController('/access') as IAccessController,
             ),
         );
         server.start();
@@ -51,7 +53,7 @@ describe('AdminController', () => {
     });
 
     describe('AdminController instance', () => {
-        it.each(['kratos', 'hydra', 'keto'])('should protect %s with a permission', async (path) => {
+        it.each(['kratos', 'hydra', 'keto', 'access'])('should protect %s with a permission', async (path) => {
             const calls: string[] = [];
             start(getMiddleware(calls, 'origin'), getMiddleware(calls, 'session'), getMiddleware(calls, 'permission', true));
 

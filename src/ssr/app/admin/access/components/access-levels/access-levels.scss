@@ -1,0 +1,48 @@
+.access-levels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--s84-outline-variant);
+    border-radius: var(--s84-radius-sm);
+    background: var(--s84-surface-container-low);
+    list-style: none;
+
+    &__area {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--s84-space-sm) var(--s84-space-md);
+        padding: var(--s84-space-sm) var(--s84-space-md);
+        border-inline-start: 4px solid transparent;
+
+        &:not(:last-child) {
+            border-bottom: 1px solid var(--s84-outline-variant);
+        }
+
+        &--on {
+            border-inline-start-color: var(--s84-primary);
+        }
+    }
+
+    &__text {
+        display: grid;
+        flex: 1 1 260px;
+        gap: 2px;
+    }
+
+    &__profile {
+        color: var(--s84-tertiary);
+        font: var(--s84-type-body-sm);
+    }
+}
+
+/* The four levels do not fit in a row on phones */
+@media (max-width: 599px) {
+    .access-levels s84-button-toggle-group {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+}

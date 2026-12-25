@@ -265,7 +265,8 @@
             "groups": {
                 "kratos": "Usuarios",
                 "hydra": "OAuth2",
-                "keto": "Permisos"
+                "keto": "Permisos",
+                "bia": "Bia"
             },
             "items": {
                 "identities": "Identidades",
@@ -280,7 +281,8 @@
                 "relation_tuples": "Tuplas",
                 "check": "Comprobar permiso",
                 "expand": "Árbol de permisos",
-                "namespaces": "Namespaces"
+                "namespaces": "Namespaces",
+                "access": "Accesos"
             }
         },
         "identities": {
@@ -664,7 +666,9 @@
                 "truncated": "Hay demasiadas relaciones para dibujarlas: se muestran {{ count }}. Usa «Aislar…» para ver completo lo que te interesa.",
                 "empty": "No hay relaciones todavía. Añade dos módulos y conéctalos.",
                 "empty_around": "Keto no conoce ninguna relación de este nodo.",
-                "open": "Ver en el grafo"
+                "open": "Ver en el grafo",
+                "hide_areas": "Ocultar secciones de Bia",
+                "show_areas": "Mostrar secciones de Bia"
             },
             "tuples": {
                 "title": "Tuplas de relación",
@@ -729,6 +733,101 @@
                 "no_relations": "Sin relaciones: solo se usa como sujeto.",
                 "permissions": "Permisos"
             }
+        },
+        "access": {
+            "title": "Accesos",
+            "give": "Dar acceso",
+            "hint": "Quién puede usar cada sección de esta administración. Aquí están todas, aunque todavía no las tenga nadie.",
+            "granter_hint": "Las secciones de las que eres responsable: puedes decidir quién más las ve o las gestiona.",
+            "tabs": {
+                "areas": "Secciones",
+                "people": "Personas",
+                "profiles": "Perfiles"
+            },
+            "levels": {
+                "none": "Sin acceso",
+                "view": "Ver",
+                "manage": "Gestionar",
+                "grant": "Responsable"
+            },
+            "legend": {
+                "view": "Entra en la sección y la consulta, sin cambiar nada.",
+                "manage": "Además de ver, hace cambios.",
+                "grant": "Además de gestionar, decide quién más ve o gestiona esa sección. Solo un administrador nombra responsables."
+            },
+            "grant_hint": "Gestiona la sección y decide quién más la ve o la gestiona.",
+            "areas": {
+                "identities": {
+                    "name": "Identidades",
+                    "view": "Buscar cuentas y ver su ficha.",
+                    "manage": "Crear, editar, desactivar y borrar cuentas. Es un puesto de confianza: puede cambiar el correo de otra persona."
+                },
+                "sessions": {
+                    "name": "Sesiones",
+                    "view": "Ver quién tiene la sesión iniciada y desde dónde.",
+                    "manage": "Cerrar sesiones de otras personas."
+                },
+                "messages": {
+                    "name": "Mensajes",
+                    "view": "Ver los correos que se han enviado y si han llegado a salir."
+                },
+                "clients": {
+                    "name": "Clientes OAuth2",
+                    "view": "Ver las aplicaciones que usan este inicio de sesión.",
+                    "manage": "Crear, editar y borrar aplicaciones, y renovar su secreto."
+                },
+                "consents": {
+                    "name": "Consentimientos",
+                    "view": "Ver a qué aplicaciones ha dado permiso cada persona.",
+                    "manage": "Retirar esos permisos."
+                },
+                "keys": {
+                    "name": "Claves de firma",
+                    "view": "Ver la parte pública de las claves.",
+                    "manage": "Renovar y borrar claves. Afecta a todas las aplicaciones."
+                },
+                "trusted-issuers": {
+                    "name": "Emisores de confianza",
+                    "view": "Ver los emisores externos aceptados.",
+                    "manage": "Añadir y quitar emisores. Un emisor puede pedir accesos en nombre de otras personas."
+                },
+                "tokens": {
+                    "name": "Tokens",
+                    "view": "Comprobar si un token es válido y de quién es."
+                },
+                "tuples": {
+                    "name": "Permisos de Keto",
+                    "view": "Ver el grafo, las tuplas y las comprobaciones de todas las aplicaciones, sin cambiarlas."
+                }
+            },
+            "administrators": "Administradores",
+            "administrators_hint": "Tienen todas las secciones y además nombran responsables, crean perfiles, escriben tuplas y generan códigos de recuperación.",
+            "nobody": "Nadie todavía",
+            "parents": "También quien tenga ese nivel en: {{ parents }}.",
+            "subject_hint": "No es una persona ni un perfil: se cambia en las tuplas de Keto.",
+            "profile_badge": "Perfil {{ name }}",
+            "by_profile": "El perfil {{ profile }} ya le da: {{ level }}.",
+            "columns": {
+                "person": "Persona"
+            },
+            "empty_people": "Nadie tiene todavía acceso a una sección.",
+            "people_hint": "No salen los administradores ni quien entra a través de un grupo: están en Secciones.",
+            "person_title": "Acceso de {{ name }}",
+            "pick_hint": "Busca a la persona. Tiene que tener ya una cuenta.",
+            "person_profiles_hint": "Conjuntos de secciones ya preparados.",
+            "person_areas_hint": "Lo que tiene por su cuenta, aparte de sus perfiles. Si coincide con un perfil, cuenta el nivel más alto.",
+            "person_granter_hint": "Solo puedes cambiar las secciones de las que eres responsable.",
+            "profiles_hint": "Un perfil junta secciones para no darlas una a una: por ejemplo, soporte gestiona identidades y sesiones. Si cambias el perfil, cambia para todos los que lo tienen.",
+            "empty_profiles": "Todavía no hay perfiles.",
+            "members": "Quién lo tiene",
+            "profile_create": "Nuevo perfil",
+            "profile_name": "Nombre",
+            "profile_name_hint": "Por ejemplo, soporte.",
+            "profile_name_result": "Se guardará como {{ name }}.",
+            "profile_taken": "Ya hay un perfil con ese nombre.",
+            "profile_affects": "Los cambios se aplican enseguida a quien tiene este perfil ({{ count }}).",
+            "profile_delete": "Eliminar perfil",
+            "profile_delete_confirm": "Se eliminará el perfil {{ name }} y quien lo tiene ({{ count }}) perderá lo que le daba."
         }
     },
     "kratos": {

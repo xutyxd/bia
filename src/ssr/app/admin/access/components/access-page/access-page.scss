@@ -1,0 +1,36 @@
+h3 {
+    font: var(--s84-type-title-md);
+}
+
+.access-page {
+    &__tab {
+        display: grid;
+        gap: var(--s84-space-lg);
+        padding-top: var(--s84-space-md);
+    }
+
+    &__areas {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+        gap: var(--s84-space-md);
+    }
+
+    &__levels {
+        display: grid;
+        gap: var(--s84-space-md);
+        margin: 0;
+
+        > div {
+            display: grid;
+            gap: var(--s84-space-xs);
+        }
+
+        dt {
+            display: grid;
+        }
+
+        dd {
+            margin: 0;
+        }
+    }
+}

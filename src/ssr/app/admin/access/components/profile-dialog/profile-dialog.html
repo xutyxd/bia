@@ -1,0 +1,50 @@
+<form novalidate (submit)="save($event)">
+    <s84-dialog-header>
+        <span s84DialogTitle>{{
+            data.profile
+                ? ('admin.access.profile_badge' | transloco: { name: data.profile.name })
+                : ('admin.access.profile_create' | transloco)
+        }}</span>
+    </s84-dialog-header>
+    <s84-dialog-content>
+        <div class="app-section">
+            @if (!data.profile) {
+                <s84-form-field>
+                    <s84-label>{{ 'admin.access.profile_name' | transloco }}</s84-label>
+                    <input
+                        s84Input
+                        name="name"
+                        required
+                        autocomplete="off"
+                        [ngModel]="text()"
+                        (ngModelChange)="text.set($event)"
+                    />
+                    <s84-hint>{{
+                        name()
+                            ? ('admin.access.profile_name_result' | transloco: { name: name() })
+                            : ('admin.access.profile_name_hint' | transloco)
+                    }}</s84-hint>
+                </s84-form-field>
+                @if (taken()) {
+                    <p class="app-message app-message--error" role="alert">
+                        {{ 'admin.access.profile_taken' | transloco }}
+                    </p>
+                }
+            } @else if (data.profile.members.length) {
+                <p class="app-message">
+                    {{ 'admin.access.profile_affects' | transloco: { count: data.profile.members.length } }}
+                </p>
+            }
+            <app-access-levels [areas]="data.access.areas" [admin]="true" [(levels)]="levels" />
+            @if (error(); as error) {
+                <p class="app-message app-message--error" role="alert">{{ error }}</p>
+            }
+        </div>
+    </s84-dialog-content>
+    <s84-dialog-actions>
+        <button s84-button type="button" s84DialogClose>{{ 'common.cancel' | transloco }}</button>
+        <button s84-button="filled" type="submit" [disabled]="saving() || !ready()">
+            {{ 'common.save' | transloco }}
+        </button>
+    </s84-dialog-actions>
+</form>

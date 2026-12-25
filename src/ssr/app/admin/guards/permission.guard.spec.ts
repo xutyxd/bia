@@ -24,6 +24,13 @@ describe('permissionGuard', () => {
         expect(run(permissionGuard('clients:view'), ['clients:view'])).toBe(true);
     });
 
+    it.each<[Permission, boolean | string]>([
+        ['keys:grant', true],
+        ['keys:view', '/forbidden'],
+    ])('should be enough with any of several (%s)', (permission, expected) => {
+        expect(run(permissionGuard(['clients:grant', 'keys:grant']), [permission])).toBe(expected);
+    });
+
     it('should not let in without it', () => {
         expect(run(permissionGuard('clients:manage'), ['clients:view'])).toBe('/forbidden');
     });

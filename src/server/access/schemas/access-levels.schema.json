@@ -1,0 +1,75 @@
+{
+    "type": "object",
+    "properties": {
+        "identities": {
+            "enum": [
+                "none",
+                "view",
+                "manage",
+                "grant"
+            ]
+        },
+        "sessions": {
+            "enum": [
+                "none",
+                "view",
+                "manage",
+                "grant"
+            ]
+        },
+        "messages": {
+            "enum": [
+                "none",
+                "view",
+                "grant"
+            ]
+        },
+        "clients": {
+            "enum": [
+                "none",
+                "view",
+                "manage",
+                "grant"
+            ]
+        },
+        "consents": {
+            "enum": [
+                "none",
+                "view",
+                "manage",
+                "grant"
+            ]
+        },
+        "keys": {
+            "enum": [
+                "none",
+                "view",
+                "manage",
+                "grant"
+            ]
+        },
+        "trusted-issuers": {
+            "enum": [
+                "none",
+                "view",
+                "manage",
+                "grant"
+            ]
+        },
+        "tokens": {
+            "enum": [
+                "none",
+                "view",
+                "grant"
+            ]
+        },
+        "tuples": {
+            "enum": [
+                "none",
+                "view",
+                "grant"
+            ]
+        }
+    },
+    "additionalProperties": false
+}

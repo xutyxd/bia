@@ -20,14 +20,14 @@ export class ValidatePermission implements IValidatePermission {
         @inject(OryTokens.IOryErrorService) private readonly oryErrorService: IOryErrorService,
     ) {}
 
-    public for(permission?: Permission): IHTTPMiddleware {
+    public for(permission?: Permission | Permission[]): IHTTPMiddleware {
         return {
             handle: (_request: Request, response: Response, next: NextFunction) =>
                 this.validate(response, next, permission),
         };
     }
 
-    private async validate(response: Response, next: NextFunction, permission?: Permission) {
+    private async validate(response: Response, next: NextFunction, permission?: Permission | Permission[]) {
         const { identity } = response.locals['session'] as ICurrentSession;
 
         try {
@@ -37,7 +37,9 @@ export class ValidatePermission implements IValidatePermission {
 
             if (!allowed) {
                 new ForbiddenHTTPResponse(
-                    permission ? `The permission ${permission} is required.` : 'Administrator permission is required.',
+                    permission
+                        ? `The permission ${[permission].flat().join(' or ')} is required.`
+                        : 'Administrator permission is required.',
                 ).reply(response);
                 return;
             }

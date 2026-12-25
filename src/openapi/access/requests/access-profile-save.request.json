@@ -1,0 +1,12 @@
+{
+    "type": "object",
+    "required": [
+        "levels"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "levels": {
+            "$ref": "../models/access-levels.model.json"
+        }
+    }
+}

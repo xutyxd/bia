@@ -1,5 +1,6 @@
 import { Container } from 'inversify';
 
+import { accessModule } from '../../access';
 import { AdminTokens, adminModule } from '../../admin';
 import { AuthTokens, authModule } from '../../auth';
 import { FlowTokens, hydraModules } from '../../hydra';
@@ -21,7 +22,16 @@ function routesOf({ path, routes, subControllers = [] }: IHTTPController): IHTTP
 
 describe('Audited routes', () => {
     const container = new Container();
-    container.load(commonModule, oryModule, authModule, ...kratosModules, ...hydraModules, ...ketoModules, adminModule);
+    container.load(
+        commonModule,
+        oryModule,
+        authModule,
+        ...kratosModules,
+        ...hydraModules,
+        ...ketoModules,
+        accessModule,
+        adminModule,
+    );
 
     const routes = [AdminTokens.IAdminController, AuthTokens.IMeController, FlowTokens.IOAuth2FlowController]
         .flatMap((token) => routesOf(container.get<IHTTPController>(token)))

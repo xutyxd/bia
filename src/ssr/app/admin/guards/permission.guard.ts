@@ -7,7 +7,7 @@ import { ADMIN_MENU } from '../consts/admin-menu.const';
 import { MeService } from '../services/me.service';
 
 /** Screens below `adminGuard`, which already loaded who the user is. The API checks the permission again */
-export function permissionGuard(permission: Permission): CanActivateFn {
+export function permissionGuard(permission: Permission | Permission[]): CanActivateFn {
     return () => inject(MeService).can(permission) || inject(Router).parseUrl('/forbidden');
 }
 

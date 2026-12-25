@@ -1,0 +1,221 @@
+<div class="app-page">
+    <header class="app-page-header">
+        <h1>{{ 'admin.access.title' | transloco }}</h1>
+        <button s84-button="filled" [disabled]="!access()" (click)="edit()">
+            <s84-icon>add</s84-icon>
+            {{ 'admin.access.give' | transloco }}
+        </button>
+    </header>
+    <p class="app-muted">{{ (admin() ? 'admin.access.hint' : 'admin.access.granter_hint') | transloco }}</p>
+
+    @if (error(); as error) {
+        <p class="app-message app-message--error" role="alert">{{ error }}</p>
+    }
+
+    @if (resource.error()) {
+        <p role="alert">{{ 'common.load_error' | transloco }}</p>
+    } @else if (access(); as access) {
+        <s84-tab-group [aria-label]="'admin.access.title' | transloco">
+            <s84-tab [label]="'admin.access.tabs.areas' | transloco">
+                <div class="access-page__tab">
+                    <dl class="app-details">
+                        @for (level of ['view', 'manage', 'grant']; track level) {
+                            <dt>{{ 'admin.access.levels.' + level | transloco }}</dt>
+                            <dd>{{ 'admin.access.legend.' + level | transloco }}</dd>
+                        }
+                    </dl>
+                    <div class="access-page__areas">
+                        @if (admin()) {
+                            <s84-card>
+                                <s84-card-content>
+                                    <section class="app-section">
+                                        <h2>{{ 'admin.access.administrators' | transloco }}</h2>
+                                        <p class="app-muted">{{ 'admin.access.administrators_hint' | transloco }}</p>
+                                        <div class="app-badges">
+                                            @for (holder of access.administrators; track $index) {
+                                                <app-access-holder [holder]="holder" />
+                                            }
+                                        </div>
+                                    </section>
+                                </s84-card-content>
+                            </s84-card>
+                        }
+                        @for (item of access.areas; track item.area) {
+                            <s84-card [attr.data-area]="item.area">
+                                <s84-card-content>
+                                    <section class="app-section">
+                                        <h2>{{ 'admin.access.areas.' + item.area + '.name' | transloco }}</h2>
+                                        <dl class="access-page__levels">
+                                            @for (level of item.levels; track level) {
+                                                <div>
+                                                    <dt>
+                                                        <strong>{{ 'admin.access.levels.' + level | transloco }}</strong>
+                                                        @if (level !== 'grant') {
+                                                            <span class="app-muted">{{
+                                                                'admin.access.areas.' + item.area + '.' + level
+                                                                    | transloco
+                                                            }}</span>
+                                                        }
+                                                    </dt>
+                                                    <dd class="app-badges">
+                                                        @for (holder of holders(item, level); track $index) {
+                                                            <app-access-holder [holder]="holder" />
+                                                        } @empty {
+                                                            <span class="app-muted">{{
+                                                                'admin.access.nobody' | transloco
+                                                            }}</span>
+                                                        }
+                                                    </dd>
+                                                </div>
+                                            }
+                                        </dl>
+                                        @if (item.parents.length) {
+                                            <p class="app-muted">
+                                                {{
+                                                    'admin.access.parents'
+                                                        | transloco: { parents: item.parents.join(', ') }
+                                                }}
+                                            </p>
+                                        }
+                                        @if (canViewTuples()) {
+                                            <a
+                                                class="app-code"
+                                                routerLink="/admin/keto/graph"
+                                                [queryParams]="{ namespace: 'Resource', object: item.object }"
+                                                >Resource:{{ item.object }}</a
+                                            >
+                                        }
+                                    </section>
+                                </s84-card-content>
+                            </s84-card>
+                        }
+                    </div>
+                </div>
+            </s84-tab>
+
+            <s84-tab [label]="'admin.access.tabs.people' | transloco">
+                <div class="access-page__tab">
+                    @if (people().length) {
+                        <div class="app-table-wrapper">
+                            <table class="app-table">
+                                <thead>
+                                    <tr>
+                                        <th>{{ 'admin.access.columns.person' | transloco }}</th>
+                                        @if (admin()) {
+                                            <th>{{ 'admin.access.tabs.profiles' | transloco }}</th>
+                                        }
+                                        <th>{{ 'admin.access.tabs.areas' | transloco }}</th>
+                                        <th>
+                                            <span class="app-visually-hidden">{{ 'common.actions' | transloco }}</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (person of people(); track person.identity.id) {
+                                        <tr>
+                                            <td [title]="person.identity.id">
+                                                {{ person.identity.name ?? person.identity.id }}
+                                            </td>
+                                            @if (admin()) {
+                                                <td>
+                                                    <div class="app-badges">
+                                                        @for (profile of person.profiles; track profile) {
+                                                            <s84-badge color="tertiary">{{ profile }}</s84-badge>
+                                                        }
+                                                    </div>
+                                                </td>
+                                            }
+                                            <td>
+                                                <div class="app-badges">
+                                                    @for (entry of entries(person.levels); track entry.area) {
+                                                        <s84-badge color="neutral"
+                                                            >{{
+                                                                'admin.access.areas.' + entry.area + '.name' | transloco
+                                                            }}: {{ 'admin.access.levels.' + entry.level | transloco }}</s84-badge
+                                                        >
+                                                    }
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <button s84-button="text" (click)="edit(person.identity)">
+                                                    {{ 'common.change' | transloco }}
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    } @else {
+                        <p>{{ 'admin.access.empty_people' | transloco }}</p>
+                    }
+                    @if (admin()) {
+                        <p class="app-muted">{{ 'admin.access.people_hint' | transloco }}</p>
+                    }
+                </div>
+            </s84-tab>
+
+            @if (admin()) {
+                <s84-tab [label]="'admin.access.tabs.profiles' | transloco">
+                    <div class="access-page__tab">
+                        <div class="app-page-header">
+                            <p class="app-muted">{{ 'admin.access.profiles_hint' | transloco }}</p>
+                            <button s84-button="outlined" (click)="editProfile()">
+                                <s84-icon>add</s84-icon>
+                                {{ 'admin.access.profile_create' | transloco }}
+                            </button>
+                        </div>
+                        <div class="access-page__areas">
+                            @for (profile of access.profiles; track profile.name) {
+                                <s84-card>
+                                    <s84-card-content>
+                                        <section class="app-section">
+                                            <h2>{{ profile.name }}</h2>
+                                            <div class="app-badges">
+                                                @for (entry of entries(profile.levels); track entry.area) {
+                                                    <s84-badge color="neutral"
+                                                        >{{ 'admin.access.areas.' + entry.area + '.name' | transloco }}:
+                                                        {{ 'admin.access.levels.' + entry.level | transloco }}</s84-badge
+                                                    >
+                                                }
+                                            </div>
+                                            <h3>{{ 'admin.access.members' | transloco }}</h3>
+                                            <div class="app-badges">
+                                                @for (member of profile.members; track $index) {
+                                                    <app-access-holder [holder]="member" />
+                                                } @empty {
+                                                    <span class="app-muted">{{ 'admin.access.nobody' | transloco }}</span>
+                                                }
+                                            </div>
+                                            <div class="app-actions">
+                                                <button
+                                                    s84-button="outlined"
+                                                    [disabled]="busy()"
+                                                    (click)="editProfile(profile)"
+                                                >
+                                                    {{ 'common.change' | transloco }}
+                                                </button>
+                                                <button
+                                                    s84-button="text"
+                                                    color="error"
+                                                    [disabled]="busy()"
+                                                    (click)="deleteProfile(profile)"
+                                                >
+                                                    {{ 'admin.access.profile_delete' | transloco }}
+                                                </button>
+                                            </div>
+                                        </section>
+                                    </s84-card-content>
+                                </s84-card>
+                            } @empty {
+                                <p>{{ 'admin.access.empty_profiles' | transloco }}</p>
+                            }
+                        </div>
+                    </div>
+                </s84-tab>
+            }
+        </s84-tab-group>
+    } @else {
+        <p>{{ 'common.loading' | transloco }}</p>
+    }
+</div>

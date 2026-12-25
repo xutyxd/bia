@@ -1,9 +1,10 @@
 import { Routes } from '@angular/router';
 
+import { GRANT_PERMISSIONS } from './consts/grant-permissions.const';
 import { adminGuard } from './guards/admin.guard';
-import { firstScreenGuard } from './guards/permission.guard';
+import { firstScreenGuard, permissionGuard } from './guards/permission.guard';
 
-/** One section per product of Ory: /admin/kratos, /admin/hydra and /admin/keto */
+/** One section per product of Ory (/admin/kratos, /admin/hydra and /admin/keto) and who can use them (/admin/access) */
 export const ADMIN_ROUTES: Routes = [
     {
         path: '',
@@ -27,6 +28,11 @@ export const ADMIN_ROUTES: Routes = [
             {
                 path: 'keto',
                 loadChildren: () => import('./keto/keto.routes').then((r) => r.KETO_ROUTES),
+            },
+            {
+                path: 'access',
+                canActivate: [permissionGuard(GRANT_PERMISSIONS)],
+                loadComponent: () => import('./access/components/access-page/access-page').then((c) => c.AccessPage),
             },
         ],
     },

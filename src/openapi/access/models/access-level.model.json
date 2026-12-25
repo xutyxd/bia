@@ -1,0 +1,9 @@
+{
+    "type": "string",
+    "description": "`view` it, `manage` it (and view it) or `grant` others access to it (and manage it). Giving `grant` is only for administrators",
+    "enum": [
+        "view",
+        "manage",
+        "grant"
+    ]
+}

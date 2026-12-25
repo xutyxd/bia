@@ -50,6 +50,13 @@ export function getAuthApi() {
                 expand: vi.fn(),
                 namespaces: vi.fn(),
             },
+            access: {
+                get: vi.fn(),
+                search: vi.fn(),
+                update: vi.fn(),
+                saveProfile: vi.fn(),
+                deleteProfile: vi.fn(),
+            },
         },
     };
 }

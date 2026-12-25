@@ -7,9 +7,9 @@ import { protect } from './protect.function';
 
 describe('protect', () => {
     const own: IHTTPMiddleware = { handle: vi.fn() };
-    const guards = new Map<Permission | undefined, IHTTPMiddleware>();
+    const guards = new Map<Permission | Permission[] | undefined, IHTTPMiddleware>();
     const validatePermission = {
-        for: (permission?: Permission) => {
+        for: (permission?: Permission | Permission[]) => {
             const guard = { handle: vi.fn() };
             guards.set(permission, guard);
 

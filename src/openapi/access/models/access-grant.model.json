@@ -1,0 +1,15 @@
+{
+    "type": "object",
+    "required": [
+        "level",
+        "holder"
+    ],
+    "properties": {
+        "level": {
+            "$ref": "access-level.model.json"
+        },
+        "holder": {
+            "$ref": "access-holder.model.json"
+        }
+    }
+}

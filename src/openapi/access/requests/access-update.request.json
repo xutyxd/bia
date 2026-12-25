@@ -1,0 +1,17 @@
+{
+    "type": "object",
+    "additionalProperties": false,
+    "minProperties": 1,
+    "properties": {
+        "levels": {
+            "$ref": "../models/access-levels.model.json"
+        },
+        "profiles": {
+            "type": "array",
+            "description": "Every profile it will have: the missing ones are taken away. Only for administrators",
+            "items": {
+                "type": "string"
+            }
+        }
+    }
+}

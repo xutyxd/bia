@@ -1,0 +1,81 @@
+{
+    "parameters": [
+        {
+            "name": "profile",
+            "in": "path",
+            "required": true,
+            "schema": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+            }
+        }
+    ],
+    "put": {
+        "tags": [
+            "Access"
+        ],
+        "operationId": "saveAccessProfile",
+        "summary": "Create a profile or replace its levels. The areas that are not named are taken away",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "requestBody": {
+            "required": true,
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "../requests/access-profile-save.request.json"
+                    }
+                }
+            }
+        },
+        "responses": {
+            "204": {
+                "description": "Saved"
+            },
+            "400": {
+                "$ref": "../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../common/responses/forbidden.response.json"
+            },
+            "500": {
+                "$ref": "../../common/responses/internal-server-error.response.json"
+            }
+        }
+    },
+    "delete": {
+        "tags": [
+            "Access"
+        ],
+        "operationId": "deleteAccessProfile",
+        "summary": "Delete a profile: who had it loses what it gave",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "responses": {
+            "204": {
+                "description": "Deleted"
+            },
+            "400": {
+                "$ref": "../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../common/responses/forbidden.response.json"
+            },
+            "500": {
+                "$ref": "../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

@@ -12,11 +12,12 @@ export class MeService {
 
     public readonly me = this.meState.asReadonly();
 
-    /** What only administrators can do: giving permissions and recovery codes */
+    /** What only administrators can do: writing tuples, profiles, naming who grants an area and recovery codes */
     public readonly admin = computed(() => this.meState()?.admin === true);
 
-    public can(permission: Permission) {
-        return this.meState()?.permissions.includes(permission) === true;
+    /** Has the permission or, if there are several, any of them */
+    public can(permission: Permission | Permission[]) {
+        return [permission].flat().some((wanted) => this.meState()?.permissions.includes(wanted));
     }
 
     public async load() {

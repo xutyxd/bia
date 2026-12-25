@@ -13,6 +13,9 @@ import { toSession } from '../../kratos/session/functions/to-session.function';
 import { PERMISSIONS } from '../consts/permissions.const';
 import { IAuthService } from '../interfaces/auth.service.interface';
 
+/** Permission of `Resource` each level is */
+const RELATIONS = { view: 'read', manage: 'update', grant: 'share' } as const;
+
 @injectable()
 export class AuthService implements IAuthService {
     constructor(
@@ -52,15 +55,17 @@ export class AuthService implements IAuthService {
         });
     }
 
-    public async can(identityId: string, permission: Permission) {
+    public async can(identityId: string, permission: Permission | Permission[]) {
         // Administrators do not depend on the tuples of each area, nor on the model of Keto having `Resource`
         if (await this.isAdmin(identityId)) {
             return true;
         }
 
-        const [allowed] = await this.ketoService.checkAll([this.toCheck(identityId, permission)]);
+        const allowed = await this.ketoService.checkAll(
+            [permission].flat().map((wanted) => this.toCheck(identityId, wanted)),
+        );
 
-        return allowed;
+        return allowed.includes(true);
     }
 
     public async permissions(identityId: string) {
@@ -90,12 +95,12 @@ export class AuthService implements IAuthService {
 
     /** `clients:manage` is the permission `update` on `Resource:<app>/clients` (see namespaces.keto.ts) */
     private toCheck(identityId: string, permission: Permission): IKetoCheck {
-        const [area, level] = permission.split(':');
+        const [area, level] = permission.split(':') as [string, keyof typeof RELATIONS];
 
         return {
             namespace: 'Resource',
             object: `${this.environment.ketoApplication}/${area}`,
-            relation: level === 'manage' ? 'update' : 'read',
+            relation: RELATIONS[level],
             subjectId: identityId,
         };
     }

@@ -1,0 +1,55 @@
+<form novalidate (submit)="save($event)">
+    <s84-dialog-header>
+        <span s84DialogTitle>{{
+            person()
+                ? ('admin.access.person_title' | transloco: { name: person()!.identity.name ?? person()!.identity.id })
+                : ('admin.access.give' | transloco)
+        }}</span>
+    </s84-dialog-header>
+    <s84-dialog-content>
+        <div class="app-section">
+            @if (person()) {
+                @if (admin() && data.access.profiles.length) {
+                    <section class="app-section">
+                        <h3>{{ 'admin.access.tabs.profiles' | transloco }}</h3>
+                        <p class="app-muted">{{ 'admin.access.person_profiles_hint' | transloco }}</p>
+                        <div class="app-actions">
+                            @for (profile of data.access.profiles; track profile.name) {
+                                <s84-checkbox
+                                    [name]="profile.name"
+                                    [checked]="profiles().includes(profile.name)"
+                                    (change)="toggleProfile(profile.name, $event.checked)"
+                                    >{{ profile.name }}</s84-checkbox
+                                >
+                            }
+                        </div>
+                    </section>
+                }
+                <section class="app-section">
+                    <h3>{{ 'admin.access.tabs.areas' | transloco }}</h3>
+                    <p class="app-muted">{{
+                        (admin() ? 'admin.access.person_areas_hint' : 'admin.access.person_granter_hint') | transloco
+                    }}</p>
+                    <app-access-levels
+                        [areas]="data.access.areas"
+                        [admin]="admin()"
+                        [profileLevels]="profileLevels()"
+                        [(levels)]="levels"
+                    />
+                </section>
+            } @else {
+                <p class="app-muted">{{ 'admin.access.pick_hint' | transloco }}</p>
+                <app-access-picker (picked)="pick($event)" />
+            }
+            @if (error(); as error) {
+                <p class="app-message app-message--error" role="alert">{{ error }}</p>
+            }
+        </div>
+    </s84-dialog-content>
+    <s84-dialog-actions>
+        <button s84-button type="button" s84DialogClose>{{ 'common.cancel' | transloco }}</button>
+        @if (person()) {
+            <button s84-button="filled" type="submit" [disabled]="saving()">{{ 'common.save' | transloco }}</button>
+        }
+    </s84-dialog-actions>
+</form>

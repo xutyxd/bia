@@ -1,11 +1,13 @@
 import { Permission } from '@package';
 
+import { GRANT_PERMISSIONS } from './grant-permissions.const';
+
 interface IAdminMenuItem {
     path: string;
     label: string;
     icon: string;
-    /** Needed to see the screen */
-    permission: Permission;
+    /** Needed to see the screen: any of them, if there are several */
+    permission: Permission | Permission[];
 }
 
 interface IAdminMenuGroup {
@@ -14,7 +16,7 @@ interface IAdminMenuGroup {
     items: IAdminMenuItem[];
 }
 
-/** One group per product of Ory */
+/** One group per product of Ory, and the one of Bia itself */
 export const ADMIN_MENU: IAdminMenuGroup[] = [
     {
         group: 'kratos',
@@ -51,5 +53,10 @@ export const ADMIN_MENU: IAdminMenuGroup[] = [
             { path: 'keto/expand', label: 'expand', icon: 'lan', permission: 'tuples:view' },
             { path: 'keto/namespaces', label: 'namespaces', icon: 'layers', permission: 'tuples:view' },
         ],
+    },
+    {
+        group: 'bia',
+        code: 'B',
+        items: [{ path: 'access', label: 'access', icon: 'admin_panel_settings', permission: GRANT_PERMISSIONS }],
     },
 ];

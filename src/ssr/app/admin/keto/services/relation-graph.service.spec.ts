@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { BiaApiError, PermissionCheckBatchResult, RelationTuple } from '@package';
 
 import { provideAppTesting } from '@mocks/app-testing.mock';
+import { getAccess } from '@mocks/access.mock';
 import { getAuthApi } from '@mocks/auth-api.mock';
 import { getIdentity } from '@mocks/identity.mock';
 import { getGraphNamespaces, getGraphTuples } from '@mocks/relation-graph.mock';
@@ -45,6 +46,37 @@ describe('RelationGraphService', () => {
     });
 
     afterEach(() => vi.useRealTimers());
+
+    describe('RelationGraphService areas', () => {
+        beforeEach(() => authApi.admin.access.get.mockResolvedValue(getAccess()));
+
+        it('should put the areas of Bia on the table although no tuple names them', async () => {
+            await load();
+
+            expect(service.nodes().get('Resource:bia/clients')?.draft).toBe(true);
+            expect(service.discardable(service.nodes().get('Resource:bia/clients')!)).toBe(false);
+            expect(service.count()).toBe(7);
+
+            service.areasShown.set(false);
+            expect(nodeKeys()).toHaveLength(7);
+        });
+
+        it('should be the same node when a tuple names it', async () => {
+            await load(getGraphTuples(['Resource:bia/clients#viewers_user@ada']));
+
+            expect(nodeKeys()).toStrictEqual(['@ada', 'Resource:bia/clients', 'Resource:bia/messages']);
+            expect(service.nodes().get('Resource:bia/clients')?.draft).toBe(false);
+        });
+
+        it('should leave them out around a node', async () => {
+            await load();
+
+            service.focus.set({ subjectId: 'ada' });
+            await settle();
+
+            expect(service.nodes().has('Resource:bia/clients')).toBe(false);
+        });
+    });
 
     describe('RelationGraphService instance', () => {
         it('should say that it failed', async () => {

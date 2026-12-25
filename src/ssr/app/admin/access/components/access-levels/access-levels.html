@@ -1,0 +1,45 @@
+<ul class="access-levels">
+    @for (item of areas(); track item.area) {
+        @let level = levels()[item.area] ?? 'none';
+        <li class="access-levels__area" [class.access-levels__area--on]="level !== 'none'">
+            <div class="access-levels__text">
+                <strong>{{ 'admin.access.areas.' + item.area + '.name' | transloco }}</strong>
+                <span class="app-muted">
+                    @switch (level) {
+                        @case ('none') {
+                            {{ 'admin.access.areas.' + item.area + '.view' | transloco }}
+                        }
+                        @case ('grant') {
+                            {{ 'admin.access.grant_hint' | transloco }}
+                        }
+                        @default {
+                            {{ 'admin.access.areas.' + item.area + '.' + level | transloco }}
+                        }
+                    }
+                </span>
+                @if (profileLevels()[item.area]; as given) {
+                    <span class="access-levels__profile">{{
+                        'admin.access.by_profile'
+                            | transloco
+                                : {
+                                      profile: given.profile,
+                                      level: 'admin.access.levels.' + given.level | transloco,
+                                  }
+                    }}</span>
+                }
+            </div>
+            <s84-button-toggle-group
+                [value]="level"
+                [disabled]="level === 'grant' && !admin()"
+                [attr.aria-label]="'admin.access.areas.' + item.area + '.name' | transloco"
+                (change)="choose(item.area, $event.value)"
+            >
+                @for (option of options(item, level); track option) {
+                    <s84-button-toggle [value]="option">{{
+                        'admin.access.levels.' + option | transloco
+                    }}</s84-button-toggle>
+                }
+            </s84-button-toggle-group>
+        </li>
+    }
+</ul>

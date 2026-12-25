@@ -47,6 +47,11 @@
                     {{ 'admin.keto.graph.fold' | transloco }}
                 </button>
             }
+            @if (graphService.hasAreas() && !around()) {
+                <button s84-button="text" size="sm" (click)="graphService.areasShown.set(!graphService.areasShown())">
+                    {{ 'admin.keto.graph.' + (graphService.areasShown() ? 'hide_areas' : 'show_areas') | transloco }}
+                </button>
+            }
             <span class="bia-spacer"></span>
             <span class="app-code app-muted">{{
                 'admin.keto.graph.count' | transloco: { count: graphService.count() }

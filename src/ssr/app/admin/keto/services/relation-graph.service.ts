@@ -105,12 +105,31 @@ export class RelationGraphService {
     public readonly truncated = computed(() => this.answer()?.truncated === true);
     public readonly count = computed(() => this.answer()?.tuples.length ?? 0);
 
+    /** Areas of this administration: Keto does not know them until a tuple names them, so they are put by us */
+    private readonly areasResource = resource({
+        params: () => this.editable() || undefined,
+        loader: () => this.authApi.admin.access.get(),
+    });
+    private readonly areas = computed<IGraphRef[]>(() =>
+        this.areasResource.hasValue()
+            ? (this.areasResource.value()?.areas ?? []).map(({ object }) => ({ namespace: 'Resource', name: object }))
+            : [],
+    );
+    public readonly hasAreas = computed(() => this.areas().length > 0);
+    public readonly areasShown = signal(true);
+
     /** Nodes put on the table by hand, to plug them. Each graph has its own */
     private readonly drafts = linkedSignal<unknown, IGraphRef[]>({ source: this.focus, computation: () => [] });
+    /** Around a node there is only what reaches it and what it reaches */
+    private readonly table = computed(() => {
+        const { namespace, subjectId } = this.focus();
+
+        return [...(this.areasShown() && !namespace && !subjectId ? this.areas() : []), ...this.drafts()];
+    });
     private readonly unfolded = signal<ReadonlySet<string>>(new Set());
 
     private readonly wholeGraph = computed(() =>
-        buildGraph(this.answer()?.tuples ?? [], this.model(), this.drafts()),
+        buildGraph(this.answer()?.tuples ?? [], this.model(), this.table()),
     );
     public readonly graph = computed(() => foldGraph(this.wholeGraph(), this.unfolded()));
     public readonly layout = computed(() => layoutGraph(this.graph()));
@@ -357,6 +376,11 @@ export class RelationGraphService {
     public put(ref: IGraphRef) {
         this.keep([ref]);
         this.reveal(nodeKey(ref));
+    }
+
+    /** Whether it was put by hand: the areas are hidden all at once */
+    public discardable({ key }: IGraphNode) {
+        return this.drafts().some((ref) => nodeKey(ref) === key);
     }
 
     public discard({ key }: IGraphNode) {

@@ -1,0 +1,39 @@
+{
+    "type": "object",
+    "required": [
+        "area",
+        "object",
+        "levels",
+        "grants",
+        "parents"
+    ],
+    "properties": {
+        "area": {
+            "$ref": "access-area-name.model.json"
+        },
+        "object": {
+            "type": "string",
+            "description": "Object of the namespace `Resource` of Keto"
+        },
+        "levels": {
+            "type": "array",
+            "description": "Levels that exist in the area",
+            "items": {
+                "$ref": "access-level.model.json"
+            }
+        },
+        "grants": {
+            "type": "array",
+            "items": {
+                "$ref": "access-grant.model.json"
+            }
+        },
+        "parents": {
+            "type": "array",
+            "description": "Objects it inherits from: who can view or manage them can do it here too",
+            "items": {
+                "type": "string"
+            }
+        }
+    }
+}

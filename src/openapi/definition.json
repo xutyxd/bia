@@ -77,6 +77,10 @@
             "description": "Keto: check, expand and namespaces"
         },
         {
+            "name": "Access",
+            "description": "Who can use each area of this administration"
+        },
+        {
             "name": "Crosscutting",
             "description": "Operation related to a crosscutting actions"
         }
@@ -201,6 +205,18 @@
         },
         "/api/admin/keto/namespaces": {
             "$ref": "./keto/namespace/paths/namespaces.path.json"
+        },
+        "/api/admin/access": {
+            "$ref": "./access/paths/access.path.json"
+        },
+        "/api/admin/access/identities": {
+            "$ref": "./access/paths/access-identities.path.json"
+        },
+        "/api/admin/access/identities/{identityId}": {
+            "$ref": "./access/paths/access-identity.path.json"
+        },
+        "/api/admin/access/profiles/{profile}": {
+            "$ref": "./access/paths/access-profile.path.json"
         },
         "/health-check": {
             "$ref": "./crosscutting/health-check/paths/health-check.path.json"

@@ -11,6 +11,7 @@ export function getMeService(me: Me = getAdmin()) {
     return {
         me: state,
         admin: computed(() => state().admin),
-        can: (permission: Permission) => state().permissions.includes(permission),
+        can: (permission: Permission | Permission[]) =>
+            [permission].flat().some((wanted) => state().permissions.includes(wanted)),
     };
 }

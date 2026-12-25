@@ -38,6 +38,8 @@ import {
     ISelfServiceController,
     SelfServiceTokens,
 } from './kratos/self-service';
+// Access
+import { accessModule } from './access';
 // Admin
 import { adminModule, AdminTokens, IAdminController } from './admin';
 
@@ -55,6 +57,7 @@ appContainer.load(
     ...kratosModules,
     ...hydraModules,
     ...ketoModules,
+    accessModule,
     adminModule,
 );
 

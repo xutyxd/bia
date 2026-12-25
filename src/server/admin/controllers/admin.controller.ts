@@ -1,5 +1,6 @@
 import { inject, injectable } from 'inversify';
 
+import { AccessTokens, IAccessController } from '../../access';
 import { AuthTokens, IValidatePermission } from '../../auth';
 import { CommonTokens } from '../../crosscutting/common';
 import { IHTTPController, IHTTPMiddleware, IHTTPRoute } from '../../crosscutting/http-server/interfaces';
@@ -25,10 +26,11 @@ export class AdminController implements IAdminController {
         @inject(KratosTokens.IKratosController) readonly kratosController: IKratosController,
         @inject(HydraTokens.IHydraController) readonly hydraController: IHydraController,
         @inject(KetoTokens.IKetoController) readonly ketoController: IKetoController,
+        @inject(AccessTokens.IAccessController) readonly accessController: IAccessController,
     ) {
         this.middlewares = { before: [validateOrigin, validateSession] };
-        this.subControllers = [kratosController, hydraController, ketoController].map((controller) =>
-            protect(controller, validatePermission),
+        this.subControllers = [kratosController, hydraController, ketoController, accessController].map(
+            (controller) => protect(controller, validatePermission),
         );
     }
 }

@@ -1,0 +1,22 @@
+{
+    "type": "object",
+    "required": [
+        "name",
+        "levels",
+        "members"
+    ],
+    "properties": {
+        "name": {
+            "type": "string"
+        },
+        "levels": {
+            "$ref": "access-levels.model.json"
+        },
+        "members": {
+            "type": "array",
+            "items": {
+                "$ref": "access-holder.model.json"
+            }
+        }
+    }
+}

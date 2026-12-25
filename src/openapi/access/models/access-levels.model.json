@@ -1,0 +1,85 @@
+{
+    "type": "object",
+    "description": "Level in each area. `none` takes it away",
+    "additionalProperties": false,
+    "properties": {
+        "identities": {
+            "type": "string",
+            "enum": [
+                "none",
+                "view",
+                "manage",
+                "grant"
+            ]
+        },
+        "sessions": {
+            "type": "string",
+            "enum": [
+                "none",
+                "view",
+                "manage",
+                "grant"
+            ]
+        },
+        "messages": {
+            "type": "string",
+            "enum": [
+                "none",
+                "view",
+                "grant"
+            ]
+        },
+        "clients": {
+            "type": "string",
+            "enum": [
+                "none",
+                "view",
+                "manage",
+                "grant"
+            ]
+        },
+        "consents": {
+            "type": "string",
+            "enum": [
+                "none",
+                "view",
+                "manage",
+                "grant"
+            ]
+        },
+        "keys": {
+            "type": "string",
+            "enum": [
+                "none",
+                "view",
+                "manage",
+                "grant"
+            ]
+        },
+        "trusted-issuers": {
+            "type": "string",
+            "enum": [
+                "none",
+                "view",
+                "manage",
+                "grant"
+            ]
+        },
+        "tokens": {
+            "type": "string",
+            "enum": [
+                "none",
+                "view",
+                "grant"
+            ]
+        },
+        "tuples": {
+            "type": "string",
+            "enum": [
+                "none",
+                "view",
+                "grant"
+            ]
+        }
+    }
+}

@@ -265,7 +265,8 @@
             "groups": {
                 "kratos": "Users",
                 "hydra": "OAuth2",
-                "keto": "Permissions"
+                "keto": "Permissions",
+                "bia": "Bia"
             },
             "items": {
                 "identities": "Identities",
@@ -280,7 +281,8 @@
                 "relation_tuples": "Tuples",
                 "check": "Check permission",
                 "expand": "Permission tree",
-                "namespaces": "Namespaces"
+                "namespaces": "Namespaces",
+                "access": "Access"
             }
         },
         "identities": {
@@ -664,7 +666,9 @@
                 "truncated": "There are too many relations to draw: {{ count }} are shown. Use “Isolate…” to see all of what you are looking for.",
                 "empty": "There are no relations yet. Add two modules and connect them.",
                 "empty_around": "Keto does not know any relation of this node.",
-                "open": "See in the graph"
+                "open": "See in the graph",
+                "hide_areas": "Hide sections of Bia",
+                "show_areas": "Show sections of Bia"
             },
             "tuples": {
                 "title": "Relation tuples",
@@ -729,6 +733,101 @@
                 "no_relations": "No relations: it is only used as a subject.",
                 "permissions": "Permissions"
             }
+        },
+        "access": {
+            "title": "Access",
+            "give": "Give access",
+            "hint": "Who can use each section of this administration. All of them are here, even if nobody has them yet.",
+            "granter_hint": "The sections you are responsible for: you can decide who else views or manages them.",
+            "tabs": {
+                "areas": "Sections",
+                "people": "People",
+                "profiles": "Profiles"
+            },
+            "levels": {
+                "none": "No access",
+                "view": "View",
+                "manage": "Manage",
+                "grant": "Responsible"
+            },
+            "legend": {
+                "view": "Opens the section and looks at it, without changing anything.",
+                "manage": "Besides viewing, makes changes.",
+                "grant": "Besides managing, decides who else views or manages that section. Only an administrator names who is responsible."
+            },
+            "grant_hint": "Manages the section and decides who else views or manages it.",
+            "areas": {
+                "identities": {
+                    "name": "Identities",
+                    "view": "Search accounts and open them.",
+                    "manage": "Create, edit, deactivate and delete accounts. It is a position of trust: it can change the email of someone else."
+                },
+                "sessions": {
+                    "name": "Sessions",
+                    "view": "See who is logged in and from where.",
+                    "manage": "Close the sessions of other people."
+                },
+                "messages": {
+                    "name": "Messages",
+                    "view": "See the emails that were sent and whether they went out."
+                },
+                "clients": {
+                    "name": "OAuth2 clients",
+                    "view": "See the applications that use this login.",
+                    "manage": "Create, edit and delete applications, and renew their secret."
+                },
+                "consents": {
+                    "name": "Consents",
+                    "view": "See which applications each person has allowed.",
+                    "manage": "Take those permissions back."
+                },
+                "keys": {
+                    "name": "Signing keys",
+                    "view": "See the public part of the keys.",
+                    "manage": "Renew and delete keys. It affects every application."
+                },
+                "trusted-issuers": {
+                    "name": "Trusted issuers",
+                    "view": "See the external issuers that are accepted.",
+                    "manage": "Add and remove issuers. An issuer can ask for access on behalf of other people."
+                },
+                "tokens": {
+                    "name": "Tokens",
+                    "view": "Check whether a token is valid and whose it is."
+                },
+                "tuples": {
+                    "name": "Keto permissions",
+                    "view": "See the graph, the tuples and the checks of every application, without changing them."
+                }
+            },
+            "administrators": "Administrators",
+            "administrators_hint": "They have every section, and also name who is responsible, create profiles, write tuples and generate recovery codes.",
+            "nobody": "Nobody yet",
+            "parents": "Also who has that level in: {{ parents }}.",
+            "subject_hint": "It is not a person nor a profile: it is changed in the tuples of Keto.",
+            "profile_badge": "Profile {{ name }}",
+            "by_profile": "The profile {{ profile }} already gives: {{ level }}.",
+            "columns": {
+                "person": "Person"
+            },
+            "empty_people": "Nobody has access to a section yet.",
+            "people_hint": "Administrators and who gets in through a group are not here: they are in Sections.",
+            "person_title": "Access of {{ name }}",
+            "pick_hint": "Search for the person. They need to have an account already.",
+            "person_profiles_hint": "Sets of sections that are already prepared.",
+            "person_areas_hint": "What they have on their own, apart from their profiles. If a profile gives it too, the highest level counts.",
+            "person_granter_hint": "You can only change the sections you are responsible for.",
+            "profiles_hint": "A profile puts sections together so they are not given one by one: for example, support manages identities and sessions. If you change the profile, it changes for everyone who has it.",
+            "empty_profiles": "There are no profiles yet.",
+            "members": "Who has it",
+            "profile_create": "New profile",
+            "profile_name": "Name",
+            "profile_name_hint": "For example, support.",
+            "profile_name_result": "It will be saved as {{ name }}.",
+            "profile_taken": "There is already a profile with that name.",
+            "profile_affects": "Changes apply right away to who has this profile ({{ count }}).",
+            "profile_delete": "Delete profile",
+            "profile_delete_confirm": "The profile {{ name }} will be deleted, and who has it ({{ count }}) will lose what it gave."
         }
     },
     "footer": {

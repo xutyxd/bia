@@ -68,3 +68,14 @@ export type { RelationGraphQuery } from './types/keto/relation-graph-query.type'
 export type { ExpandQuery } from './types/keto/expand-query.type';
 export type { ExpandTree } from './types/keto/expand-tree.type';
 export type { KetoNamespace } from './types/keto/keto-namespace.type';
+export type { Access } from './types/access/access.type';
+export type { AccessArea } from './types/access/access-area.type';
+export type { AccessAreaName } from './types/access/access-area-name.type';
+export type { AccessGrant } from './types/access/access-grant.type';
+export type { AccessHolder } from './types/access/access-holder.type';
+export type { AccessIdentity } from './types/access/access-identity.type';
+export type { AccessLevel } from './types/access/access-level.type';
+export type { AccessLevels } from './types/access/access-levels.type';
+export type { AccessProfile } from './types/access/access-profile.type';
+export type { AccessUpdate } from './types/access/access-update.type';
+export type { AccessProfileSave } from './types/access/access-profile-save.type';

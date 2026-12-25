@@ -35,10 +35,11 @@ describe('AdminLayout', () => {
                 'Comprobar permiso',
                 'Árbol de permisos',
                 'Namespaces',
+                'Accesos',
             ]);
             expect(
                 [...element.querySelectorAll('[s84Subheader]')].map((group) => group.textContent.trim()),
-            ).toStrictEqual(['K // Usuarios', 'H // OAuth2', 'P // Permisos']);
+            ).toStrictEqual(['K // Usuarios', 'H // OAuth2', 'P // Permisos', 'B // Bia']);
         });
 
         it('should only show the screens the user can see', async () => {

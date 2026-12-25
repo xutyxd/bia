@@ -1,0 +1,35 @@
+{
+    "get": {
+        "tags": [
+            "Access"
+        ],
+        "operationId": "getAccess",
+        "summary": "Areas of the administration, who has each one and the profiles",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Areas and profiles",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/access.model.json"
+                        }
+                    }
+                }
+            },
+            "401": {
+                "$ref": "../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../common/responses/forbidden.response.json"
+            },
+            "500": {
+                "$ref": "../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

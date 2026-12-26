@@ -1,4 +1,4 @@
-Fonts distributed with Bia (https://github.com/xutyxd/bia)
+Fonts distributed with Bia (https://github.com/litline/bia)
 
 Bia is under the MIT license. The fonts are not: each one keeps its own, below.
 They are subsets in WOFF2 format, as Google Fonts serves them.

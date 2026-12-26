@@ -1,16 +1,16 @@
 {
-    "name": "@xutyxd/bia",
+    "name": "@litline/bia",
     "version": "0.0.0-development",
     "description": "Client of the API of Bia: session of the user, Ory flows (Kratos, Hydra) and administration of Kratos, Hydra and Keto",
     "author": "Xuty",
     "license": "MIT",
-    "homepage": "https://github.com/xutyxd/bia#readme",
+    "homepage": "https://github.com/litline/bia#readme",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/xutyxd/bia.git"
+        "url": "git+https://github.com/litline/bia.git"
     },
     "bugs": {
-        "url": "https://github.com/xutyxd/bia/issues"
+        "url": "https://github.com/litline/bia/issues"
     },
     "keywords": [
         "ory",

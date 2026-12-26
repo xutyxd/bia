@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kratos: las personas y sus cuentas · Guías de Bia</title>
 <meta name="description" content="Altas, bajas, contraseñas, segundo factor y datos de las personas con Ory Kratos y Bia.">
-<link rel="canonical" href="https://xutyxd.github.io/bia/kratos.html">
-<link rel="alternate" hreflang="es" href="https://xutyxd.github.io/bia/kratos.html">
-<link rel="alternate" hreflang="en" href="https://xutyxd.github.io/bia/en/kratos.html">
-<link rel="alternate" hreflang="x-default" href="https://xutyxd.github.io/bia/en/kratos.html">
+<link rel="canonical" href="https://litline.github.io/bia/kratos.html">
+<link rel="alternate" hreflang="es" href="https://litline.github.io/bia/kratos.html">
+<link rel="alternate" hreflang="en" href="https://litline.github.io/bia/en/kratos.html">
+<link rel="alternate" hreflang="x-default" href="https://litline.github.io/bia/en/kratos.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bia">
 <meta property="og:title" content="Kratos: las personas y sus cuentas · Guías de Bia">
 <meta property="og:description" content="Altas, bajas, contraseñas, segundo factor y datos de las personas con Ory Kratos y Bia.">
-<meta property="og:url" content="https://xutyxd.github.io/bia/kratos.html">
-<meta property="og:image" content="https://raw.githubusercontent.com/xutyxd/bia/main/assets/social-preview.png">
+<meta property="og:url" content="https://litline.github.io/bia/kratos.html">
+<meta property="og:image" content="https://raw.githubusercontent.com/litline/bia/main/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/bia.svg">
 <link rel="stylesheet" href="assets/shell-84.css">
@@ -32,7 +32,7 @@
         <a href="hydra.html">Hydra</a>
         <a href="keto.html">Keto</a>
         <a href="oathkeeper.html">Oathkeeper</a>
-        <a href="https://github.com/xutyxd/bia">GitHub</a>
+        <a href="https://github.com/litline/bia">GitHub</a>
     </nav>
     <nav class="idiomas" aria-label="Idioma">
         <a href="kratos.html" aria-current="true" aria-label="Español">ES</a>
@@ -120,7 +120,7 @@
 <tr><td>Códigos de respaldo</td><td><code>lookup_secret</code></td><td>Segundo factor de emergencia</td><td><span class="chip chip--no">no</span></td><td>Siempre que se active otro segundo factor</td></tr>
 </tbody></table></div>
 <figure><a href="img/kratos-login.webp"><img src="img/kratos-login.webp" alt="Pantalla de inicio de sesión de Bia con usuario, contraseña, código y passkey" loading="lazy" width="2360" height="1520"></a><figcaption>Con contraseña, código por correo y passkey activados.</figcaption></figure>
-<p>Cada método necesita también su línea en el esquema de identidad. La documentación de Bia las enumera en «Sign-in methods» (<a href="https://github.com/xutyxd/bia/blob/main/docs/architecture.md#sign-in-methods"><code>docs/architecture.md</code></a>), y <code>ory/identity.schema.json</code> las tiene todas.</p>
+<p>Cada método necesita también su línea en el esquema de identidad. La documentación de Bia las enumera en «Sign-in methods» (<a href="https://github.com/litline/bia/blob/main/docs/architecture.md#sign-in-methods"><code>docs/architecture.md</code></a>), y <code>ory/identity.schema.json</code> las tiene todas.</p>
 
 <h2 id="altas">Altas y acceso</h2>
 
@@ -343,7 +343,7 @@ if (r.ok) {
 <li>Comprueba la sesión también en tu servidor, reenviando la cabecera <code>Cookie</code> a la misma dirección. Lo que decide el navegador se puede manipular.</li>
 <li>Todos los subdominios reciben la cookie. No alojes ahí contenido de terceros ni de usuarios.</li>
 </ul>
-<p>El paquete <code>@xutyxd/bia</code> hace lo mismo con tipos, <code>auth.me.get()</code>. Llama a Bia, así que el origen de tu aplicación tiene que estar en su variable <code>ALLOWED_ORIGINS</code>. Pon solo aplicaciones vuestras: un origen permitido puede hacer todo lo que pueda su usuario, incluida la administración.</p>
+<p>El paquete <code>@litline/bia</code> hace lo mismo con tipos, <code>auth.me.get()</code>. Llama a Bia, así que el origen de tu aplicación tiene que estar en su variable <code>ALLOWED_ORIGINS</code>. Pon solo aplicaciones vuestras: un origen permitido puede hacer todo lo que pueda su usuario, incluida la administración.</p>
 <div class="tabla"><table>
 <thead><tr><th>¿Sesión de Kratos u OAuth con Hydra?</th><th></th></tr></thead>
 <tbody>

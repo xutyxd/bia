@@ -24,9 +24,9 @@ To start it locally, see [Quick start](../README.md#side-b-quick-start).
 
 | Folder         | What it has                                                                                                                                                                                                                                                                                                                                        |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `docs/guides/` | The [guides](https://xutyxd.github.io/bia/), static HTML: Spanish at the root and English in `en/`, with the same sections and one screenshot per language. `.github/workflows/pages.yml` publishes them as they are |
+| `docs/guides/` | The [guides](https://litline.github.io/bia/), static HTML: Spanish at the root and English in `en/`, with the same sections and one screenshot per language. `.github/workflows/pages.yml` publishes them as they are |
 | `src/openapi/` | Contract of the API. `openapi:build` bundles, lints, generates the types and the docs (`docs/index.html`)                                                                                                                                                                                                                                          |
-| `src/package/` | Client of the API and types of the contract (`@package`). Published as `@xutyxd/bia`                                                                                                                                                                                                                                                               |
+| `src/package/` | Client of the API and types of the contract (`@package`). Published as `@litline/bia`                                                                                                                                                                                                                                                               |
 | `src/server/`  | Express + Inversify. A layer per service of Ory (`kratos/`, `hydra/`, `keto/`), each with its controller under `/api/admin` and one folder per module (`controllers`, `services`, `interfaces`, `middlewares`, `schemas`, `functions`, `*.tokens.ts`); `auth/` is the session and the permission of the user, `access/` who can use each area, `crosscutting/ory` the errors of Ory |
 | `src/ssr/`     | Angular: `self-service/`, `oauth2/`, `account/`, `admin/` (`kratos/`, `hydra/`, `keto/`), `common/` and `i18n/`                                                                                                                                                                                                                                    |
 | `ory/`         | Configuration of the local Kratos, Keto and Hydra                                                                                                                                                                                                                                                                                                  |
@@ -35,7 +35,7 @@ To start it locally, see [Quick start](../README.md#side-b-quick-start).
 
 ## Client
 
-`src/package` ([`@xutyxd/bia`](../src/package/README.md)) is the only place that knows the API: plain TypeScript over `fetch`, typed by the contract and without Angular, so React, Vue, Node... can use it. Angular here is one more consumer.
+`src/package` ([`@litline/bia`](../src/package/README.md)) is the only place that knows the API: plain TypeScript over `fetch`, typed by the contract and without Angular, so React, Vue, Node... can use it. Angular here is one more consumer.
 
 - In Angular it is injected with `CommonTokens.AUTH_API`. Do not use `HttpClient`: a new endpoint is a method of the client.
 - `npm run package:build` leaves it in `dist/package`, what a release publishes to npm.
@@ -51,7 +51,7 @@ What GitHub publishes:
 
 | Deliverable                     | Where                                               | What it has                                                                                                                       |
 | ------------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `@xutyxd/bia`                   | npm, with provenance                                | The client, `dist/package`                                                                                                        |
+| `@litline/bia`                   | npm, with provenance                                | The client, `dist/package`                                                                                                        |
 | `xutyxd/bia:<version>`          | Docker Hub, `linux/amd64` and `linux/arm64`         | The application, `dist/bia`. Listens on 4000, runs as `node` and supports a read-only file system. Probes: `GET /health-check`    |
 | `xutyxd/bia-docs:<version>`     | Docker Hub, `linux/amd64` and `linux/arm64`         | Docs of the API at `/` and the contract at `/specification.json` (`?download` to save it). Listens on 80. Probes: `GET /health`   |
 | Tag and release notes           | GitHub releases                                     | The changelog: features and fixes since the previous version                                                                      |
@@ -69,7 +69,7 @@ Secrets of the repository (Settings → Secrets and variables → Actions):
 
 | Secret               | For                                                                                           |
 | -------------------- | --------------------------------------------------------------------------------------------- |
-| `NPM_TOKEN`          | Publishing `@xutyxd/bia` (granular token with publish rights), until trusted publishing is set |
+| `NPM_TOKEN`          | Publishing `@litline/bia` (granular token with publish rights), until trusted publishing is set |
 | `DOCKERHUB_USERNAME` | Docker Hub user that owns `xutyxd/bia` and `xutyxd/bia-docs`                                  |
 | `DOCKERHUB_TOKEN`    | Access token of that user, with read and write                                                |
 

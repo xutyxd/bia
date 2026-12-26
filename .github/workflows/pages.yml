@@ -1,4 +1,4 @@
-# Publishes the guides (docs/guides, static HTML) to https://xutyxd.github.io/bia/ when the mirror brings changes.
+# Publishes the guides (docs/guides, static HTML) to https://litline.github.io/bia/ when the mirror brings changes.
 # Needs Settings → Pages → Source set to "GitHub Actions".
 name: Guides
 

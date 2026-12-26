@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your Bia installation · Bia guides</title>
 <meta name="description" content="What to change, deploy and review to use Bia with your own applications, in Kubernetes or outside it.">
-<link rel="canonical" href="https://xutyxd.github.io/bia/en/installation.html">
-<link rel="alternate" hreflang="es" href="https://xutyxd.github.io/bia/instalacion.html">
-<link rel="alternate" hreflang="en" href="https://xutyxd.github.io/bia/en/installation.html">
-<link rel="alternate" hreflang="x-default" href="https://xutyxd.github.io/bia/en/installation.html">
+<link rel="canonical" href="https://litline.github.io/bia/en/installation.html">
+<link rel="alternate" hreflang="es" href="https://litline.github.io/bia/instalacion.html">
+<link rel="alternate" hreflang="en" href="https://litline.github.io/bia/en/installation.html">
+<link rel="alternate" hreflang="x-default" href="https://litline.github.io/bia/en/installation.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bia">
 <meta property="og:title" content="Your Bia installation · Bia guides">
 <meta property="og:description" content="What to change, deploy and review to use Bia with your own applications, in Kubernetes or outside it.">
-<meta property="og:url" content="https://xutyxd.github.io/bia/en/installation.html">
-<meta property="og:image" content="https://raw.githubusercontent.com/xutyxd/bia/main/assets/social-preview.png">
+<meta property="og:url" content="https://litline.github.io/bia/en/installation.html">
+<meta property="og:image" content="https://raw.githubusercontent.com/litline/bia/main/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/bia.svg">
 <link rel="stylesheet" href="../assets/shell-84.css">
@@ -32,7 +32,7 @@
         <a href="hydra.html">Hydra</a>
         <a href="keto.html">Keto</a>
         <a href="oathkeeper.html">Oathkeeper</a>
-        <a href="https://github.com/xutyxd/bia">GitHub</a>
+        <a href="https://github.com/litline/bia">GitHub</a>
     </nav>
     <nav class="idiomas" aria-label="Language">
         <a href="../instalacion.html" lang="es" hreflang="es" aria-label="Español">ES</a>
@@ -110,7 +110,7 @@
 <div class="tabla" tabindex="0"><table>
 <thead><tr><th>Environment</th><th>How it fits</th></tr></thead>
 <tbody>
-<tr><th>Kubernetes</th><td>A Deployment with the <code>xutyxd/bia</code> image and the Ory charts. Bia's documentation (<a href="https://github.com/xutyxd/bia/blob/main/docs/deploy.md"><code>docs/deploy.md</code></a>) has a complete example deployment, NetworkPolicies included</td></tr>
+<tr><th>Kubernetes</th><td>A Deployment with the <code>xutyxd/bia</code> image and the Ory charts. Bia's documentation (<a href="https://github.com/litline/bia/blob/main/docs/deploy.md"><code>docs/deploy.md</code></a>) has a complete example deployment, NetworkPolicies included</td></tr>
 <tr><th>One machine with Docker</th><td>A <code>compose.yml</code> with Bia, the three services and PostgreSQL. Only the ports of Bia and the two public APIs are published, behind a proxy with TLS</td></tr>
 <tr><th>Managed containers in the cloud</th><td>Bia listens on port 4000, keeps no state and answers on <code>/health-check</code>, so it can have several replicas. The internal APIs go on a private network</td></tr>
 </tbody></table></div>
@@ -156,7 +156,7 @@ KETO_READ_URL=http://keto-read
 KETO_WRITE_URL=http://keto-write
 KETO_NAMESPACES_FILE=/etc/keto-opl/namespaces.ts</pre>
 <p>Without <code>NG_ALLOWED_HOSTS</code>, Bia answers 400 to a domain it does not know. <code>KETO_NAMESPACES_FILE</code> is the same file Keto loads: with it, the permission forms offer lists instead of free text.</p>
-<p>Bia writes who makes each change to its output, as lines of JSON. To have the address of the user and not the one of your proxy, set <code>CLIENT_IP_HEADER</code> to the header where the proxy leaves it, for example <code>x-forwarded-for</code>. More in <a href="https://github.com/xutyxd/bia/blob/main/docs/logs.md">Logs and audit</a>.</p></li>
+<p>Bia writes who makes each change to its output, as lines of JSON. To have the address of the user and not the one of your proxy, set <code>CLIENT_IP_HEADER</code> to the header where the proxy leaves it, for example <code>x-forwarded-for</code>. More in <a href="https://github.com/litline/bia/blob/main/docs/logs.md">Logs and audit</a>.</p></li>
 <li><p><strong>Open the network</strong> from Bia to ports 4433, 4434, 4445, 4466 and 4467, and only from Bia.</p></li>
 <li><p>Create your account at <code>https://auth.example.com/registration</code> and <a href="#first-admin">make it an administrator</a>.</p></li>
 <li><p>Go through <a href="#before-opening">what to decide before opening it to more people</a>.</p></li>
@@ -233,7 +233,7 @@ KETO_NAMESPACES_FILE=/etc/keto-opl/namespaces.ts</pre>
 <tr><td>Are there shared credentials?</td><td>Nobody knows who uses them, and changing them affects everyone</td><td><a href="hydra.html#credential">One per person or machine</a></td></tr>
 <tr><td>Is PKCE mandatory?</td><td>A badly built SPA would be vulnerable without anyone noticing</td><td><a href="hydra.html#spa">Turn it on in Hydra</a></td></tr>
 <tr><td>Who handles offboarding?</td><td>Deactivating an account does not cancel the tokens of its applications</td><td>Follow the <a href="kratos.html#offboarding">full offboarding</a></td></tr>
-<tr><td>Do you need to know who changed a permission?</td><td>Keto keeps no history. Bia writes each change made in the panel to its log, which is lost if nobody collects it</td><td><a href="https://github.com/xutyxd/bia/blob/main/docs/logs.md">Collect that log</a> and keep important permissions in Git</td></tr>
+<tr><td>Do you need to know who changed a permission?</td><td>Keto keeps no history. Bia writes each change made in the panel to its log, which is lost if nobody collects it</td><td><a href="https://github.com/litline/bia/blob/main/docs/logs.md">Collect that log</a> and keep important permissions in Git</td></tr>
 </tbody></table></div>
 
 <h2 id="maintenance">Maintenance</h2>

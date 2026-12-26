@@ -3,7 +3,7 @@
  * the last one (Conventional Commits).
  * - Forgejo: the image of the cluster (registry.xuty.dev/bia), the tag and the release, with the notes.
  * - GitHub: the tag arrives through the mirror and .github/workflows/main.yml publishes that version to npm
- *   (@xutyxd/bia) and Docker Hub (xutyxd/bia, xutyxd/bia-docs). Versions are never created there: the mirror
+ *   (@litline/bia) and Docker Hub (xutyxd/bia, xutyxd/bia-docs). Versions are never created there: the mirror
  *   deletes from GitHub any tag that Forgejo does not have.
  *
  * main releases `latest`; develop releases prereleases on the channel `next` (npm dist-tag and image tag).

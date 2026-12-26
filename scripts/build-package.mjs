@@ -1,5 +1,5 @@
 /**
- * Builds the client of the API (`src/package`), what other frontends install as @xutyxd/bia.
+ * Builds the client of the API (`src/package`), what other frontends install as @litline/bia.
  *   dist/package/index.js        ESM bundle, without its dependencies
  *   dist/package/types           declarations, with the ones of the contract
  *   dist/package/package.json    the published one

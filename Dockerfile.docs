@@ -1,4 +1,4 @@
-# API of Bia (@xutyxd/bia): Redoc docs at "/" and the bundled spec at "/specification.json".
+# API of Bia (@litline/bia): Redoc docs at "/" and the bundled spec at "/specification.json".
 #
 # Built from artifacts: the context is this repository and only holds what `Dockerfile.docs.dockerignore` lets in.
 #   npm run openapi:build && npm run docker:build:docs        builds the contract, then the image (and pushes it)
@@ -11,8 +11,8 @@ ARG VERSION=0.0.0
 # Commit it is built from
 ARG REVISION=
 LABEL org.opencontainers.image.title="bia-docs" \
-      org.opencontainers.image.description="Docs and specification of the API of Bia (@xutyxd/bia)" \
-      org.opencontainers.image.source="https://github.com/xutyxd/bia" \
+      org.opencontainers.image.description="Docs and specification of the API of Bia (@litline/bia)" \
+      org.opencontainers.image.source="https://github.com/litline/bia" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.revision="${REVISION}"

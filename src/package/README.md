@@ -1,17 +1,17 @@
 <p align="center">
-  <a href="https://github.com/xutyxd/bia"><img alt="Bia: self-service UI for Ory Kratos, Hydra and Keto" src="https://raw.githubusercontent.com/xutyxd/bia/main/assets/social-preview.png" width="640"></a>
+  <a href="https://github.com/litline/bia"><img alt="Bia: self-service UI for Ory Kratos, Hydra and Keto" src="https://raw.githubusercontent.com/litline/bia/main/assets/social-preview.png" width="640"></a>
 </p>
 
-# @xutyxd/bia
+# @litline/bia
 
-Typed client of the API of [Bia](https://github.com/xutyxd/bia), the self-service UI and admin console for Ory Kratos, Hydra and Keto. Plain TypeScript over `fetch`: it works in the browser and in Node, with any framework.
+Typed client of the API of [Bia](https://github.com/litline/bia), the self-service UI and admin console for Ory Kratos, Hydra and Keto. Plain TypeScript over `fetch`: it works in the browser and in Node, with any framework.
 
 ```bash
-npm install @xutyxd/bia
+npm install @litline/bia
 ```
 
 ```ts
-import { BiaApiClient, BiaApiError } from '@xutyxd/bia';
+import { BiaApiClient, BiaApiError } from '@litline/bia';
 
 const auth = new BiaApiClient('https://auth.example.com', {
     onUnauthenticated: () => location.assign('https://auth.example.com/login'),
@@ -51,4 +51,4 @@ try {
 
 ## License
 
-[MIT](https://github.com/xutyxd/bia/blob/main/LICENSE)
+[MIT](https://github.com/litline/bia/blob/main/LICENSE)

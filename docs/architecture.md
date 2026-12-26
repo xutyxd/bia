@@ -9,15 +9,15 @@ What each screen does, how a request travels and the rules behind it.
 - **Self-service** (`/login`, `/registration`, `/recovery`, `/verification`, `/settings`, `/error`, `/logout`): the screens Kratos has configured as `ui_url`. Their forms work without JavaScript (passkeys and security keys need it).
 - **Account** (`/settings`): the console of the user. Security and sessions (password, authenticator app, backup codes, security keys, linked accounts and the devices with an open session, which can be closed), profile data and passkeys.
 - **Administration** (`/admin`), one section per service of Ory:
-    - **Kratos** (`/admin/kratos`): identities (search, create, edit, deactivate, delete, recovery code), sessions (list, revoke) and messages sent by Kratos. The detail of an identity also shows its connected applications (Hydra consents) and its direct permissions (Keto tuples).
-    - **Hydra** (`/admin/hydra`): OAuth2 clients (filter, create, edit, rotate secret, revoke tokens, delete), consents of a subject (revoke one or all, close its OAuth2 login session), signing keys (rotate, delete, public JSON), trusted JWT issuers and token introspection.
-    - **Keto** (`/admin/keto`): a live graph of every relation, where tuples are cables that can be plugged, unplugged and moved, with the permissions Keto gives to whoever is selected (administrators also see the areas of Bia no tuple names yet, ready to be plugged); relation tuples (combinable filters, create with subject id or subject set, batch changes, delete), permission check with its time, expand tree and the namespaces of the OPL, which feed every dropdown.
-    - **Access** (`/admin/access`): who can use each area of this administration, in words and without tuples. Every area is there, also the ones nobody has. See [Permissions of the administration](#permissions-of-the-administration).
-    - Ids of identities that Hydra (subject) and Keto (subject id) show are resolved to their email, with a link to the identity.
+  - **Kratos** (`/admin/kratos`): identities (search, create, edit, deactivate, delete, recovery code), sessions (list, revoke) and messages sent by Kratos. The detail of an identity also shows its connected applications (Hydra consents) and its direct permissions (Keto tuples).
+  - **Hydra** (`/admin/hydra`): OAuth2 clients (filter, create, edit, rotate secret, revoke tokens, delete), consents of a subject (revoke one or all, close its OAuth2 login session), signing keys (rotate, delete, public JSON), trusted JWT issuers and token introspection.
+  - **Keto** (`/admin/keto`): a live graph of every relation, where tuples are cables that can be plugged, unplugged and moved, with the permissions Keto gives to whoever is selected (administrators also see the areas of Bia no tuple names yet, ready to be plugged); relation tuples (combinable filters, create with subject id or subject set, batch changes, delete), permission check with its time, expand tree and the namespaces of the OPL, which feed every dropdown.
+  - **Access** (`/admin/access`): who can use each area of this administration, in words and without tuples. Every area is there, also the ones nobody has. See [Permissions of the administration](#permissions-of-the-administration).
+  - Ids of identities that Hydra (subject) and Keto (subject id) show are resolved to their email, with a link to the identity.
 - **OAuth2 provider** (`/oauth2/login`, `/oauth2/consent`, `/oauth2/logout`, `/oauth2/registration`): the screens Hydra has configured as `urls.*`, so OAuth2 clients registered in Hydra can complete the `authorization_code` flow with the accounts of Kratos.
-- **Client** (`@xutyxd/bia`): the API as a TypeScript package, for this app and any other frontend.
+- **Client** (`@litline/bia`): the API as a TypeScript package, for this app and any other frontend.
 - **Languages**: Spanish (default) and English. The selector of the top bar keeps the choice in a cookie; without it, the `Accept-Language` of the browser decides.
-- **Guides** ([xutyxd.github.io/bia](https://xutyxd.github.io/bia/), in Spanish; [`en/`](https://xutyxd.github.io/bia/en/), in English): how to run Kratos, Hydra, Keto and Oathkeeper with Bia, task by task, for any installation.
+- **Guides** ([litline.github.io/bia](https://litline.github.io/bia/), in Spanish; [`en/`](https://litline.github.io/bia/en/), in English): how to run Kratos, Hydra, Keto and Oathkeeper with Bia, task by task, for any installation.
 
 Not covered yet by the application: Oathkeeper.
 
@@ -25,16 +25,16 @@ Not covered yet by the application: Oathkeeper.
 
 The screens render whatever methods Kratos offers, each with its place in the design:
 
-| Method                         | Kratos (`selfservice.methods`) | On the screens                                                                                        |
-| ------------------------------ | ------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Password                       | `password`                     | Main button of the login; card `KEY-02` in the console                                                |
-| Code by email                  | `code`                         | "Send me a code" next to the password; registration and recovery in two steps (`STEP 01/02`)          |
-| Passkeys                       | `passkey`                      | Button that runs the script of Kratos (`webauthn.js`), autofill in the identifier; tab Passkeys       |
-| Security keys (FIDO2)          | `webauthn`                     | Second factor; card `KEY-03` with the registered keys                                                 |
-| Authenticator app (TOTP)       | `totp`                         | Second factor; card `MFA-01` with the QR and the secret (hidden, with copy)                           |
-| Backup codes                   | `lookup_secret`                | Second factor; card `REC-02`, codes in a well with copy, used ones struck through                     |
-| Social sign in (OIDC)          | `oidc`                         | One keycap per provider under the form; card `SSO-01` to link and unlink                              |
-| Profile (two-step registration) | `profile`                     | Step 1 of the registration asks for the traits, step 2 for the credentials                            |
+| Method                          | Kratos (`selfservice.methods`) | On the screens                                                                                  |
+| ------------------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------- |
+| Password                        | `password`                     | Main button of the login; card `KEY-02` in the console                                          |
+| Code by email                   | `code`                         | "Send me a code" next to the password; registration and recovery in two steps (`STEP 01/02`)    |
+| Passkeys                        | `passkey`                      | Button that runs the script of Kratos (`webauthn.js`), autofill in the identifier; tab Passkeys |
+| Security keys (FIDO2)           | `webauthn`                     | Second factor; card `KEY-03` with the registered keys                                           |
+| Authenticator app (TOTP)        | `totp`                         | Second factor; card `MFA-01` with the QR and the secret (hidden, with copy)                     |
+| Backup codes                    | `lookup_secret`                | Second factor; card `REC-02`, codes in a well with copy, used ones struck through               |
+| Social sign in (OIDC)           | `oidc`                         | One keycap per provider under the form; card `SSO-01` to link and unlink                        |
+| Profile (two-step registration) | `profile`                      | Step 1 of the registration asks for the traits, step 2 for the credentials                      |
 
 `ory/kratos.yml` enables all of them but OIDC (there is a commented GitHub example). Kratos does not allow the code as passwordless and as second factor at the same time: the local one uses it as passwordless.
 
@@ -85,17 +85,17 @@ browser ──POST /api/oauth2/consent/accept ▶ BFF ──▶ { redirectTo } �
 
 `Application:bia#configure` gives everything. The rest is granted by area, with the namespace `Resource` that the model already has:
 
-| Object                         | `read` (view)                                | `update` (manage)                                                  |
-| ------------------------------ | -------------------------------------------- | ------------------------------------------------------------------ |
-| `Resource:bia/identities`      | Search and open identities, their schemas    | Create, edit, deactivate and delete                                |
-| `Resource:bia/sessions`        | Sessions, also those of an identity          | Revoke                                                             |
-| `Resource:bia/messages`        | Messages sent by Kratos                      | -                                                                  |
-| `Resource:bia/clients`         | OAuth2 clients                               | Create, edit, delete, rotate the secret and revoke their tokens    |
-| `Resource:bia/consents`        | Consents of a subject                        | Revoke them and close its sessions of Hydra                        |
-| `Resource:bia/keys`            | Public part of the signing keys              | Rotate and delete                                                  |
-| `Resource:bia/trusted-issuers` | Trusted JWT issuers                          | Create and delete                                                  |
-| `Resource:bia/tokens`          | Introspect a token                           | -                                                                  |
-| `Resource:bia/tuples`          | Graph, tuples, permission check, tree, namespaces | -                                                                  |
+| Object                         | `read` (view)                                     | `update` (manage)                                               |
+| ------------------------------ | ------------------------------------------------- | --------------------------------------------------------------- |
+| `Resource:bia/identities`      | Search and open identities, their schemas         | Create, edit, deactivate and delete                             |
+| `Resource:bia/sessions`        | Sessions, also those of an identity               | Revoke                                                          |
+| `Resource:bia/messages`        | Messages sent by Kratos                           | -                                                               |
+| `Resource:bia/clients`         | OAuth2 clients                                    | Create, edit, delete, rotate the secret and revoke their tokens |
+| `Resource:bia/consents`        | Consents of a subject                             | Revoke them and close its sessions of Hydra                     |
+| `Resource:bia/keys`            | Public part of the signing keys                   | Rotate and delete                                               |
+| `Resource:bia/trusted-issuers` | Trusted JWT issuers                               | Create and delete                                               |
+| `Resource:bia/tokens`          | Introspect a token                                | -                                                               |
+| `Resource:bia/tuples`          | Graph, tuples, permission check, tree, namespaces | -                                                               |
 
 ```
 Resource:bia/clients#viewers_user@<identity id>        one person views the clients
@@ -108,10 +108,10 @@ Role:bia/support#members_user@<identity id>            who has the profile
 
 `/admin/access` writes these tuples:
 
-| Who                                     | What it can do there                                                                       |
-| --------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Administrators                          | Everything: any level of any area, profiles, and naming who is responsible for an area      |
-| Responsible for an area (`share` on it) | Only sees its areas. Gives and takes away viewing and managing them, person by person      |
+| Who                                     | What it can do there                                                                   |
+| --------------------------------------- | -------------------------------------------------------------------------------------- |
+| Administrators                          | Everything: any level of any area, profiles, and naming who is responsible for an area |
+| Responsible for an area (`share` on it) | Only sees its areas. Gives and takes away viewing and managing them, person by person  |
 
 - **Levels** include each other: view (`viewers_*`), manage (`editors_*`) and responsible (`owners_*`). The permission in the API is `<area>:view`, `<area>:manage` and `<area>:grant`. `share` is not inherited from `Resource:bia`.
 - **Profiles** are the roles `Role:bia/<profile>`: a set of areas with a name. Keto only stores tuples, so a profile exists while it gives something. Deleting it deletes every tuple that names it.

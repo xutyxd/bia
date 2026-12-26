@@ -1,7 +1,7 @@
 # Bia
 
 <p align="center">
-  <a href="https://github.com/xutyxd/bia">
+  <a href="https://github.com/litline/bia">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
       <img alt="Bia: self-service UI for Ory Kratos, Hydra and Keto" src="assets/hero-light.svg" width="100%">
@@ -10,16 +10,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/xutyxd/bia/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/xutyxd/bia?style=flat-square&labelColor=23211c&color=6fa894"></a>
-  <a href="https://github.com/xutyxd/bia/actions/workflows/main.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/xutyxd/bia/main.yml?branch=main&style=flat-square&labelColor=23211c"></a>
+  <a href="https://github.com/litline/bia/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/litline/bia?style=flat-square&labelColor=23211c&color=6fa894"></a>
+  <a href="https://github.com/litline/bia/actions/workflows/main.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/litline/bia/main.yml?branch=main&style=flat-square&labelColor=23211c"></a>
   <a href="https://hub.docker.com/r/xutyxd/bia"><img alt="Docker image" src="https://img.shields.io/docker/v/xutyxd/bia?sort=semver&label=docker&style=flat-square&labelColor=23211c&color=7d74a8"></a>
-  <a href="https://www.npmjs.com/package/@xutyxd/bia"><img alt="npm version" src="https://img.shields.io/npm/v/@xutyxd/bia?style=flat-square&labelColor=23211c&color=c97a63"></a>
+  <a href="https://www.npmjs.com/package/@litline/bia"><img alt="npm version" src="https://img.shields.io/npm/v/@litline/bia?style=flat-square&labelColor=23211c&color=c97a63"></a>
   <img alt="Ory v26.2" src="https://img.shields.io/badge/ory-v26.2-b8924a?style=flat-square&labelColor=23211c">
 </p>
 
 <p align="center">
   <a href="#side-b-quick-start"><b>Quick start</b></a> ·
-  <a href="https://xutyxd.github.io/bia/en/"><b>Guides</b></a> ·
+  <a href="https://litline.github.io/bia/en/"><b>Guides</b></a> ·
   <a href="docs/architecture.md"><b>Architecture</b></a> ·
   <a href="docs/development.md"><b>Development</b></a> ·
   <a href="docs/deploy.md"><b>Deploy</b></a> ·
@@ -31,7 +31,7 @@ and account screens of **Kratos**, the login and consent of **Hydra**, and one a
 and for the permissions of **Keto**. Angular SSR on top of Express, dressed with
 [Shell 84](https://github.com/xutyxd/shell-84).
 
-New to Ory or to Bia? The **[guides](https://xutyxd.github.io/bia/en/)** explain it in two minutes and then go task by task, in English and [Spanish](https://xutyxd.github.io/bia/).
+New to Ory or to Bia? The **[guides](https://litline.github.io/bia/en/)** explain it in two minutes and then go task by task, in English and [Spanish](https://litline.github.io/bia/).
 
 > In Greek myth, *Bia* (force) is the sister of *Kratos* (power). He keeps the identities; she stands at the door.
 
@@ -166,12 +166,12 @@ The whole path of a request, the OAuth2 flow and the security rules are in [Arch
 
 | | What it has |
 | --- | --- |
-| [Guides](https://xutyxd.github.io/bia/en/) | What each piece does and how to run Kratos, Hydra, Keto and Oathkeeper with Bia, task by task ([in Spanish](https://xutyxd.github.io/bia/)) |
+| [Guides](https://litline.github.io/bia/en/) | What each piece does and how to run Kratos, Hydra, Keto and Oathkeeper with Bia, task by task ([in Spanish](https://litline.github.io/bia/)) |
 | [Architecture](docs/architecture.md) | Screens, sign-in methods, how a request travels, security rules, design and translations |
 | [Development](docs/development.md) | Scripts, folders, client and releases |
 | [Deploy](docs/deploy.md) | Environment variables and a Kubernetes deployment |
 | [Logs and audit](docs/logs.md) | What Bia writes, who did what, and queries for Loki and VictoriaLogs |
-| [TypeScript client](src/package/README.md) | `@xutyxd/bia`: install, examples and methods |
+| [TypeScript client](src/package/README.md) | `@litline/bia`: install, examples and methods |
 
 ## License
 

@@ -16,7 +16,12 @@ describe('OAuth2PageController', () => {
 
     describe('OAuth2PageController instance', () => {
         it('should have a route for each screen Hydra sends to', () => {
-            expect(controller.routes.map(({ path }) => path)).toStrictEqual(['/login', '/registration', '/consent']);
+            expect(controller.routes.map(({ path }) => path)).toStrictEqual([
+                '/login',
+                '/registration',
+                '/consent',
+                '/logout',
+            ]);
         });
     });
 
@@ -128,6 +133,47 @@ describe('OAuth2PageController', () => {
             flowService.consent.mockResolvedValue('http://hydra/next');
 
             await controller.consent(getRequest({ query: { consent_challenge: CHALLENGE } }), response, next);
+
+            expect(response.header).toHaveBeenCalledWith('Location', 'http://hydra/next');
+            expect(next).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('OAuth2PageController logout', () => {
+        it('should let Angular explain that there is no challenge', async () => {
+            const next = vi.fn();
+
+            await controller.logout(getRequest(), getResponse(), next);
+
+            expect(next).toHaveBeenCalledOnce();
+        });
+
+        it('should let Angular explain the error', async () => {
+            const next = vi.fn();
+            flowService.logout.mockRejectedValue(getHydraError(404));
+
+            await controller.logout(getRequest({ query: { logout_challenge: CHALLENGE } }), getResponse(), next);
+
+            expect(next).toHaveBeenCalledOnce();
+        });
+
+        it('should let Angular ask the user', async () => {
+            const next = vi.fn();
+            authService.session.mockResolvedValue(session);
+            flowService.logout.mockResolvedValue(undefined);
+
+            await controller.logout(getRequest({ query: { logout_challenge: CHALLENGE } }), getResponse(), next);
+
+            expect(flowService.logout).toHaveBeenCalledWith(CHALLENGE, session);
+            expect(next).toHaveBeenCalledOnce();
+        });
+
+        it('should go on when the logout needs no screen', async () => {
+            const response = getResponse();
+            const next = vi.fn();
+            flowService.logout.mockResolvedValue('http://hydra/next');
+
+            await controller.logout(getRequest({ query: { logout_challenge: CHALLENGE } }), response, next);
 
             expect(response.header).toHaveBeenCalledWith('Location', 'http://hydra/next');
             expect(next).not.toHaveBeenCalled();

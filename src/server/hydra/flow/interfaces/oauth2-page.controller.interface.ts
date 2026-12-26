@@ -6,4 +6,5 @@ export interface IOAuth2PageController extends IHTTPController {
     login: (req: Request, res: Response, next: NextFunction) => Promise<void>;
     registration: (req: Request, res: Response) => void;
     consent: (req: Request, res: Response, next: NextFunction) => Promise<void>;
+    logout: (req: Request, res: Response, next: NextFunction) => Promise<void>;
 }

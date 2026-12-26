@@ -12,6 +12,7 @@ export function getOAuth2FlowService() {
         acceptConsent: vi.fn(),
         rejectConsent: vi.fn(),
         getLogout: vi.fn(),
+        logout: vi.fn(),
         acceptLogout: vi.fn(),
         rejectLogout: vi.fn(),
     };

@@ -157,6 +157,19 @@ export class OAuth2FlowService implements IOAuth2FlowService {
         return toOAuth2LogoutRequest(await this.oauth2Api.getOAuth2LogoutRequest({ logoutChallenge: challenge }));
     }
 
+    public async logout(challenge: string, session?: ICurrentSession) {
+        const request = await this.oauth2Api.getOAuth2LogoutRequest({ logoutChallenge: challenge });
+        // Hydra only knows the client when it brings an ID token of the user: no other page can do it. And the session
+        // of the browser may already be of somebody else
+        const trusted = request.rp_initiated === true && request.client?.skip_logout_consent === true;
+
+        if (trusted && (!session || session.identity.id === request.subject)) {
+            return this.acceptLogout(challenge, session);
+        }
+
+        return undefined;
+    }
+
     public async acceptLogout(challenge: string, session?: ICurrentSession) {
         // First Kratos: if it fails, the user is still logged in everywhere, not half logged out
         if (session) {

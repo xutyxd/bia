@@ -4,6 +4,7 @@ import { getCurrentSession } from '@mocks/auth-service.mock';
 import {
     CHALLENGE,
     getHydraConsentRequest,
+    getHydraFlowClient,
     getHydraLoginRequest,
     getHydraLogoutRequest,
     SUBJECT,
@@ -229,6 +230,34 @@ describe('OAuth2FlowService', () => {
 
             await expect(service.getLogout(CHALLENGE)).resolves.toMatchObject({ subject: SUBJECT, rpInitiated: true });
             expect(oauth2Api.getOAuth2LogoutRequest).toHaveBeenCalledWith({ logoutChallenge: CHALLENGE });
+        });
+    });
+
+    describe('OAuth2FlowService logout', () => {
+        const client = getHydraFlowClient({ skip_logout_consent: true });
+
+        it.each([
+            ['the client does not skip it', {}, session],
+            ['no application asks for it', { client, rp_initiated: false }, session],
+            ['the session is of somebody else', { client, subject: 'other' }, session],
+        ])('should ask the user when %s', async (_, request, current) => {
+            oauth2Api.acceptOAuth2LogoutRequest.mockClear();
+            oauth2Api.getOAuth2LogoutRequest.mockResolvedValue(getHydraLogoutRequest(request));
+
+            await expect(service.logout(CHALLENGE, current)).resolves.toBeUndefined();
+            expect(oauth2Api.acceptOAuth2LogoutRequest).not.toHaveBeenCalled();
+        });
+
+        it.each([
+            ['also of Kratos', session],
+            ['when there is no session anymore', undefined],
+        ])('should log out without asking when the client skips it, %s', async (_, current) => {
+            identityApi.disableSession.mockReset();
+            oauth2Api.getOAuth2LogoutRequest.mockResolvedValue(getHydraLogoutRequest({ client }));
+
+            await expect(service.logout(CHALLENGE, current)).resolves.toBe(HYDRA);
+            expect(identityApi.disableSession).toHaveBeenCalledTimes(current ? 1 : 0);
+            expect(oauth2Api.acceptOAuth2LogoutRequest).toHaveBeenCalledWith({ logoutChallenge: CHALLENGE });
         });
     });
 

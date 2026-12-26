@@ -14,7 +14,7 @@ import { handledRedirect } from '../functions/handled-redirect.function';
 import { IOAuth2FlowService, IOAuth2PageController } from '../interfaces';
 
 /**
- * Screens configured in Hydra as `urls.login`, `urls.consent` and `urls.registration`. Whatever needs no decision
+ * Screens configured in Hydra as `urls.login`, `urls.consent`, `urls.logout` and `urls.registration`. Whatever needs no decision
  * of the user is answered here with a redirect; the rest, and any error, is rendered by Angular.
  */
 @injectable()
@@ -31,6 +31,7 @@ export class OAuth2PageController implements IOAuth2PageController {
             { method: EHTTPMethod.GET, path: '/login', action: this.login.bind(this), audit: 'oauth2.login.accept' },
             { method: EHTTPMethod.GET, path: '/registration', action: this.registration.bind(this) },
             { method: EHTTPMethod.GET, path: '/consent', action: this.consent.bind(this), audit: 'oauth2.consent.accept' },
+            { method: EHTTPMethod.GET, path: '/logout', action: this.logout.bind(this), audit: 'oauth2.logout.accept' },
         ];
     }
 
@@ -95,6 +96,30 @@ export class OAuth2PageController implements IOAuth2PageController {
             const session = await this.authService.session(req.headers.cookie);
             res.locals['session'] = session;
             const redirectTo = await this.flowService.consent(challenge, session);
+
+            if (redirectTo) {
+                this.redirect(redirectTo, res);
+                return;
+            }
+
+            next();
+        } catch (error) {
+            await this.fail(error, res, next);
+        }
+    }
+
+    public async logout(req: Request, res: Response, next: NextFunction) {
+        const challenge = this.param(req, 'logout_challenge');
+
+        if (!challenge) {
+            next();
+            return;
+        }
+
+        try {
+            const session = await this.authService.session(req.headers.cookie);
+            res.locals['session'] = session;
+            const redirectTo = await this.flowService.logout(challenge, session);
 
             if (redirectTo) {
                 this.redirect(redirectTo, res);

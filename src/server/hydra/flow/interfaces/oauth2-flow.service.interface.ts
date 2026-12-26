@@ -24,6 +24,8 @@ export interface IOAuth2FlowService {
     rejectConsent: (challenge: string) => Promise<string>;
 
     getLogout: (challenge: string) => Promise<OAuth2LogoutRequest>;
+    /** Accepts the logout when it needs no screen; undefined when the user has to confirm it */
+    logout: (challenge: string, session?: ICurrentSession) => Promise<string | undefined>;
     /** Also closes the session of Kratos of the browser */
     acceptLogout: (challenge: string, session?: ICurrentSession) => Promise<string>;
     rejectLogout: (challenge: string) => Promise<string>;

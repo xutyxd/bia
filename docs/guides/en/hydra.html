@@ -278,7 +278,7 @@
 <section class="receta">
 <h3 id="logout">Sign out</h3>
 <p class="donde"><span class="chip">Development</span></p>
-<p>Deleting the application's cookie is not enough: on clicking “Sign in” the person would get back in without a password. Send the browser to <code>/oauth2/sessions/logout</code> with <code>id_token_hint</code> and <code>post_logout_redirect_uri</code>, which must be registered under <span class="ruta">URLs</span>. Bia asks for confirmation and closes the Kratos session too.</p>
+<p>Deleting the application's cookie is not enough: on clicking “Sign in” the person would get back in without a password. Send the browser to <code>/oauth2/sessions/logout</code> with <code>id_token_hint</code> and <code>post_logout_redirect_uri</code>, which must be registered under <span class="ruta">URLs</span>. Bia asks for confirmation, unless the application has <code>skip_logout_consent</code>, and closes the Kratos session too.</p>
 <p>To have a sign-out in one place notify the others, fill in <span class="ruta">Advanced › Back-channel logout</span> with an address on your server. Hydra will call it and your application will delete the session.</p>
 </section>
 

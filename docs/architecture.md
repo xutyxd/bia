@@ -144,15 +144,16 @@ Open `http://localhost:4444/oauth2/auth?client_id=<client_id>&response_type=code
 
 ## Design
 
-The screens follow the Bia identity design system, built with `@xutyxd/shell-84` (its tokens, fonts and theme come from `angular.json > styles`):
+The screens are built with [`@litline/design`](https://github.com/litline/design): its tokens, fonts and theme come from `angular.json > styles`, and the color of Bia (green) from the class `ll-app-bia` of `index.html`. Its rule is that **color is a signal**: a lit line is active or moving, a spark is the state of something, ink is what is chosen or the main action, and the dark glass holds live data. Anything else, such as scopes, audiences or permissions, has no color.
 
-- **Chassis**: top bar (`app-header`) with the silkscreen code of the system (`SYS.01 // AUTH`, `SYS.04 // CONSOLE`, `SYS.05 // ADMIN`…), language selector, theme toggle and sign out; footer with the running version (`APP_VERSION`).
-- **Auth deck** (`app-deck`): the card of the flows, with a led, the short id of the flow and the time left until it expires.
-- **Console**: tabs per section, a card per method with its code (`MFA-01 // TOTP`) and its state, sessions in a table.
-- **Administration**: sidenav with the three services, tables and dialogs of shell-84.
+- **The door** (`self-service-layout` and `app-gate`): the screens without a session, with the logo on one side and what they say on the other. The logo takes the state of the screen: its core turns red with an error and moves while something is sent.
+- **Account**: what protects the account at a glance, next to a section per method with its state, and where it is signed in.
+- **Administration** (`admin-layout`): a menu with the three services, lists and forms. The line of the menu goes from one screen to the next with a view transition.
+- **Graph**: drawn in glass, dark by day and by night. Blue is who, orange is through what and green is over what; a light travels along the lines of what is selected.
+- **Motion** always says something (it arrives, it is sent, it is new) and stops with `prefers-reduced-motion`.
 - Light, dark or the one of the system (`bia-theme` in `localStorage`).
 
-Messages of shell-84 components (paginator, password toggle, copy…) are translated with the rest (`s84.*`).
+The texts of the Litline components (paginator, password toggle, copy…) are translated with the rest (`ll.*`), in `common/i18n/ll-intl.provider.ts`.
 
 ## Translations
 

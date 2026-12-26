@@ -1,8 +1,8 @@
 <div class="app-page">
     <header class="app-page-header">
         <h1>{{ 'admin.access.title' | transloco }}</h1>
-        <button s84-button="filled" [disabled]="!access()" (click)="edit()">
-            <s84-icon>add</s84-icon>
+        <button ll-button="filled" [disabled]="!access()" (click)="edit()">
+            <ll-icon>add</ll-icon>
             {{ 'admin.access.give' | transloco }}
         </button>
     </header>
@@ -13,10 +13,10 @@
     }
 
     @if (resource.error()) {
-        <p role="alert">{{ 'common.load_error' | transloco }}</p>
+        <p class="app-message app-message--error" role="alert">{{ 'common.load_error' | transloco }}</p>
     } @else if (access(); as access) {
-        <s84-tab-group [aria-label]="'admin.access.title' | transloco">
-            <s84-tab [label]="'admin.access.tabs.areas' | transloco">
+        <ll-tab-group [aria-label]="'admin.access.title' | transloco">
+            <ll-tab [label]="'admin.access.tabs.areas' | transloco">
                 <div class="access-page__tab">
                     <dl class="app-details">
                         @for (level of ['view', 'manage', 'grant']; track level) {
@@ -26,8 +26,8 @@
                     </dl>
                     <div class="access-page__areas">
                         @if (admin()) {
-                            <s84-card>
-                                <s84-card-content>
+                            <ll-card>
+                                <ll-card-content>
                                     <section class="app-section">
                                         <h2>{{ 'admin.access.administrators' | transloco }}</h2>
                                         <p class="app-muted">{{ 'admin.access.administrators_hint' | transloco }}</p>
@@ -37,19 +37,21 @@
                                             }
                                         </div>
                                     </section>
-                                </s84-card-content>
-                            </s84-card>
+                                </ll-card-content>
+                            </ll-card>
                         }
                         @for (item of access.areas; track item.area) {
-                            <s84-card [attr.data-area]="item.area">
-                                <s84-card-content>
+                            <ll-card [attr.data-area]="item.area">
+                                <ll-card-content>
                                     <section class="app-section">
                                         <h2>{{ 'admin.access.areas.' + item.area + '.name' | transloco }}</h2>
                                         <dl class="access-page__levels">
                                             @for (level of item.levels; track level) {
                                                 <div>
                                                     <dt>
-                                                        <strong>{{ 'admin.access.levels.' + level | transloco }}</strong>
+                                                        <strong>{{
+                                                            'admin.access.levels.' + level | transloco
+                                                        }}</strong>
                                                         @if (level !== 'grant') {
                                                             <span class="app-muted">{{
                                                                 'admin.access.areas.' + item.area + '.' + level
@@ -86,14 +88,14 @@
                                             >
                                         }
                                     </section>
-                                </s84-card-content>
-                            </s84-card>
+                                </ll-card-content>
+                            </ll-card>
                         }
                     </div>
                 </div>
-            </s84-tab>
+            </ll-tab>
 
-            <s84-tab [label]="'admin.access.tabs.people' | transloco">
+            <ll-tab [label]="'admin.access.tabs.people' | transloco">
                 <div class="access-page__tab">
                     @if (people().length) {
                         <div class="app-table-wrapper">
@@ -120,7 +122,7 @@
                                                 <td>
                                                     <div class="app-badges">
                                                         @for (profile of person.profiles; track profile) {
-                                                            <s84-badge color="tertiary">{{ profile }}</s84-badge>
+                                                            <ll-tag size="sm">{{ profile }}</ll-tag>
                                                         }
                                                     </div>
                                                 </td>
@@ -128,16 +130,20 @@
                                             <td>
                                                 <div class="app-badges">
                                                     @for (entry of entries(person.levels); track entry.area) {
-                                                        <s84-badge color="neutral"
+                                                        <ll-tag size="sm"
                                                             >{{
-                                                                'admin.access.areas.' + entry.area + '.name' | transloco
-                                                            }}: {{ 'admin.access.levels.' + entry.level | transloco }}</s84-badge
+                                                                'admin.access.areas.' + entry.area + '.name'
+                                                                    | transloco
+                                                            }}:
+                                                            {{
+                                                                'admin.access.levels.' + entry.level | transloco
+                                                            }}</ll-tag
                                                         >
                                                     }
                                                 </div>
                                             </td>
                                             <td>
-                                                <button s84-button="text" (click)="edit(person.identity)">
+                                                <button ll-button="text" size="sm" (click)="edit(person.identity)">
                                                     {{ 'common.change' | transloco }}
                                                 </button>
                                             </td>
@@ -153,29 +159,29 @@
                         <p class="app-muted">{{ 'admin.access.people_hint' | transloco }}</p>
                     }
                 </div>
-            </s84-tab>
+            </ll-tab>
 
             @if (admin()) {
-                <s84-tab [label]="'admin.access.tabs.profiles' | transloco">
+                <ll-tab [label]="'admin.access.tabs.profiles' | transloco">
                     <div class="access-page__tab">
                         <div class="app-page-header">
                             <p class="app-muted">{{ 'admin.access.profiles_hint' | transloco }}</p>
-                            <button s84-button="outlined" (click)="editProfile()">
-                                <s84-icon>add</s84-icon>
+                            <button ll-button (click)="editProfile()">
+                                <ll-icon>add</ll-icon>
                                 {{ 'admin.access.profile_create' | transloco }}
                             </button>
                         </div>
                         <div class="access-page__areas">
                             @for (profile of access.profiles; track profile.name) {
-                                <s84-card>
-                                    <s84-card-content>
+                                <ll-card>
+                                    <ll-card-content>
                                         <section class="app-section">
                                             <h2>{{ profile.name }}</h2>
                                             <div class="app-badges">
                                                 @for (entry of entries(profile.levels); track entry.area) {
-                                                    <s84-badge color="neutral"
+                                                    <ll-tag size="sm"
                                                         >{{ 'admin.access.areas.' + entry.area + '.name' | transloco }}:
-                                                        {{ 'admin.access.levels.' + entry.level | transloco }}</s84-badge
+                                                        {{ 'admin.access.levels.' + entry.level | transloco }}</ll-tag
                                                     >
                                                 }
                                             </div>
@@ -184,19 +190,17 @@
                                                 @for (member of profile.members; track $index) {
                                                     <app-access-holder [holder]="member" />
                                                 } @empty {
-                                                    <span class="app-muted">{{ 'admin.access.nobody' | transloco }}</span>
+                                                    <span class="app-muted">{{
+                                                        'admin.access.nobody' | transloco
+                                                    }}</span>
                                                 }
                                             </div>
                                             <div class="app-actions">
-                                                <button
-                                                    s84-button="outlined"
-                                                    [disabled]="busy()"
-                                                    (click)="editProfile(profile)"
-                                                >
+                                                <button ll-button [disabled]="busy()" (click)="editProfile(profile)">
                                                     {{ 'common.change' | transloco }}
                                                 </button>
                                                 <button
-                                                    s84-button="text"
+                                                    ll-button="text"
                                                     color="error"
                                                     [disabled]="busy()"
                                                     (click)="deleteProfile(profile)"
@@ -205,17 +209,17 @@
                                                 </button>
                                             </div>
                                         </section>
-                                    </s84-card-content>
-                                </s84-card>
+                                    </ll-card-content>
+                                </ll-card>
                             } @empty {
                                 <p>{{ 'admin.access.empty_profiles' | transloco }}</p>
                             }
                         </div>
                     </div>
-                </s84-tab>
+                </ll-tab>
             }
-        </s84-tab-group>
+        </ll-tab-group>
     } @else {
-        <p>{{ 'common.loading' | transloco }}</p>
+        <app-loading />
     }
 </div>

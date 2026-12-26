@@ -2,14 +2,14 @@ import { Component, input, model } from '@angular/core';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Icon } from '@xutyxd/shell-84/icon';
+import { LlIcon } from '@litline/design/icon';
 
 let nextId = 0;
 
 /** Words as tags (scopes, audiences): Enter, comma or space adds what is written */
 @Component({
     selector: 'app-tag-input',
-    imports: [S84Icon, TranslocoPipe],
+    imports: [LlIcon, TranslocoPipe],
     templateUrl: './tag-input.html',
     styleUrl: './tag-input.scss',
 })

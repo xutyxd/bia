@@ -1,18 +1,24 @@
-<s84-dialog-header><span s84DialogTitle>{{ 'admin.recovery.title' | transloco }}</span></s84-dialog-header>
-<s84-dialog-content>
+<ll-dialog-header
+    ><span llDialogTitle>{{ 'admin.recovery.title' | transloco }}</span></ll-dialog-header
+>
+<ll-dialog-content>
     <p>{{ 'admin.recovery.description' | transloco }}</p>
     <dl class="recovery-code">
         <dt>{{ 'admin.recovery.code' | transloco }}</dt>
-        <dd class="recovery-code__code">{{ recovery.code }}</dd>
+        <dd class="bia-code">{{ recovery.code }}</dd>
         <dt>{{ 'admin.recovery.link' | transloco }}</dt>
-        <dd>{{ recovery.link }}</dd>
+        <dd class="recovery-code__link">
+            <span class="ll-code-sm">{{ recovery.link }}</span>
+            <button type="button" size="sm" appearance="text" [llCopyButton]="recovery.link"></button>
+        </dd>
     </dl>
     @if (recovery.expiresAt) {
         <p class="app-muted">
             {{ 'admin.recovery.expires' | transloco: { date: (recovery.expiresAt | date: 'medium') } }}
         </p>
     }
-</s84-dialog-content>
-<s84-dialog-actions>
-    <button s84-button="filled" s84DialogClose>{{ 'common.close' | transloco }}</button>
-</s84-dialog-actions>
+</ll-dialog-content>
+<ll-dialog-actions>
+    <button type="button" [llCopyButton]="recovery.code">{{ 'common.copy' | transloco }}</button>
+    <button ll-button="filled" llDialogClose>{{ 'common.close' | transloco }}</button>
+</ll-dialog-actions>

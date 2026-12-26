@@ -5,7 +5,11 @@
         @if (node.draft) {
             {{ 'admin.keto.graph.draft' | transloco }} ·
         }
-        {{ node.namespace ?? ((identity() || node.members.length ? 'admin.keto.graph.identity' : 'admin.keto.tuple.subject_id') | transloco) }}
+        {{
+            node.namespace ??
+                ((identity() || node.members.length ? 'admin.keto.graph.identity' : 'admin.keto.tuple.subject_id')
+                    | transloco)
+        }}
         @if (node.members.length) {
             <b>×{{ node.members.length }}</b>
         }
@@ -37,7 +41,7 @@
                 <span class="graph-node__jack"></span>
                 <span class="graph-node__relation" [title]="port">{{ port }}</span>
                 @if (odd().has(port)) {
-                    <s84-icon [size]="16" [aria-label]="'admin.keto.graph.odd' | transloco">warning</s84-icon>
+                    <ll-icon [aria-label]="'admin.keto.graph.odd' | transloco">warning</ll-icon>
                 }
             </li>
         }
@@ -54,7 +58,10 @@
                     class="graph-node__light"
                     [attr.data-light]="state"
                     [attr.aria-pressed]="permission() === name"
-                    [title]="(state ? 'admin.keto.graph.lights.' + state : 'admin.keto.graph.who_can_hint') | transloco: { permission: name }"
+                    [title]="
+                        (state ? 'admin.keto.graph.lights.' + state : 'admin.keto.graph.who_can_hint')
+                            | transloco: { permission: name }
+                    "
                     (click)="permissionChosen.emit(name)"
                 >
                     <i></i>

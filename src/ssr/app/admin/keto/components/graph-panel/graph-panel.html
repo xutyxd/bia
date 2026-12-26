@@ -7,12 +7,12 @@
                 {{ 'admin.keto.graph.kinds.' + node.kind | transloco }}
             </span>
             <button
-                s84-icon-button="text"
+                ll-icon-button="text"
                 size="sm"
                 [attr.aria-label]="'common.close' | transloco"
                 (click)="graphService.select({})"
             >
-                <s84-icon [size]="18">close</s84-icon>
+                <ll-icon>close</ll-icon>
             </button>
             <h2>
                 @if (node.namespace === undefined && !node.members.length) {
@@ -29,8 +29,8 @@
 
         @if (node.members.length) {
             <p class="app-muted">{{ 'admin.keto.graph.fold_hint' | transloco }}</p>
-            <button s84-button="outlined" size="sm" (click)="graphService.unfold(node.key)">
-                <s84-icon [size]="18">unfold_more</s84-icon>
+            <button ll-button size="sm" (click)="graphService.unfold(node.key)">
+                <ll-icon>unfold_more</ll-icon>
                 {{ 'admin.keto.graph.unfold' | transloco: { count: node.members.length } }}
             </button>
         }
@@ -54,7 +54,7 @@
                         </button>
                         <div class="app-badges">
                             @for (permission of ability.permissions; track permission) {
-                                <s84-badge color="primary" led>{{ permission }}</s84-badge>
+                                <ll-badge color="success">{{ permission }}</ll-badge>
                             } @empty {
                                 <span class="app-muted">{{
                                     (graphService.checking() ? 'admin.keto.graph.checking' : 'admin.keto.graph.nothing')
@@ -73,7 +73,9 @@
                 <ul class="graph-panel__list">
                     @for (target of targets(); track target.key) {
                         <li>
-                            <button type="button" (click)="graphService.reveal(target.key)">{{ title(target.key) }}</button>
+                            <button type="button" (click)="graphService.reveal(target.key)">
+                                {{ title(target.key) }}
+                            </button>
                         </li>
                     } @empty {
                         <li class="app-muted">{{ 'admin.keto.graph.leads_nowhere' | transloco }}</li>
@@ -112,7 +114,7 @@
                     @for (edge of inputs(); track edge.key) {
                         <li>
                             <button type="button" (click)="graphService.select({ edge: edge.key })">
-                                {{ title(edge.source) }} <s84-icon [size]="14">arrow_forward</s84-icon>
+                                {{ title(edge.source) }} <ll-icon>arrow_forward</ll-icon>
                                 <span class="app-code">{{ edge.relation }}</span>
                             </button>
                         </li>
@@ -121,7 +123,7 @@
                         <li>
                             <button type="button" (click)="graphService.select({ edge: edge.key })">
                                 <span class="app-code">{{ edge.relation }}</span>
-                                <s84-icon [size]="14">arrow_forward</s84-icon> {{ title(edge.target) }}
+                                <ll-icon>arrow_forward</ll-icon> {{ title(edge.target) }}
                             </button>
                         </li>
                     }
@@ -133,31 +135,31 @@
             <div class="app-actions">
                 @if (!isolated()) {
                     <a
-                        s84-button="outlined"
+                        ll-button
                         size="sm"
                         routerLink="."
                         [queryParams]="focusOf(node)"
                         [title]="'admin.keto.graph.isolate_hint' | transloco"
                     >
-                        <s84-icon [size]="18">center_focus_strong</s84-icon>
+                        <ll-icon>center_focus_strong</ll-icon>
                         {{ 'admin.keto.graph.isolate' | transloco }}
                     </a>
                 }
                 @if (graphService.editable()) {
                     @if (node.output) {
-                        <button s84-button="outlined" size="sm" (click)="plug(node, 'source')">
-                            <s84-icon [size]="18">logout</s84-icon>
+                        <button ll-button size="sm" (click)="plug(node, 'source')">
+                            <ll-icon>logout</ll-icon>
                             {{ 'admin.keto.graph.plug_out' | transloco }}
                         </button>
                     }
                     @if (node.kind !== 'who') {
-                        <button s84-button="outlined" size="sm" (click)="plug(node, 'target')">
-                            <s84-icon [size]="18">login</s84-icon>
+                        <button ll-button size="sm" (click)="plug(node, 'target')">
+                            <ll-icon>login</ll-icon>
                             {{ 'admin.keto.graph.plug_into' | transloco }}
                         </button>
                     }
                     @if (node.draft && graphService.discardable(node)) {
-                        <button s84-button="text" size="sm" (click)="graphService.discard(node)">
+                        <button ll-button="text" size="sm" (click)="graphService.discard(node)">
                             {{ 'admin.keto.graph.discard' | transloco }}
                         </button>
                     }
@@ -168,17 +170,18 @@
         <header>
             <span class="graph-panel__label">{{ 'admin.keto.graph.cable' | transloco }}</span>
             <button
-                s84-icon-button="text"
+                ll-icon-button="text"
                 size="sm"
                 [attr.aria-label]="'common.close' | transloco"
                 (click)="graphService.select({})"
             >
-                <s84-icon [size]="18">close</s84-icon>
+                <ll-icon>close</ll-icon>
             </button>
             <h2>
                 {{
                     'admin.keto.graph.sentence'
-                        | transloco: { subject: title(edge.source), relation: edge.relation, object: title(edge.target) }
+                        | transloco
+                            : { subject: title(edge.source), relation: edge.relation, object: title(edge.target) }
                 }}
             </h2>
         </header>
@@ -191,19 +194,19 @@
         @if (edge.tuples.length === 1) {
             <p class="app-code">{{ tupleText(edge.tuples[0]) }}</p>
             @if (graphService.editable() && relations().length) {
-                <s84-form-field>
-                    <s84-label>{{ 'admin.keto.graph.move' | transloco }}</s84-label>
-                    <s84-select
+                <ll-form-field>
+                    <ll-label>{{ 'admin.keto.graph.move' | transloco }}</ll-label>
+                    <ll-select
                         name="relation"
                         [disabled]="graphService.busy()"
                         [ngModel]="edge.relation"
                         (ngModelChange)="move(edge, $event)"
                     >
                         @for (relation of relations(); track relation) {
-                            <s84-option [value]="relation">{{ relation }}</s84-option>
+                            <ll-option [value]="relation">{{ relation }}</ll-option>
                         }
-                    </s84-select>
-                </s84-form-field>
+                    </ll-select>
+                </ll-form-field>
             }
         } @else {
             <p class="app-muted">{{ 'admin.keto.graph.fold_cable_hint' | transloco: { count: edge.tuples.length } }}</p>
@@ -241,9 +244,12 @@
                         @for (edge of warnings; track edge.key) {
                             <li>
                                 <button type="button" (click)="graphService.select({ edge: edge.key })">
-                                    <s84-icon [size]="16">{{ edge.expected ? 'sync' : 'warning' }}</s84-icon>
+                                    <ll-icon>{{ edge.expected ? 'sync' : 'warning' }}</ll-icon>
                                     <span>
-                                        {{ (edge.expected ? 'admin.keto.graph.loop' : 'admin.keto.graph.odd') | transloco }}
+                                        {{
+                                            (edge.expected ? 'admin.keto.graph.loop' : 'admin.keto.graph.odd')
+                                                | transloco
+                                        }}
                                         <span class="app-code">{{ tupleText(edge.tuples[0]) }}</span>
                                     </span>
                                 </button>
@@ -264,25 +270,25 @@
                 @let ends = this.ends(change.tuple);
                 <li [attr.data-action]="change.action">
                     <time>{{ change.time | date: 'HH:mm:ss' }}</time>
-                    <span class="app-visually-hidden">{{
-                        'admin.keto.batch.' + change.action | transloco
-                    }}</span>
+                    <span class="app-visually-hidden">{{ 'admin.keto.batch.' + change.action | transloco }}</span>
                     <p [title]="tupleText(change.tuple)">
                         <span>{{ ends.subject }}</span>
-                        <s84-icon [size]="14">{{ change.action === 'insert' ? 'arrow_forward' : 'link_off' }}</s84-icon>
+                        <ll-icon>{{ change.action === 'insert' ? 'arrow_forward' : 'link_off' }}</ll-icon>
                         <span>{{ ends.object }}</span>
                         <span class="app-code">{{ change.tuple.relation }}</span>
                     </p>
                     @if (graphService.editable()) {
                         <button
-                            s84-icon-button="text"
+                            ll-icon-button="text"
                             size="sm"
                             [disabled]="graphService.busy()"
                             [title]="'admin.keto.graph.undo' | transloco"
-                            [attr.aria-label]="'admin.keto.graph.undo_change' | transloco: { tuple: tupleText(change.tuple) }"
+                            [attr.aria-label]="
+                                'admin.keto.graph.undo_change' | transloco: { tuple: tupleText(change.tuple) }
+                            "
                             (click)="graphService.undo(change)"
                         >
-                            <s84-icon [size]="16">undo</s84-icon>
+                            <ll-icon>undo</ll-icon>
                         </button>
                     }
                 </li>

@@ -2,7 +2,7 @@ import { DialogRef } from '@angular/cdk/dialog';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
-import { S84_DIALOG_DATA } from '@xutyxd/shell-84/dialog';
+import { LL_DIALOG_DATA } from '@litline/design/dialog';
 
 import { IdentityPicker } from '@admin/components/identity-picker/identity-picker';
 import { MeService } from '@admin/services/me.service';
@@ -28,7 +28,7 @@ describe('GraphNodeDialog', () => {
                 ...provideAppTesting(authApi),
                 { provide: MeService, useValue: me },
                 { provide: DialogRef, useValue: dialogRef },
-                { provide: S84_DIALOG_DATA, useValue: { action } },
+                { provide: LL_DIALOG_DATA, useValue: { action } },
             ],
         });
         fixture = TestBed.createComponent(GraphNodeDialog);
@@ -59,7 +59,7 @@ describe('GraphNodeDialog', () => {
 
     it('should answer the object', async () => {
         await render('isolate');
-        expect(textOf(element.querySelector('[s84DialogTitle]'))).toBe('Aislar');
+        expect(textOf(element.querySelector('[llDialogTitle]'))).toBe('Aislar');
         fill('namespace', ' Group ');
         fill('name', 'acme');
 

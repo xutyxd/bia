@@ -1,14 +1,12 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Badge } from '@xutyxd/shell-84/badge';
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84_CARD } from '@xutyxd/shell-84/card';
-import { S84FormField, S84Hint, S84Label } from '@xutyxd/shell-84/form-field';
-import { S84Icon } from '@xutyxd/shell-84/icon';
-import { S84Input } from '@xutyxd/shell-84/input';
+import { LlBadge } from '@litline/design/badge';
+import { LlButton } from '@litline/design/button';
+import { LlFormField, LlHint, LlLabel } from '@litline/design/form-field';
+import { LlInput } from '@litline/design/input';
 
 import { PermissionCheckResult, RelationTuple } from '@package';
 
@@ -16,7 +14,7 @@ import { CommonTokens } from '@common/common.tokens';
 import { ErrorTextService } from '@common/services/error-text.service';
 
 import { newTupleDraft, toRelationTuple } from '../../functions/tuple-draft.function';
-import { tupleText } from '../../functions/tuple-text.function';
+import { subjectSetText, tupleText } from '../../functions/tuple-text.function';
 
 import { TupleFields } from '../tuple-fields/tuple-fields';
 
@@ -30,14 +28,12 @@ const HISTORY_SIZE = 8;
 @Component({
     selector: 'app-check-page',
     imports: [
-        S84Badge,
-        S84Button,
-        ...S84_CARD,
-        S84FormField,
-        S84Hint,
-        S84Icon,
-        S84Input,
-        S84Label,
+        LlBadge,
+        LlButton,
+        LlFormField,
+        LlHint,
+        LlInput,
+        LlLabel,
         FormsModule,
         TranslocoPipe,
         TupleFields,
@@ -53,11 +49,16 @@ export class CheckPage {
     protected maxDepth?: number;
 
     protected readonly result = signal<ICheck | undefined>(undefined);
+    protected readonly results = computed(() => [this.result()].filter((result) => !!result));
     protected readonly history = signal<ICheck[]>([]);
     protected readonly busy = signal(false);
     protected readonly error = signal<string | undefined>(undefined);
 
     protected readonly tupleText = tupleText;
+
+    protected subjectText({ subjectId, subjectSet }: RelationTuple) {
+        return subjectSet ? subjectSetText(subjectSet) : subjectId;
+    }
 
     protected async check(event: Event) {
         event.preventDefault();

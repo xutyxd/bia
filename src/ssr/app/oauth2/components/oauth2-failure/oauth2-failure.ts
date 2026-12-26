@@ -3,14 +3,14 @@ import { Router } from '@angular/router';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Button } from '@xutyxd/shell-84/button';
+import { LlButton } from '@litline/design/button';
 
-import { Deck } from '@common/components/deck/deck';
+import { Gate } from '@common/components/gate/gate';
 
 /** A request of Hydra that can not go on. Expired or used ones (404) can only be started again from the application */
 @Component({
     selector: 'app-oauth2-failure',
-    imports: [Deck, S84Button, TranslocoPipe],
+    imports: [Gate, LlButton, TranslocoPipe],
     templateUrl: './oauth2-failure.html',
 })
 export class OAuth2Failure {

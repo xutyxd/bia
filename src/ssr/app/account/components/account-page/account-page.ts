@@ -1,13 +1,12 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Badge } from '@xutyxd/shell-84/badge';
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84_CARD } from '@xutyxd/shell-84/card';
-import { S84Icon } from '@xutyxd/shell-84/icon';
-import { S84_TABS } from '@xutyxd/shell-84/tabs';
+import { LlBadge } from '@litline/design/badge';
+import { LlButton } from '@litline/design/button';
+import { LlIcon } from '@litline/design/icon';
+import { LL_TABS } from '@litline/design/tabs';
 
 import { Flow } from '@package';
 
@@ -30,12 +29,11 @@ import { AccountSummary } from '../account-summary/account-summary';
 
 const TABS: SettingsTab[] = ['security', 'profile', 'passkeys'];
 
-/** Console of the user: the forms of the settings flow of Kratos, the state of the account and its sessions */
+/** Account of the user: its state, always in sight, the forms of the settings flow of Kratos and the sessions */
 @Component({
     selector: 'app-account-page',
     imports: [
-        ...S84_CARD,
-        ...S84_TABS,
+        ...LL_TABS,
         AccountSessions,
         AccountSummary,
         AppFooter,
@@ -43,9 +41,9 @@ const TABS: SettingsTab[] = ['security', 'profile', 'passkeys'];
         FlowExpired,
         FlowForm,
         FlowMessages,
-        S84Badge,
-        S84Button,
-        S84Icon,
+        LlBadge,
+        LlButton,
+        LlIcon,
         TranslocoPipe,
     ],
     templateUrl: './account-page.html',
@@ -62,10 +60,7 @@ export class AccountPage {
     protected readonly name = this.me && displayName(this.me);
     protected readonly identifier = this.me && identityName(this.me);
 
-    /** Assurance level of the current session: AAL2 when a second factor was used */
-    protected readonly aal = computed(() => this.sessions()?.current.aal?.toUpperCase());
-
-    private readonly cards = this.flow ? settingsCards(this.flow) : [];
+    protected readonly cards = this.flow ? settingsCards(this.flow) : [];
 
     /** Tabs with something in them, each one with its cards */
     protected readonly tabs = TABS.map((tab) => ({ tab, cards: this.cards.filter((card) => card.tab === tab) })).filter(

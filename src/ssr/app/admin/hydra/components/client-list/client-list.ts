@@ -5,15 +5,15 @@ import { RouterLink } from '@angular/router';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Badge } from '@xutyxd/shell-84/badge';
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84_CARD } from '@xutyxd/shell-84/card';
-import { S84FormField, S84Label } from '@xutyxd/shell-84/form-field';
-import { S84Input } from '@xutyxd/shell-84/input';
+import { LlButton } from '@litline/design/button';
+import { LlFormField, LlLabel } from '@litline/design/form-field';
+import { LlInput } from '@litline/design/input';
+import { LlTag } from '@litline/design/tag';
 
 import { BiaApiError, OAuth2ClientPage } from '@package';
 
 import { CommonTokens } from '@common/common.tokens';
+import { Loading } from '@common/components/loading/loading';
 import { Pager } from '@common/components/pager/pager';
 
 import { MeService } from '../../../services/me.service';
@@ -29,12 +29,12 @@ const NO_FILTERS: IClientFilters = { clientId: '', clientName: '', owner: '' };
 @Component({
     selector: 'app-client-list',
     imports: [
-        S84Badge,
-        S84Button,
-        ...S84_CARD,
-        S84FormField,
-        S84Input,
-        S84Label,
+        LlTag,
+        Loading,
+        LlButton,
+        LlFormField,
+        LlInput,
+        LlLabel,
         DatePipe,
         FormsModule,
         Pager,

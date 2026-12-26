@@ -4,20 +4,20 @@ import { FormsModule } from '@angular/forms';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84ButtonToggle, S84ButtonToggleGroup } from '@xutyxd/shell-84/button-toggle';
-import { S84Option } from '@xutyxd/shell-84/core';
+import { LlButton } from '@litline/design/button';
+import { LlButtonToggle, LlButtonToggleGroup } from '@litline/design/button-toggle';
+import { LlOption } from '@litline/design/core';
 import {
-    S84_DIALOG_DATA,
-    S84DialogActions,
-    S84DialogClose,
-    S84DialogContent,
-    S84DialogHeader,
-    S84DialogTitle,
-} from '@xutyxd/shell-84/dialog';
-import { S84FormField, S84Label } from '@xutyxd/shell-84/form-field';
-import { S84Input } from '@xutyxd/shell-84/input';
-import { S84Select } from '@xutyxd/shell-84/select';
+    LL_DIALOG_DATA,
+    LlDialogActions,
+    LlDialogClose,
+    LlDialogContent,
+    LlDialogHeader,
+    LlDialogTitle,
+} from '@litline/design/dialog';
+import { LlFormField, LlLabel } from '@litline/design/form-field';
+import { LlInput } from '@litline/design/input';
+import { LlSelect } from '@litline/design/select';
 
 import { IdentityPicker } from '@admin/components/identity-picker/identity-picker';
 
@@ -36,19 +36,19 @@ export interface IGraphNodeDialogData {
     imports: [
         FormsModule,
         IdentityPicker,
-        S84Button,
-        S84ButtonToggle,
-        S84ButtonToggleGroup,
-        S84DialogActions,
-        S84DialogClose,
-        S84DialogContent,
-        S84DialogHeader,
-        S84DialogTitle,
-        S84FormField,
-        S84Input,
-        S84Label,
-        S84Option,
-        S84Select,
+        LlButton,
+        LlButtonToggle,
+        LlButtonToggleGroup,
+        LlDialogActions,
+        LlDialogClose,
+        LlDialogContent,
+        LlDialogHeader,
+        LlDialogTitle,
+        LlFormField,
+        LlInput,
+        LlLabel,
+        LlOption,
+        LlSelect,
         TranslocoPipe,
     ],
     templateUrl: './graph-node-dialog.html',
@@ -57,7 +57,7 @@ export interface IGraphNodeDialogData {
 export class GraphNodeDialog {
     private readonly ketoNamespacesService = inject(KetoNamespacesService);
     private readonly dialogRef = inject<DialogRef<IGraphRef>>(DialogRef);
-    protected readonly data = inject<IGraphNodeDialogData>(S84_DIALOG_DATA);
+    protected readonly data = inject<IGraphNodeDialogData>(LL_DIALOG_DATA);
 
     /** Without permission to see identities, their id has to be written */
     protected readonly searchable = inject(MeService).can('identities:view');

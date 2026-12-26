@@ -41,8 +41,8 @@ describe('AccountPage', () => {
         await fixture.whenStable();
     };
 
-    const cardTitles = (element: HTMLElement) =>
-        [...element.querySelectorAll('.bia-grid s84-card-header')].map((header) => textOf(header.querySelector('span')));
+    const sections = (element: HTMLElement) =>
+        [...element.querySelectorAll('section.account__section h2')].map((title) => textOf(title));
 
     describe('AccountPage instance', () => {
         it('should offer to start again when the flow expired', async () => {
@@ -58,7 +58,6 @@ describe('AccountPage', () => {
             expect(element.querySelector('h1')?.textContent.trim()).toBe('Mi cuenta');
             expect(element.querySelectorAll('form')).toHaveLength(2);
             await openTab(element, 1);
-            expect(element.querySelector('app-account-summary')).toBeNull();
             expect(element.querySelectorAll('form')).toHaveLength(1);
         });
 
@@ -69,20 +68,19 @@ describe('AccountPage', () => {
 
             expect(element.querySelector('h1')?.textContent.trim()).toBe('Hola, Ada Lovelace');
             expect(element.querySelector('app-header')?.textContent).toContain('ada@example.com');
-            expect(element.querySelector('app-header')?.textContent).toContain('SYS.04 // CONSOLE');
         });
 
         it('should split the settings in forms, all of them with the csrf token', async () => {
             const element = await render({ me: getMe(), sessions });
 
             const tabs = [...element.querySelectorAll('[role=tab]')].map((tab) => textOf(tab));
-            expect(tabs).toStrictEqual(['1 // Seguridad y sesiones', '2 // Datos de perfil']);
-            expect(cardTitles(element)).toStrictEqual(['KEY-02 // Contraseña', 'MFA-01 // Aplicación de autenticación']);
+            expect(tabs).toStrictEqual(['Seguridad y sesiones', 'Datos de perfil']);
+            expect(sections(element)).toStrictEqual(['Contraseña', 'Aplicación de autenticación']);
             expect(element.querySelectorAll('[name=csrf_token]')).toHaveLength(2);
 
             await openTab(element, 1);
 
-            expect(cardTitles(element)).toStrictEqual(['ID-01 // Datos personales']);
+            expect(sections(element)).toStrictEqual(['Datos personales']);
             expect(element.querySelectorAll('[name=csrf_token]')).toHaveLength(1);
         });
     });
@@ -106,7 +104,7 @@ describe('AccountPage', () => {
         it('should show the assurance level of the session', async () => {
             const element = await render({ me: getMe(), sessions: { ...sessions, current: getSession({ aal: 'aal2' }) } });
 
-            expect(element.querySelector('[s84TabGroupAside]')?.textContent).toBe('AAL2 VERIFICADO');
+            expect(textOf(element.querySelector('app-account-summary'))).toContain('Dos factores');
         });
     });
 
@@ -129,7 +127,7 @@ describe('AccountPage', () => {
             const element = await render({ me: getAdmin(), sessions });
 
             expect(element.querySelector('a[href="/admin"]')).not.toBeNull();
-            expect(element.querySelector('.account__hero s84-badge')?.textContent).toBe('Administrador');
+            expect(element.querySelector('.account__hero ll-badge')?.textContent).toBe('Administrador');
         });
     });
 });

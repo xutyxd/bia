@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ll-app-bia">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,14 +17,14 @@
 <meta property="og:image" content="https://raw.githubusercontent.com/litline/bia/main/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/bia.svg">
-<link rel="stylesheet" href="../assets/shell-84.css">
+<link rel="stylesheet" href="../assets/litline.css">
 <link rel="stylesheet" href="../assets/guia.css">
-<script>try { const t = localStorage.getItem('bia-theme'); if (t === 'light' || t === 'dark') document.documentElement.classList.add('s84-' + t); } catch {}</script>
+<script>try { const t = localStorage.getItem('bia-theme'); if (t === 'light' || t === 'dark') document.documentElement.classList.add('ll-' + t); } catch {}</script>
 </head>
 <body>
 <a class="saltar" href="#content">Skip to content</a>
 <header class="cabecera">
-    <a class="marca" href="index.html" aria-label="Bia, guides home"><img src="../assets/bia.svg" alt="" width="24" height="24"><b>Bia</b><small>SYS.04 // Guides</small></a>
+    <a class="marca" href="index.html" aria-label="Bia, guides home"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="100" d="M41.53 42.3V18.88C41.53 15.78 39.88 12.93 37.2 11.38L28.33 6.26C25.65 4.71 22.35 4.71 19.67 6.26L10.8 11.38C8.12 12.93 6.47 15.78 6.47 18.88V42.3"/><path pathLength="100" d="M14.47 42.3V24.22C14.47 22.53 15.37 20.98 16.83 20.14L21.65 17.36C23.11 16.52 24.89 16.52 26.35 17.36L31.17 20.14C32.63 20.98 33.53 22.53 33.53 24.22V42.3"/><path class="nucleo" pathLength="100" d="M24 41.45V29.55"/></svg><b>Bia</b><small>Guides</small></a>
     <nav class="guias" aria-label="Guides">
         <a href="index.html">Home</a>
         <a href="installation.html">Installation</a>
@@ -170,14 +170,14 @@
 <figure>
 <div class="lienzo"><svg viewBox="0 0 860 350" role="img" aria-label="People and service accounts join groups, groups join roles, and roles give permissions on organizations, applications and workspaces. Resources accept people, groups and roles directly.">
 <defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="punta" d="M0 0 8 4 0 8z"/></marker></defs>
-<rect class="caja caja--marca" x="10" y="45" width="165" height="56" rx="4"/><text class="t1" x="24" y="69">User</text><text class="t2" x="24" y="88">a person (Kratos)</text>
-<rect class="caja caja--marca" x="10" y="135" width="165" height="56" rx="4"/><text class="t1" x="24" y="159">ServiceAccount</text><text class="t2" x="24" y="178">a machine (Hydra)</text>
-<rect class="caja" x="245" y="90" width="140" height="56" rx="4"/><text class="t1" x="259" y="114">Group</text><text class="t2" x="259" y="133">who goes together</text>
-<rect class="caja" x="455" y="90" width="140" height="56" rx="4"/><text class="t1" x="469" y="114">Role</text><text class="t2" x="469" y="133">what they do</text>
-<rect class="caja" x="670" y="14" width="180" height="56" rx="4"/><text class="t1" x="684" y="38">Organization</text><text class="t2" x="684" y="57">a company</text>
-<rect class="caja" x="670" y="90" width="180" height="56" rx="4"/><text class="t1" x="684" y="114">Application</text><text class="t2" x="684" y="133">an application</text>
-<rect class="caja" x="670" y="166" width="180" height="56" rx="4"/><text class="t1" x="684" y="190">Workspace</text><text class="t2" x="684" y="209">a work area</text>
-<rect class="caja" x="670" y="278" width="180" height="56" rx="4"/><text class="t1" x="684" y="302">Resource</text><text class="t2" x="684" y="321">a repo, a report…</text>
+<rect class="caja caja--quien" x="10" y="45" width="165" height="56" rx="2"/><text class="t1" x="24" y="69">User</text><text class="t2" x="24" y="88">a person (Kratos)</text>
+<rect class="caja caja--quien" x="10" y="135" width="165" height="56" rx="2"/><text class="t1" x="24" y="159">ServiceAccount</text><text class="t2" x="24" y="178">a machine (Hydra)</text>
+<rect class="caja caja--via" x="245" y="90" width="140" height="56" rx="2"/><text class="t1" x="259" y="114">Group</text><text class="t2" x="259" y="133">who goes together</text>
+<rect class="caja caja--via" x="455" y="90" width="140" height="56" rx="2"/><text class="t1" x="469" y="114">Role</text><text class="t2" x="469" y="133">what they do</text>
+<rect class="caja caja--que" x="670" y="14" width="180" height="56" rx="2"/><text class="t1" x="684" y="38">Organization</text><text class="t2" x="684" y="57">a company</text>
+<rect class="caja caja--que" x="670" y="90" width="180" height="56" rx="2"/><text class="t1" x="684" y="114">Application</text><text class="t2" x="684" y="133">an application</text>
+<rect class="caja caja--que" x="670" y="166" width="180" height="56" rx="2"/><text class="t1" x="684" y="190">Workspace</text><text class="t2" x="684" y="209">a work area</text>
+<rect class="caja caja--que" x="670" y="278" width="180" height="56" rx="2"/><text class="t1" x="684" y="302">Resource</text><text class="t2" x="684" y="321">a repo, a report…</text>
 <path class="linea" marker-end="url(#f)" d="M175 73 243 108"/><path class="linea" marker-end="url(#f)" d="M175 163 243 130"/>
 <path class="linea" marker-end="url(#f)" d="M385 118H453"/>
 <path class="linea" marker-end="url(#f)" d="M595 108 668 46"/><path class="linea" marker-end="url(#f)" d="M595 118H668"/><path class="linea" marker-end="url(#f)" d="M595 128 668 190"/>
@@ -269,10 +269,10 @@
 <figure>
 <div class="lienzo"><svg viewBox="0 0 860 128" role="img" aria-label="Permission chain with two hops: from the repository registry/portal to its parent registry, and from there to the group registry-readers, where dev-marta is.">
 <defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="punta" d="M0 0 8 4 0 8z"/></marker></defs>
-<rect class="caja caja--marca" x="10" y="38" width="192" height="52" rx="4"/><text class="t2" x="22" y="59">I ask about</text><text class="mono" x="22" y="78">Resource:registry/portal</text>
-<rect class="caja" x="270" y="38" width="142" height="52" rx="4"/><text class="t2" x="282" y="59">its parent</text><text class="mono" x="282" y="78">Resource:registry</text>
-<rect class="caja" x="490" y="38" width="184" height="52" rx="4"/><text class="t2" x="502" y="59">a group that sees it</text><text class="mono" x="502" y="78">Group:registry-readers</text>
-<rect class="caja caja--suave" x="740" y="38" width="110" height="52" rx="4"/><text class="t2" x="752" y="59">is inside</text><text class="mono" x="752" y="78">dev-marta</text>
+<rect class="caja caja--marca" x="10" y="38" width="192" height="52" rx="2"/><text class="t2" x="22" y="59">I ask about</text><text class="mono" x="22" y="78">Resource:registry/portal</text>
+<rect class="caja" x="270" y="38" width="142" height="52" rx="2"/><text class="t2" x="282" y="59">its parent</text><text class="mono" x="282" y="78">Resource:registry</text>
+<rect class="caja" x="490" y="38" width="184" height="52" rx="2"/><text class="t2" x="502" y="59">a group that sees it</text><text class="mono" x="502" y="78">Group:registry-readers</text>
+<rect class="caja caja--suave" x="740" y="38" width="110" height="52" rx="2"/><text class="t2" x="752" y="59">is inside</text><text class="mono" x="752" y="78">dev-marta</text>
 <path class="linea" marker-end="url(#f)" d="M202 64H268"/><path class="linea" marker-end="url(#f)" d="M412 64H488"/><path class="linea linea--punteada" marker-end="url(#f)" d="M674 64H738"/>
 <text class="etiqueta" x="212" y="28">parents</text><text class="etiqueta" x="406" y="28">viewers_group</text><text class="etiqueta" x="664" y="28">members_user</text>
 <text class="t2" x="216" y="112">hop 1</text><text class="t2" x="430" y="112">hop 2</text><text class="t2" x="678" y="112">does not count</text>

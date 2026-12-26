@@ -72,7 +72,7 @@ describe('SubjectConsents', () => {
             expect(rows[0].querySelector('img')?.getAttribute('src')).toBe('https://portal.test/logo.png');
             expect(rows[0].querySelector('a')?.textContent).toBe('Portal');
             expect(rows[0].querySelector('a')?.getAttribute('href')).toBe('/admin/hydra/clients/portal');
-            expect([...rows[0].querySelectorAll('s84-badge')].map((badge) => badge.textContent.trim())).toStrictEqual([
+            expect([...rows[0].querySelectorAll('ll-tag')].map((tag) => tag.textContent.trim())).toStrictEqual([
                 'openid',
                 'offline',
                 'https://api.test',

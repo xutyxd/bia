@@ -4,12 +4,13 @@ import { RouterLink } from '@angular/router';
 
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
-import { S84Badge } from '@xutyxd/shell-84/badge';
-import { S84Button } from '@xutyxd/shell-84/button';
+import { LlButton } from '@litline/design/button';
+import { LlTag } from '@litline/design/tag';
 
 import { ConsentSession } from '@package';
 
 import { CommonTokens } from '@common/common.tokens';
+import { Loading } from '@common/components/loading/loading';
 import { Pager } from '@common/components/pager/pager';
 import { ConfirmService } from '@common/services/confirm.service';
 import { ErrorTextService } from '@common/services/error-text.service';
@@ -19,7 +20,7 @@ import { MeService } from '../../../services/me.service';
 /** Applications a user gave access to through Hydra, and the way to take it back */
 @Component({
     selector: 'app-subject-consents',
-    imports: [S84Badge, S84Button, DatePipe, Pager, RouterLink, TranslocoPipe],
+    imports: [LlTag, Loading, LlButton, DatePipe, Pager, RouterLink, TranslocoPipe],
     templateUrl: './subject-consents.html',
     styleUrl: './subject-consents.scss',
 })

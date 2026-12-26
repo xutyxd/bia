@@ -1,31 +1,227 @@
-.self-service__flows {
-    display: flex;
-    gap: var(--s84-space-md);
-    margin-inline-end: var(--s84-space-sm);
+@use '@litline/design' as ll;
 
-    a {
-        color: var(--s84-on-surface-variant);
-        font: var(--s84-type-label-mono);
-        letter-spacing: var(--s84-type-label-mono-tracking);
+/* The logo on one side, what it asks on the other. The seam between them is the time that is left */
+.gate {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    &__brand {
+        position: sticky;
+        top: 0;
+        display: grid;
+        place-content: center;
+        height: 100vh;
+        height: 100dvh;
+        border-inline-end: 1px solid var(--ll-seam);
+    }
+
+    &__mark {
+        display: grid;
+        justify-items: center;
+        gap: 20px;
+        color: var(--ll-ink);
         text-decoration: none;
-        text-transform: uppercase;
+    }
 
-        &:hover {
-            color: var(--s84-on-surface);
+    &__name {
+        font: 300 30px/36px var(--ll-font-sans);
+        font-stretch: 125%;
+        animation: ll-appear 600ms 120ms backwards;
+    }
+
+    &__time {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: -1.5px;
+        width: 2px;
+        background: var(--ll-app);
+        transform: scaleY(var(--time));
+        transform-origin: bottom;
+        transition:
+            transform 1s linear,
+            background-color var(--ll-motion-line);
+        animation: gate-time 900ms cubic-bezier(0.4, 0, 0.2, 1);
+
+        &--short {
+            background: var(--ll-yellow);
+        }
+    }
+
+    &__side {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    &__top,
+    &__foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--ll-space-md);
+        padding: 14px var(--ll-space-lg) 14px 48px;
+    }
+
+    &__flows {
+        border-bottom: 0;
+    }
+
+    &__tools {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-inline-start: auto;
+    }
+
+    &__main {
+        display: grid;
+        flex: 1;
+        align-content: center;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 516px;
+        padding: var(--ll-space-lg) 48px 48px;
+    }
+
+    &__foot {
+        @include ll.caption;
+        padding-block: var(--ll-space-md);
+    }
+
+    &__left {
+        display: inline-flex;
+        gap: 14px;
+        @include ll.type(code-sm);
+
+        &--short {
+            color: var(--ll-yellow-text);
+        }
+    }
+
+    &__id {
+        color: var(--ll-ink-soft);
+    }
+}
+
+/* The light of the logo is the state of the screen */
+.gate__mark ::ng-deep .ll-logo__core {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: stroke var(--ll-motion-line);
+}
+
+.gate__mark--error ::ng-deep .ll-logo__core {
+    stroke: var(--ll-red);
+}
+
+.gate__mark--warning ::ng-deep .ll-logo__core {
+    stroke: var(--ll-yellow);
+}
+
+.gate__mark--warned ::ng-deep .ll-logo__core {
+    animation: gate-warned 2.4s 200ms;
+}
+
+@keyframes gate-warned {
+    12%,
+    70% {
+        stroke: var(--ll-red);
+    }
+}
+
+@keyframes gate-time {
+    from {
+        transform: scaleY(0);
+    }
+}
+
+@media (max-width: 760px) {
+    .gate {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+
+        &__brand {
+            place-content: center start;
+            height: 58px;
+            padding-inline: var(--ll-space-md);
+            border-inline-end: 0;
+            border-bottom: 1px solid var(--ll-seam);
+            z-index: 1;
+            background: var(--ll-body);
         }
 
-        &[aria-current] {
-            color: var(--s84-on-surface);
-            text-decoration: underline;
-            text-decoration-color: var(--s84-primary);
-            text-decoration-thickness: 2px;
-            text-underline-offset: 6px;
+        &__mark {
+            grid-auto-flow: column;
+            align-items: center;
+            gap: 12px;
+
+            ::ng-deep .ll-logo {
+                --ll-logo-size: 34px !important;
+            }
+        }
+
+        &__name {
+            font: 400 20px/28px var(--ll-font-sans);
+            font-stretch: 122%;
+        }
+
+        &__time {
+            inset: auto 0 -1.5px;
+            width: auto;
+            height: 2px;
+            transform: scaleX(var(--time));
+            transform-origin: left;
+            animation-name: gate-time-row;
+        }
+
+        /* Next to the logo: there is room for both */
+        &__top {
+            position: fixed;
+            z-index: 2;
+            top: 0;
+            inset-inline-end: 0;
+            height: 58px;
+            padding: 0 var(--ll-space-sm) 0 0;
+            box-sizing: border-box;
+        }
+
+        &__flows {
+            display: none;
+        }
+
+        &__main {
+            align-content: start;
+            margin-inline: auto;
+            padding: var(--ll-space-xl) var(--ll-space-md);
+        }
+
+        &__foot {
+            padding-inline: var(--ll-space-md);
         }
     }
 }
 
-@media (max-width: 599px) {
-    .self-service__flows {
-        display: none;
+@keyframes gate-time-row {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gate__time {
+        transition: none;
+        animation: none;
+    }
+
+    .gate__name {
+        animation: none;
+    }
+
+    /* It still warns, without moving */
+    .gate__mark--warned ::ng-deep .ll-logo__core {
+        animation: none;
+        stroke: var(--ll-red);
     }
 }

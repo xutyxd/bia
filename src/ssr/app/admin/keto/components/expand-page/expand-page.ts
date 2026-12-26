@@ -4,14 +4,14 @@ import { Router } from '@angular/router';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84_CARD } from '@xutyxd/shell-84/card';
-import { S84Option } from '@xutyxd/shell-84/core';
-import { S84FormField, S84Label } from '@xutyxd/shell-84/form-field';
-import { S84Input } from '@xutyxd/shell-84/input';
-import { S84Select } from '@xutyxd/shell-84/select';
+import { LlButton } from '@litline/design/button';
+import { LlOption } from '@litline/design/core';
+import { LlFormField, LlLabel } from '@litline/design/form-field';
+import { LlInput } from '@litline/design/input';
+import { LlSelect } from '@litline/design/select';
 
 import { CommonTokens } from '@common/common.tokens';
+import { Loading } from '@common/components/loading/loading';
 
 import { KetoNamespacesService } from '../../services/keto-namespaces.service';
 
@@ -21,13 +21,13 @@ import { ExpandNode } from '../expand-node/expand-node';
 @Component({
     selector: 'app-expand-page',
     imports: [
-        S84Button,
-        ...S84_CARD,
-        S84FormField,
-        S84Input,
-        S84Label,
-        S84Option,
-        S84Select,
+        Loading,
+        LlButton,
+        LlFormField,
+        LlInput,
+        LlLabel,
+        LlOption,
+        LlSelect,
         ExpandNode,
         FormsModule,
         TranslocoPipe,

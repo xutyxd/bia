@@ -87,9 +87,9 @@ describe('GraphCanvas', () => {
             expect(element.querySelectorAll('[data-node]')).toHaveLength(7);
             expect(element.querySelectorAll('.cable')).toHaveLength(7);
             expect([...element.querySelectorAll('h2')].map(textOf)).toStrictEqual([
-                '01 // Quién',
-                '02 // A través de',
-                '03 // Sobre qué',
+                'Quién',
+                'A través de',
+                'Sobre qué',
             ]);
         });
 

@@ -1,16 +1,23 @@
-<form class="bia-form flow-form" [action]="action()" [method]="method()">
+<form
+    class="bia-form flow-form"
+    [action]="action()"
+    [method]="method()"
+    (submit)="submitted($event)"
+    (input)="gate.beat()"
+>
     @for (node of form().fields; track $index) {
         <app-flow-field [node]="node" [aside]="asides()[node.name ?? '']" />
     }
 
     @for (node of form().primary; track $index) {
         <button
-            s84-button="filled"
+            ll-button="filled"
             size="lg"
-            block
             type="submit"
-            [color]="isDestructive(node) ? 'error' : 'primary'"
+            [block]="block()"
+            [color]="isDestructive(node) ? 'error' : null"
             [disabled]="!!node.disabled"
+            [loading]="sending() === node"
             [attr.name]="node.name"
             [attr.value]="node.value"
         >
@@ -25,33 +32,34 @@
     @for (node of form().alternatives; track $index) {
         @if (node.onclickTrigger) {
             <button
-                s84-button="tonal"
-                color="secondary"
-                block
+                ll-button="outlined"
+                size="lg"
                 type="button"
+                [block]="block()"
                 [disabled]="!!node.disabled"
                 [attr.name]="node.name"
                 [attr.value]="node.value"
                 (click)="trigger(node)"
             >
                 @if (icon(node); as icon) {
-                    <s84-icon>{{ icon }}</s84-icon>
+                    <ll-icon>{{ icon }}</ll-icon>
                 }
                 {{ node.label | kratosText }}
             </button>
         } @else {
             <button
-                s84-button="tonal"
-                color="secondary"
-                block
+                ll-button="outlined"
+                size="lg"
                 type="submit"
                 formnovalidate
+                [block]="block()"
                 [disabled]="!!node.disabled"
+                [loading]="sending() === node"
                 [attr.name]="node.name"
                 [attr.value]="node.value"
             >
                 @if (icon(node); as icon) {
-                    <s84-icon>{{ icon }}</s84-icon>
+                    <ll-icon>{{ icon }}</ll-icon>
                 }
                 {{ node.label | kratosText }}
             </button>
@@ -62,11 +70,13 @@
         <div class="bia-row bia-row--fill">
             @for (node of form().providers; track $index) {
                 <button
-                    s84-button
-                    mono
+                    ll-button
+                    size="lg"
                     type="submit"
                     formnovalidate
+                    class="flow-form__provider"
                     [disabled]="!!node.disabled"
+                    [loading]="sending() === node"
                     [attr.name]="node.name"
                     [attr.value]="node.value"
                     [attr.aria-label]="node.label | kratosText"
@@ -78,15 +88,16 @@
     }
 
     @if (form().secondary.length) {
-        <div class="bia-row flow-form__secondary">
+        <div class="bia-row">
             @for (node of form().secondary; track $index) {
                 <button
-                    s84-button="text"
+                    ll-button="text"
                     size="sm"
                     type="submit"
                     formnovalidate
-                    [color]="isDestructive(node) ? 'error' : 'primary'"
+                    [color]="isDestructive(node) ? 'error' : null"
                     [disabled]="!!node.disabled"
+                    [loading]="sending() === node"
                     [attr.name]="node.name"
                     [attr.value]="node.value"
                 >

@@ -5,27 +5,27 @@ import { settingsCards } from './settings-cards.function';
 const submit = (group: string, name = 'method', value = group) => getFlowNode({ group, name, inputType: 'submit', value });
 
 describe('settingsCards', () => {
-    it('should place each group in its tab with its code', () => {
+    it('should place each group in its tab', () => {
         const nodes = [submit('profile'), submit('password'), submit('passkey', 'passkey_register_trigger')];
 
         const cards = settingsCards(getFlow({ nodes }));
 
-        expect(cards.map(({ form, code, tab }) => [form.group, code, tab])).toStrictEqual([
-            ['profile', 'ID-01', 'profile'],
-            ['password', 'KEY-02', 'security'],
-            ['passkey', 'PSK-01', 'passkeys'],
+        expect(cards.map(({ form, tab }) => [form.group, tab])).toStrictEqual([
+            ['profile', 'profile'],
+            ['password', 'security'],
+            ['passkey', 'passkeys'],
         ]);
     });
 
     it.each([
-        ['an authenticator app', [submit('totp', 'totp_unlink', 'true')], { key: 'armed', color: 'primary' }],
+        ['an authenticator app', [submit('totp', 'totp_unlink', 'true')], { key: 'armed', color: 'success' }],
         ['no authenticator app', [submit('totp')], { key: 'off', color: 'neutral' }],
-        ['backup codes', [submit('lookup_secret', 'lookup_secret_reveal', 'true')], { key: 'armed', color: 'primary' }],
+        ['backup codes', [submit('lookup_secret', 'lookup_secret_reveal', 'true')], { key: 'armed', color: 'success' }],
         ['no backup codes', [submit('lookup_secret', 'lookup_secret_regenerate', 'true')], { key: 'off', color: 'neutral' }],
         [
             'two security keys',
             [submit('webauthn', 'webauthn_remove', 'a'), submit('webauthn', 'webauthn_remove', 'b')],
-            { key: 'keys', color: 'secondary', count: 2 },
+            { key: 'keys', color: 'success', count: 2 },
         ],
         ['no linked account', [submit('oidc', 'link', 'github')], { key: 'linked', color: 'neutral', count: 0 }],
     ])('should know the state of %s', (_, nodes, expected) => {

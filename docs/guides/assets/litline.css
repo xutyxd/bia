@@ -1,0 +1,122 @@
+/* Fuentes y tokens de @litline/design 1.1.0 (theme.css), sin los estilos de sus componentes. */
+@font-face {
+  font-family: 'Saira';
+  font-style: normal;
+  font-weight: 300 600;
+  font-stretch: 100% 125%;
+  font-display: swap;
+  src: url(fonts/saira-300-600-latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url(fonts/jetbrains-mono-300-500-latin.woff2) format('woff2');
+}
+
+:root {
+  color-scheme: light dark;
+  --ll-green: light-dark(#12a066, #3fd996);
+  --ll-green-text: light-dark(#106b47, #3fd996);
+  --ll-green-lit: #3fd996;
+  --ll-green-on-ink: light-dark(#3fd996, #12a066);
+  --ll-blue: light-dark(#1787c4, #46bdf5);
+  --ll-blue-text: light-dark(#12638f, #46bdf5);
+  --ll-blue-lit: #46bdf5;
+  --ll-blue-on-ink: light-dark(#46bdf5, #1787c4);
+  --ll-orange: light-dark(#e8641b, #ff8a3d);
+  --ll-orange-text: light-dark(#9d4613, #ff8a3d);
+  --ll-orange-lit: #ff8a3d;
+  --ll-orange-on-ink: light-dark(#ff8a3d, #e8641b);
+  --ll-pink: light-dark(#d94c97, #f277b6);
+  --ll-pink-text: light-dark(#a9246e, #f277b6);
+  --ll-pink-lit: #f277b6;
+  --ll-pink-on-ink: light-dark(#f277b6, #d94c97);
+  --ll-yellow: light-dark(#d49500, #ffc533);
+  --ll-yellow-text: light-dark(#7f5d09, #ffc533);
+  --ll-yellow-lit: #ffc533;
+  --ll-yellow-on-ink: light-dark(#ffc533, #d49500);
+  --ll-red: light-dark(#e0392d, #ff5a4d);
+  --ll-red-text: light-dark(#b71920, #ff5a4d);
+  --ll-red-lit: #ff5a4d;
+  --ll-red-on-ink: light-dark(#ff5a4d, #e0392d);
+  --ll-gray: light-dark(#85847c, #8d918e);
+  --ll-bia: var(--ll-green);
+  --ll-vitral: var(--ll-blue);
+  --ll-block-io: var(--ll-orange);
+  --ll-app: var(--ll-blue);
+  --ll-app-text: var(--ll-blue-text);
+  --ll-app-on-ink: var(--ll-blue-on-ink);
+  --ll-body: light-dark(#eceae5, #161717);
+  --ll-raised: light-dark(#f6f5f1, #1d1f1f);
+  --ll-ink: light-dark(#191a19, #e8e6df);
+  --ll-ink-soft: light-dark(#5c5e58, #9c9e97);
+  --ll-on-ink: light-dark(#f4f3ee, #161717);
+  --ll-rule: light-dark(#85847c, #6a6e6c);
+  --ll-seam: light-dark(#c9c7bf, #313433);
+  --ll-glass: #0c100f;
+  --ll-glass-ink: #dbe3de;
+  --ll-glass-soft: #87928d;
+  --ll-glass-off: #212826;
+  --ll-hover: light-dark(rgb(25 26 25 / 0.055), rgb(232 230 223 / 0.075));
+  --ll-scrim: light-dark(rgb(25 26 25 / 0.42), rgb(0 0 0 / 0.62));
+  --ll-focus: var(--ll-ink);
+  --ll-font-sans: 'Saira', system-ui, sans-serif;
+  --ll-font-code: 'JetBrains Mono', ui-monospace, monospace;
+  --ll-type-display-lg: 300 48px/52px var(--ll-font-sans);
+  --ll-type-display-lg-width: 125%;
+  --ll-type-display-lg-tracking: -0.02em;
+  --ll-type-headline-lg: 300 32px/38px var(--ll-font-sans);
+  --ll-type-headline-lg-width: 118%;
+  --ll-type-headline-lg-tracking: -0.01em;
+  --ll-type-headline-md: 300 24px/30px var(--ll-font-sans);
+  --ll-type-headline-md-width: 112%;
+  --ll-type-headline-md-tracking: normal;
+  --ll-type-title-md: 400 18px/26px var(--ll-font-sans);
+  --ll-type-title-md-width: 112%;
+  --ll-type-title-md-tracking: normal;
+  --ll-type-body-md: 400 15px/23px var(--ll-font-sans);
+  --ll-type-body-md-width: 100%;
+  --ll-type-body-md-tracking: normal;
+  --ll-type-body-sm: 400 13.5px/20px var(--ll-font-sans);
+  --ll-type-body-sm-width: 100%;
+  --ll-type-body-sm-tracking: normal;
+  --ll-type-label-md: 500 14px/20px var(--ll-font-sans);
+  --ll-type-label-md-width: 100%;
+  --ll-type-label-md-tracking: normal;
+  --ll-type-label-sm: 500 13px/18px var(--ll-font-sans);
+  --ll-type-label-sm-width: 100%;
+  --ll-type-label-sm-tracking: normal;
+  --ll-type-code-lg: 300 22px/30px var(--ll-font-code);
+  --ll-type-code-lg-width: 100%;
+  --ll-type-code-lg-tracking: normal;
+  --ll-type-code-sm: 300 13px/21px var(--ll-font-code);
+  --ll-type-code-sm-width: 100%;
+  --ll-type-code-sm-tracking: normal;
+  --ll-space-xs: 4px;
+  --ll-space-sm: 8px;
+  --ll-space-md: 16px;
+  --ll-space-lg: 24px;
+  --ll-space-xl: 40px;
+  --ll-space-2xl: 64px;
+  --ll-radius: 2px;
+  --ll-control-height: 38px;
+  --ll-cut: 14px;
+  --ll-motion-fast: 140ms ease-out;
+  --ll-motion-line: 320ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ll-light {
+  color-scheme: light;
+}
+
+.ll-dark {
+  color-scheme: dark;
+}
+
+.ll-app-bia {
+  --ll-app: var(--ll-green);
+  --ll-app-text: var(--ll-green-text);
+  --ll-app-on-ink: var(--ll-green-on-ink);
+}

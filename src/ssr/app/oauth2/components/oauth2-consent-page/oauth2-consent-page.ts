@@ -3,14 +3,15 @@ import { ActivatedRoute } from '@angular/router';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Alert } from '@xutyxd/shell-84/alert';
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84Checkbox } from '@xutyxd/shell-84/checkbox';
+import { LlAlert } from '@litline/design/alert';
+import { LlButton } from '@litline/design/button';
+import { LlCheckbox } from '@litline/design/checkbox';
+import { LlIcon } from '@litline/design/icon';
 
 import { OAuth2ConsentRequest, OAuth2Redirect } from '@package';
 
 import { CommonTokens } from '@common/common.tokens';
-import { Deck } from '@common/components/deck/deck';
+import { Gate } from '@common/components/gate/gate';
 import { ErrorTextService } from '@common/services/error-text.service';
 import { NavigationService } from '@common/services/navigation.service';
 
@@ -29,7 +30,7 @@ const REQUIRED_SCOPE = 'openid';
 /** An application asks for access to the account: the user chooses what to grant, or denies it */
 @Component({
     selector: 'app-oauth2-consent-page',
-    imports: [Deck, OAuth2Failure, S84Alert, S84Button, S84Checkbox, TranslocoPipe],
+    imports: [Gate, OAuth2Failure, LlAlert, LlButton, LlCheckbox, LlIcon, TranslocoPipe],
     templateUrl: './oauth2-consent-page.html',
     styleUrl: './oauth2-consent-page.scss',
 })
@@ -48,13 +49,6 @@ export class OAuth2ConsentPage {
         const request = this.request();
 
         return request && { ...request.client, name: clientName(request.client) };
-    });
-
-    /** `CONSENT-DECK // CLIENT web-app`: the id of the client, as Hydra knows it (the start of a generated one) */
-    protected readonly code = computed(() => {
-        const id = this.request()?.client.clientId ?? '';
-
-        return `CONSENT-DECK // CLIENT ${id.length > 12 ? id.slice(0, 8).toUpperCase() : id}`;
     });
 
     protected readonly scopes = computed(() =>

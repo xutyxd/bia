@@ -1,16 +1,16 @@
 .client-form {
-    &__back {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--s84-space-xs);
-        justify-self: start;
-    }
-
     &__grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
         align-items: start;
-        gap: var(--s84-space-md);
+        gap: var(--ll-space-lg) var(--ll-space-xl);
+        padding-block: var(--ll-space-lg);
+    }
+
+    &__lists {
+        display: grid;
+        gap: var(--ll-space-xl);
+        padding-block: var(--ll-space-lg);
     }
 
     &__wide {
@@ -19,19 +19,9 @@
 
     &__options {
         display: grid;
-        gap: var(--s84-space-sm);
+        gap: 10px;
         margin: 0;
         padding: 0;
         border: 0;
-
-        legend {
-            margin-bottom: var(--s84-space-sm);
-            padding: 0;
-            font-weight: 700;
-        }
-    }
-
-    &__legend {
-        font-weight: 700;
     }
 }

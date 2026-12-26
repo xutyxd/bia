@@ -10,11 +10,11 @@ describe('ConfirmService', () => {
     const open = async () => {
         const promise = TestBed.inject(ConfirmService).ask(DATA);
         await vi.waitFor(() =>
-            expect(document.querySelector('s84-confirm-dialog')?.textContent).toContain(DATA.confirm),
+            expect(document.querySelector('ll-confirm-dialog')?.textContent).toContain(DATA.confirm),
         );
 
         const buttons = [
-            ...document.querySelectorAll<HTMLButtonElement>('s84-confirm-dialog [s84DialogActions] button'),
+            ...document.querySelectorAll<HTMLButtonElement>('ll-confirm-dialog [llDialogActions] button'),
         ];
 
         return { promise, buttons };

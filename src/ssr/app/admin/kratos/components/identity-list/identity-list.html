@@ -1,18 +1,20 @@
-<header class="identity-list__header">
-    <h1>{{ 'admin.identities.title' | transloco }}</h1>
-    @if (canManage()) {
-        <button s84-button="filled" (click)="create()">{{ 'admin.identities.create' | transloco }}</button>
-    }
-</header>
+<div class="app-page">
+    <header class="app-page-header">
+        <h1>{{ 'admin.identities.title' | transloco }}</h1>
+        @if (canManage()) {
+            <button ll-button="filled" (click)="create()">{{ 'admin.identities.create' | transloco }}</button>
+        }
+    </header>
 
-<s84-card>
-<s84-card-content>
-    <app-search-field [placeholder]="'admin.identities.search' | transloco" (valueChange)="searchChanges.next($event)" />
+    <app-search-field
+        [placeholder]="'admin.identities.search' | transloco"
+        (valueChange)="searchChanges.next($event)"
+    />
 
     @if (identities.error()) {
-        <p role="alert">
+        <p class="app-message app-message--error" role="alert">
             {{ 'common.load_error' | transloco }}
-            <button s84-button (click)="identities.reload()">{{ 'common.retry' | transloco }}</button>
+            <button ll-button size="sm" (click)="identities.reload()">{{ 'common.retry' | transloco }}</button>
         </p>
     } @else if (page(); as page) {
         @if (page.data.length) {
@@ -34,20 +36,20 @@
                                     <div class="app-muted">{{ identity.traits['username'] }}</div>
                                 </td>
                                 <td>
-                                    <s84-badge [color]="identity.state === 'active' ? 'primary' : 'neutral'">
+                                    <ll-badge [color]="identity.state === 'active' ? 'success' : 'neutral'">
                                         {{ 'admin.identities.state.' + identity.state | transloco }}
-                                    </s84-badge>
+                                    </ll-badge>
                                 </td>
                                 <td>
                                     @if (identity.addresses.length) {
-                                        <s84-badge [color]="verified(identity) ? 'primary' : 'tertiary'">
+                                        <ll-badge [color]="verified(identity) ? 'success' : 'warning'">
                                             {{
                                                 (verified(identity)
                                                     ? 'admin.identities.verified'
                                                     : 'admin.identities.unverified'
                                                 ) | transloco
                                             }}
-                                        </s84-badge>
+                                        </ll-badge>
                                     } @else {
                                         {{ 'common.never' | transloco }}
                                     }
@@ -63,7 +65,6 @@
         }
         <app-pager [(token)]="pageToken" [nextToken]="page.nextPageToken" />
     } @else {
-        <p>{{ 'common.loading' | transloco }}</p>
+        <app-loading />
     }
-</s84-card-content>
-</s84-card>
+</div>

@@ -28,18 +28,18 @@
                     }}</span>
                 }
             </div>
-            <s84-button-toggle-group
+            <ll-button-toggle-group
                 [value]="level"
                 [disabled]="level === 'grant' && !admin()"
                 [attr.aria-label]="'admin.access.areas.' + item.area + '.name' | transloco"
                 (change)="choose(item.area, $event.value)"
             >
                 @for (option of options(item, level); track option) {
-                    <s84-button-toggle [value]="option">{{
+                    <ll-button-toggle [value]="option">{{
                         'admin.access.levels.' + option | transloco
-                    }}</s84-button-toggle>
+                    }}</ll-button-toggle>
                 }
-            </s84-button-toggle-group>
+            </ll-button-toggle-group>
         </li>
     }
 </ul>

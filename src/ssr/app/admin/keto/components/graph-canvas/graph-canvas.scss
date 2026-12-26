@@ -1,17 +1,22 @@
+@use '@litline/design' as ll;
+
+/* The graph is live data: glass, dark by day and by night, where the cables are lines of light */
 :host {
     position: relative;
     display: block;
     min-width: 0;
+    color-scheme: dark;
+    @include ll.glass;
+    --ll-raised: #151b19;
 }
 
-/* The deck: a recessed board with its grid of holes */
 .graph-canvas {
     box-sizing: border-box;
     height: 100%;
     overflow: auto;
-    background: var(--s84-surface-container-low) radial-gradient(var(--s84-outline-variant) 1px, transparent 1.5px) 0 0 / 24px 24px local;
-    box-shadow: var(--s84-elevation-well);
-    scrollbar-color: var(--s84-outline) transparent;
+    background: radial-gradient(var(--ll-glass-off) 1px, transparent 1.4px) 0 0 / 24px 24px local;
+    color: var(--ll-ink);
+    scrollbar-color: var(--ll-glass-soft) transparent;
     scrollbar-width: thin;
     cursor: grab;
     user-select: none;
@@ -48,13 +53,11 @@
             position: sticky;
             top: 0;
             margin: 0;
-            padding: var(--s84-space-md) 0 6px;
-            border-bottom: 3px solid var(--kind-accent);
-            background: var(--s84-surface-container-low);
+            padding: 14px 0 8px;
+            border-bottom: 1px solid var(--kind-accent);
+            background: linear-gradient(var(--ll-glass) 82%, transparent);
             color: var(--kind);
-            font: var(--s84-type-label-mono);
-            letter-spacing: var(--s84-type-label-mono-tracking);
-            text-transform: uppercase;
+            @include ll.type(label-md);
         }
     }
 
@@ -64,24 +67,27 @@
 
         path {
             fill: none;
-            stroke: var(--kind);
-            stroke-dasharray: 8 5;
-            stroke-linecap: round;
-            stroke-width: 3.5px;
+            stroke: var(--kind-accent);
+            stroke-dasharray: 7 6;
+            stroke-width: 2px;
+            animation: graph-canvas-loose 500ms linear infinite;
         }
     }
 
-    &__chip {
+    &__chip,
+    &__hand {
         position: absolute;
-        z-index: 5;
         display: flex;
         align-items: center;
-        gap: var(--s84-space-sm);
-        padding: var(--s84-space-xs) var(--s84-space-xs) var(--s84-space-xs) var(--s84-space-sm);
-        border: 1px solid var(--s84-outline);
-        border-radius: var(--s84-radius);
-        background: var(--s84-surface-container);
-        box-shadow: var(--s84-elevation-raised);
+        gap: 10px;
+        border: 1px solid var(--ll-rule);
+        background: var(--ll-raised);
+        animation: ll-appear 180ms;
+    }
+
+    &__chip {
+        z-index: 5;
+        padding: 5px 5px 5px 12px;
         cursor: default;
         transform: translate(-50%, -50%);
         white-space: nowrap;
@@ -89,29 +95,27 @@
 
     /* What is going on with the cable in the hand */
     &__hand {
-        position: absolute;
-        bottom: var(--s84-space-md);
+        bottom: var(--ll-space-md);
         left: 50%;
-        display: flex;
-        align-items: center;
-        gap: var(--s84-space-sm);
         width: max-content;
-        max-width: calc(100% - 2 * var(--s84-space-md));
+        max-width: calc(100% - 2 * var(--ll-space-md));
         box-sizing: border-box;
-        padding: var(--s84-space-xs) var(--s84-space-sm) var(--s84-space-xs) var(--s84-space-md);
-        border: 1px solid var(--s84-outline);
-        border-inline-start: 5px solid var(--kind-accent);
-        border-radius: var(--s84-radius);
-        background: var(--s84-surface-container);
-        box-shadow: var(--s84-elevation-raised);
+        padding: 6px 8px 6px 14px;
+        color: var(--ll-ink);
         transform: translateX(-50%);
+
+        /* The line of the kind of what is in the hand */
+        &::before {
+            --ll-line: 1;
+            @include ll.line(var(--kind-accent));
+        }
 
         /* It may be over the node where the cable goes */
         &--dragging {
             pointer-events: none;
         }
 
-        s84-icon {
+        ll-icon {
             flex: none;
             color: var(--kind);
         }
@@ -119,34 +123,47 @@
 
     &__zoom {
         position: absolute;
-        bottom: var(--s84-space-md);
-        left: var(--s84-space-md);
+        bottom: var(--ll-space-md);
+        left: var(--ll-space-md);
         display: flex;
-        gap: var(--s84-space-xs);
+        gap: 6px;
+
+        button {
+            background: var(--ll-raised);
+        }
     }
 }
 
 .cable {
     cursor: pointer;
-    transition: opacity var(--s84-motion-switch);
+    transition: opacity var(--ll-motion-line);
 
     path {
         fill: none;
-        stroke-linecap: round;
         transition:
-            d var(--s84-motion-switch),
-            stroke-width var(--s84-motion-switch);
+            d var(--ll-motion-line),
+            stroke var(--ll-motion-line);
     }
 
     /* Where two cables cross, one goes over the other */
     &__case {
-        stroke: var(--s84-surface-container-low);
-        stroke-width: 6px;
+        stroke: var(--ll-glass);
+        stroke-width: 7px;
     }
 
     &__line {
-        stroke: var(--kind-accent);
-        stroke-width: 2.5px;
+        stroke: color-mix(in oklab, var(--kind-accent) 62%, var(--ll-glass));
+        stroke-width: 1.5px;
+    }
+
+    /* Several relations in one: a double line */
+    &--fold .cable__line {
+        stroke-width: 5px;
+    }
+
+    &__gap {
+        stroke: var(--ll-glass);
+        stroke-width: 2px;
     }
 
     &__hit {
@@ -154,24 +171,34 @@
         stroke-width: 16px;
     }
 
-    &--fold .cable__line {
-        stroke-width: 5px;
+    &:is(:hover, .cable--lit, .cable--fresh, .cable--selected) .cable__line {
+        stroke: var(--kind-accent);
     }
 
-    &:hover .cable__line,
-    &--lit .cable__line {
-        stroke: var(--kind);
-        stroke-width: 4px;
+    &:is(.cable--lit, .cable--selected):not(.cable--fold) .cable__line {
+        stroke-width: 2px;
     }
 
-    &--fresh .cable__line,
-    &--selected .cable__line {
-        stroke: var(--kind);
-        stroke-width: 6px;
+    /* What gives the permission travels along it, from who to what */
+    &__light {
+        stroke: var(--ll-glass-ink);
+        stroke-dasharray: 7 93;
+        stroke-dashoffset: 7;
+        stroke-linecap: round;
+        stroke-width: 2px;
+        animation: cable-light 1.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+
+    /* Just connected: the line gets there */
+    &--fresh .cable__light {
+        stroke: var(--kind-accent);
+        stroke-dasharray: 100;
+        stroke-dashoffset: 0;
+        animation: cable-fresh 700ms cubic-bezier(0.4, 0, 0.2, 1) both;
     }
 
     &--dim {
-        opacity: 0.18;
+        opacity: 0.2;
     }
 
     &--loop .cable__line {
@@ -179,7 +206,35 @@
     }
 
     &--odd .cable__line {
-        stroke: var(--s84-error);
-        stroke-dasharray: 2 7;
+        stroke: var(--ll-red);
+        stroke-dasharray: 3 6;
+    }
+}
+
+@keyframes graph-canvas-loose {
+    to {
+        stroke-dashoffset: -13;
+    }
+}
+
+@keyframes cable-light {
+    to {
+        stroke-dashoffset: -100;
+    }
+}
+
+@keyframes cable-fresh {
+    from {
+        stroke-dashoffset: 100;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cable__light {
+        display: none;
+    }
+
+    .graph-canvas .graph-canvas__loose path {
+        animation: none;
     }
 }

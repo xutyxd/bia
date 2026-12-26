@@ -5,11 +5,11 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 import { DialogRef } from '@angular/cdk/dialog';
 
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84ButtonToggle, S84ButtonToggleGroup } from '@xutyxd/shell-84/button-toggle';
-import { S84DialogActions, S84DialogClose, S84DialogContent, S84DialogHeader, S84DialogTitle } from '@xutyxd/shell-84/dialog';
-import { S84FormField, S84Hint, S84Label } from '@xutyxd/shell-84/form-field';
-import { S84Input } from '@xutyxd/shell-84/input';
+import { LlButton } from '@litline/design/button';
+import { LlButtonToggle, LlButtonToggleGroup } from '@litline/design/button-toggle';
+import { LlDialogActions, LlDialogClose, LlDialogContent, LlDialogHeader, LlDialogTitle } from '@litline/design/dialog';
+import { LlFormField, LlHint, LlLabel } from '@litline/design/form-field';
+import { LlInput } from '@litline/design/input';
 
 import { TrustedJwtIssuer, TrustedJwtIssuerCreate } from '@package';
 
@@ -31,17 +31,17 @@ function nextYear() {
 @Component({
     selector: 'app-trusted-issuer-dialog',
     imports: [
-        S84Button,
-        S84DialogActions,
-        S84DialogClose,
-        S84DialogContent,
-        S84DialogHeader, S84DialogTitle,
-        S84FormField,
-        S84Hint,
-        S84Input,
-        S84Label,
-        S84ButtonToggle,
-        S84ButtonToggleGroup,
+        LlButton,
+        LlDialogActions,
+        LlDialogClose,
+        LlDialogContent,
+        LlDialogHeader, LlDialogTitle,
+        LlFormField,
+        LlHint,
+        LlInput,
+        LlLabel,
+        LlButtonToggle,
+        LlButtonToggleGroup,
         FormsModule,
         TagInput,
         TranslocoPipe,

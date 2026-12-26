@@ -3,13 +3,13 @@ import { ActivatedRoute } from '@angular/router';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Alert } from '@xutyxd/shell-84/alert';
-import { S84Button } from '@xutyxd/shell-84/button';
+import { LlAlert } from '@litline/design/alert';
+import { LlButton } from '@litline/design/button';
 
 import { OAuth2LogoutRequest, OAuth2Redirect } from '@package';
 
 import { CommonTokens } from '@common/common.tokens';
-import { Deck } from '@common/components/deck/deck';
+import { Gate } from '@common/components/gate/gate';
 import { ErrorTextService } from '@common/services/error-text.service';
 import { NavigationService } from '@common/services/navigation.service';
 
@@ -22,7 +22,7 @@ import { OAuth2Failure } from '../oauth2-failure/oauth2-failure';
 /** Any page can send the browser to the logout of Hydra: the user confirms it, so nobody is logged out by surprise */
 @Component({
     selector: 'app-oauth2-logout-page',
-    imports: [Deck, OAuth2Failure, S84Alert, S84Button, TranslocoPipe],
+    imports: [Gate, OAuth2Failure, LlAlert, LlButton, TranslocoPipe],
     templateUrl: './oauth2-logout-page.html',
     styleUrl: '../oauth2-consent-page/oauth2-consent-page.scss',
 })

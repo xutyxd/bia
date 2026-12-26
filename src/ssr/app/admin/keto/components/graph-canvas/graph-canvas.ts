@@ -2,8 +2,8 @@ import { afterNextRender, Component, computed, effect, ElementRef, inject, Injec
 
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
-import { S84Button, S84IconButton } from '@xutyxd/shell-84/button';
-import { S84Icon } from '@xutyxd/shell-84/icon';
+import { LlButton, LlIconButton } from '@litline/design/button';
+import { LlIcon } from '@litline/design/icon';
 
 import { ConfirmService } from '@common/services/confirm.service';
 
@@ -27,7 +27,7 @@ const EDGE = { size: 48, step: 8 };
 /** The patch bay: nodes as modules, tuples as cables. A cable dragged from an output to an input writes the tuple */
 @Component({
     selector: 'app-graph-canvas',
-    imports: [GraphNode, S84Button, S84Icon, S84IconButton, TranslocoPipe],
+    imports: [GraphNode, LlButton, LlIcon, LlIconButton, TranslocoPipe],
     templateUrl: './graph-canvas.html',
     styleUrl: './graph-canvas.scss',
     host: {

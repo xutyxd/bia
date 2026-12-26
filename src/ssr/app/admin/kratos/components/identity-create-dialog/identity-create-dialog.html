@@ -1,31 +1,33 @@
 <form novalidate (submit)="save($event)">
-    <s84-dialog-header><span s84DialogTitle>{{ 'admin.create.title' | transloco }}</span></s84-dialog-header>
-    <s84-dialog-content>
-        <div class="identity-create">
+    <ll-dialog-header
+        ><span llDialogTitle>{{ 'admin.create.title' | transloco }}</span></ll-dialog-header
+    >
+    <ll-dialog-content>
+        <div class="app-section">
             @if (loadError()) {
-                <p class="identity-create__error" role="alert">{{ 'common.load_error' | transloco }}</p>
+                <p class="app-message app-message--error" role="alert">{{ 'common.load_error' | transloco }}</p>
             }
             @if (schemas().length > 1) {
-                <s84-form-field>
-                    <s84-label>{{ 'admin.create.schema' | transloco }}</s84-label>
-                    <s84-select [(value)]="schemaId">
+                <ll-form-field>
+                    <ll-label>{{ 'admin.create.schema' | transloco }}</ll-label>
+                    <ll-select [(value)]="schemaId">
                         @for (schema of schemas(); track schema.id) {
-                            <s84-option [value]="schema.id">{{ schema.id }}</s84-option>
+                            <ll-option [value]="schema.id">{{ schema.id }}</ll-option>
                         }
-                    </s84-select>
-                </s84-form-field>
+                    </ll-select>
+                </ll-form-field>
             }
             <app-identity-fields [fields]="fields()" [form]="form()" />
             <p class="app-muted">{{ 'admin.create.hint' | transloco }}</p>
             @if (error(); as error) {
-                <p class="identity-create__error" role="alert">{{ error }}</p>
+                <p class="app-message app-message--error" role="alert">{{ error }}</p>
             }
         </div>
-    </s84-dialog-content>
-    <s84-dialog-actions>
-        <button s84-button s84DialogClose>{{ 'common.cancel' | transloco }}</button>
-        <button s84-button="filled" type="submit" [disabled]="saving() || !fields().length">
+    </ll-dialog-content>
+    <ll-dialog-actions>
+        <button ll-button llDialogClose>{{ 'common.cancel' | transloco }}</button>
+        <button ll-button="filled" type="submit" [loading]="saving()" [disabled]="!fields().length">
             {{ 'admin.create.submit' | transloco }}
         </button>
-    </s84-dialog-actions>
+    </ll-dialog-actions>
 </form>

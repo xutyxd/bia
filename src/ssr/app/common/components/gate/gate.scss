@@ -1,0 +1,39 @@
+:host {
+    display: grid;
+    gap: var(--ll-space-lg);
+}
+
+p,
+h1 {
+    margin: 0;
+}
+
+.gate__code {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ll-ink-soft);
+}
+
+.gate__heading {
+    display: grid;
+    gap: var(--ll-space-sm);
+
+    h1 {
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+    }
+}
+
+.gate__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 6px;
+    /* Without a text before, the links line up with the rest */
+    margin-inline-start: -6px;
+
+    > ::ng-deep span:first-child {
+        margin-inline-start: 6px;
+    }
+}

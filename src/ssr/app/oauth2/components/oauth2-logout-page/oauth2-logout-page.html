@@ -1,28 +1,26 @@
 @if (request()) {
-    <app-deck
-        code="LOGOUT-DECK // OAUTH2"
-        led="tertiary"
+    <app-gate
         [heading]="'oauth2.logout.title' | transloco"
         [text]="
             client()
                 ? ('oauth2.logout.description_client' | transloco: { client: client() })
                 : ('oauth2.logout.description' | transloco)
         "
-        [actions]="false"
+        [links]="false"
     >
         @if (error(); as error) {
-            <s84-alert color="error">{{ error }}</s84-alert>
+            <ll-alert color="error">{{ error }}</ll-alert>
         }
 
         <div class="oauth2__actions">
-            <button s84-button="outlined" size="lg" [disabled]="busy()" (click)="reject()">
+            <button ll-button="outlined" size="lg" [disabled]="busy()" (click)="reject()">
                 {{ 'oauth2.logout.reject' | transloco }}
             </button>
-            <button s84-button="filled" size="lg" [disabled]="busy()" (click)="accept()">
+            <button ll-button="filled" size="lg" [loading]="busy()" (click)="accept()">
                 {{ 'oauth2.logout.accept' | transloco }}
             </button>
         </div>
-    </app-deck>
+    </app-gate>
 } @else {
     <app-oauth2-failure [status]="status()" />
 }

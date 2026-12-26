@@ -1,32 +1,37 @@
 h3 {
-    font: var(--s84-type-title-md);
+    font: var(--ll-type-label-md);
 }
 
 .access-page {
     &__tab {
         display: grid;
-        gap: var(--s84-space-lg);
-        padding-top: var(--s84-space-md);
+        gap: var(--ll-space-lg);
+        padding-top: var(--ll-space-lg);
     }
 
     &__areas {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-        gap: var(--s84-space-md);
+        gap: var(--ll-space-lg);
     }
 
     &__levels {
         display: grid;
-        gap: var(--s84-space-md);
+        gap: 18px;
         margin: 0;
 
         > div {
             display: grid;
-            gap: var(--s84-space-xs);
+            gap: 6px;
         }
 
         dt {
             display: grid;
+            gap: 2px;
+
+            strong {
+                font: var(--ll-type-label-md);
+            }
         }
 
         dd {

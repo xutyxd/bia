@@ -5,9 +5,9 @@
     }
     @for (item of value(); track $index) {
         <div class="list-input__row">
-            <s84-form-field class="list-input__field">
+            <ll-form-field class="list-input__field">
                 <input
-                    s84Input
+                    llInput
                     [type]="type()"
                     [value]="item"
                     [disabled]="disabled()"
@@ -15,20 +15,20 @@
                     [attr.aria-label]="label() + ' ' + ($index + 1)"
                     (input)="change($index, $event)"
                 />
-            </s84-form-field>
+            </ll-form-field>
             <button
-                s84-icon-button="text"
+                ll-icon-button="text"
                 type="button"
                 [disabled]="disabled()"
                 [attr.aria-label]="'common.remove_item' | transloco: { item: item || $index + 1 }"
                 (click)="remove($index)"
             >
-                <s84-icon>delete</s84-icon>
+                <ll-icon>delete</ll-icon>
             </button>
         </div>
     }
-    <button s84-button="text" type="button" [disabled]="disabled()" (click)="add()">
-        <s84-icon>add</s84-icon>
+    <button ll-button="text" type="button" [disabled]="disabled()" (click)="add()">
+        <ll-icon>add</ll-icon>
         {{ 'common.add' | transloco }}
     </button>
 </fieldset>

@@ -3,35 +3,31 @@
         <h1>{{ 'admin.hydra.consents.title' | transloco }}</h1>
     </header>
 
-    <s84-card>
-<s84-card-content>
-        @if (subject(); as subject) {
-            <div class="app-section">
-                <div class="app-actions">
-                    <strong><app-identity-ref [id]="subject" /></strong>
-                    <button s84-button="text" (click)="pick()">{{ 'common.change' | transloco }}</button>
-                </div>
-                <app-subject-consents [subject]="subject" />
+    @if (subject(); as subject) {
+        <div class="app-section">
+            <div class="app-actions">
+                <strong><app-identity-ref [id]="subject" /></strong>
+                <button ll-button="text" (click)="pick()">{{ 'common.change' | transloco }}</button>
             </div>
-        } @else {
-            <div class="app-section">
-                @if (canViewIdentities()) {
-                    <p class="app-muted">{{ 'admin.hydra.consents.pick' | transloco }}</p>
-                    <app-identity-picker (picked)="pick($event.id)" />
-                } @else {
-                    <!-- Without permission to search identities, the id is written -->
-                    <form class="app-filters" (submit)="$event.preventDefault(); pick(field.value.trim())">
-                        <s84-form-field>
-                            <s84-label>{{ 'admin.hydra.consents.subject_id' | transloco }}</s84-label>
-                            <input #field s84Input name="subject" autocomplete="off" />
-                        </s84-form-field>
-                        <div class="app-actions">
-                            <button s84-button="outlined" type="submit">{{ 'common.filter' | transloco }}</button>
-                        </div>
-                    </form>
-                }
-            </div>
-        }
-    </s84-card-content>
-</s84-card>
+            <app-subject-consents [subject]="subject" />
+        </div>
+    } @else {
+        <div class="app-section">
+            @if (canViewIdentities()) {
+                <p class="app-muted">{{ 'admin.hydra.consents.pick' | transloco }}</p>
+                <app-identity-picker (picked)="pick($event.id)" />
+            } @else {
+                <!-- Without permission to search identities, the id is written -->
+                <form class="app-filters" (submit)="$event.preventDefault(); pick(field.value.trim())">
+                    <ll-form-field>
+                        <ll-label>{{ 'admin.hydra.consents.subject_id' | transloco }}</ll-label>
+                        <input #field llInput name="subject" autocomplete="off" />
+                    </ll-form-field>
+                    <div class="app-actions">
+                        <button ll-button type="submit">{{ 'common.filter' | transloco }}</button>
+                    </div>
+                </form>
+            }
+        </div>
+    }
 </div>

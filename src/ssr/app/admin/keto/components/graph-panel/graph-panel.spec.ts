@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { of } from 'rxjs';
 
-import { S84Dialog } from '@xutyxd/shell-84/dialog';
+import { LlDialog } from '@litline/design/dialog';
 
 import { RelationTuple } from '@package';
 
@@ -174,7 +174,7 @@ describe('GraphPanel', () => {
             ],
             ['Group:acme', 'Conectarle algo…', { namespace: 'Group', object: 'acme' }],
         ])('should plug %s with a form (%s)', async (node, text, data) => {
-            const open = vi.spyOn(TestBed.inject(S84Dialog), 'open').mockReturnValue({ closed: of({}) } as never);
+            const open = vi.spyOn(TestBed.inject(LlDialog), 'open').mockReturnValue({ closed: of({}) } as never);
             await render({ node });
 
             await click(text);
@@ -189,15 +189,15 @@ describe('GraphPanel', () => {
             await render({ edge: 'Role:member#members_group Group:acme' });
 
             expect(textOf(element.querySelector('h2'))).toBe('Group:acme está en members_group de Role:member');
-            expect(element.querySelector('s84-select')).toBeNull();
+            expect(element.querySelector('ll-select')).toBeNull();
         });
 
         it('should move it to another relation without a moment without it', async () => {
             await render({ edge: 'Resource:docs/2026#editors_user @bea' });
 
-            element.querySelector<HTMLElement>('s84-select [role=combobox], s84-select')?.click();
+            element.querySelector<HTMLElement>('ll-select [role=combobox], ll-select')?.click();
             await fixture.whenStable();
-            [...document.querySelectorAll<HTMLElement>('s84-option')]
+            [...document.querySelectorAll<HTMLElement>('ll-option')]
                 .find((option) => textOf(option) === 'viewers_user')
                 ?.click();
             await fixture.whenStable();

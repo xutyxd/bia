@@ -4,64 +4,56 @@
     </header>
     <p class="app-muted">{{ 'admin.keto.expand.hint' | transloco }}</p>
 
-    <s84-card>
-<s84-card-content>
-        <form class="app-filters" novalidate (submit)="expand($event)">
-            <s84-form-field>
-                <s84-label>{{ 'admin.keto.tuple.namespace' | transloco }}</s84-label>
-                @if (namespaces().length) {
-                    <s84-select name="namespace" [(ngModel)]="draft.namespace">
-                        @for (namespace of namespaces(); track namespace) {
-                            <s84-option [value]="namespace">{{ namespace }}</s84-option>
-                        }
-                    </s84-select>
-                } @else {
-                    <input s84Input name="namespace" required [(ngModel)]="draft.namespace" />
-                }
-            </s84-form-field>
-            <s84-form-field>
-                <s84-label>{{ 'admin.keto.tuple.object' | transloco }}</s84-label>
-                <input s84Input name="object" required autocomplete="off" [(ngModel)]="draft.object" />
-            </s84-form-field>
-            <s84-form-field>
-                <s84-label>{{ 'admin.keto.tuple.relation' | transloco }}</s84-label>
-                @if (relations(draft.namespace).length) {
-                    <s84-select name="relation" [(ngModel)]="draft.relation">
-                        @for (relation of relations(draft.namespace); track relation) {
-                            <s84-option [value]="relation">{{ relation }}</s84-option>
-                        }
-                    </s84-select>
-                } @else {
-                    <input s84Input name="relation" required autocomplete="off" [(ngModel)]="draft.relation" />
-                }
-            </s84-form-field>
-            <s84-form-field>
-                <s84-label>{{ 'admin.keto.max_depth' | transloco }}</s84-label>
-                <input s84Input type="number" name="maxDepth" min="1" max="100" [(ngModel)]="draft.maxDepth" />
-            </s84-form-field>
-            <div class="app-actions">
-                <button s84-button="filled" type="submit">{{ 'admin.keto.expand.submit' | transloco }}</button>
-            </div>
-        </form>
-    </s84-card-content>
-</s84-card>
+    <form class="app-filters" novalidate (submit)="expand($event)">
+        <ll-form-field>
+            <ll-label>{{ 'admin.keto.tuple.namespace' | transloco }}</ll-label>
+            @if (namespaces().length) {
+                <ll-select name="namespace" [(ngModel)]="draft.namespace">
+                    @for (namespace of namespaces(); track namespace) {
+                        <ll-option [value]="namespace">{{ namespace }}</ll-option>
+                    }
+                </ll-select>
+            } @else {
+                <input llInput name="namespace" required [(ngModel)]="draft.namespace" />
+            }
+        </ll-form-field>
+        <ll-form-field>
+            <ll-label>{{ 'admin.keto.tuple.object' | transloco }}</ll-label>
+            <input llInput name="object" required autocomplete="off" [(ngModel)]="draft.object" />
+        </ll-form-field>
+        <ll-form-field>
+            <ll-label>{{ 'admin.keto.tuple.relation' | transloco }}</ll-label>
+            @if (relations(draft.namespace).length) {
+                <ll-select name="relation" [(ngModel)]="draft.relation">
+                    @for (relation of relations(draft.namespace); track relation) {
+                        <ll-option [value]="relation">{{ relation }}</ll-option>
+                    }
+                </ll-select>
+            } @else {
+                <input llInput name="relation" required autocomplete="off" [(ngModel)]="draft.relation" />
+            }
+        </ll-form-field>
+        <ll-form-field>
+            <ll-label>{{ 'admin.keto.max_depth' | transloco }}</ll-label>
+            <input llInput type="number" name="maxDepth" min="1" max="100" [(ngModel)]="draft.maxDepth" />
+        </ll-form-field>
+        <div class="app-actions">
+            <button ll-button="filled" type="submit">{{ 'admin.keto.expand.submit' | transloco }}</button>
+        </div>
+    </form>
 
     @if (tree.error()) {
         <p class="app-message app-message--error" role="alert">{{ 'common.load_error' | transloco }}</p>
     } @else if (tree.hasValue() && tree.value(); as tree) {
-        <s84-card>
-<s84-card-content>
-            <section class="app-section">
-                <h2 class="app-code">{{ namespace() }}:{{ object() }}#{{ relation() }}</h2>
-                @if (tree.children?.length) {
-                    <app-expand-node [node]="tree" />
-                } @else {
-                    <p>{{ 'admin.keto.expand.empty' | transloco }}</p>
-                }
-            </section>
-        </s84-card-content>
-</s84-card>
+        <section class="app-section">
+            <h2 class="app-code">{{ namespace() }}:{{ object() }}#{{ relation() }}</h2>
+            @if (tree.children?.length) {
+                <app-expand-node [node]="tree" />
+            } @else {
+                <p>{{ 'admin.keto.expand.empty' | transloco }}</p>
+            }
+        </section>
     } @else if (tree.isLoading()) {
-        <p>{{ 'common.loading' | transloco }}</p>
+        <app-loading />
     }
 </div>

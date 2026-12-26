@@ -2,23 +2,23 @@ import { Component, input } from '@angular/core';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Badge } from '@xutyxd/shell-84/badge';
+import { LlTag } from '@litline/design/tag';
 
 import { AccessHolder as Holder } from '@package';
 
 /** Who has something: a person, a profile or any other subject of Keto */
 @Component({
     selector: 'app-access-holder',
-    imports: [S84Badge, TranslocoPipe],
+    imports: [LlTag, TranslocoPipe],
     template: `
         @if (holder().identity; as identity) {
-            <s84-badge color="neutral" [title]="identity.id">{{ identity.name ?? identity.id }}</s84-badge>
+            <ll-tag size="sm" [title]="identity.id">{{ identity.name ?? identity.id }}</ll-tag>
         } @else if (holder().profile; as profile) {
-            <s84-badge color="tertiary">{{ 'admin.access.profile_badge' | transloco: { name: profile } }}</s84-badge>
+            <ll-tag size="sm">{{ 'admin.access.profile_badge' | transloco: { name: profile } }}</ll-tag>
         } @else {
-            <s84-badge color="secondary" [title]="'admin.access.subject_hint' | transloco">{{
+            <ll-tag size="sm" [title]="'admin.access.subject_hint' | transloco">{{
                 holder().subject
-            }}</s84-badge>
+            }}</ll-tag>
         }
     `,
 })

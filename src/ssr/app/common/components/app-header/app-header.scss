@@ -1,9 +1,16 @@
-a[s84ToolbarBrand] {
+:host {
+    view-transition-name: app-header;
+}
+
+.app-header__brand {
     white-space: nowrap;
 }
 
+.app-header__tools {
+    display: inline-flex;
+}
+
 @media (max-width: 767px) {
-    .app-header__system,
     .app-header__name {
         display: none;
     }

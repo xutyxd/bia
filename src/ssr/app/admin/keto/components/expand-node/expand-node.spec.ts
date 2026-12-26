@@ -15,16 +15,16 @@ describe('ExpandNode', () => {
             await fixture.whenStable();
 
             const element = fixture.nativeElement as HTMLElement;
-            const badges = [...element.querySelectorAll('s84-badge')];
+            const badges = [...element.querySelectorAll('ll-badge')];
             expect(badges.map((badge) => badge.textContent.trim())).toStrictEqual([
                 'Unión',
                 'Sujeto',
                 'Sin tipo',
                 'Sujeto',
             ]);
-            expect(badges[0].className).toContain('s84-color-primary');
-            expect(badges[1].className).toContain('s84-color-tertiary');
-            expect(badges[2].className).toContain('s84-color-neutral');
+            expect(badges[0].className).toContain('ll-color-neutral');
+            expect(badges[1].className).toContain('ll-color-success');
+            expect(badges[2].className).toContain('ll-color-neutral');
             expect([...element.querySelectorAll('app-tuple-subject')].map((item) => item.textContent)).toStrictEqual([
                 'Group:devs#members',
                 'ada',
@@ -41,7 +41,7 @@ describe('ExpandNode', () => {
             await fixture.whenStable();
 
             const element = fixture.nativeElement as HTMLElement;
-            expect(element.querySelector('s84-badge')?.className).toContain('s84-color-error');
+            expect(element.querySelector('ll-badge')?.className).toContain('ll-color-error');
             expect(element.querySelector('app-tuple-subject')).toBeNull();
             expect(element.querySelector('ul')).toBeNull();
         });

@@ -1,28 +1,22 @@
 :host {
     display: grid;
-    gap: calc(var(--s84-space-xs) * 3);
+    gap: var(--ll-space-lg);
 }
 
 .tuple-fields {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
     align-items: start;
-    gap: calc(var(--s84-space-xs) * 3);
+    gap: 20px var(--ll-space-lg);
 
     &__subject {
         display: grid;
-        gap: calc(var(--s84-space-xs) * 3);
+        gap: 14px;
         margin: 0;
         padding: 0;
         border: 0;
 
-        legend {
-            margin-bottom: var(--s84-space-sm);
-            padding: 0;
-            font-weight: 700;
-        }
-
-        s84-button-toggle-group {
+        ll-button-toggle-group {
             justify-self: start;
         }
     }

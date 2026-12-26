@@ -1,9 +1,10 @@
+@use '@litline/design' as ll;
+
 .json-dialog {
+    @include ll.glass;
+    @include ll.type(code-sm);
     max-height: 60vh;
     margin: 0;
-    padding: calc(var(--s84-space-xs) * 3);
+    padding: 18px 20px;
     overflow: auto;
-    border-radius: var(--s84-radius-md);
-    background: var(--s84-surface-container-low);
-    font-size: 12px;
 }

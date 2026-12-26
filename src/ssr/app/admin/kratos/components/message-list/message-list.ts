@@ -3,20 +3,20 @@ import { Component, computed, inject, linkedSignal, resource, signal } from '@an
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Badge } from '@xutyxd/shell-84/badge';
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84ButtonToggle, S84ButtonToggleGroup } from '@xutyxd/shell-84/button-toggle';
-import { S84_CARD } from '@xutyxd/shell-84/card';
-import { S84Color } from '@xutyxd/shell-84/core';
+import { LlBadge } from '@litline/design/badge';
+import { LlButton } from '@litline/design/button';
+import { LlButtonToggle, LlButtonToggleGroup } from '@litline/design/button-toggle';
+import { LlColor } from '@litline/design/core';
 
 import { MessagesQuery, MessageStatus } from '@package';
 
 import { CommonTokens } from '@common/common.tokens';
+import { Loading } from '@common/components/loading/loading';
 import { Pager } from '@common/components/pager/pager';
 
 @Component({
     selector: 'app-message-list',
-    imports: [S84Badge, S84Button, ...S84_CARD, S84ButtonToggle, S84ButtonToggleGroup, DatePipe, Pager, TranslocoPipe],
+    imports: [Loading, LlBadge, LlButton, LlButtonToggle, LlButtonToggleGroup, DatePipe, Pager, TranslocoPipe],
     templateUrl: './message-list.html',
     styleUrl: './message-list.scss',
 })
@@ -40,10 +40,10 @@ export class MessageList {
 
     protected readonly page = computed(() => (this.messages.hasValue() ? this.messages.value() : undefined));
 
-    protected readonly tones: Record<MessageStatus, S84Color> = {
+    protected readonly tones: Record<MessageStatus, LlColor> = {
         queued: 'neutral',
         processing: 'neutral',
-        sent: 'primary',
+        sent: 'success',
         abandoned: 'error',
     };
 }

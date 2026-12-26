@@ -28,7 +28,7 @@ describe('AccountSessions', () => {
         element = fixture.nativeElement;
         await fixture.whenStable();
     };
-    const rows = () => [...element.querySelectorAll('tbody tr')].map((row) => textOf(row));
+    const rows = () => [...element.querySelectorAll('ll-list-item')].map((row) => textOf(row));
     const click = async (text: string) => {
         [...element.querySelectorAll('button')].find((button) => textOf(button) === text)?.click();
         await new Promise((resolve) => setTimeout(resolve));
@@ -57,14 +57,14 @@ describe('AccountSessions', () => {
         it('should not offer to close this device', async () => {
             await render({ current, others: [] });
 
-            expect(rows()[0]).toMatch(/^ses_\S{1,8} Chrome en macOS 10\.0\.0\.1 · Valencia .* Este dispositivo\s*ESTA SESIÓN$/);
+            expect(rows()[0]).toMatch(/^Chrome en macOS .* · 10\.0\.0\.1 · Valencia · ses_\S{1,8}\s*Este dispositivo$/);
             expect(element.querySelector('button')).toBeNull();
         });
 
         it('should show the other ones', async () => {
             await render({ current, others: [other] });
 
-            expect(rows()[1]).toMatch(/^ses_other Dispositivo desconocido .* ACTIVA Cerrar$/);
+            expect(rows()[1]).toMatch(/^Dispositivo desconocido .* · ses_other Cerrar$/);
         });
     });
 
@@ -75,7 +75,7 @@ describe('AccountSessions', () => {
 
             await click('Cerrar');
 
-            expect(textOf(element.querySelector('s84-alert'))).toBe('No se ha podido completar la acción.');
+            expect(textOf(element.querySelector('ll-alert'))).toBe('No se ha podido completar la acción.');
             expect(rows()).toHaveLength(2);
         });
 

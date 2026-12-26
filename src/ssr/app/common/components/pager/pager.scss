@@ -1,6 +1,6 @@
 .pager {
     display: flex;
     justify-content: flex-end;
-    gap: var(--s84-space-sm);
-    padding-top: calc(var(--s84-space-xs) * 3);
+    gap: var(--ll-space-md);
+    padding-top: var(--ll-space-md);
 }

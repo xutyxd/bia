@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="ll-app-bia">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,14 +17,14 @@
 <meta property="og:image" content="https://raw.githubusercontent.com/litline/bia/main/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/bia.svg">
-<link rel="stylesheet" href="assets/shell-84.css">
+<link rel="stylesheet" href="assets/litline.css">
 <link rel="stylesheet" href="assets/guia.css">
-<script>try { const t = localStorage.getItem('bia-theme'); if (t === 'light' || t === 'dark') document.documentElement.classList.add('s84-' + t); } catch {}</script>
+<script>try { const t = localStorage.getItem('bia-theme'); if (t === 'light' || t === 'dark') document.documentElement.classList.add('ll-' + t); } catch {}</script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
-    <a class="marca" href="index.html" aria-label="Bia, inicio de las guías"><img src="assets/bia.svg" alt="" width="24" height="24"><b>Bia</b><small>SYS.03 // Guías</small></a>
+    <a class="marca" href="index.html" aria-label="Bia, inicio de las guías"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="100" d="M41.53 42.3V18.88C41.53 15.78 39.88 12.93 37.2 11.38L28.33 6.26C25.65 4.71 22.35 4.71 19.67 6.26L10.8 11.38C8.12 12.93 6.47 15.78 6.47 18.88V42.3"/><path pathLength="100" d="M14.47 42.3V24.22C14.47 22.53 15.37 20.98 16.83 20.14L21.65 17.36C23.11 16.52 24.89 16.52 26.35 17.36L31.17 20.14C32.63 20.98 33.53 22.53 33.53 24.22V42.3"/><path class="nucleo" pathLength="100" d="M24 41.45V29.55"/></svg><b>Bia</b><small>Guías</small></a>
     <nav class="guias" aria-label="Guías">
         <a href="index.html">Inicio</a>
         <a href="instalacion.html">Instalación</a>
@@ -143,10 +143,10 @@
 <figure>
 <div class="lienzo"><svg viewBox="0 0 860 392" role="img" aria-label="Secuencia: la aplicación redirige a Hydra, Hydra pide a Bia el inicio de sesión y el consentimiento, el navegador vuelve a la aplicación con un código, y la aplicación lo cambia por tokens.">
 <defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="punta" d="M0 0 8 4 0 8z"/></marker></defs>
-<g><rect class="caja caja--suave" x="20" y="10" width="160" height="38" rx="4"/><text class="t1" x="100" y="34" text-anchor="middle">Navegador</text>
-<rect class="caja" x="240" y="10" width="160" height="38" rx="4"/><text class="t1" x="320" y="34" text-anchor="middle">Tu aplicación</text>
-<rect class="caja caja--marca" x="460" y="10" width="160" height="38" rx="4"/><text class="t1" x="540" y="34" text-anchor="middle">Hydra</text>
-<rect class="caja" x="680" y="10" width="160" height="38" rx="4"/><text class="t1" x="760" y="34" text-anchor="middle">Bia</text></g>
+<g><rect class="caja caja--suave" x="20" y="10" width="160" height="38" rx="2"/><text class="t1" x="100" y="34" text-anchor="middle">Navegador</text>
+<rect class="caja" x="240" y="10" width="160" height="38" rx="2"/><text class="t1" x="320" y="34" text-anchor="middle">Tu aplicación</text>
+<rect class="caja caja--marca" x="460" y="10" width="160" height="38" rx="2"/><text class="t1" x="540" y="34" text-anchor="middle">Hydra</text>
+<rect class="caja" x="680" y="10" width="160" height="38" rx="2"/><text class="t1" x="760" y="34" text-anchor="middle">Bia</text></g>
 <path class="linea linea--punteada" d="M100 48V380M320 48V380M540 48V380M760 48V380"/>
 <path class="linea" marker-end="url(#f)" d="M100 88H318"/><text class="etiqueta" x="110" y="80">1. Iniciar sesión</text>
 <path class="linea" marker-end="url(#f)" d="M320 128H538"/><text class="etiqueta" x="330" y="120">2. redirige a /oauth2/auth</text>
@@ -313,12 +313,12 @@
 <figure>
 <div class="lienzo"><svg viewBox="0 0 860 214" role="img" aria-label="Un comando llega al proxy de entrada, que pregunta a Oathkeeper. Oathkeeper comprueba la credencial en Hydra y el permiso en Keto. Si ambos dicen que sí, la petición llega al servicio.">
 <defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="punta" d="M0 0 8 4 0 8z"/></marker></defs>
-<rect class="caja caja--suave" x="10" y="26" width="150" height="54" rx="4"/><text class="mono" x="24" y="49">docker pull</text><text class="t2" x="24" y="68">portátil de Marta</text>
-<rect class="caja" x="240" y="26" width="130" height="54" rx="4"/><text class="t1" x="254" y="49">Tu proxy</text><text class="t2" x="254" y="68">puerta de entrada</text>
-<rect class="caja" x="690" y="26" width="160" height="54" rx="4"/><text class="t1" x="704" y="49">Registry</text><text class="t2" x="704" y="68">o cualquier servicio</text>
-<rect class="caja caja--marca" x="240" y="146" width="130" height="54" rx="4"/><text class="t1" x="254" y="169">Oathkeeper</text><text class="t2" x="254" y="188">¿dejo pasar?</text>
-<rect class="caja" x="470" y="114" width="170" height="42" rx="4"/><text class="t1" x="484" y="140">Hydra: ¿quién eres?</text>
-<rect class="caja" x="470" y="166" width="170" height="42" rx="4"/><text class="t1" x="484" y="192">Keto: ¿puedes?</text>
+<rect class="caja caja--suave" x="10" y="26" width="150" height="54" rx="2"/><text class="mono" x="24" y="49">docker pull</text><text class="t2" x="24" y="68">portátil de Marta</text>
+<rect class="caja" x="240" y="26" width="130" height="54" rx="2"/><text class="t1" x="254" y="49">Tu proxy</text><text class="t2" x="254" y="68">puerta de entrada</text>
+<rect class="caja" x="690" y="26" width="160" height="54" rx="2"/><text class="t1" x="704" y="49">Registry</text><text class="t2" x="704" y="68">o cualquier servicio</text>
+<rect class="caja caja--marca" x="240" y="146" width="130" height="54" rx="2"/><text class="t1" x="254" y="169">Oathkeeper</text><text class="t2" x="254" y="188">¿dejo pasar?</text>
+<rect class="caja" x="470" y="114" width="170" height="42" rx="2"/><text class="t1" x="484" y="140">Hydra: ¿quién eres?</text>
+<rect class="caja" x="470" y="166" width="170" height="42" rx="2"/><text class="t1" x="484" y="192">Keto: ¿puedes?</text>
 <path class="linea" marker-end="url(#f)" d="M160 53H238"/><path class="linea" marker-end="url(#f)" d="M305 80V144"/>
 <path class="linea" marker-end="url(#f)" d="M370 168 468 137"/><path class="linea" marker-end="url(#f)" d="M370 178 468 187"/>
 <path class="linea" marker-end="url(#f)" d="M370 53H688"/><text class="t2" x="455" y="44">solo si las dos son sí</text>
@@ -361,7 +361,7 @@
 <p>Escribir es <code>update</code> en Keto, así que el cliente no cambia: solo entra en otro grupo.</p>
 <pre>+ Group:registry-publishers#members_user@ServiceAccount:ci-portal</pre>
 <p>Podrá subir versiones, pero no borrarlas: <code>delete</code> exige ser <code>owner</code> del recurso. Lo recomendable es que publique siempre un pipeline, con su propia credencial, y no las personas.</p>
-<figure><a href="img/hydra-cliente-detalle.webp"><img src="img/hydra-cliente-detalle.webp" alt="Ficha del cliente ci-portal, con los botones Rotar secreto, Revocar sus tokens y Borrar cliente" loading="lazy" width="2360" height="1520"></a><figcaption>Cada pipeline tiene su cliente, con una persona responsable.</figcaption></figure>
+<figure><a href="img/hydra-cliente-detalle.webp"><img src="img/hydra-cliente-detalle.webp" alt="Ficha del cliente ci-portal, con los botones Rotar secreto, Revocar sus tokens y Borrar cliente" loading="lazy" width="2360" height="1740"></a><figcaption>Cada pipeline tiene su cliente, con una persona responsable.</figcaption></figure>
 </section>
 
 <section class="receta">

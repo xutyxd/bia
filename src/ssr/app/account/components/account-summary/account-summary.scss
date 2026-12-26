@@ -1,26 +1,37 @@
 .account-summary {
-    s84-card-content {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-        gap: var(--s84-space-md);
-    }
+    gap: 20px;
+    padding: 22px;
 
-    &__item {
+    &__rows {
         display: grid;
-        align-content: start;
-        justify-items: start;
-        gap: var(--s84-space-xs);
+        gap: 6px;
 
-        > span:first-child {
-            text-transform: uppercase;
+        &:empty {
+            display: none;
+        }
+
+        &:last-child {
+            padding-top: 18px;
+            border-top: 1px solid var(--ll-glass-off);
+        }
+
+        ll-viewer-row {
+            margin: 0;
         }
     }
 
-    &__value {
+    /* Off is not wrong: it only has no light */
+    &__off {
+        --ll-c: var(--ll-glass-soft);
+    }
+
+    &__note {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: var(--s84-space-sm);
+        justify-content: space-between;
+        gap: 4px 12px;
+        margin: var(--ll-space-md) 0 0;
         overflow-wrap: anywhere;
     }
 }

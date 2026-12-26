@@ -1,58 +1,58 @@
 <div class="bia-page admin">
-    <app-header system="SYS.05 // ADMIN" [name]="name()" maxWidth="none">
-        <a s84-button="text" size="sm" mono href="/settings" [attr.aria-label]="'admin.menu.account' | transloco">
-            <s84-icon [size]="18">account_circle</s84-icon>
+    <app-header [name]="name()" maxWidth="none">
+        <a ll-button="text" size="sm" href="/settings" [attr.aria-label]="'admin.menu.account' | transloco">
+            <ll-icon>account_circle</ll-icon>
             <span class="bia-wide-only">{{ 'admin.menu.account' | transloco }}</span>
         </a>
     </app-header>
 
-    <s84-sidenav-container class="admin__body">
-        <s84-sidenav
+    <ll-sidenav-container class="admin__body">
+        <ll-sidenav
             [mode]="narrow() ? 'over' : 'side'"
             [(opened)]="opened"
             [attr.aria-label]="'admin.menu.title' | transloco"
         >
             <nav class="admin__menu">
                 @for (section of menu(); track section.group) {
-                    <s84-nav-list dense>
-                        <div s84Subheader>{{ section.code }} // {{ 'admin.menu.groups.' + section.group | transloco }}</div>
+                    <ll-nav-list dense>
+                        <div llSubheader>{{ 'admin.menu.groups.' + section.group | transloco }}</div>
                         @for (item of section.items; track item.path) {
                             <a
-                                s84-list-item
+                                ll-list-item
                                 [routerLink]="item.path"
                                 routerLinkActive
                                 #link="routerLinkActive"
                                 [activated]="link.isActive"
+                                [class.admin__here]="link.isActive && !narrow()"
                                 ariaCurrentWhenActive="page"
                                 (click)="navigated()"
                             >
-                                <s84-icon s84ListItemIcon>{{ item.icon }}</s84-icon>
-                                <span s84ListItemTitle>{{ 'admin.menu.items.' + item.label | transloco }}</span>
+                                <ll-icon llListItemIcon>{{ item.icon }}</ll-icon>
+                                <span llListItemTitle>{{ 'admin.menu.items.' + item.label | transloco }}</span>
                             </a>
                         }
-                    </s84-nav-list>
+                    </ll-nav-list>
                 }
             </nav>
-        </s84-sidenav>
+        </ll-sidenav>
 
-        <s84-sidenav-content>
+        <ll-sidenav-content>
             <main class="admin__content">
                 @if (narrow()) {
                     <button
-                        s84-button="outlined"
+                        ll-button
                         size="sm"
-                        mono
                         class="admin__toggle"
                         [attr.aria-expanded]="opened()"
                         (click)="opened.set(!opened())"
                     >
-                        <s84-icon [size]="18">menu</s84-icon>
+                        <ll-icon>menu</ll-icon>
                         {{ 'admin.menu.title' | transloco }}
                     </button>
                 }
                 <router-outlet />
             </main>
             <app-footer maxWidth="none" />
-        </s84-sidenav-content>
-    </s84-sidenav-container>
+        </ll-sidenav-content>
+    </ll-sidenav-container>
 </div>

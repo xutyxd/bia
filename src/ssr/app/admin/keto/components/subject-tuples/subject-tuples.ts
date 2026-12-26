@@ -3,13 +3,14 @@ import { RouterLink } from '@angular/router';
 
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84Dialog } from '@xutyxd/shell-84/dialog';
-import { S84Icon } from '@xutyxd/shell-84/icon';
+import { LlButton } from '@litline/design/button';
+import { LlDialog } from '@litline/design/dialog';
+import { LlIcon } from '@litline/design/icon';
 
 import { RelationTuple } from '@package';
 
 import { CommonTokens } from '@common/common.tokens';
+import { Loading } from '@common/components/loading/loading';
 import { Pager } from '@common/components/pager/pager';
 import { ConfirmService } from '@common/services/confirm.service';
 import { ErrorTextService } from '@common/services/error-text.service';
@@ -23,13 +24,13 @@ import { MeService } from '../../../services/me.service';
 /** Tuples whose subject is an identity: what it was given directly, not through its groups or roles */
 @Component({
     selector: 'app-subject-tuples',
-    imports: [S84Button, S84Icon, Pager, RouterLink, TranslocoPipe],
+    imports: [Loading, LlButton, LlIcon, Pager, RouterLink, TranslocoPipe],
     templateUrl: './subject-tuples.html',
 })
 export class SubjectTuples {
     private readonly authApi = inject(CommonTokens.AUTH_API);
     private readonly confirmService = inject(ConfirmService);
-    private readonly dialog = inject(S84Dialog);
+    private readonly dialog = inject(LlDialog);
     private readonly errorTextService = inject(ErrorTextService);
     private readonly meService = inject(MeService);
     private readonly transloco = inject(TranslocoService);

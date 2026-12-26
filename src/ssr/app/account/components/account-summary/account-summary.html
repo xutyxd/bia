@@ -1,32 +1,47 @@
-@if (address(); as address) {
-    <s84-card appearance="well" class="account-summary">
-        <s84-card-content>
-            <div class="account-summary__item">
-                <span class="s84-label-mono bia-muted">{{ 'account.summary.email' | transloco }}</span>
-                <span class="account-summary__value">
-                    <s84-badge [color]="address.verified ? 'primary' : 'tertiary'">{{
-                        'account.summary.' + (address.verified ? 'verified' : 'unverified') | transloco
-                    }}</s84-badge>
-                    <span class="s84-code-sm">{{ address.value }}</span>
-                </span>
-                @if (!address.verified) {
-                    <a s84-button="text" size="sm" href="/verification">{{ 'account.summary.verify' | transloco }}</a>
-                }
-            </div>
+<ll-viewer class="account-summary">
+    <ll-meter
+        color="success"
+        [label]="'account.summary.protection' | transloco"
+        [valueText]="'account.summary.of' | transloco: { value: active(), total: protections().length }"
+        [segments]="protections().length"
+        [value]="active()"
+    />
 
-            @if (sessions(); as sessions) {
-                <div class="account-summary__item">
-                    <span class="s84-label-mono bia-muted">{{ 'account.summary.last_login' | transloco }}</span>
-                    <span class="s84-code-sm s84-tabular">{{
-                        sessions.current.authenticatedAt | date: 'yyyy-MM-dd HH:mm'
-                    }}</span>
-                </div>
+    <div class="account-summary__rows">
+        @for (item of protections(); track item.key) {
+            <ll-viewer-row
+                [label]="'account.summary.' + item.key | transloco"
+                [color]="item.active ? 'success' : null"
+                [class.account-summary__off]="!item.active"
+                >{{ item.state | transloco: { count: item.count } }}</ll-viewer-row
+            >
+        }
+    </div>
+
+    <div class="account-summary__rows">
+        @if (sessions(); as sessions) {
+            @if (sessions.current.aal; as aal) {
+                <ll-viewer-row [label]="'account.summary.session' | transloco">{{
+                    'account.summary.' + (aal === 'aal2' ? 'aal2' : 'aal1') | transloco
+                }}</ll-viewer-row>
             }
+            <ll-viewer-row [label]="'account.summary.last_login' | transloco">{{
+                sessions.current.authenticatedAt | date: 'd MMM, HH:mm'
+            }}</ll-viewer-row>
+        }
+        @if (me(); as me) {
+            <ll-viewer-row [label]="'account.summary.member_since_label' | transloco">{{
+                me.createdAt | date: 'd MMM y'
+            }}</ll-viewer-row>
+        }
+    </div>
+</ll-viewer>
 
-            <div class="account-summary__item">
-                <span class="s84-label-mono bia-muted">{{ 'account.summary.member_since_label' | transloco }}</span>
-                <span class="s84-code-sm s84-tabular">{{ me().createdAt | date: 'yyyy-MM-dd' }}</span>
-            </div>
-        </s84-card-content>
-    </s84-card>
+@if (unverified(); as address) {
+    <p class="account-summary__note">
+        <ll-badge color="warning">{{ address.value }}</ll-badge>
+        <a ll-button="text" size="sm" href="/verification">{{ 'account.summary.verify' | transloco }}</a>
+    </p>
+} @else if (weak()) {
+    <p class="account-summary__note ll-caption">{{ 'account.summary.weak' | transloco }}</p>
 }

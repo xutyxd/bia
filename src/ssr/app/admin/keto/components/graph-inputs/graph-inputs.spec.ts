@@ -24,7 +24,7 @@ describe('GraphInputs', () => {
         buttons[1].click();
 
         expect(buttons.map(textOf)).toStrictEqual(['members_user', 'members_group']);
-        expect(buttons.map((button) => !!button.querySelector('s84-icon'))).toStrictEqual([false, true]);
+        expect(buttons.map((button) => !!button.querySelector('ll-icon'))).toStrictEqual([false, true]);
         expect(connected).toHaveBeenCalledWith(connections[1]);
     });
 });

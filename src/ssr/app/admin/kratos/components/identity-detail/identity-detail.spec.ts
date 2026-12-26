@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 
-import { S84Dialog } from '@xutyxd/shell-84/dialog';
+import { LlDialog } from '@litline/design/dialog';
 
 import { BiaApiError, Session } from '@package';
 
@@ -109,7 +109,7 @@ describe('IdentityDetail', () => {
 
     describe('IdentityDetail recover', () => {
         it('should show the code', async () => {
-            const open = vi.spyOn(TestBed.inject(S84Dialog), 'open').mockReturnValue({} as never);
+            const open = vi.spyOn(TestBed.inject(LlDialog), 'open').mockReturnValue({} as never);
             const data = { code: '123456', link: 'http://localhost' };
             identities.createRecoveryCode.mockResolvedValue(data);
             await render();
@@ -169,7 +169,7 @@ describe('IdentityDetail', () => {
             expect(element.querySelector('app-session-table')).toBeNull();
             expect(identities.sessions).not.toHaveBeenCalled();
             expect(labels()).not.toEqual(expect.arrayContaining(['Guardar']));
-            expect(element.querySelector('button[s84-button]')).toBeNull();
+            expect(element.querySelector('button[ll-button]')).toBeNull();
         });
 
         it('should keep the recovery code for administrators', async () => {

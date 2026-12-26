@@ -1,57 +1,59 @@
+@use '@litline/design' as ll;
+
 /* The node opens over what is below, a bit bigger than its ports: it is where the pointer has to land */
 :host {
     position: absolute;
     top: calc(var(--graph-header) - 1px);
-    right: 0;
-    left: 0;
-    padding: var(--s84-space-sm) 0;
-    border-radius: 0 0 var(--s84-radius) var(--s84-radius);
-    background: var(--s84-surface-container-high);
-    box-shadow:
-        0 0 0 2px var(--s84-focus),
-        0 5px 0 1px var(--s84-shadow-color);
+    right: -1px;
+    left: -1px;
+    padding: 10px 0;
+    border: 1px solid var(--kind-accent);
+    border-top-color: var(--ll-seam);
+    background: var(--ll-raised);
+    animation: ll-appear 160ms;
 }
 
 p {
     margin: 0;
-    padding: 0 var(--s84-space-md) var(--s84-space-xs);
-    color: var(--s84-on-surface-variant);
-    font: 600 10px/14px var(--s84-font-code);
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
+    padding: 0 14px 6px;
+    color: var(--ll-ink-soft);
+    @include ll.type(body-sm);
 }
 
 button {
+    @include ll.button-reset;
     position: relative;
     display: flex;
     align-items: center;
-    gap: var(--s84-space-xs);
+    gap: 6px;
     width: 100%;
     height: 32px;
-    padding: 0 var(--s84-space-md);
-    border: 0;
-    background: none;
-    color: var(--s84-on-surface);
-    font: var(--s84-type-code-sm);
+    padding: 0 14px;
+    color: var(--ll-ink);
+    @include ll.type(code-sm);
     text-align: start;
     cursor: pointer;
 
     &:hover,
     &:focus-visible {
         outline: none;
-        background: var(--s84-primary-container);
-        color: var(--s84-primary);
+        background: var(--ll-hover);
+
+        i {
+            background: var(--ll-app);
+            border-color: var(--ll-app);
+        }
     }
 }
 
 i {
     position: absolute;
-    left: -7px;
+    left: -6px;
     box-sizing: border-box;
-    width: 14px;
-    height: 14px;
-    border: 3px solid var(--s84-surface-container);
-    border-radius: 50%;
-    outline: 1px solid var(--s84-on-surface-variant);
-    background: var(--s84-on-surface);
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--ll-ink-soft);
+    background: var(--ll-raised);
+    rotate: 45deg;
+    transition: background-color var(--ll-motion-fast);
 }

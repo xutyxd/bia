@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DialogRef } from '@angular/cdk/dialog';
-import { S84_DIALOG_DATA } from '@xutyxd/shell-84/dialog';
+import { LL_DIALOG_DATA } from '@litline/design/dialog';
 
 import { BiaApiError } from '@package';
 
@@ -24,7 +24,7 @@ describe('TupleDialog', () => {
             providers: [
                 ...provideAppTesting(authApi),
                 { provide: DialogRef, useValue: dialogRef },
-                ...(data ? [{ provide: S84_DIALOG_DATA, useValue: data }] : []),
+                ...(data ? [{ provide: LL_DIALOG_DATA, useValue: data }] : []),
             ],
         });
         fixture = TestBed.createComponent(TupleDialog);
@@ -51,14 +51,14 @@ describe('TupleDialog', () => {
         it('should ask for the whole tuple', async () => {
             await render();
 
-            expect(element.querySelector('[s84DialogTitle]')?.textContent).toContain('Nueva tupla');
+            expect(element.querySelector('[llDialogTitle]')?.textContent).toContain('Nueva tupla');
             expect(element.querySelector('input[name=subjectId]')).not.toBeNull();
         });
 
         it('should give permission to the identity given', async () => {
             await render({ subjectId: 'ada' });
 
-            expect(element.querySelector('[s84DialogTitle]')?.textContent).toContain('Dar permiso');
+            expect(element.querySelector('[llDialogTitle]')?.textContent).toContain('Dar permiso');
             expect(element.querySelector('.tuple-dialog__subject')?.textContent).toContain('Para');
             expect(element.querySelector('app-identity-ref')?.textContent).toBe('ada');
             expect(element.querySelector('input[name=subjectId]')).toBeNull();

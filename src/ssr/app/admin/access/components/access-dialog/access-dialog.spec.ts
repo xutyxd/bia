@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DialogRef } from '@angular/cdk/dialog';
-import { S84_DIALOG_DATA } from '@xutyxd/shell-84/dialog';
+import { LL_DIALOG_DATA } from '@litline/design/dialog';
 
 import { BiaApiError } from '@package';
 
@@ -30,7 +30,7 @@ describe('AccessDialog', () => {
                 ...provideAppTesting(authApi),
                 { provide: MeService, useValue: getMeService(me) },
                 { provide: DialogRef, useValue: dialogRef },
-                { provide: S84_DIALOG_DATA, useValue: { access: getAccess(), ...data } },
+                { provide: LL_DIALOG_DATA, useValue: { access: getAccess(), ...data } },
             ],
         });
         fixture = TestBed.createComponent(AccessDialog);
@@ -38,7 +38,7 @@ describe('AccessDialog', () => {
         await fixture.whenStable();
     };
     const choose = async (area: number, level: string) => {
-        const buttons = element.querySelectorAll('s84-button-toggle-group')[area].querySelectorAll('button');
+        const buttons = element.querySelectorAll('ll-button-toggle-group')[area].querySelectorAll('button');
         [...buttons].find((button) => textOf(button) === level)!.click();
         await fixture.whenStable();
     };
@@ -66,8 +66,8 @@ describe('AccessDialog', () => {
             element.querySelector<HTMLButtonElement>('li button')!.click();
             await fixture.whenStable();
 
-            expect(element.querySelector('[s84DialogTitle]')?.textContent).toBe('Acceso de bea@example.com');
-            expect(element.querySelector<HTMLInputElement>('s84-checkbox input')?.checked).toBe(true);
+            expect(element.querySelector('[llDialogTitle]')?.textContent).toBe('Acceso de bea@example.com');
+            expect(element.querySelector<HTMLInputElement>('ll-checkbox input')?.checked).toBe(true);
             expect(element.textContent).toContain('El perfil support ya le da: Ver.');
         });
     });
@@ -86,7 +86,7 @@ describe('AccessDialog', () => {
         it('should take profiles away', async () => {
             await render({ identity: BEA });
 
-            element.querySelector<HTMLInputElement>('s84-checkbox input')!.click();
+            element.querySelector<HTMLInputElement>('ll-checkbox input')!.click();
             await fixture.whenStable();
             await submit();
 
@@ -121,7 +121,7 @@ describe('AccessDialog', () => {
                 getMe({ permissions: ['clients:grant'] }),
             );
 
-            expect(element.querySelector('s84-checkbox')).toBeNull();
+            expect(element.querySelector('ll-checkbox')).toBeNull();
             expect(element.textContent).not.toContain('Responsable');
         });
     });

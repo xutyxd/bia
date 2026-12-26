@@ -1,16 +1,18 @@
+import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input, linkedSignal, resource, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84_CARD } from '@xutyxd/shell-84/card';
-import { S84Dialog } from '@xutyxd/shell-84/dialog';
-import { S84Icon } from '@xutyxd/shell-84/icon';
-import { S84SlideToggle } from '@xutyxd/shell-84/slide-toggle';
-import { S84Tab, S84TabContent, S84TabGroup } from '@xutyxd/shell-84/tabs';
+import { LlButton } from '@litline/design/button';
+import { LlDialog } from '@litline/design/dialog';
+import { LlIcon } from '@litline/design/icon';
+import { LlSlideToggle } from '@litline/design/slide-toggle';
+import { LlTab, LlTabContent, LlTabGroup } from '@litline/design/tabs';
+import { LL_VIEWER } from '@litline/design/viewer';
 
 import { CommonTokens } from '@common/common.tokens';
+import { Loading } from '@common/components/loading/loading';
 import { Pager } from '@common/components/pager/pager';
 import { identityName } from '@common/functions/identity-name.function';
 import { ConfirmService } from '@common/services/confirm.service';
@@ -30,13 +32,15 @@ import { SessionTable } from '../session-table/session-table';
 @Component({
     selector: 'app-identity-detail',
     imports: [
-        S84Button,
-        ...S84_CARD,
-        S84Icon,
-        S84SlideToggle,
-        S84Tab,
-        S84TabContent,
-        S84TabGroup,
+        ...LL_VIEWER,
+        DatePipe,
+        Loading,
+        LlButton,
+        LlIcon,
+        LlSlideToggle,
+        LlTab,
+        LlTabContent,
+        LlTabGroup,
         IdentityFields,
         Pager,
         RouterLink,
@@ -51,7 +55,7 @@ import { SessionTable } from '../session-table/session-table';
 export class IdentityDetail {
     private readonly authApi = inject(CommonTokens.AUTH_API);
     private readonly confirmService = inject(ConfirmService);
-    private readonly dialog = inject(S84Dialog);
+    private readonly dialog = inject(LlDialog);
     private readonly meService = inject(MeService);
     private readonly router = inject(Router);
     private readonly errorTextService = inject(ErrorTextService);

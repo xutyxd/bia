@@ -8,36 +8,53 @@
 
     &__menu {
         display: grid;
-        gap: var(--s84-space-sm);
-        width: 240px;
-        padding: var(--s84-space-sm) 0;
+        gap: 18px;
+        width: 236px;
+        padding: var(--ll-space-lg) 0;
+    }
+
+    /* The line of where you are goes to the next screen instead of jumping */
+    &__here::before {
+        view-transition-name: app-here;
     }
 
     &__content {
         flex: 1 0 auto;
         box-sizing: border-box;
         width: 100%;
-        max-width: 1200px;
+        max-width: 1180px;
         margin-inline: auto;
-        padding: var(--s84-space-lg);
+        padding: var(--ll-space-xl) var(--ll-space-xl) 72px;
     }
 
     &__toggle {
-        margin-bottom: var(--s84-space-md);
+        margin-bottom: var(--ll-space-lg);
     }
 }
 
 /* Fills the body, so the footer stays at the bottom whatever the height of the bars */
-s84-sidenav-content {
+ll-sidenav-content {
     display: flex;
     flex: 1 0 auto;
     flex-direction: column;
 }
 
+/* Its text lines up with the content of the screen */
+app-footer {
+    --ll-toolbar-max-width: 1100px;
+    --ll-space-lg: var(--ll-space-xl);
+}
+
 @media (max-width: 767px) {
     .admin {
         &__content {
-            padding: var(--s84-space-md);
+            padding: var(--ll-space-md) var(--ll-space-md) var(--ll-space-xl);
         }
     }
+}
+
+/* The menu lines up with the logo */
+.admin__menu [llSubheader],
+.admin__menu .ll-list-item {
+    padding-inline-start: 24px;
 }

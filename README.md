@@ -4,21 +4,21 @@
   <a href="https://github.com/litline/bia">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-      <img alt="Bia: self-service UI for Ory Kratos, Hydra and Keto" src="assets/hero-light.svg" width="100%">
+      <img alt="Bia, the front door of your Ory stack: sign in, accounts and permissions. Ana arrives and the door lights up; Leo is not allowed and goes back" src="assets/hero-light.svg" width="100%">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/litline/bia/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/litline/bia?style=flat-square&labelColor=23211c&color=6fa894"></a>
-  <a href="https://github.com/litline/bia/actions/workflows/main.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/litline/bia/main.yml?branch=main&style=flat-square&labelColor=23211c"></a>
-  <a href="https://hub.docker.com/r/xutyxd/bia"><img alt="Docker image" src="https://img.shields.io/docker/v/xutyxd/bia?sort=semver&label=docker&style=flat-square&labelColor=23211c&color=7d74a8"></a>
-  <a href="https://www.npmjs.com/package/@litline/bia"><img alt="npm version" src="https://img.shields.io/npm/v/@litline/bia?style=flat-square&labelColor=23211c&color=c97a63"></a>
-  <img alt="Ory v26.2" src="https://img.shields.io/badge/ory-v26.2-b8924a?style=flat-square&labelColor=23211c">
+  <a href="https://github.com/litline/bia/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/litline/bia?style=flat-square&labelColor=161717&color=12a066"></a>
+  <a href="https://github.com/litline/bia/actions/workflows/main.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/litline/bia/main.yml?branch=main&style=flat-square&labelColor=161717"></a>
+  <a href="https://hub.docker.com/r/xutyxd/bia"><img alt="Docker image" src="https://img.shields.io/docker/v/xutyxd/bia?sort=semver&label=docker&style=flat-square&labelColor=161717&color=1787c4"></a>
+  <a href="https://www.npmjs.com/package/@litline/bia"><img alt="npm version" src="https://img.shields.io/npm/v/@litline/bia?style=flat-square&labelColor=161717&color=d94c97"></a>
+  <img alt="Ory v26.2" src="https://img.shields.io/badge/ory-v26.2-e8641b?style=flat-square&labelColor=161717">
 </p>
 
 <p align="center">
-  <a href="#side-b-quick-start"><b>Quick start</b></a> ·
+  <a href="#quick-start"><b>Quick start</b></a> ·
   <a href="https://litline.github.io/bia/en/"><b>Guides</b></a> ·
   <a href="docs/architecture.md"><b>Architecture</b></a> ·
   <a href="docs/development.md"><b>Development</b></a> ·
@@ -29,11 +29,19 @@
 **Bia** is the missing front of an [Ory](https://www.ory.com) stack: the login, registration, recovery
 and account screens of **Kratos**, the login and consent of **Hydra**, and one admin console for both
 and for the permissions of **Keto**. Angular SSR on top of Express, dressed with
-[Shell 84](https://github.com/xutyxd/shell-84).
+[Litline](https://github.com/litline/design).
 
 New to Ory or to Bia? The **[guides](https://litline.github.io/bia/en/)** explain it in two minutes and then go task by task, in English and [Spanish](https://litline.github.io/bia/).
 
 > In Greek myth, *Bia* (force) is the sister of *Kratos* (power). He keeps the identities; she stands at the door.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/screens/graph-dark.webp">
+    <img alt="Graph of the relations of Ory Keto, with Ana selected: her lines go through a group and a role to an application, an organization and some resources, and the permissions she has are lit" src="assets/screens/graph-light.webp" width="100%">
+  </picture>
+  <br><b>Keto</b>: pick someone and see what they can do, and why
+</p>
 
 <table>
   <tr>
@@ -70,7 +78,7 @@ New to Ory or to Bia? The **[guides](https://litline.github.io/bia/en/)** explai
   </tr>
 </table>
 
-## Side A: features
+## Features
 
 - **Every Kratos flow.** Login, registration, recovery, verification, settings and logout. A new trait or
   method in Kratos shows up without writing code, and the forms work without JavaScript.
@@ -91,12 +99,12 @@ New to Ory or to Bia? The **[guides](https://litline.github.io/bia/en/)** explai
 
 | | Service | What Bia puts in front |
 | --- | --- | --- |
-| <img alt="" src="https://img.shields.io/badge/-%20-6fa894?style=flat-square" height="16"> | **Kratos** | Self-service flows, account console, identities, sessions, messages |
-| <img alt="" src="https://img.shields.io/badge/-%20-7d74a8?style=flat-square" height="16"> | **Hydra** | Login, consent and logout, clients, consents, keys, trusted issuers, introspection |
-| <img alt="" src="https://img.shields.io/badge/-%20-b8924a?style=flat-square" height="16"> | **Keto** | Live graph of the relations, relation tuples, permission check, expand tree, namespaces |
-| <img alt="" src="https://img.shields.io/badge/-%20-c97a63?style=flat-square" height="16"> | **Oathkeeper** | Not covered yet |
+| <img alt="" src="assets/spark-green.svg" width="16"> | **Kratos** | Self-service flows, account console, identities, sessions, messages |
+| <img alt="" src="assets/spark-blue.svg" width="16"> | **Hydra** | Login, consent and logout, clients, consents, keys, trusted issuers, introspection |
+| <img alt="" src="assets/spark-orange.svg" width="16"> | **Keto** | Live graph of the relations, relation tuples, permission check, expand tree, namespaces |
+| <img alt="" src="assets/spark-gray.svg" width="16"> | **Oathkeeper** | Not covered yet |
 
-## Side B: quick start
+## Quick start
 
 Needs Docker and Node 24. It starts a throwaway Kratos, Keto and Hydra in memory, with every sign-in method
 enabled except social sign in:
@@ -148,16 +156,12 @@ flowchart LR
     bia -- clients and consents --> hydra
     bia -- permissions --> keto[Keto]
 
-    classDef mint fill:#6fa894,stroke:#1b4336,color:#10241d
-    classDef lavender fill:#e7e4f2,stroke:#7d74a8,color:#322c52
-    classDef amber fill:#f5ecd6,stroke:#b8924a,color:#4d3911
-    classDef green fill:#dceee7,stroke:#6fa894,color:#1b4336
-    classDef ivory fill:#f3efe6,stroke:#c8c0b0,color:#23211c
-    class bia mint
-    class hydra lavender
-    class keto amber
-    class kratos green
-    class browser,app ivory
+    classDef door fill:#0c100f,stroke:#3fd996,stroke-width:2px,color:#dbe3de
+    classDef service fill:#0c100f,stroke:#6a6e6c,color:#dbe3de
+    classDef outside fill:none,stroke:#85847c
+    class bia door
+    class kratos,hydra,keto service
+    class browser,app outside
 ```
 
 The whole path of a request, the OAuth2 flow and the security rules are in [Architecture](docs/architecture.md).
@@ -180,7 +184,7 @@ The whole path of a request, the OAuth2 flow and the security rules are in [Arch
 What Bia distributes keeps its own license:
 
 - **Dependencies**: `3rdpartylicenses.txt`, which every build leaves in `dist/bia` and goes inside the image.
-- **Fonts**: Alata, PT Sans and Source Code Pro (SIL Open Font License 1.1) and Material Symbols (Apache 2.0), in
+- **Fonts**: Saira and JetBrains Mono (SIL Open Font License 1.1) and Material Symbols (Apache 2.0), in
   [`third-party-fonts.txt`](public/third-party-fonts.txt), also served by Bia at `/third-party-fonts.txt`.
 
 Ory, Kratos, Hydra, Keto and Oathkeeper are names of their owner, used here only to say what Bia works with.
@@ -189,5 +193,5 @@ Ory, Kratos, Hydra, Keto and Oathkeeper are names of their owner, used here only
 
 <p align="center">
   <img alt="" src="assets/logo-mark.svg" width="48"><br>
-  <sub>Built with <a href="https://github.com/xutyxd/shell-84">Shell 84</a>. Bia is an independent project, not affiliated with Ory.</sub>
+  <sub>Built with <a href="https://github.com/litline/design">Litline</a>. Bia is an independent project, not affiliated with Ory.</sub>
 </p>

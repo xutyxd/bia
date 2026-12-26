@@ -3,9 +3,9 @@ import { ReactiveFormsModule } from '@angular/forms';
 
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
-import { S84Checkbox } from '@xutyxd/shell-84/checkbox';
-import { S84Error, S84FormField, S84Label } from '@xutyxd/shell-84/form-field';
-import { S84Input } from '@xutyxd/shell-84/input';
+import { LlCheckbox } from '@litline/design/checkbox';
+import { LlError, LlFormField, LlLabel } from '@litline/design/form-field';
+import { LlInput } from '@litline/design/input';
 
 import { createIdentityForm } from '../../functions/identity-form.function';
 import { IIdentityField } from '../../interfaces/identity-field.interface';
@@ -13,7 +13,7 @@ import { IIdentityField } from '../../interfaces/identity-field.interface';
 /** Inputs of the traits of an identity */
 @Component({
     selector: 'app-identity-fields',
-    imports: [S84Checkbox, S84Error, S84FormField, S84Input, S84Label, ReactiveFormsModule, TranslocoPipe],
+    imports: [LlCheckbox, LlError, LlFormField, LlInput, LlLabel, ReactiveFormsModule, TranslocoPipe],
     templateUrl: './identity-fields.html',
     styleUrl: './identity-fields.scss',
 })

@@ -1,16 +1,15 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84Color } from '@xutyxd/shell-84/core';
-import { S84Meter } from '@xutyxd/shell-84/meter';
+import { LlButton } from '@litline/design/button';
+import { LlMeter } from '@litline/design/meter';
 
 import { Flow } from '@package';
 
-import { Deck } from '@common/components/deck/deck';
-import { countdown } from '@common/services/countdown';
+import { Gate } from '@common/components/gate/gate';
+import { GateService } from '@common/services/gate.service';
 
 import { flowForm, registrationStep } from '../../functions/flow-forms.function';
 import { IFieldAside } from '../../interfaces/field-aside.interface';
@@ -19,14 +18,6 @@ import { SelfServiceTokens } from '../../self-service.tokens';
 import { FlowExpired } from '../flow-expired/flow-expired';
 import { FlowForm } from '../flow-form/flow-form';
 import { FlowMessages } from '../flow-messages/flow-messages';
-
-/** Silkscreen label and led of the deck of each flow */
-const DECKS: Record<string, { code: string; led: S84Color }> = {
-    login: { code: 'AUTH-DECK', led: 'primary' },
-    registration: { code: 'REG-DECK', led: 'primary' },
-    recovery: { code: 'REC-DECK', led: 'tertiary' },
-    verification: { code: 'VER-DECK', led: 'tertiary' },
-};
 
 /** Screen to jump to from each flow. They are links to the server, which starts the new flow in Kratos */
 const LINKS: Record<string, string> = {
@@ -43,12 +34,13 @@ const CODE_FLOWS = ['recovery', 'verification'];
 /** Any Kratos flow but settings (see AccountPage): what it shows depends only on the nodes Kratos sends */
 @Component({
     selector: 'app-flow-page',
-    imports: [Deck, FlowExpired, FlowForm, FlowMessages, S84Button, S84Meter, TranslocoPipe],
+    imports: [FlowExpired, FlowForm, FlowMessages, Gate, LlButton, LlMeter, TranslocoPipe],
     templateUrl: './flow-page.html',
 })
 export class FlowPage {
     private readonly route = inject(ActivatedRoute);
     private readonly transloco = inject(TranslocoService);
+    private readonly gate = inject(GateService);
 
     public readonly type = signal<string>(this.route.snapshot.data[SelfServiceTokens.TYPE]);
 
@@ -59,15 +51,6 @@ export class FlowPage {
 
         return flow && flowForm(flow);
     });
-
-    protected readonly deck = computed(() => DECKS[this.type()]);
-
-    /** `AUTH-DECK // FLOW 8F2A`: the start of the id, to tell flows apart when reporting a problem */
-    protected readonly code = computed(
-        () => `${this.deck().code} // FLOW ${this.flow()?.id.slice(0, 4).toUpperCase() ?? ''}`,
-    );
-
-    protected readonly timeLeft = countdown(() => this.flow()?.expiresAt);
 
     /** Variant of the texts: second factor, confirm the session again, code sent... */
     private readonly variant = computed(() => {
@@ -121,4 +104,17 @@ export class FlowPage {
 
         return asides;
     });
+
+    constructor() {
+        effect(() => {
+            const flow = this.flow();
+
+            this.gate.flow.set(flow ?? undefined);
+            this.gate.warned.set(!!flow?.messages.some(({ type }) => type === 'error'));
+        });
+        inject(DestroyRef).onDestroy(() => {
+            this.gate.flow.set(undefined);
+            this.gate.warned.set(false);
+        });
+    }
 }

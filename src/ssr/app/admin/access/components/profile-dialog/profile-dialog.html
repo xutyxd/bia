@@ -1,30 +1,30 @@
 <form novalidate (submit)="save($event)">
-    <s84-dialog-header>
-        <span s84DialogTitle>{{
+    <ll-dialog-header>
+        <span llDialogTitle>{{
             data.profile
                 ? ('admin.access.profile_badge' | transloco: { name: data.profile.name })
                 : ('admin.access.profile_create' | transloco)
         }}</span>
-    </s84-dialog-header>
-    <s84-dialog-content>
+    </ll-dialog-header>
+    <ll-dialog-content>
         <div class="app-section">
             @if (!data.profile) {
-                <s84-form-field>
-                    <s84-label>{{ 'admin.access.profile_name' | transloco }}</s84-label>
+                <ll-form-field>
+                    <ll-label>{{ 'admin.access.profile_name' | transloco }}</ll-label>
                     <input
-                        s84Input
+                        llInput
                         name="name"
                         required
                         autocomplete="off"
                         [ngModel]="text()"
                         (ngModelChange)="text.set($event)"
                     />
-                    <s84-hint>{{
+                    <ll-hint>{{
                         name()
                             ? ('admin.access.profile_name_result' | transloco: { name: name() })
                             : ('admin.access.profile_name_hint' | transloco)
-                    }}</s84-hint>
-                </s84-form-field>
+                    }}</ll-hint>
+                </ll-form-field>
                 @if (taken()) {
                     <p class="app-message app-message--error" role="alert">
                         {{ 'admin.access.profile_taken' | transloco }}
@@ -40,11 +40,11 @@
                 <p class="app-message app-message--error" role="alert">{{ error }}</p>
             }
         </div>
-    </s84-dialog-content>
-    <s84-dialog-actions>
-        <button s84-button type="button" s84DialogClose>{{ 'common.cancel' | transloco }}</button>
-        <button s84-button="filled" type="submit" [disabled]="saving() || !ready()">
+    </ll-dialog-content>
+    <ll-dialog-actions>
+        <button ll-button type="button" llDialogClose>{{ 'common.cancel' | transloco }}</button>
+        <button ll-button="filled" type="submit" [loading]="saving()" [disabled]="!ready()">
             {{ 'common.save' | transloco }}
         </button>
-    </s84-dialog-actions>
+    </ll-dialog-actions>
 </form>

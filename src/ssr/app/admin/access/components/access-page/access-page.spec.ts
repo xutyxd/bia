@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { S84Dialog } from '@xutyxd/shell-84/dialog';
+import { LlDialog } from '@litline/design/dialog';
 import { of } from 'rxjs';
 
 import { getAccess, getAccessArea } from '@mocks/access.mock';
@@ -28,7 +28,7 @@ describe('AccessPage', () => {
             providers: [
                 ...provideAppTesting(authApi),
                 { provide: MeService, useValue: getMeService(me) },
-                { provide: S84Dialog, useValue: dialog },
+                { provide: LlDialog, useValue: dialog },
                 { provide: ConfirmService, useValue: confirmService },
             ],
         });

@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { of } from 'rxjs';
 
-import { S84Dialog } from '@xutyxd/shell-84/dialog';
+import { LlDialog } from '@litline/design/dialog';
 
 import { TrustedJwtIssuer } from '@package';
 
@@ -94,7 +94,7 @@ describe('TrustedIssuerList', () => {
     describe('TrustedIssuerList create', () => {
         it('should not load the list again when nothing is created', async () => {
             const open = vi
-                .spyOn(TestBed.inject(S84Dialog), 'open')
+                .spyOn(TestBed.inject(LlDialog), 'open')
                 .mockReturnValue({ closed: of(undefined) } as never);
             await render();
 
@@ -105,7 +105,7 @@ describe('TrustedIssuerList', () => {
         });
 
         it('should load the list again with the new issuer', async () => {
-            vi.spyOn(TestBed.inject(S84Dialog), 'open').mockReturnValue({
+            vi.spyOn(TestBed.inject(LlDialog), 'open').mockReturnValue({
                 closed: of(getTrustedJwtIssuer()),
             } as never);
             await render();

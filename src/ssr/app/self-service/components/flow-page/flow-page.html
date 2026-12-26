@@ -1,15 +1,9 @@
 @if (flow(); as flow) {
-    <app-deck
-        [code]="code()"
-        [led]="deck().led"
-        [aside]="timeLeft()"
-        [asideLabel]="'flow.time_left' | transloco"
-        [heading]="heading() | transloco"
-        [text]="text() | transloco"
-    >
+    <app-gate [heading]="heading() | transloco" [text]="text() | transloco">
         @if (step(); as step) {
-            <s84-meter
-                deckLead
+            <ll-meter
+                gateLead
+                color="app"
                 [label]="'flow.step_label.' + type() | transloco"
                 [valueText]="'flow.step' | transloco: { value: step.value, total: step.total }"
                 [segments]="step.total"
@@ -23,16 +17,16 @@
             <app-flow-form [form]="form" [action]="flow.action" [method]="flow.method" [asides]="asides()" />
         }
 
-        <ng-container deckActions>
+        <ng-container gateLinks>
             @if (variant() === 'aal2') {
-                <span class="s84-body-md bia-muted">{{ 'flow.links.another_account_lead' | transloco }}</span>
-                <a s84-button="text" href="/logout">{{ 'flow.links.logout' | transloco }}</a>
+                <span class="ll-body-sm bia-muted">{{ 'flow.links.another_account_lead' | transloco }}</span>
+                <a ll-button="text" size="sm" href="/logout">{{ 'flow.links.logout' | transloco }}</a>
             } @else {
-                <span class="s84-body-md bia-muted">{{ 'flow.links.' + link().link + '_lead' | transloco }}</span>
-                <a s84-button="text" [href]="link().href">{{ 'flow.links.' + link().link | transloco }}</a>
+                <span class="ll-body-sm bia-muted">{{ 'flow.links.' + link().link + '_lead' | transloco }}</span>
+                <a ll-button="text" size="sm" [href]="link().href">{{ 'flow.links.' + link().link | transloco }}</a>
             }
         </ng-container>
-    </app-deck>
+    </app-gate>
 } @else {
     <app-flow-expired [type]="type()" />
 }

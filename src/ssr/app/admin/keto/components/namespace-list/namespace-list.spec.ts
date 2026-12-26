@@ -45,7 +45,7 @@ describe('NamespaceList', () => {
             element.querySelector<HTMLButtonElement>('[role=alert] button')?.click();
             await fixture.whenStable();
 
-            expect(element.querySelectorAll('s84-card')).toHaveLength(3);
+            expect(element.querySelectorAll('ll-card')).toHaveLength(3);
         });
 
         it('should say when the model is not known', async () => {
@@ -57,16 +57,15 @@ describe('NamespaceList', () => {
         it('should show the model of permissions', async () => {
             await render();
 
-            const cards = [...element.querySelectorAll('s84-card')];
-            const badges = (card: Element) =>
-                [...card.querySelectorAll('s84-badge')].map((badge) => badge.textContent.trim());
+            const cards = [...element.querySelectorAll('ll-card')];
+            const tags = (card: Element) => [...card.querySelectorAll('ll-tag')].map((tag) => tag.textContent.trim());
             expect(cards.map((card) => card.querySelector('h2')?.textContent)).toStrictEqual(['User', 'Group', 'Role']);
             expect(cards[0].textContent).toContain('Sin relaciones: solo se usa como sujeto.');
             expect([...cards[1].querySelectorAll('dt')].map((term) => term.textContent)).toStrictEqual([
                 'members',
                 'owners',
             ]);
-            expect(badges(cards[1])).toStrictEqual(['User', 'Group#members', 'manage']);
+            expect(tags(cards[1])).toStrictEqual(['User', 'Group#members', 'manage']);
             expect(cards[1].textContent).toContain('Permisos');
             expect(cards[2].textContent).not.toContain('Permisos');
         });

@@ -54,10 +54,9 @@ describe('FlowPage', () => {
             expect(button?.value).toBe('password');
         });
 
-        it('should show the deck of the flow with its id', async () => {
-            const element = await render('login', getFlow({ id: '8f2a0000-0000' }));
+        it('should say what the flow is for', async () => {
+            const element = await render('login', getFlow());
 
-            expect(textOf(element.querySelector('s84-card-header'))).toContain('AUTH-DECK // FLOW 8F2A');
             expect(element.querySelector('h1')?.textContent).toBe('Iniciar sesión');
         });
 
@@ -65,22 +64,22 @@ describe('FlowPage', () => {
             const element = await render('login', getFlow({ requestedAal: 'aal2' }));
 
             expect(element.querySelector('h1')?.textContent).toBe('Segundo factor');
-            expect(element.querySelector('s84-card-actions a')?.getAttribute('href')).toBe('/logout');
+            expect(element.querySelector('.gate__links a')?.getAttribute('href')).toBe('/logout');
         });
 
         it('should show the step of a registration in two steps', async () => {
             const element = await render('registration', getFlow({ nodes: [submit('profile')] }));
 
-            expect(textOf(element.querySelector('s84-meter'))).toContain('PASO 1 DE 2');
+            expect(textOf(element.querySelector('ll-meter'))).toContain('Paso 1 de 2');
         });
 
         it('should show the steps of the flows that send a code, and not of the login', async () => {
             const recovery = await render('recovery', getFlow({ state: 'sent_email' }));
-            expect(textOf(recovery.querySelector('s84-meter'))).toContain('PASO 2 DE 2');
+            expect(textOf(recovery.querySelector('ll-meter'))).toContain('Paso 2 de 2');
             TestBed.resetTestingModule();
 
             const login = await render('login', getFlow({ state: 'choose_method' }));
-            expect(login.querySelector('s84-meter')).toBeNull();
+            expect(login.querySelector('ll-meter')).toBeNull();
         });
 
         it('should offer the other methods apart from the main one', async () => {
@@ -99,11 +98,11 @@ describe('FlowPage', () => {
 
             const element = await render('login', getFlow({ nodes }));
 
-            const buttons = [...element.querySelectorAll('form button[s84-button]')];
-            expect(buttons.map((button) => button.getAttribute('s84-button'))).toStrictEqual([
+            const buttons = [...element.querySelectorAll('form button[ll-button]')];
+            expect(buttons.map((button) => button.getAttribute('ll-button'))).toStrictEqual([
                 'filled',
-                'tonal',
-                'tonal',
+                'outlined',
+                'outlined',
             ]);
             expect(buttons[2].getAttribute('type')).toBe('button');
             expect(textOf(buttons[2])).toBe('Iniciar sesión con passkey');
@@ -115,8 +114,8 @@ describe('FlowPage', () => {
 
             const element = await render('login', getFlow({ messages }));
 
-            const alert = element.querySelector('s84-alert');
-            expect(textOf(alert)).toContain('ERR-4000006');
+            const alert = element.querySelector('ll-alert');
+            expect(textOf(alert)).toContain('4000006');
             expect(textOf(alert)).toContain('Los datos de acceso no son correctos.');
         });
 
@@ -125,9 +124,9 @@ describe('FlowPage', () => {
 
             const element = await render('login', getFlow({ nodes, returnTo: 'http://localhost/admin' }));
 
-            const links = [...element.querySelectorAll('s84-card-actions a')].map((link) => link.getAttribute('href'));
+            const links = [...element.querySelectorAll('.gate__links a')].map((link) => link.getAttribute('href'));
             expect(links).toStrictEqual(['/registration?return_to=http%3A%2F%2Flocalhost%2Fadmin']);
-            expect(element.querySelector('[s84LabelAside]')?.getAttribute('href')).toBe('/recovery');
+            expect(element.querySelector('[llLabelAside]')?.getAttribute('href')).toBe('/recovery');
         });
     });
 });

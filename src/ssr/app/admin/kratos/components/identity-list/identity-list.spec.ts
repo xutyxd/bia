@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 
 import { of } from 'rxjs';
 
-import { S84Dialog } from '@xutyxd/shell-84/dialog';
+import { LlDialog } from '@litline/design/dialog';
 
 import { IdentityPage } from '@package';
 
@@ -90,7 +90,7 @@ describe('IdentityList', () => {
 
     describe('IdentityList create', () => {
         it('should open the new identity', async () => {
-            vi.spyOn(TestBed.inject(S84Dialog), 'open').mockReturnValue({ closed: of(getIdentity()) } as never);
+            vi.spyOn(TestBed.inject(LlDialog), 'open').mockReturnValue({ closed: of(getIdentity()) } as never);
             const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
             await render({ data: [] });
 

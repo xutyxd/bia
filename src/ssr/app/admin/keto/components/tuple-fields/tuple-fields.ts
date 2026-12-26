@@ -3,11 +3,11 @@ import { FormsModule } from '@angular/forms';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84ButtonToggle, S84ButtonToggleGroup } from '@xutyxd/shell-84/button-toggle';
-import { S84Option } from '@xutyxd/shell-84/core';
-import { S84FormField, S84Hint, S84Label } from '@xutyxd/shell-84/form-field';
-import { S84Input } from '@xutyxd/shell-84/input';
-import { S84Select } from '@xutyxd/shell-84/select';
+import { LlButtonToggle, LlButtonToggleGroup } from '@litline/design/button-toggle';
+import { LlOption } from '@litline/design/core';
+import { LlFormField, LlHint, LlLabel } from '@litline/design/form-field';
+import { LlInput } from '@litline/design/input';
+import { LlSelect } from '@litline/design/select';
 
 import { ITupleDraft } from '../../interfaces/tuple-draft.interface';
 import { KetoNamespacesService } from '../../services/keto-namespaces.service';
@@ -19,14 +19,14 @@ const USER = 'User';
 @Component({
     selector: 'app-tuple-fields',
     imports: [
-        S84FormField,
-        S84Hint,
-        S84Input,
-        S84Label,
-        S84Option,
-        S84ButtonToggle,
-        S84ButtonToggleGroup,
-        S84Select,
+        LlFormField,
+        LlHint,
+        LlInput,
+        LlLabel,
+        LlOption,
+        LlButtonToggle,
+        LlButtonToggleGroup,
+        LlSelect,
         FormsModule,
         TranslocoPipe,
     ],

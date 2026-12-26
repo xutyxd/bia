@@ -2,6 +2,11 @@
     min-width: 120px;
 }
 
-s84-badge {
-    margin-inline-start: var(--s84-space-sm);
+section + section {
+    padding-top: var(--ll-space-lg);
+    border-top: 1px solid var(--ll-seam);
+}
+
+ll-badge {
+    margin-inline-start: var(--ll-space-sm);
 }

@@ -4,11 +4,11 @@ import { TranslocoPipe } from '@jsverse/transloco';
 
 import { DialogRef } from '@angular/cdk/dialog';
 
-import { S84Badge } from '@xutyxd/shell-84/badge';
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84DialogActions, S84DialogClose, S84DialogContent, S84DialogHeader, S84DialogTitle } from '@xutyxd/shell-84/dialog';
-import { S84FormField, S84Hint, S84Label } from '@xutyxd/shell-84/form-field';
-import { S84Input } from '@xutyxd/shell-84/input';
+import { LlBadge } from '@litline/design/badge';
+import { LlButton } from '@litline/design/button';
+import { LlDialogActions, LlDialogClose, LlDialogContent, LlDialogHeader, LlDialogTitle } from '@litline/design/dialog';
+import { LlFormField, LlHint, LlLabel } from '@litline/design/form-field';
+import { LlInput } from '@litline/design/input';
 
 import { RelationTuplePatch } from '@package';
 
@@ -28,16 +28,16 @@ interface IBatchLine {
 @Component({
     selector: 'app-tuple-batch-dialog',
     imports: [
-        S84Badge,
-        S84Button,
-        S84DialogActions,
-        S84DialogClose,
-        S84DialogContent,
-        S84DialogHeader, S84DialogTitle,
-        S84FormField,
-        S84Hint,
-        S84Input,
-        S84Label,
+        LlBadge,
+        LlButton,
+        LlDialogActions,
+        LlDialogClose,
+        LlDialogContent,
+        LlDialogHeader, LlDialogTitle,
+        LlFormField,
+        LlHint,
+        LlInput,
+        LlLabel,
         TranslocoPipe,
     ],
     templateUrl: './tuple-batch-dialog.html',

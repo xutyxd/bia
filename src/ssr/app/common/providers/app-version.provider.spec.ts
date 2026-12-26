@@ -30,7 +30,7 @@ describe('APP_VERSION', () => {
 
         await vi.waitFor(async () => {
             await fixture.whenStable();
-            expect((fixture.nativeElement as HTMLElement).textContent).toContain('BIA v1.2.0');
+            expect((fixture.nativeElement as HTMLElement).textContent).toContain('Bia v1.2.0');
         });
     });
 
@@ -40,6 +40,6 @@ describe('APP_VERSION', () => {
         const fixture = TestBed.createComponent(AppFooter);
         await fixture.whenStable();
 
-        expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('BIA v');
+        expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('Bia v');
     });
 });

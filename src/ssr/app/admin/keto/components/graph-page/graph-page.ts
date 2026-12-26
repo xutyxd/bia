@@ -3,11 +3,13 @@ import { Router, RouterLink } from '@angular/router';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Badge } from '@xutyxd/shell-84/badge';
-import { S84Button, S84IconButton } from '@xutyxd/shell-84/button';
-import { S84Dialog } from '@xutyxd/shell-84/dialog';
-import { S84Icon } from '@xutyxd/shell-84/icon';
+import { LlBadge } from '@litline/design/badge';
+import { LlButton, LlIconButton } from '@litline/design/button';
+import { LlDialog } from '@litline/design/dialog';
+import { LlIcon } from '@litline/design/icon';
+import { LlTag } from '@litline/design/tag';
 
+import { Loading } from '@common/components/loading/loading';
 import { SearchField } from '@common/components/search-field/search-field';
 
 import { READABLE_ZOOM } from '../../consts/graph-size.const';
@@ -23,13 +25,15 @@ import { GraphPanel } from '../graph-panel/graph-panel';
 @Component({
     selector: 'app-graph-page',
     imports: [
+        Loading,
+        LlTag,
         GraphCanvas,
         GraphPanel,
         RouterLink,
-        S84Badge,
-        S84Button,
-        S84Icon,
-        S84IconButton,
+        LlBadge,
+        LlButton,
+        LlIcon,
+        LlIconButton,
         SearchField,
         TranslocoPipe,
     ],
@@ -41,7 +45,7 @@ import { GraphPanel } from '../graph-panel/graph-panel';
     },
 })
 export class GraphPage {
-    private readonly dialog = inject(S84Dialog);
+    private readonly dialog = inject(LlDialog);
     private readonly injector = inject(Injector);
     private readonly router = inject(Router);
     protected readonly graphService = inject(RelationGraphService);

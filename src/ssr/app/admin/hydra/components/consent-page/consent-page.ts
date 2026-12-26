@@ -3,10 +3,9 @@ import { Router } from '@angular/router';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84_CARD } from '@xutyxd/shell-84/card';
-import { S84FormField, S84Label } from '@xutyxd/shell-84/form-field';
-import { S84Input } from '@xutyxd/shell-84/input';
+import { LlButton } from '@litline/design/button';
+import { LlFormField, LlLabel } from '@litline/design/form-field';
+import { LlInput } from '@litline/design/input';
 
 import { IdentityPicker } from '@admin/components/identity-picker/identity-picker';
 import { IdentityRef } from '@admin/components/identity-ref/identity-ref';
@@ -19,11 +18,10 @@ import { MeService } from '../../../services/me.service';
 @Component({
     selector: 'app-consent-page',
     imports: [
-        S84Button,
-        ...S84_CARD,
-        S84FormField,
-        S84Input,
-        S84Label,
+        LlButton,
+        LlFormField,
+        LlInput,
+        LlLabel,
         IdentityPicker,
         IdentityRef,
         SubjectConsents,

@@ -38,8 +38,8 @@ describe('AdminLayout', () => {
                 'Accesos',
             ]);
             expect(
-                [...element.querySelectorAll('[s84Subheader]')].map((group) => group.textContent.trim()),
-            ).toStrictEqual(['K // Usuarios', 'H // OAuth2', 'P // Permisos', 'B // Bia']);
+                [...element.querySelectorAll('[llSubheader]')].map((group) => group.textContent.trim()),
+            ).toStrictEqual(['Usuarios', 'OAuth2', 'Permisos', 'Bia']);
         });
 
         it('should only show the screens the user can see', async () => {
@@ -56,7 +56,7 @@ describe('AdminLayout', () => {
                 'Sesiones',
                 'Claves de firma',
             ]);
-            expect(element.querySelectorAll('[s84Subheader]')).toHaveLength(2);
+            expect(element.querySelectorAll('[llSubheader]')).toHaveLength(2);
         });
     });
 });

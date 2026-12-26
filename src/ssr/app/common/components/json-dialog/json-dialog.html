@@ -1,8 +1,10 @@
-<s84-dialog-header><span s84DialogTitle>{{ data.title }}</span></s84-dialog-header>
-<s84-dialog-content>
+<ll-dialog-header
+    ><span llDialogTitle>{{ data.title }}</span></ll-dialog-header
+>
+<ll-dialog-content>
     <pre class="json-dialog">{{ json }}</pre>
-</s84-dialog-content>
-<s84-dialog-actions>
-    <button type="button" appearance="outlined" [s84CopyButton]="json">{{ 'common.copy' | transloco }}</button>
-    <button s84-button="filled" s84DialogClose>{{ 'common.close' | transloco }}</button>
-</s84-dialog-actions>
+</ll-dialog-content>
+<ll-dialog-actions>
+    <button type="button" appearance="outlined" [llCopyButton]="json">{{ 'common.copy' | transloco }}</button>
+    <button ll-button="filled" llDialogClose>{{ 'common.close' | transloco }}</button>
+</ll-dialog-actions>

@@ -1,17 +1,14 @@
 .graph-page {
     display: grid;
-    border: 1px solid var(--s84-outline);
-    border-radius: var(--s84-radius-md);
-    background: var(--s84-surface-container);
-    box-shadow: var(--s84-elevation-raised);
-    overflow: hidden;
+    gap: var(--ll-space-md);
 
+    /* The whole window for the graph */
     &.app-expanded {
         position: fixed;
         inset: 0;
         grid-template-rows: auto minmax(0, 1fr);
-        border: 0;
-        border-radius: 0;
+        padding: 14px 18px 18px;
+        background: var(--ll-body);
 
         .graph-page__body {
             height: auto;
@@ -22,15 +19,13 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: var(--s84-space-sm);
-        padding: var(--s84-space-sm) var(--s84-space-md);
-        border-bottom: 1px solid var(--s84-outline);
+        gap: 10px;
     }
 
     &__search {
         display: flex;
         align-items: center;
-        gap: var(--s84-space-sm);
+        gap: 12px;
 
         app-search-field {
             width: min(100%, 280px);
@@ -43,19 +38,20 @@
 
     &__body {
         display: grid;
-        grid-template: minmax(0, 1fr) / minmax(0, 1fr) 320px;
-        height: clamp(460px, calc(100vh - 290px), 1100px);
-
-        app-graph-panel {
-            border-inline-start: 1px solid var(--s84-outline);
-        }
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr) 300px;
+        gap: var(--ll-space-lg);
+        height: clamp(460px, calc(100vh - 268px), 1100px);
     }
 
     &__empty {
         place-self: center;
         max-width: 46ch;
-        padding: var(--s84-space-lg);
+        padding: var(--ll-space-lg);
         text-align: center;
+    }
+
+    &__loading {
+        place-self: center stretch;
     }
 }
 
@@ -63,11 +59,6 @@
     .graph-page__body {
         grid-template: min(70vh, 640px) auto / minmax(0, 1fr);
         height: auto;
-
-        app-graph-panel {
-            border-top: 1px solid var(--s84-outline);
-            border-inline-start: 0;
-        }
     }
 
     .graph-page.app-expanded .graph-page__body {

@@ -5,21 +5,21 @@ import { Router, RouterLink } from '@angular/router';
 
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84ButtonToggle, S84ButtonToggleGroup } from '@xutyxd/shell-84/button-toggle';
-import { S84_CARD } from '@xutyxd/shell-84/card';
-import { S84Checkbox } from '@xutyxd/shell-84/checkbox';
-import { S84Option } from '@xutyxd/shell-84/core';
-import { S84Dialog } from '@xutyxd/shell-84/dialog';
-import { S84FormField, S84Hint, S84Label } from '@xutyxd/shell-84/form-field';
-import { S84Icon } from '@xutyxd/shell-84/icon';
-import { S84Input } from '@xutyxd/shell-84/input';
-import { S84Select } from '@xutyxd/shell-84/select';
-import { S84SlideToggle } from '@xutyxd/shell-84/slide-toggle';
-import { S84Tab, S84TabGroup } from '@xutyxd/shell-84/tabs';
+import { LlButton } from '@litline/design/button';
+import { LlButtonToggle, LlButtonToggleGroup } from '@litline/design/button-toggle';
+import { LlCheckbox } from '@litline/design/checkbox';
+import { LlOption } from '@litline/design/core';
+import { LlDialog } from '@litline/design/dialog';
+import { LlFormField, LlHint, LlLabel } from '@litline/design/form-field';
+import { LlIcon } from '@litline/design/icon';
+import { LlInput } from '@litline/design/input';
+import { LlSelect } from '@litline/design/select';
+import { LlSlideToggle } from '@litline/design/slide-toggle';
+import { LlTab, LlTabGroup } from '@litline/design/tabs';
 
 import { CommonTokens } from '@common/common.tokens';
 import { ListInput } from '@common/components/list-input/list-input';
+import { Loading } from '@common/components/loading/loading';
 import { TagInput } from '@common/components/tag-input/tag-input';
 import { ConfirmService } from '@common/services/confirm.service';
 import { ErrorTextService } from '@common/services/error-text.service';
@@ -36,21 +36,21 @@ import { MeService } from '../../../services/me.service';
 @Component({
     selector: 'app-client-form',
     imports: [
-        S84Button,
-        ...S84_CARD,
-        S84Checkbox,
-        S84FormField,
-        S84Hint,
-        S84Icon,
-        S84Input,
-        S84Label,
-        S84Option,
-        S84ButtonToggle,
-        S84ButtonToggleGroup,
-        S84Select,
-        S84SlideToggle,
-        S84Tab,
-        S84TabGroup,
+        Loading,
+        LlButton,
+        LlCheckbox,
+        LlFormField,
+        LlHint,
+        LlIcon,
+        LlInput,
+        LlLabel,
+        LlOption,
+        LlButtonToggle,
+        LlButtonToggleGroup,
+        LlSelect,
+        LlSlideToggle,
+        LlTab,
+        LlTabGroup,
         DatePipe,
         FormsModule,
         ListInput,
@@ -64,7 +64,7 @@ import { MeService } from '../../../services/me.service';
 export class ClientForm {
     private readonly authApi = inject(CommonTokens.AUTH_API);
     private readonly confirmService = inject(ConfirmService);
-    private readonly dialog = inject(S84Dialog);
+    private readonly dialog = inject(LlDialog);
     private readonly errorTextService = inject(ErrorTextService);
     private readonly router = inject(Router);
     private readonly transloco = inject(TranslocoService);

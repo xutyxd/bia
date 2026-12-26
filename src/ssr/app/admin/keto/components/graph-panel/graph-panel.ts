@@ -5,13 +5,13 @@ import { RouterLink } from '@angular/router';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Badge } from '@xutyxd/shell-84/badge';
-import { S84Button, S84IconButton } from '@xutyxd/shell-84/button';
-import { S84Option } from '@xutyxd/shell-84/core';
-import { S84Dialog } from '@xutyxd/shell-84/dialog';
-import { S84FormField, S84Label } from '@xutyxd/shell-84/form-field';
-import { S84Icon } from '@xutyxd/shell-84/icon';
-import { S84Select } from '@xutyxd/shell-84/select';
+import { LlBadge } from '@litline/design/badge';
+import { LlButton, LlIconButton } from '@litline/design/button';
+import { LlOption } from '@litline/design/core';
+import { LlDialog } from '@litline/design/dialog';
+import { LlFormField, LlLabel } from '@litline/design/form-field';
+import { LlIcon } from '@litline/design/icon';
+import { LlSelect } from '@litline/design/select';
 
 import { RelationTuple } from '@package';
 
@@ -35,21 +35,21 @@ import { TupleDialog } from '../tuple-dialog/tuple-dialog';
         FormsModule,
         IdentityRef,
         RouterLink,
-        S84Badge,
-        S84Button,
-        S84FormField,
-        S84Icon,
-        S84IconButton,
-        S84Label,
-        S84Option,
-        S84Select,
+        LlBadge,
+        LlButton,
+        LlFormField,
+        LlIcon,
+        LlIconButton,
+        LlLabel,
+        LlOption,
+        LlSelect,
         TranslocoPipe,
     ],
     templateUrl: './graph-panel.html',
     styleUrl: './graph-panel.scss',
 })
 export class GraphPanel {
-    private readonly dialog = inject(S84Dialog);
+    private readonly dialog = inject(LlDialog);
     protected readonly graphService = inject(RelationGraphService);
 
     protected readonly tupleText = tupleText;

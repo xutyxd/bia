@@ -1,12 +1,7 @@
-.identity-create {
-    display: grid;
-    gap: var(--s84-space-md);
+.app-section {
+    gap: 20px;
+}
 
-    p {
-        margin: 0;
-    }
-
-    &__error {
-        color: var(--s84-error);
-    }
+p {
+    margin: 0;
 }

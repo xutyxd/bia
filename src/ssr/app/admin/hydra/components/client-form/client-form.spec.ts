@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 
-import { S84Dialog } from '@xutyxd/shell-84/dialog';
+import { LlDialog } from '@litline/design/dialog';
 
 import { BiaApiError } from '@package';
 
@@ -51,7 +51,7 @@ describe('ClientForm', () => {
         input.dispatchEvent(new Event('input'));
     };
     const check = (text: string) =>
-        [...element.querySelectorAll('s84-checkbox')]
+        [...element.querySelectorAll('ll-checkbox')]
             .find((item) => textOf(item) === text)
             ?.querySelector<HTMLInputElement>('input')
             ?.click();
@@ -70,7 +70,7 @@ describe('ClientForm', () => {
                 { provide: ConfirmService, useValue: confirmService },
             ],
         });
-        open = vi.spyOn(TestBed.inject(S84Dialog), 'open').mockReturnValue({} as never) as never;
+        open = vi.spyOn(TestBed.inject(LlDialog), 'open').mockReturnValue({} as never) as never;
         navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true) as never;
     });
 

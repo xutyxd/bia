@@ -4,5 +4,13 @@ p {
 }
 
 h3 {
-    font: var(--s84-type-title-md);
+    font: var(--ll-type-label-md);
+}
+
+.app-section {
+    gap: 20px;
+}
+
+.app-section .app-section {
+    gap: 10px;
 }

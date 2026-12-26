@@ -3,18 +3,18 @@ import { FormsModule } from '@angular/forms';
 
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
-import { S84Badge } from '@xutyxd/shell-84/badge';
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84_CARD } from '@xutyxd/shell-84/card';
-import { S84Option } from '@xutyxd/shell-84/core';
-import { S84Dialog } from '@xutyxd/shell-84/dialog';
-import { S84Icon } from '@xutyxd/shell-84/icon';
-import { S84Select } from '@xutyxd/shell-84/select';
+import { LlBadge } from '@litline/design/badge';
+import { LlButton } from '@litline/design/button';
+import { LlOption } from '@litline/design/core';
+import { LlDialog } from '@litline/design/dialog';
+import { LlIcon } from '@litline/design/icon';
+import { LlSelect } from '@litline/design/select';
 
 import { JsonWebKey, JsonWebKeyCreate, JsonWebKeySet } from '@package';
 
 import { CommonTokens } from '@common/common.tokens';
 import { JsonDialog } from '@common/components/json-dialog/json-dialog';
+import { Loading } from '@common/components/loading/loading';
 import { ConfirmService } from '@common/services/confirm.service';
 import { ErrorTextService } from '@common/services/error-text.service';
 
@@ -25,14 +25,14 @@ import { MeService } from '../../../services/me.service';
 /** Keys Hydra signs tokens with. It signs with the newest one, listed first: the others keep verifying what they signed */
 @Component({
     selector: 'app-key-list',
-    imports: [S84Badge, S84Button, ...S84_CARD, S84Icon, S84Option, S84Select, FormsModule, TranslocoPipe],
+    imports: [Loading, LlBadge, LlButton, LlIcon, LlOption, LlSelect, FormsModule, TranslocoPipe],
     templateUrl: './key-list.html',
     styleUrl: './key-list.scss',
 })
 export class KeyList {
     private readonly authApi = inject(CommonTokens.AUTH_API);
     private readonly confirmService = inject(ConfirmService);
-    private readonly dialog = inject(S84Dialog);
+    private readonly dialog = inject(LlDialog);
     private readonly errorTextService = inject(ErrorTextService);
     private readonly transloco = inject(TranslocoService);
     private readonly meService = inject(MeService);

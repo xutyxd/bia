@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DialogRef } from '@angular/cdk/dialog';
-import { S84_DIALOG_DATA } from '@xutyxd/shell-84/dialog';
+import { LL_DIALOG_DATA } from '@litline/design/dialog';
 
 import { AccessProfile, BiaApiError } from '@package';
 
@@ -23,7 +23,7 @@ describe('ProfileDialog', () => {
             providers: [
                 ...provideAppTesting(authApi),
                 { provide: DialogRef, useValue: dialogRef },
-                { provide: S84_DIALOG_DATA, useValue: { access: getAccess(), profile } },
+                { provide: LL_DIALOG_DATA, useValue: { access: getAccess(), profile } },
             ],
         });
         fixture = TestBed.createComponent(ProfileDialog);
@@ -37,7 +37,7 @@ describe('ProfileDialog', () => {
         await fixture.whenStable();
     };
     const choose = async (area: number, level: string) => {
-        const buttons = element.querySelectorAll('s84-button-toggle-group')[area].querySelectorAll('button');
+        const buttons = element.querySelectorAll('ll-button-toggle-group')[area].querySelectorAll('button');
         [...buttons].find((button) => textOf(button) === level)!.click();
         await fixture.whenStable();
     };

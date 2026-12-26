@@ -5,7 +5,7 @@ import localeEs from '@angular/common/locales/es';
 
 registerLocaleData(localeEs);
 
-// jsdom gaps used by @xutyxd/shell-84 (theme and overlays)
+// jsdom gaps used by @litline/design (theme and overlays)
 if (!window.matchMedia) {
     Object.defineProperty(window, 'matchMedia', {
         writable: true,

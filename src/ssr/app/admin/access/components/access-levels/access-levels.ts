@@ -2,7 +2,7 @@ import { Component, input, model } from '@angular/core';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84ButtonToggle, S84ButtonToggleGroup } from '@xutyxd/shell-84/button-toggle';
+import { LlButtonToggle, LlButtonToggleGroup } from '@litline/design/button-toggle';
 
 import { AccessArea, AccessAreaName, AccessLevel, AccessLevels as Levels } from '@package';
 
@@ -15,7 +15,7 @@ export interface IProfileLevel {
 /** A level for each area, saying in words what it lets do */
 @Component({
     selector: 'app-access-levels',
-    imports: [S84ButtonToggle, S84ButtonToggleGroup, TranslocoPipe],
+    imports: [LlButtonToggle, LlButtonToggleGroup, TranslocoPipe],
     templateUrl: './access-levels.html',
     styleUrl: './access-levels.scss',
 })

@@ -1,3 +1,5 @@
+@use '@litline/design' as ll;
+
 :host {
     display: block;
 
@@ -6,19 +8,59 @@
     }
 }
 
-s84-form-field {
+ll-form-field {
     width: 100%;
 }
 
 .flow-field {
-    &__aside {
-        font: var(--s84-type-body-sm);
+    &__code {
+        font: 300 22px/30px var(--ll-font-code);
     }
 
-    &__code {
-        font: var(--s84-type-code-lg);
-        letter-spacing: var(--s84-type-code-lg-tracking);
-        text-align: center;
+    /* One input, so the browser fills it, pastes in it and sends it without help, with a line under each digit */
+    &__cells {
+        --cell: clamp(40px, 13vw, 56px);
+        --line: calc(var(--cell) - 12px);
+
+        ::ng-deep .ll-form-field__box {
+            border: 0;
+
+            &::after {
+                content: none;
+            }
+        }
+
+        .flow-field__code {
+            flex: none;
+            width: calc(var(--cells) * var(--cell) + 2ch);
+            max-width: none;
+            padding: 6px 0 12px calc((var(--line) - 1ch) / 2);
+            font: 300 28px/38px var(--ll-font-code);
+            letter-spacing: calc(var(--cell) - 1ch);
+            background:
+                /* written */
+                repeating-linear-gradient(
+                        90deg,
+                        var(--ll-app) 0 var(--line),
+                        transparent var(--line) var(--cell)
+                    )
+                    no-repeat left bottom / calc(var(--written, 0) * var(--cell)) 2px,
+                /* the next one */
+                linear-gradient(var(--next, transparent), var(--next, transparent)) no-repeat
+                    calc(var(--written, 0) * var(--cell)) bottom / var(--line) 2px,
+                /* all of them */
+                repeating-linear-gradient(
+                        90deg,
+                        var(--ll-rule) 0 var(--line),
+                        transparent var(--line) var(--cell)
+                    )
+                    no-repeat left bottom / calc(var(--cells) * var(--cell)) 1px;
+            transition: background-size var(--ll-motion-line);
+
+            &:focus {
+                --next: var(--ll-ink);
+            }
+        }
     }
 
     &__text {
@@ -27,7 +69,7 @@ s84-form-field {
 
     &__codes {
         display: grid;
-        gap: var(--s84-space-sm);
+        gap: var(--ll-space-md);
         justify-items: start;
 
         .bia-codes {
@@ -36,15 +78,15 @@ s84-form-field {
         }
     }
 
+    /* A phone reads it: always black on white */
     &__image {
         display: grid;
-        place-items: center;
+        width: fit-content;
         margin: 0;
-        padding: var(--s84-space-md);
-        border: 1px solid var(--s84-outline);
-        border-radius: var(--s84-radius-sm);
+        padding: 14px;
+        border: 1px solid var(--ll-seam);
+        border-radius: var(--ll-radius);
         background: #fff;
-        box-shadow: var(--s84-elevation-well);
 
         img {
             max-width: 200px;
@@ -54,11 +96,17 @@ s84-form-field {
     }
 
     &__message {
-        margin: var(--s84-space-xs) 0 0;
-        color: var(--s84-on-surface-variant);
+        margin: 4px 0 0;
+        color: var(--ll-ink-soft);
 
         &--error {
-            color: var(--s84-error);
+            color: var(--ll-red-text);
         }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flow-field__cells .flow-field__code {
+        transition: none;
     }
 }

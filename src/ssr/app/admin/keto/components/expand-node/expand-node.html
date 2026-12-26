@@ -1,7 +1,7 @@
 @let node = this.node();
 
 <div class="expand-node">
-    <s84-badge [color]="tone(node.type)">{{ 'admin.keto.expand.types.' + node.type | transloco }}</s84-badge>
+    <ll-badge [color]="tone(node.type)">{{ 'admin.keto.expand.types.' + node.type | transloco }}</ll-badge>
     @if (node.subjectId || node.subjectSet) {
         <app-tuple-subject [subject]="node" />
     }

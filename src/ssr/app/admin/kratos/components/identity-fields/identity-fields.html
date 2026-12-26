@@ -2,18 +2,18 @@
     @let control = form().controls[field.key];
 
     @if (field.type === 'checkbox') {
-        <s84-checkbox [formControl]="control">{{ label(field) }}</s84-checkbox>
+        <ll-checkbox [formControl]="control">{{ label(field) }}</ll-checkbox>
     } @else {
-        <s84-form-field>
-            <s84-label>{{ label(field) }}</s84-label>
+        <ll-form-field>
+            <ll-label>{{ label(field) }}</ll-label>
             @if (field.type === 'number') {
-                <input s84Input type="number" [formControl]="control" />
+                <input llInput type="number" [formControl]="control" />
             } @else {
-                <input s84Input [type]="field.type" [formControl]="control" autocomplete="off" />
+                <input llInput [type]="field.type" [formControl]="control" autocomplete="off" />
             }
-            <s84-error>
+            <ll-error>
                 {{ (control.hasError('required') ? 'kratos.4000002' : 'admin.identity.invalid') | transloco }}
-            </s84-error>
-        </s84-form-field>
+            </ll-error>
+        </ll-form-field>
     }
 }

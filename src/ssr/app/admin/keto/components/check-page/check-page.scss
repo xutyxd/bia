@@ -1,31 +1,134 @@
+@use '@litline/design' as ll;
+
 .check-page {
     &__depth {
-        max-width: 200px;
+        max-width: 260px;
     }
 
+    /* The answer, lit: a line leaves the subject and reaches the object, or stops halfway */
     &__result {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: calc(var(--s84-space-xs) * 3);
-        padding: var(--s84-space-md);
-        border-radius: var(--radius-lg, var(--s84-radius-md));
-        background: var(--s84-error-container);
-        color: var(--s84-error);
-
-        strong {
-            font-size: 24px;
-            letter-spacing: 0.05em;
-        }
+        --check: var(--ll-red-lit);
+        @include ll.glass;
+        display: grid;
+        gap: 22px;
+        padding: 26px var(--ll-space-lg) 22px;
 
         &--allowed {
-            background: var(--s84-primary-container);
-            color: var(--s84-primary);
+            --check: var(--ll-green-lit);
+        }
+    }
+
+    &__path {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+        @include ll.type(code-sm);
+    }
+
+    &__end {
+        min-width: 0;
+        max-width: 38%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        &:last-child {
+            color: var(--ll-glass-soft);
+
+            .check-page__result--allowed & {
+                color: var(--ll-glass-ink);
+                transition: color 200ms;
+                animation: check-page-reached 700ms;
+            }
+        }
+    }
+
+    &__wire {
+        position: relative;
+        flex: 1;
+        min-width: 80px;
+        height: 1px;
+        background: var(--ll-glass-off);
+
+        /* The relation, over its line */
+        span {
+            position: absolute;
+            inset-inline: 0;
+            bottom: 7px;
+            overflow: hidden;
+            color: var(--ll-glass-soft);
+            text-align: center;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: -0.5px 0 auto;
+            height: 2px;
+            background: var(--check);
+            transform-origin: left;
+            scale: 0.5 1;
+            animation: check-page-wire 520ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        &::after {
+            content: '';
+            @include ll.spark;
+            position: absolute;
+            top: -3px;
+            left: calc(50% - 3px);
+            background: var(--check);
+            animation: ll-appear 160ms 440ms backwards;
+        }
+
+        .check-page__result--allowed &::before {
+            scale: 1;
+        }
+
+        .check-page__result--allowed &::after {
+            left: calc(100% - 4px);
+        }
+    }
+
+    &__answer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px var(--ll-space-md);
+        color: var(--ll-glass-soft);
+
+        strong {
+            color: var(--check);
+            @include ll.type(headline-md);
         }
     }
 
     &__took {
         margin-inline-start: auto;
-        font-size: 12px;
+        @include ll.type(code-sm);
+    }
+}
+
+@keyframes check-page-wire {
+    from {
+        scale: 0 1;
+    }
+}
+
+@keyframes check-page-reached {
+    0%,
+    70% {
+        color: var(--ll-glass-soft);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .check-page__wire::before,
+    .check-page__wire::after,
+    .check-page__end:last-child {
+        animation: none !important;
     }
 }

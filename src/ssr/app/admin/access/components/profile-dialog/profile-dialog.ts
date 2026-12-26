@@ -4,17 +4,17 @@ import { FormsModule } from '@angular/forms';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Button } from '@xutyxd/shell-84/button';
+import { LlButton } from '@litline/design/button';
 import {
-    S84_DIALOG_DATA,
-    S84DialogActions,
-    S84DialogClose,
-    S84DialogContent,
-    S84DialogHeader,
-    S84DialogTitle,
-} from '@xutyxd/shell-84/dialog';
-import { S84FormField, S84Hint, S84Label } from '@xutyxd/shell-84/form-field';
-import { S84Input } from '@xutyxd/shell-84/input';
+    LL_DIALOG_DATA,
+    LlDialogActions,
+    LlDialogClose,
+    LlDialogContent,
+    LlDialogHeader,
+    LlDialogTitle,
+} from '@litline/design/dialog';
+import { LlFormField, LlHint, LlLabel } from '@litline/design/form-field';
+import { LlInput } from '@litline/design/input';
 
 import { Access, AccessLevels as Levels, AccessProfile } from '@package';
 
@@ -37,16 +37,16 @@ export interface IProfileDialogData {
     imports: [
         AccessLevels,
         FormsModule,
-        S84Button,
-        S84DialogActions,
-        S84DialogClose,
-        S84DialogContent,
-        S84DialogHeader,
-        S84DialogTitle,
-        S84FormField,
-        S84Hint,
-        S84Input,
-        S84Label,
+        LlButton,
+        LlDialogActions,
+        LlDialogClose,
+        LlDialogContent,
+        LlDialogHeader,
+        LlDialogTitle,
+        LlFormField,
+        LlHint,
+        LlInput,
+        LlLabel,
         TranslocoPipe,
     ],
     templateUrl: './profile-dialog.html',
@@ -56,7 +56,7 @@ export class ProfileDialog {
     private readonly authApi = inject(CommonTokens.AUTH_API);
     private readonly dialogRef = inject<DialogRef<boolean>>(DialogRef);
     private readonly errorTextService = inject(ErrorTextService);
-    protected readonly data = inject<IProfileDialogData>(S84_DIALOG_DATA);
+    protected readonly data = inject<IProfileDialogData>(LL_DIALOG_DATA);
 
     protected readonly text = signal('');
     protected readonly name = computed(() => this.data.profile?.name ?? toProfileName(this.text()));

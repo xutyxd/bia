@@ -1,11 +1,11 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, linkedSignal } from '@angular/core';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Checkbox } from '@xutyxd/shell-84/checkbox';
-import { S84CopyButton } from '@xutyxd/shell-84/clipboard';
-import { S84_FORM_FIELD_DIRECTIVES } from '@xutyxd/shell-84/form-field';
-import { S84Input, S84PasswordToggle } from '@xutyxd/shell-84/input';
+import { LlCheckbox } from '@litline/design/checkbox';
+import { LlCopyButton } from '@litline/design/clipboard';
+import { LL_FORM_FIELD_DIRECTIVES } from '@litline/design/form-field';
+import { LlInput, LlPasswordToggle } from '@litline/design/input';
 
 import { FlowMessage, FlowNode } from '@package';
 
@@ -13,8 +13,11 @@ import { KratosTextPipe } from '@common/pipes/kratos-text.pipe';
 
 import { IFieldAside } from '../../interfaces/field-aside.interface';
 
-/** Inputs of one-time codes: monospaced and spaced, like a tape counter */
+/** Inputs of one-time codes */
 const CODE_NAMES = ['code', 'totp_code', 'lookup_secret'];
+
+/** Digits of the codes that come by email or from the app: each one has its line. Backup codes are longer texts */
+const DIGITS = 6;
 
 /** Text nodes with codes or secrets, which are shown as such */
 const SECRET_KEY = 'totp_secret_key';
@@ -24,12 +27,12 @@ const LOOKUP_CODES = 'lookup_secret_codes';
 @Component({
     selector: 'app-flow-field',
     imports: [
-        ...S84_FORM_FIELD_DIRECTIVES,
+        ...LL_FORM_FIELD_DIRECTIVES,
         KratosTextPipe,
-        S84Checkbox,
-        S84CopyButton,
-        S84Input,
-        S84PasswordToggle,
+        LlCheckbox,
+        LlCopyButton,
+        LlInput,
+        LlPasswordToggle,
         TranslocoPipe,
     ],
     templateUrl: './flow-field.html',
@@ -63,6 +66,11 @@ export class FlowField {
                 return 'none';
         }
     });
+
+    protected readonly cells = computed(() => (this.node().name === 'lookup_secret' ? null : DIGITS));
+
+    /** Digits written: their lines light up */
+    protected readonly written = linkedSignal(() => String(this.node().value ?? '').length);
 
     /** Secret of the authenticator app, in the context of its text */
     protected readonly secret = computed(() => String(this.node().text?.context?.['secret'] ?? ''));

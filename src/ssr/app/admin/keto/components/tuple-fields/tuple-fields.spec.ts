@@ -31,10 +31,10 @@ describe('TupleFields', () => {
     };
     /** Options of a select, opening it */
     const options = async (name: string) => {
-        element.querySelector<HTMLElement>(`s84-select[name=${name}]`)?.click();
+        element.querySelector<HTMLElement>(`ll-select[name=${name}]`)?.click();
         await fixture.whenStable();
 
-        return [...document.querySelectorAll('.s84-select__panel s84-option')].map((option) =>
+        return [...document.querySelectorAll('.ll-select__panel ll-option')].map((option) =>
             option.textContent.trim(),
         );
     };
@@ -59,7 +59,7 @@ describe('TupleFields', () => {
             fill('relation', 'members');
             fill('subjectId', 'ada');
 
-            expect(element.querySelector('s84-select')).toBeNull();
+            expect(element.querySelector('ll-select')).toBeNull();
             expect(draft).toStrictEqual(
                 newTupleDraft({ namespace: 'Group', object: 'devs', relation: 'members', subjectId: 'ada' }),
             );
@@ -130,7 +130,7 @@ describe('TupleFields', () => {
             const draft = newTupleDraft();
             await render(draft);
 
-            [...element.querySelectorAll<HTMLElement>('.s84-button-toggle__button')]
+            [...element.querySelectorAll<HTMLElement>('.ll-button-toggle__button')]
                 .find((segment) => textOf(segment) === 'Conjunto (subject set)')
                 ?.click();
             await fixture.whenStable();

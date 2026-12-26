@@ -1,10 +1,71 @@
-/* Tokens, fonts and base styles come from @xutyxd/shell-84 (angular.json > styles) */
+/* Tokens, fonts and base styles come from @litline/design (angular.json > styles) */
+@use '@litline/design' as ll;
 
-a {
-    color: var(--s84-primary);
+/* The page moves from one state to the next: only what changes fades, and the lit line slides to where you are */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+    animation-duration: 220ms;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Chassis of every screen: top bar, centered content, footer (the Bia reference screens) */
+::view-transition-group(app-here) {
+    animation-duration: 320ms;
+}
+
+/* A line has nothing to fade: it only travels */
+::view-transition-old(app-here) {
+    display: none;
+}
+
+::view-transition-new(app-here) {
+    height: 100%;
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none;
+    }
+}
+
+a {
+    color: var(--ll-ink);
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--ll-rule);
+    text-underline-offset: 4px;
+
+    &:hover {
+        text-decoration-color: currentColor;
+    }
+
+    &:focus-visible {
+        @include ll.focused;
+    }
+}
+
+/* What enters does it in order: a short wait more for each piece */
+@mixin enter($items: 8, $step: 45ms) {
+    animation: ll-appear 360ms cubic-bezier(0.4, 0, 0.2, 1) backwards;
+
+    @for $i from 2 through $items {
+        &:nth-child(#{$i}) {
+            animation-delay: ($i - 1) * $step;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+.bia-enter > * {
+    @include enter;
+}
+
+/* Screens with a session: top bar, centered content, footer */
 .bia-page {
     display: flex;
     flex-direction: column;
@@ -12,56 +73,34 @@ a {
 }
 
 .bia-main {
-    display: flex;
+    display: block;
     flex: 1;
-    flex-direction: column;
     box-sizing: border-box;
     width: 100%;
-    padding: var(--s84-space-2xl) var(--s84-space-md);
-
-    &--wide {
-        display: block;
-        max-width: var(--s84-width-console, 1040px);
-        margin: 0 auto;
-    }
+    /* Its content is as wide as the header: 1080px */
+    max-width: 1128px;
+    margin: 0 auto;
+    padding: var(--ll-space-xl) var(--ll-space-lg) 72px;
 }
 
 /* Text of buttons that are only an icon on phones (keep an aria-label on the button) */
 @media (max-width: 599px) {
+    .bia-main {
+        padding-inline: var(--ll-space-md);
+    }
+
     .bia-wide-only {
         display: none;
     }
 }
 
-/* Focused auth deck */
-.bia-deck {
-    width: 100%;
-    max-width: var(--s84-width-deck, 520px);
-    margin-inline: auto;
-}
-
-.bia-logo {
-    display: block;
-    width: 28px;
-    height: 28px;
-}
-
-.bia-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s84-space-sm);
-    color: inherit;
-    text-decoration: none;
-}
-
 .bia-title {
     margin: 0;
-    color: var(--s84-on-surface);
 }
 
 .bia-muted {
     margin: 0;
-    color: var(--s84-on-surface-variant);
+    color: var(--ll-ink-soft);
 }
 
 .bia-spacer {
@@ -72,110 +111,128 @@ a {
 .bia-stack {
     display: flex;
     flex-direction: column;
-    gap: var(--s84-space-md);
+    gap: 20px;
 }
 
 .bia-stack {
-    gap: var(--s84-space-lg);
+    gap: var(--ll-space-lg);
 }
 
 .bia-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--s84-space-sm);
+    gap: var(--ll-space-sm);
 
     &--fill > * {
         flex: 1;
     }
 }
 
-.bia-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    align-items: start;
-    gap: var(--s84-space-lg);
-}
-
-/* Silkscreen label with an "or" between the methods of a form */
+/* An "or" between the methods of a form */
 .bia-divider {
     display: flex;
     align-items: center;
-    gap: var(--s84-space-sm);
-    color: var(--s84-on-surface-variant);
-    font: var(--s84-type-label-mono);
-    letter-spacing: var(--s84-type-label-mono-tracking);
-    text-transform: uppercase;
+    gap: var(--ll-space-md);
+    margin: 0;
+    @include ll.caption;
 
     &::before,
     &::after {
         content: '';
         flex: 1;
-        border-top: 1px solid var(--s84-outline);
+        border-top: 1px solid var(--ll-seam);
     }
 }
 
-/* Recessed well with one-time codes (backup codes, recovery codes) */
+/* One-time codes in the viewer: they light up one after another */
 .bia-codes {
+    @include ll.glass;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    gap: var(--s84-space-sm);
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 10px var(--ll-space-md);
     margin: 0;
-    padding: var(--s84-space-md);
-    border: 1px solid var(--s84-outline);
-    border-radius: var(--s84-radius-sm);
-    background: var(--s84-surface-container-low);
-    box-shadow: var(--s84-elevation-well);
+    padding: 18px 20px;
     list-style: none;
     text-align: center;
 
+    li {
+        @include enter(16, 40ms);
+    }
+
     del {
-        color: var(--s84-on-surface-variant);
+        color: var(--ll-glass-soft);
     }
 }
 
-/* Tables of the administration screens: the look of s84-table on plain tables */
+/* A code to read aloud or copy, in the viewer */
+.bia-code {
+    @include ll.glass;
+    margin: 0;
+    padding: var(--ll-space-lg) 20px;
+    @include ll.type(code-lg);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Tables of the administration screens: the look of ll-table on plain tables */
 .app-table-wrapper {
     overflow-x: auto;
-    border: 1px solid var(--s84-outline-variant);
-    border-radius: var(--s84-radius-sm);
-    background: var(--s84-surface-container-low);
 }
 
 .app-table {
     width: 100%;
-    border-collapse: collapse;
-    font: var(--s84-type-body-md);
+    border-collapse: separate;
+    border-spacing: 0;
+    @include ll.type(body-md);
 
     th,
     td {
-        padding: var(--s84-space-sm) var(--s84-space-md);
-        border-bottom: 1px solid var(--s84-outline-variant);
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--ll-seam);
         text-align: start;
         vertical-align: middle;
     }
 
     th {
-        background: var(--s84-surface-container);
-        color: var(--s84-on-surface-variant);
-        font: var(--s84-type-label-mono);
-        letter-spacing: var(--s84-type-label-mono-tracking);
-        text-transform: uppercase;
+        height: 38px;
+        padding-block: 6px;
+        border-bottom-color: var(--ll-rule);
+        @include ll.caption;
+        font-weight: 400;
         white-space: nowrap;
+        box-sizing: border-box;
     }
 
-    tbody tr:hover {
-        background: var(--s84-surface-container);
+    /* The text lines up with the title of the page */
+    tr > :first-child {
+        padding-inline-start: 2px;
     }
 
-    tbody tr:last-child td {
-        border-bottom: 0;
+    tbody tr {
+        @include enter(10, 28ms);
+        transition: background-color var(--ll-motion-fast);
+
+        &:hover {
+            background: var(--ll-hover);
+        }
+    }
+
+    td > a:only-child {
+        text-decoration-color: transparent;
+    }
+
+    tr:hover a {
+        text-decoration-color: var(--ll-rule);
+
+        &:hover {
+            text-decoration-color: currentColor;
+        }
     }
 }
 
 .app-muted {
-    color: var(--s84-on-surface-variant);
-    font: var(--s84-type-body-sm);
+    @include ll.caption;
 }
 
 .app-nowrap {
@@ -189,33 +246,53 @@ a {
     text-overflow: ellipsis;
 }
 
-/* Result of an action, inside the page: a small s84-alert */
+/* Result of an action, inside the page: a small ll-alert */
 .app-message {
+    position: relative;
     margin: 0;
-    padding: var(--s84-space-sm) var(--s84-space-md);
-    border: 1px solid var(--s84-outline-variant);
-    border-inline-start: 4px solid var(--s84-secondary);
-    border-radius: var(--s84-radius-sm);
-    background: var(--s84-surface-container-low);
-    font: var(--s84-type-body-md);
+    padding: 13px 16px 12px;
+    @include ll.sheet;
+    @include ll.type(body-sm);
+    animation: ll-appear var(--ll-motion-line);
+
+    &::before {
+        --ll-line: 1;
+        @include ll.line(var(--app-message, var(--ll-blue)));
+        inset-block: 0 auto;
+        animation: app-line-in 520ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
     &--error {
-        border-color: var(--s84-error);
-        background: var(--s84-error-container);
-        color: var(--s84-on-error-container, var(--s84-error));
+        --app-message: var(--ll-red);
     }
 
     &--success {
-        border-color: var(--s84-primary);
-        background: var(--s84-primary-container);
-        color: var(--s84-on-primary-container, var(--s84-primary));
+        --app-message: var(--ll-green);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &,
+        &::before {
+            animation: none;
+        }
+    }
+}
+
+@keyframes app-line-in {
+    from {
+        transform: scaleX(0);
     }
 }
 
 /* Layout of the administration screens */
 .app-page {
     display: grid;
-    gap: var(--s84-space-lg);
+    gap: var(--ll-space-lg);
+
+    > * {
+        min-width: 0;
+        @include enter(6, 40ms);
+    }
 
     h1,
     h2,
@@ -225,13 +302,11 @@ a {
     }
 
     h1 {
-        font: var(--s84-type-headline-lg);
-        letter-spacing: var(--s84-type-headline-lg-tracking);
+        @include ll.type(headline-lg);
     }
 
     h2 {
-        font: var(--s84-type-title-md);
-        letter-spacing: var(--s84-type-title-md-tracking);
+        @include ll.type(title-md);
     }
 }
 
@@ -243,73 +318,118 @@ a {
 /* Relation graph: the color of who, through what and on what, for its nodes, its cables and its words */
 .graph-page {
     [data-kind='who'] {
-        --kind: var(--s84-secondary);
-        --kind-accent: var(--s84-secondary-accent);
-        --kind-container: var(--s84-secondary-container);
+        --kind: var(--ll-blue-text);
+        --kind-accent: var(--ll-blue);
+        --kind-container: color-mix(in oklab, var(--ll-blue) 10%, transparent);
     }
 
     [data-kind='via'] {
-        --kind: var(--s84-tertiary);
-        --kind-accent: var(--s84-tertiary-accent);
-        --kind-container: var(--s84-tertiary-container);
+        --kind: var(--ll-orange-text);
+        --kind-accent: var(--ll-orange);
+        --kind-container: color-mix(in oklab, var(--ll-orange) 10%, transparent);
     }
 
     [data-kind='what'] {
-        --kind: var(--s84-primary);
-        --kind-accent: var(--s84-primary-accent);
-        --kind-container: var(--s84-primary-container);
+        --kind: var(--ll-green-text);
+        --kind-accent: var(--ll-green);
+        --kind-container: color-mix(in oklab, var(--ll-green) 10%, transparent);
     }
 }
 
 /* A screen that fills the window goes over the menu */
-s84-sidenav-content.s84-sidenav-content:has(.app-expanded) {
+ll-sidenav-content.ll-sidenav-content:has(.app-expanded) {
     z-index: 10;
 }
 
 .app-page-header {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    gap: var(--s84-space-md);
-    padding-bottom: var(--s84-space-md);
-    border-bottom: 1px solid var(--s84-outline-variant);
+    gap: var(--ll-space-md);
+    min-height: 46px;
+}
+
+/* What the screen is for goes right under its title */
+.app-page-header + .app-muted {
+    max-width: 72ch;
+    margin-top: calc(-1 * var(--ll-space-md));
+}
+
+.app-back {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 6px;
+    color: var(--ll-ink-soft);
+    text-decoration: none;
+
+    ll-icon {
+        transition: translate var(--ll-motion-line);
+    }
+
+    &:hover {
+        color: var(--ll-ink);
+
+        ll-icon {
+            translate: -3px 0;
+        }
+    }
+}
+
+/* Name of a group of controls */
+.app-legend {
+    margin-bottom: 10px;
+    padding: 0;
+    @include ll.caption;
+}
+
+/* The first label of a dialog does not touch its title */
+ll-dialog-header + ll-dialog-content {
+    padding-top: 10px;
+}
+
+/* What is apart from the rest of the screen, as deleting */
+.app-aside {
+    padding-top: var(--ll-space-lg);
+    border-top: 1px solid var(--ll-seam);
 }
 
 .app-section {
     display: grid;
-    gap: var(--s84-space-md);
+    gap: var(--ll-space-md);
+    min-width: 0;
 }
 
 .app-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--s84-space-sm);
+    gap: 10px;
 }
 
 .app-filters {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
     align-items: end;
-    gap: var(--s84-space-sm) var(--s84-space-md);
+    gap: var(--ll-space-md) var(--ll-space-lg);
 }
 
 .app-code {
-    font: var(--s84-type-code-sm);
-    letter-spacing: var(--s84-type-code-sm-tracking);
+    @include ll.type(code-sm);
     overflow-wrap: anywhere;
 }
 
 .app-badges {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s84-space-xs);
+    gap: 4px 14px;
 }
 
-.app-textarea {
+/* Twice, to win over the text of the field */
+.app-textarea.app-textarea {
     min-height: 120px;
-    font: var(--s84-type-code-sm);
+    @include ll.type(code-sm);
     resize: vertical;
 }
 
@@ -317,14 +437,12 @@ s84-sidenav-content.s84-sidenav-content:has(.app-expanded) {
 .app-details {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
-    gap: var(--s84-space-sm) var(--s84-space-md);
+    align-items: baseline;
+    gap: 10px var(--ll-space-lg);
     margin: 0;
 
     dt {
-        color: var(--s84-on-surface-variant);
-        font: var(--s84-type-label-mono);
-        letter-spacing: var(--s84-type-label-mono-tracking);
-        text-transform: uppercase;
+        @include ll.caption;
     }
 
     dd {
@@ -334,8 +452,33 @@ s84-sidenav-content.s84-sidenav-content:has(.app-expanded) {
 
     pre {
         margin: 0;
-        font: var(--s84-type-code-sm);
+        @include ll.type(code-sm);
         white-space: pre-wrap;
+    }
+}
+
+/* The same pairs as live data, in the viewer */
+.app-details--glass {
+    @include ll.glass;
+    padding: var(--ll-space-lg) 22px;
+
+    dt {
+        color: var(--ll-glass-soft);
+    }
+
+    > * {
+        @include enter(18, 26ms);
+    }
+}
+
+@media (max-width: 599px) {
+    .app-details {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+
+        dd + dt {
+            margin-top: 10px;
+        }
     }
 }
 

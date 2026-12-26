@@ -1,6 +1,10 @@
 .tuple-batch {
     display: grid;
-    gap: calc(var(--s84-space-xs) * 3);
+    gap: 20px;
+
+    p {
+        margin: 0;
+    }
 
     &__text {
         min-height: 160px;
@@ -8,7 +12,7 @@
 
     &__preview {
         display: grid;
-        gap: var(--s84-space-xs);
+        gap: 6px;
         max-height: 240px;
         margin: 0;
         padding: 0;
@@ -17,8 +21,9 @@
 
         li {
             display: flex;
-            align-items: center;
-            gap: var(--s84-space-sm);
+            align-items: baseline;
+            gap: 12px;
+            animation: ll-appear var(--ll-motion-line);
         }
     }
 }

@@ -1,89 +1,73 @@
-<div class="bia-page">
-    <app-header system="SYS.04 // CONSOLE" [name]="identifier">
-        @if (me?.permissions?.length) {
-            <a s84-button="text" size="sm" mono href="/admin" [attr.aria-label]="'account.admin' | transloco">
-                <s84-icon [size]="18">shield</s84-icon>
-                <span class="bia-wide-only">{{ 'account.admin' | transloco }}</span>
-            </a>
-        }
-    </app-header>
+@if (flow) {
+    <div class="bia-page">
+        <app-header [name]="identifier">
+            @if (me?.permissions?.length) {
+                <a ll-button="text" size="sm" href="/admin" [attr.aria-label]="'account.admin' | transloco">
+                    <ll-icon>shield_person</ll-icon>
+                    <span class="bia-wide-only">{{ 'account.admin' | transloco }}</span>
+                </a>
+            }
+        </app-header>
 
-    @if (flow) {
-        <main class="bia-main bia-main--wide account">
+        <main class="bia-main account">
             <header class="account__hero">
-                <div>
-                    <p class="s84-label-mono bia-muted">{{ 'account.label' | transloco }}</p>
-                    <h1 class="s84-headline-lg bia-title">
-                        {{ name ? ('account.greeting' | transloco: { name }) : ('account.title' | transloco) }}
-                    </h1>
-                </div>
+                <h1 class="ll-headline-lg bia-title">
+                    {{ name ? ('account.greeting' | transloco: { name }) : ('account.title' | transloco) }}
+                </h1>
                 @if (me?.admin) {
-                    <s84-badge color="secondary">{{ 'account.role_admin' | transloco }}</s84-badge>
+                    <ll-badge color="app">{{ 'account.role_admin' | transloco }}</ll-badge>
                 }
             </header>
 
             <app-flow-messages [messages]="flow.messages" />
 
-            <s84-tab-group [(selectedIndex)]="selectedTab" [aria-label]="'account.sections' | transloco">
-                @if (aal(); as aal) {
-                    <span s84TabGroupAside class="s84-label-mono">{{ 'account.aal' | transloco: { aal } }}</span>
-                }
+            <div class="account__grid">
+                <aside class="account__side" [attr.aria-label]="'account.summary.title' | transloco">
+                    <app-account-summary [me]="me" [sessions]="sessions()" [cards]="cards" />
+                </aside>
 
-                @for (item of tabs; track item.tab; let index = $index) {
-                    <s84-tab
-                        [label]="
-                            ('account.tabs.number' | transloco: { number: index + 1 }) +
-                            ' // ' +
-                            ('account.tabs.' + item.tab | transloco: { count: passkeys })
-                        "
-                    >
-                        <div class="bia-stack account__tab">
-                            @if (item.tab === 'profile' && me) {
-                                <app-account-summary [me]="me" [sessions]="sessions()" />
-                            }
-
-                            <div class="bia-grid">
+                <ll-tab-group [(selectedIndex)]="selectedTab" [aria-label]="'account.sections' | transloco">
+                    @for (item of tabs; track item.tab) {
+                        <ll-tab [label]="'account.tabs.' + item.tab | transloco: { count: passkeys }">
+                            <div class="account__sections bia-enter">
                                 @for (card of item.cards; track card.form.group) {
-                                    <s84-card [class.account__card--wide]="card.form.group === 'profile'">
-                                        <s84-card-header>
-                                            <span
-                                                >{{ card.code }} //
-                                                {{ 'flow.group.' + card.form.group | transloco }}</span
-                                            >
-                                            <span class="bia-spacer"></span>
+                                    <section class="account__section">
+                                        <header>
+                                            <h2 class="ll-title-md">
+                                                {{ 'flow.group.' + card.form.group | transloco }}
+                                            </h2>
                                             @if (card.state; as state) {
-                                                <s84-badge [color]="state.color">{{
+                                                <ll-badge [color]="state.color">{{
                                                     'account.state.' + state.key | transloco: { count: state.count }
-                                                }}</s84-badge>
+                                                }}</ll-badge>
                                             }
-                                        </s84-card-header>
-                                        <s84-card-content>
-                                            <p s84CardSubtitle>
+                                            <p class="ll-caption">
                                                 {{ 'account.descriptions.' + card.form.group | transloco }}
                                             </p>
-                                            <app-flow-form
-                                                [form]="card.form"
-                                                [action]="flow.action"
-                                                [method]="flow.method"
-                                            />
-                                        </s84-card-content>
-                                    </s84-card>
+                                        </header>
+                                        <app-flow-form
+                                            [form]="card.form"
+                                            [action]="flow.action"
+                                            [method]="flow.method"
+                                            [block]="false"
+                                        />
+                                    </section>
+                                }
+
+                                @if (item.tab === 'security') {
+                                    <app-account-sessions class="account__section" [(sessions)]="sessions" />
                                 }
                             </div>
-
-                            @if (item.tab === 'security') {
-                                <app-account-sessions [(sessions)]="sessions" />
-                            }
-                        </div>
-                    </s84-tab>
-                }
-            </s84-tab-group>
+                        </ll-tab>
+                    }
+                </ll-tab-group>
+            </div>
         </main>
-    } @else {
-        <main class="bia-main">
-            <app-flow-expired type="settings" />
-        </main>
-    }
 
-    <app-footer />
-</div>
+        <app-footer />
+    </div>
+} @else {
+    <main class="account__expired">
+        <app-flow-expired type="settings" />
+    </main>
+}

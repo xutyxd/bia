@@ -6,16 +6,16 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-import { S84Badge } from '@xutyxd/shell-84/badge';
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84_CARD } from '@xutyxd/shell-84/card';
-import { S84Dialog } from '@xutyxd/shell-84/dialog';
+import { LlBadge } from '@litline/design/badge';
+import { LlButton } from '@litline/design/button';
+import { LlDialog } from '@litline/design/dialog';
 
 import { SearchField } from '@common/components/search-field/search-field';
 
 import { IdentitiesQuery, Identity } from '@package';
 
 import { CommonTokens } from '@common/common.tokens';
+import { Loading } from '@common/components/loading/loading';
 import { Pager } from '@common/components/pager/pager';
 import { identityName } from '@common/functions/identity-name.function';
 
@@ -27,13 +27,13 @@ const SEARCH_DELAY = 300;
 
 @Component({
     selector: 'app-identity-list',
-    imports: [S84Badge, S84Button, ...S84_CARD, SearchField, DatePipe, Pager, RouterLink, TranslocoPipe],
+    imports: [Loading, LlBadge, LlButton, SearchField, DatePipe, Pager, RouterLink, TranslocoPipe],
     templateUrl: './identity-list.html',
     styleUrl: './identity-list.scss',
 })
 export class IdentityList {
     private readonly authApi = inject(CommonTokens.AUTH_API);
-    private readonly dialog = inject(S84Dialog);
+    private readonly dialog = inject(LlDialog);
     private readonly router = inject(Router);
     private readonly meService = inject(MeService);
 

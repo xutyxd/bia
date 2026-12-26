@@ -33,8 +33,8 @@
                             }
                         ],
                         "styles": [
-                            "node_modules/@xutyxd/shell-84/theme.css",
-                            "node_modules/@xutyxd/shell-84/fonts/fonts.css",
+                            "node_modules/@litline/design/theme.css",
+                            "node_modules/@litline/design/fonts/fonts.css",
                             "src/styles.scss"
                         ],
                         "server": "src/server/main.server.ts",
@@ -124,7 +124,7 @@
                                 "src/ssr/**/*.type.ts",
                                 "src/ssr/**/index.ts",
                                 "mocks/**",
-                                "@xutyxd/shell-84/**"
+                                "@litline/design/**"
                             ]
                         }
                     }

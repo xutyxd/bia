@@ -4,8 +4,8 @@ import { RouterLink } from '@angular/router';
 
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
-import { S84Badge } from '@xutyxd/shell-84/badge';
-import { S84Button } from '@xutyxd/shell-84/button';
+import { LlBadge } from '@litline/design/badge';
+import { LlButton } from '@litline/design/button';
 
 import { Session } from '@package';
 
@@ -18,7 +18,7 @@ import { MeService } from '../../../services/me.service';
 
 @Component({
     selector: 'app-session-table',
-    imports: [S84Badge, S84Button, DatePipe, RouterLink, TranslocoPipe],
+    imports: [LlBadge, LlButton, DatePipe, RouterLink, TranslocoPipe],
     templateUrl: './session-table.html',
 })
 export class SessionTable {

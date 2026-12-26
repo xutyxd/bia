@@ -1,7 +1,11 @@
 .flow-form {
     margin: 0;
 
-    &__secondary {
-        justify-content: center;
+    > button:not(.ll-button--block) {
+        align-self: flex-start;
+    }
+
+    &__provider::first-letter {
+        text-transform: uppercase;
     }
 }

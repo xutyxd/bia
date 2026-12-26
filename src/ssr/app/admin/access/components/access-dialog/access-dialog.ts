@@ -3,16 +3,16 @@ import { Component, computed, inject, signal } from '@angular/core';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84Checkbox } from '@xutyxd/shell-84/checkbox';
+import { LlButton } from '@litline/design/button';
+import { LlCheckbox } from '@litline/design/checkbox';
 import {
-    S84_DIALOG_DATA,
-    S84DialogActions,
-    S84DialogClose,
-    S84DialogContent,
-    S84DialogHeader,
-    S84DialogTitle,
-} from '@xutyxd/shell-84/dialog';
+    LL_DIALOG_DATA,
+    LlDialogActions,
+    LlDialogClose,
+    LlDialogContent,
+    LlDialogHeader,
+    LlDialogTitle,
+} from '@litline/design/dialog';
 
 import { Access, AccessAreaName, AccessIdentity, AccessLevels as Levels, AccessUpdate } from '@package';
 
@@ -40,13 +40,13 @@ export interface IAccessDialogData {
     imports: [
         AccessLevels,
         AccessPicker,
-        S84Button,
-        S84Checkbox,
-        S84DialogActions,
-        S84DialogClose,
-        S84DialogContent,
-        S84DialogHeader,
-        S84DialogTitle,
+        LlButton,
+        LlCheckbox,
+        LlDialogActions,
+        LlDialogClose,
+        LlDialogContent,
+        LlDialogHeader,
+        LlDialogTitle,
         TranslocoPipe,
     ],
     templateUrl: './access-dialog.html',
@@ -57,7 +57,7 @@ export class AccessDialog {
     private readonly dialogRef = inject<DialogRef<boolean>>(DialogRef);
     private readonly errorTextService = inject(ErrorTextService);
     protected readonly admin = inject(MeService).admin;
-    protected readonly data = inject<IAccessDialogData>(S84_DIALOG_DATA);
+    protected readonly data = inject<IAccessDialogData>(LL_DIALOG_DATA);
 
     /** As it is in Keto */
     protected readonly person = signal<IAccessPerson | undefined>(undefined);

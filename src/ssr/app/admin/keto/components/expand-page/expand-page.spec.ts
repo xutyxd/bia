@@ -86,8 +86,8 @@ describe('ExpandPage', () => {
             await render({ namespace: 'Group', object: 'devs', relation: 'members' }, getKetoNamespaces());
 
             expect(authApi.admin.keto.expand).toHaveBeenCalledWith(expect.objectContaining({ maxDepth: undefined }));
-            expect(element.querySelector('s84-select[name=namespace]')?.textContent).toContain('Group');
-            expect(element.querySelector('s84-select[name=relation]')?.textContent).toContain('members');
+            expect(element.querySelector('ll-select[name=namespace]')?.textContent).toContain('Group');
+            expect(element.querySelector('ll-select[name=relation]')?.textContent).toContain('members');
         });
     });
 

@@ -3,19 +3,15 @@ Fonts distributed with Bia (https://github.com/litline/bia)
 Bia is under the MIT license. The fonts are not: each one keeps its own, below.
 They are subsets in WOFF2 format, as Google Fonts serves them.
 
-Alata
-    Copyright 2016 The Alata Project Authors (https://github.com/SorkinType/Alata)
+Saira
+    Copyright 2020 The Saira Project Authors (https://github.com/Omnibus-Type/Saira)
     SIL Open Font License 1.1
 
-PT Sans
-    Copyright (c) 2010, ParaType Ltd. (http://www.paratype.com/public), with Reserved Font Names "PT Sans" and "ParaType".
+JetBrains Mono
+    Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
     SIL Open Font License 1.1
 
-Source Code Pro
-    Copyright 2010, 2012 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe Systems Incorporated in the United States and/or other countries.
-    SIL Open Font License 1.1
-
-Material Symbols Outlined
+Material Symbols Rounded
     Google (https://github.com/google/material-design-icons)
     Apache License 2.0
 

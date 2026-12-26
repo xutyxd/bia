@@ -1,10 +1,12 @@
+@use '@litline/design' as ll;
+
 :host {
     display: grid;
-    gap: var(--s84-space-sm);
+    gap: var(--ll-space-sm);
 }
 
 app-search-field {
-    width: min(100%, 360px);
+    width: min(100%, 420px);
 }
 
 .identity-picker {
@@ -12,25 +14,46 @@ app-search-field {
     margin: 0;
     padding: 0;
     list-style: none;
+    animation: ll-appear var(--ll-motion-line);
+
+    li + li {
+        border-top: 1px solid var(--ll-seam);
+    }
 
     button {
+        @include ll.button-reset;
+        @include ll.focus-ring(-2px);
+        position: relative;
         display: flex;
         flex-wrap: wrap;
+        align-items: baseline;
         justify-content: space-between;
-        gap: var(--s84-space-sm);
+        gap: 2px var(--ll-space-md);
         width: 100%;
-        padding: var(--s84-space-sm) calc(var(--s84-space-xs) * 3);
-        border: 0;
-        border-bottom: 1px solid var(--s84-outline-variant);
-        background: none;
-        color: var(--s84-on-surface);
-        font: inherit;
+        padding: 11px 14px;
+        @include ll.type(body-md);
         text-align: start;
-        cursor: pointer;
+        transition: background-color var(--ll-motion-fast);
+
+        /* The one about to be chosen lights its line */
+        &::before {
+            content: '';
+            position: absolute;
+            inset-block: 9px;
+            inset-inline-start: 0;
+            width: 2px;
+            background: var(--ll-app);
+            scale: 1 0;
+            transition: scale var(--ll-motion-line);
+        }
 
         &:hover,
         &:focus-visible {
-            background: var(--s84-surface-container-low);
+            background: var(--ll-hover);
+
+            &::before {
+                scale: 1;
+            }
         }
     }
 }

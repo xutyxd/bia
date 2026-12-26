@@ -5,8 +5,8 @@ import { TranslocoPipe } from '@jsverse/transloco';
 
 import { DialogRef } from '@angular/cdk/dialog';
 
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84DialogActions, S84DialogClose, S84DialogContent, S84DialogHeader, S84DialogTitle, S84_DIALOG_DATA } from '@xutyxd/shell-84/dialog';
+import { LlButton } from '@litline/design/button';
+import { LlDialogActions, LlDialogClose, LlDialogContent, LlDialogHeader, LlDialogTitle, LL_DIALOG_DATA } from '@litline/design/dialog';
 
 import { RelationTuple } from '@package';
 
@@ -23,11 +23,11 @@ import { TupleFields } from '../tuple-fields/tuple-fields';
 @Component({
     selector: 'app-tuple-dialog',
     imports: [
-        S84Button,
-        S84DialogActions,
-        S84DialogClose,
-        S84DialogContent,
-        S84DialogHeader, S84DialogTitle,
+        LlButton,
+        LlDialogActions,
+        LlDialogClose,
+        LlDialogContent,
+        LlDialogHeader, LlDialogTitle,
         FormsModule,
         IdentityRef,
         TranslocoPipe,
@@ -40,7 +40,7 @@ export class TupleDialog {
     private readonly authApi = inject(CommonTokens.AUTH_API);
     private readonly dialogRef = inject<DialogRef<RelationTuple>>(DialogRef);
     private readonly errorTextService = inject(ErrorTextService);
-    private readonly data = inject<Partial<ITupleDraft> | null>(S84_DIALOG_DATA, { optional: true });
+    private readonly data = inject<Partial<ITupleDraft> | null>(LL_DIALOG_DATA, { optional: true });
 
     protected readonly draft = newTupleDraft(this.data ?? {});
     protected readonly fixedSubject = !!this.data?.subjectId;

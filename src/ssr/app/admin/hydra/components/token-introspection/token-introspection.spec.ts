@@ -55,7 +55,7 @@ describe('TokenIntrospection', () => {
             await submit();
 
             expect(tokens.introspect).toHaveBeenCalledWith({ token: 'token', scope: undefined });
-            expect(element.querySelector('s84-badge')?.textContent.trim()).toBe('No activo');
+            expect(element.querySelector('ll-badge')?.textContent.trim()).toBe('No activo');
             expect(element.textContent).toContain('Ha caducado, se ha revocado');
             expect(element.querySelector('dl')).toBeNull();
         });
@@ -69,7 +69,7 @@ describe('TokenIntrospection', () => {
 
             const details = element.querySelector('dl');
             expect(tokens.introspect).toHaveBeenCalledWith({ token: 'token', scope: 'openid' });
-            expect(element.querySelector('s84-badge')?.textContent.trim()).toBe('Activo');
+            expect(element.querySelector('ll-badge')?.textContent.trim()).toBe('Activo');
             expect(details?.querySelector('app-identity-ref')?.textContent).toBe('robot');
             expect(details?.querySelector('a')?.getAttribute('href')).toBe('/admin/hydra/clients/portal');
             expect(details?.textContent).toContain('reports:read');

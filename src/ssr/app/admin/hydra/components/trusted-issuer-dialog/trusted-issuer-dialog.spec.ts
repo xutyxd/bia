@@ -105,7 +105,7 @@ describe('TrustedIssuerDialog', () => {
             trustedIssuers.create.mockResolvedValue(getTrustedJwtIssuer({ allowAnySubject: true }));
             fill('issuer', 'https://idp.test');
             fill('jwk', JSON.stringify(JWK));
-            [...element.querySelectorAll<HTMLElement>('.s84-button-toggle__button')]
+            [...element.querySelectorAll<HTMLElement>('.ll-button-toggle__button')]
                 .find((segment) => textOf(segment) === 'Cualquier sujeto')
                 ?.click();
             await fixture.whenStable();

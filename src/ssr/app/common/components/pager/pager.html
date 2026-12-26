@@ -1,12 +1,12 @@
 @if (visible()) {
     <nav class="pager">
-        <button s84-button="text" [disabled]="!hasPrevious()" (click)="previous()">
-            <s84-icon>chevron_left</s84-icon>
+        <button ll-button="text" [disabled]="!hasPrevious()" (click)="previous()">
+            <ll-icon>chevron_left</ll-icon>
             {{ 'common.previous' | transloco }}
         </button>
-        <button s84-button="text" [disabled]="!nextToken()" (click)="next()">
+        <button ll-button="text" [disabled]="!nextToken()" (click)="next()">
             {{ 'common.next' | transloco }}
-            <s84-icon>chevron_right</s84-icon>
+            <ll-icon>chevron_right</ll-icon>
         </button>
     </nav>
 }

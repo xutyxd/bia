@@ -7,11 +7,11 @@
     // Mismo ajuste que la aplicación: 'light', 'dark' o 'system', en la clave bia-theme.
     const root = document.documentElement;
     const boton = document.querySelector('.tema');
-    const oscuro = () => root.classList.contains('s84-dark') || (!root.classList.contains('s84-light') && matchMedia('(prefers-color-scheme: dark)').matches);
+    const oscuro = () => root.classList.contains('ll-dark') || (!root.classList.contains('ll-light') && matchMedia('(prefers-color-scheme: dark)').matches);
     const rotular = () => (boton.textContent = oscuro() ? textos.claro : textos.oscuro);
     const poner = (modo) => {
-        root.classList.toggle('s84-dark', modo === 'dark');
-        root.classList.toggle('s84-light', modo === 'light');
+        root.classList.toggle('ll-dark', modo === 'dark');
+        root.classList.toggle('ll-light', modo === 'light');
         rotular();
     };
 
@@ -48,12 +48,30 @@
             try {
                 await navigator.clipboard.writeText(texto);
                 copiar.textContent = textos.copiado;
+                copiar.classList.add('copiar--hecho');
             } catch {
                 getSelection().selectAllChildren(pre);
                 copiar.textContent = textos.seleccion;
             }
-            setTimeout(() => (copiar.textContent = textos.copiar), 1600);
+            setTimeout(() => {
+                copiar.textContent = textos.copiar;
+                copiar.classList.remove('copiar--hecho');
+            }, 1600);
         });
+    });
+
+    // Una luz recorre las líneas de un esquema, en orden, cada vez que entra en pantalla
+    const vista = new IntersectionObserver((entradas) => entradas.forEach(({ target, isIntersecting }) => target.classList.toggle('lienzo--vivo', isIntersecting)), { threshold: 0.6 });
+    document.querySelectorAll('.lienzo').forEach((lienzo) => {
+        lienzo.querySelectorAll('.linea[marker-end]').forEach((linea, orden) => {
+            const luz = linea.cloneNode();
+            luz.setAttribute('class', 'luz');
+            luz.setAttribute('pathLength', 100);
+            luz.removeAttribute('marker-end');
+            luz.style.setProperty('--orden', orden);
+            linea.after(luz);
+        });
+        vista.observe(lienzo);
     });
 
     // Índice: abierto en escritorio, plegado en móvil, y con la sección visible marcada
@@ -63,6 +81,11 @@
     const ajustar = () => (detalles.open = !estrecho.matches);
     ajustar();
     estrecho.addEventListener('change', ajustar);
+
+    // Una sola línea, que va de una sección a otra
+    const linea = document.createElement('span');
+    linea.className = 'indice__linea';
+    detalles.append(linea);
 
     const enlaces = [...detalles.querySelectorAll('a')];
     const destinos = enlaces.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
@@ -74,6 +97,8 @@
         actual?.classList.remove('activo');
         actual = enlaces[i];
         actual.classList.add('activo');
+        linea.style.height = actual.offsetHeight + 'px';
+        linea.style.transform = `translateY(${actual.offsetTop}px)`;
         if (!estrecho.matches) actual.scrollIntoView({ block: 'nearest' });
     };
     addEventListener('scroll', () => requestAnimationFrame(marcar), { passive: true });

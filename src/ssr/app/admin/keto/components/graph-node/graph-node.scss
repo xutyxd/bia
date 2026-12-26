@@ -1,44 +1,50 @@
+@use '@litline/design' as ll;
+
 /* Sizes come from GRAPH_SIZE (consts/graph-size.const.ts): the layout counts on them */
 :host {
+    --graph-node-line: var(--ll-rule);
+    --ll-icon-size: 15px;
     position: absolute;
     top: 0;
     left: 0;
     display: block;
     box-sizing: border-box;
     width: var(--graph-width);
-    border-radius: var(--s84-radius);
-    background: var(--s84-surface-container);
-    box-shadow:
-        0 0 0 1px var(--s84-outline),
-        0 3px 0 var(--s84-shadow-color);
+    background: var(--ll-raised);
+    /* Not a border: it would take room from the ports */
+    box-shadow: inset 0 0 0 1px var(--graph-node-line);
     transition:
-        transform var(--s84-motion-switch),
-        opacity var(--s84-motion-switch);
+        transform var(--ll-motion-line),
+        opacity var(--ll-motion-line),
+        box-shadow var(--ll-motion-fast);
+    animation: ll-appear 320ms;
+}
+
+:host(:hover) {
+    --graph-node-line: var(--ll-ink-soft);
 }
 
 :host(.graph-node--dim) {
-    opacity: 0.28;
+    opacity: 0.3;
 }
 
 :host(.graph-node--selected) {
-    box-shadow:
-        0 0 0 2px var(--kind),
-        0 4px 0 1px var(--kind);
+    --graph-node-line: var(--kind-accent);
 }
 
 :host(.graph-node--draft) {
-    outline: 1px dashed var(--s84-on-surface-variant);
+    outline: 1px dashed var(--ll-ink-soft);
     outline-offset: 3px;
 }
 
-/* A pile of cards */
+/* Several in one: the edges of the ones behind show */
 :host(.graph-node--fold) {
     box-shadow:
-        0 0 0 1px var(--s84-outline),
-        4px 4px 0 -1px var(--s84-surface-container-high),
-        4px 4px 0 0 var(--s84-outline),
-        8px 8px 0 -1px var(--s84-surface-container-high),
-        8px 8px 0 0 var(--s84-outline);
+        inset 0 0 0 1px var(--graph-node-line),
+        4px 4px 0 -1px var(--ll-raised),
+        4px 4px 0 0 var(--graph-node-line),
+        8px 8px 0 -1px var(--ll-raised),
+        8px 8px 0 0 var(--graph-node-line);
 }
 
 :host(.graph-node--open) {
@@ -46,17 +52,12 @@
 }
 
 button {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
+    @include ll.button-reset;
     text-align: start;
     cursor: pointer;
 
     &:focus-visible {
-        outline: 2px solid var(--s84-focus);
+        outline: 2px solid var(--ll-focus);
         outline-offset: 1px;
     }
 }
@@ -64,7 +65,7 @@ button {
 ul {
     margin: 0;
     padding: var(--graph-padding) 0;
-    border-top: 1px solid var(--s84-outline-variant);
+    border-top: 1px solid var(--ll-seam);
     list-style: none;
 }
 
@@ -76,91 +77,94 @@ span {
 
 .graph-node {
     &__header {
+        position: relative;
         display: grid;
         align-content: center;
         box-sizing: border-box;
         width: 100%;
         height: var(--graph-header);
-        padding: 0 var(--s84-space-md);
-        border-inline-start: 5px solid var(--kind-accent);
-        border-radius: var(--s84-radius) var(--s84-radius) 0 0;
-        background: var(--kind-container);
-        color: var(--s84-on-surface);
+        padding: 0 14px;
+        color: var(--ll-ink);
 
-        &:only-child,
-        &:nth-last-child(2) {
-            border-radius: var(--s84-radius);
+        /* The line of its kind: whole when it is chosen */
+        &::before {
+            content: '';
+            position: absolute;
+            inset-block: 0;
+            inset-inline-start: 0;
+            width: 2px;
+            background: var(--kind-accent);
+            scale: 1 0.46;
+            transition: scale var(--ll-motion-line);
+        }
+
+        &:hover::before,
+        &[aria-pressed='true']::before {
+            scale: 1;
         }
     }
 
     &__namespace {
         color: var(--kind);
-        font: 600 10px/14px var(--s84-font-code);
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
+        font: 500 11px/14px var(--ll-font-sans);
     }
 
     &__name {
-        font: var(--s84-type-title-md);
+        font: 500 15px/20px var(--ll-font-sans);
     }
 
     &__ports li {
         position: relative;
         display: flex;
         align-items: center;
-        gap: var(--s84-space-xs);
+        gap: 6px;
         box-sizing: border-box;
         height: var(--graph-port);
-        padding: 0 var(--s84-space-md);
-        color: var(--s84-on-surface-variant);
+        padding: 0 14px;
+        color: var(--ll-ink-soft);
     }
 
     &__relation {
-        font: var(--s84-type-code-sm);
+        @include ll.type(code-sm);
     }
 
     &__port--odd {
-        color: var(--s84-error) !important;
+        color: var(--ll-red-text) !important;
     }
 
-    /* Socket: a ring with its hole */
+    /* Where a cable gets in: an empty spark. Where it leaves from: a lit one */
     &__jack {
         position: absolute;
-        top: 50%;
-        left: -7px;
+        inset: 50% auto auto -5px;
         box-sizing: border-box;
-        width: 14px;
-        height: 14px;
-        margin-top: -7px;
-        border: 3px solid var(--s84-surface-container);
-        border-radius: 50%;
-        outline: 1px solid var(--s84-on-surface-variant);
-        background: var(--s84-on-surface);
+        width: 10px;
+        height: 10px;
+        margin-top: -5px;
+        border: 1px solid var(--ll-ink-soft);
+        background: var(--ll-glass);
+        rotate: 45deg;
 
         &--output {
-            top: calc(var(--graph-header) / 2);
-            right: -7px;
-            left: auto;
-            outline-color: var(--kind);
-            background: var(--kind);
+            inset: calc(var(--graph-header) / 2) -5px auto auto;
+            border-color: var(--kind-accent);
+            background: var(--kind-accent);
         }
 
         &--button {
             cursor: crosshair;
             touch-action: none;
-            transition: transform var(--s84-motion-press);
+            transition: scale var(--ll-motion-fast);
 
             /* Easier to catch than it looks */
             &::before {
                 position: absolute;
                 inset: -14px;
-                border-radius: 50%;
                 content: '';
             }
 
             &:hover,
             &:focus-visible {
-                transform: scale(1.5);
+                scale: 1.6;
             }
         }
     }
@@ -168,53 +172,69 @@ span {
     &__lights {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        padding-inline: var(--s84-space-sm);
+        padding-inline: 8px;
     }
 
     &__light {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
         box-sizing: border-box;
         width: 100%;
         height: var(--graph-light);
-        padding: 0 2px;
-        border-radius: var(--s84-radius-xs);
-        color: var(--s84-on-surface-variant);
-        font: var(--s84-type-body-sm);
+        padding: 0 6px;
+        color: var(--ll-ink-soft);
+        font: 400 13px/18px var(--ll-font-sans);
+        transition:
+            color var(--ll-motion-line),
+            opacity var(--ll-motion-line);
 
         i {
             flex: none;
             box-sizing: border-box;
-            width: 9px;
-            height: 9px;
-            border: 1px solid var(--s84-on-surface-variant);
-            border-radius: 50%;
+            width: 7px;
+            height: 7px;
+            border: 1px solid var(--ll-ink-soft);
+            rotate: 45deg;
+            transition: var(--ll-motion-line);
         }
 
         &:hover,
         &[aria-pressed='true'] {
-            background: var(--s84-surface-container-high);
-            color: var(--s84-on-surface);
+            background: var(--ll-hover);
+            color: var(--ll-ink);
         }
 
         &[data-light='allowed'] {
-            color: var(--s84-primary);
+            color: var(--ll-green-text);
 
             i {
-                border-color: var(--s84-primary);
-                background: var(--s84-primary);
-                box-shadow: 0 0 0 2px var(--s84-primary-container);
+                border-color: var(--ll-green);
+                background: var(--ll-green);
             }
         }
 
         &[data-light='denied'] {
-            opacity: 0.55;
+            opacity: 0.5;
         }
 
         &[data-light='unknown'] i {
-            border-color: var(--s84-tertiary);
-            border-style: dashed;
+            border-color: var(--ll-yellow);
+            background: none;
+            animation: graph-node-asking 900ms ease-in-out infinite alternate;
         }
+    }
+}
+
+@keyframes graph-node-asking {
+    to {
+        opacity: 0.25;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :host,
+    .graph-node__light i {
+        animation: none !important;
     }
 }

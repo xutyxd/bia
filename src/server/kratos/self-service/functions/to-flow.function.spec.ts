@@ -22,9 +22,10 @@ describe('toFlow', () => {
         expect(flow.returnTo).toBe('http://localhost:4200/admin');
     });
 
-    it('should map the step, the assurance level and when it expires', () => {
+    it('should map the step, the assurance level and how long it lasts', () => {
         const flow = toFlow({
             ...getKratosFlow(),
+            issued_at: new Date('2026-12-21T10:00:00Z'),
             expires_at: new Date('2026-12-21T10:15:00Z'),
             state: 'sent_email',
             requested_aal: 'aal2',
@@ -32,6 +33,7 @@ describe('toFlow', () => {
         });
 
         expect(flow).toMatchObject({
+            issuedAt: '2026-12-21T10:00:00.000Z',
             expiresAt: '2026-12-21T10:15:00.000Z',
             state: 'sent_email',
             requestedAal: 'aal2',

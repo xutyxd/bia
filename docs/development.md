@@ -2,7 +2,7 @@
 
 [← Bia](../README.md) · [Architecture](architecture.md) · **Development** · [Deploy](deploy.md) · [Logs](logs.md)
 
-To start it locally, see [Quick start](../README.md#side-b-quick-start).
+To start it locally, see [Quick start](../README.md#quick-start).
 
 ## Scripts
 

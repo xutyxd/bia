@@ -1,19 +1,55 @@
+@use '@litline/design' as ll;
+
+:host {
+    display: grid;
+    gap: var(--ll-space-md);
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px var(--ll-space-md);
+}
+
+h2 {
+    margin: 0;
+}
+
+ll-list-item {
+    padding-inline: 0;
+}
+
 .account-sessions {
     &__empty {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: var(--s84-space-sm);
+        gap: var(--ll-space-sm);
         margin: 0;
     }
 
-    &__device {
-        display: flex;
-        align-items: center;
-        gap: var(--s84-space-sm);
+    &--leaves {
+        animation: account-session-leaves 260ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+}
 
-        + span {
-            display: block;
-        }
+@keyframes account-session-leaves {
+    to {
+        opacity: 0;
+        translate: 12px 0;
+    }
+}
+
+@media (max-width: 599px) {
+    ll-list-item {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .account-sessions--leaves {
+        animation: none;
     }
 }

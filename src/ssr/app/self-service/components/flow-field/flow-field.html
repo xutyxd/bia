@@ -7,7 +7,7 @@
         }
     }
     @case ('checkbox') {
-        <s84-checkbox
+        <ll-checkbox
             value="true"
             [name]="field.name ?? null"
             [checked]="field.value === true"
@@ -15,17 +15,17 @@
             [disabled]="!!field.disabled"
         >
             {{ field.label | kratosText: field.name }}
-        </s84-checkbox>
+        </ll-checkbox>
     }
     @case ('input') {
-        <s84-form-field>
-            <s84-label>{{ field.label | kratosText: field.name }}</s84-label>
+        <ll-form-field>
+            <ll-label>{{ field.label | kratosText: field.name }}</ll-label>
             @if (aside(); as aside) {
-                <a s84LabelAside class="flow-field__aside" [href]="aside.href">{{ aside.label }}</a>
+                <a llLabelAside class="flow-field__aside" [href]="aside.href">{{ aside.label }}</a>
             }
             <input
                 #control
-                s84Input
+                llInput
                 [mono]="field.inputType === 'password'"
                 [type]="field.inputType ?? 'text'"
                 [name]="field.name ?? ''"
@@ -37,44 +37,46 @@
                 [attr.autocomplete]="field.autocomplete"
             />
             @if (field.inputType === 'password') {
-                <button s84PasswordToggle s84FieldAction [for]="control"></button>
+                <button llPasswordToggle llFieldAction [for]="control"></button>
             }
-        </s84-form-field>
+        </ll-form-field>
     }
     @case ('code') {
-        <s84-form-field>
-            <s84-label>{{ field.label | kratosText: field.name }}</s84-label>
+        <ll-form-field [class.flow-field__cells]="cells()">
+            <ll-label>{{ field.label | kratosText: field.name }}</ll-label>
             <input
-                s84Input
-                mono
+                llInput
                 class="flow-field__code"
+                [style.--cells]="cells()"
+                [style.--written]="written()"
                 [type]="field.inputType ?? 'text'"
                 [name]="field.name ?? ''"
                 [value]="field.value ?? ''"
                 [required]="!!field.required"
                 [disabled]="!!field.disabled"
-                [attr.maxlength]="field.maxLength"
+                [attr.maxlength]="field.maxLength ?? cells()"
                 [attr.pattern]="field.pattern"
                 [attr.inputmode]="field.name === 'lookup_secret' ? 'text' : 'numeric'"
                 autocomplete="one-time-code"
                 spellcheck="false"
+                (input)="written.set($any($event.target).value.length)"
             />
-        </s84-form-field>
+        </ll-form-field>
     }
     @case ('secret') {
-        <s84-form-field>
-            <s84-label>{{ field.label | kratosText }}</s84-label>
-            <input #secretField s84Input mono readonly type="password" [value]="secret()" />
-            <button s84PasswordToggle s84FieldAction [for]="secretField"></button>
-            <button s84FieldAction type="button" [s84CopyButton]="secret()"></button>
-        </s84-form-field>
+        <ll-form-field>
+            <ll-label>{{ field.label | kratosText }}</ll-label>
+            <input #secretField llInput mono readonly type="password" [value]="secret()" />
+            <button llPasswordToggle llFieldAction [for]="secretField"></button>
+            <button llFieldAction type="button" [llCopyButton]="secret()"></button>
+        </ll-form-field>
     }
     @case ('codes') {
         <div class="flow-field__codes">
-            <p class="s84-body-sm bia-muted">{{ field.label | kratosText }}</p>
+            <p class="ll-body-sm bia-muted">{{ field.label | kratosText }}</p>
             <ul class="bia-codes">
                 @for (code of codes(); track $index) {
-                    <li class="s84-code-sm">
+                    <li class="ll-code-sm">
                         @if (code.used) {
                             <del [title]="code | kratosText">{{ code.text }}</del>
                         } @else {
@@ -83,13 +85,13 @@
                     </li>
                 }
             </ul>
-            <button type="button" [s84CopyButton]="allCodes()" appearance="tonal" color="secondary">
+            <button type="button" [llCopyButton]="allCodes()" appearance="outlined">
                 {{ 'common.copy' | transloco }}
             </button>
         </div>
     }
     @case ('text') {
-        <p class="flow-field__text s84-body-md">{{ field.text | kratosText }}</p>
+        <p class="flow-field__text ll-body-md">{{ field.text | kratosText }}</p>
     }
     @case ('img') {
         <figure class="flow-field__image">
@@ -108,7 +110,7 @@
 
 @for (message of field.messages; track message.id) {
     <p
-        class="flow-field__message s84-body-sm"
+        class="flow-field__message ll-body-sm"
         [class.flow-field__message--error]="message.type === 'error'"
         [attr.role]="message.type === 'error' ? 'alert' : null"
     >

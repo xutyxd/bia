@@ -4,11 +4,11 @@ import { TranslocoPipe } from '@jsverse/transloco';
 
 import { DialogRef } from '@angular/cdk/dialog';
 
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84Option } from '@xutyxd/shell-84/core';
-import { S84DialogActions, S84DialogClose, S84DialogContent, S84DialogHeader, S84DialogTitle } from '@xutyxd/shell-84/dialog';
-import { S84FormField, S84Label } from '@xutyxd/shell-84/form-field';
-import { S84Select } from '@xutyxd/shell-84/select';
+import { LlButton } from '@litline/design/button';
+import { LlOption } from '@litline/design/core';
+import { LlDialogActions, LlDialogClose, LlDialogContent, LlDialogHeader, LlDialogTitle } from '@litline/design/dialog';
+import { LlFormField, LlLabel } from '@litline/design/form-field';
+import { LlSelect } from '@litline/design/select';
 
 import { Identity } from '@package';
 
@@ -23,15 +23,15 @@ import { IdentityFields } from '../identity-fields/identity-fields';
 @Component({
     selector: 'app-identity-create-dialog',
     imports: [
-        S84Button,
-        S84DialogActions,
-        S84DialogClose,
-        S84DialogContent,
-        S84DialogHeader, S84DialogTitle,
-        S84FormField,
-        S84Label,
-        S84Option,
-        S84Select,
+        LlButton,
+        LlDialogActions,
+        LlDialogClose,
+        LlDialogContent,
+        LlDialogHeader, LlDialogTitle,
+        LlFormField,
+        LlLabel,
+        LlOption,
+        LlSelect,
         IdentityFields,
         TranslocoPipe,
     ],

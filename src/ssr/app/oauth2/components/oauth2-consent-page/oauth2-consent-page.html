@@ -1,79 +1,85 @@
 @if (client(); as client) {
-    <app-deck
-        [code]="code()"
-        led="tertiary"
+    <app-gate
         [heading]="'oauth2.consent.title' | transloco: { client: client.name }"
         [text]="(scopes().length ? 'oauth2.consent.description' : 'oauth2.consent.no_scopes') | transloco"
-        [actions]="!!(client.clientUri || client.policyUri || client.tosUri)"
+        [links]="!!(client.clientUri || client.policyUri || client.tosUri)"
     >
-        <div deckLead class="oauth2__client">
-            @if (client.logoUri) {
-                <img class="oauth2__logo" [src]="client.logoUri" alt="" width="48" height="48" />
-            }
-            <span class="s84-label-mono bia-muted">{{ 'oauth2.consent.lead' | transloco }}</span>
+        <!-- The application and the account, and what goes from one to the other -->
+        <div gateLead class="oauth2__client" aria-hidden="true">
+            <span class="oauth2__app">
+                @if (client.logoUri) {
+                    <img class="oauth2__logo" [src]="client.logoUri" alt="" width="44" height="44" />
+                } @else {
+                    {{ client.name.charAt(0) }}
+                }
+            </span>
+            <span class="oauth2__wire" [class.oauth2__wire--busy]="busy()"></span>
+            <span class="oauth2__account"><ll-icon>person</ll-icon></span>
         </div>
 
         @if (scopes().length) {
             <ul class="oauth2__scopes">
                 @for (item of scopes(); track item.scope) {
                     <li>
-                        <s84-checkbox
+                        <ll-checkbox
                             [checked]="granted().includes(item.scope)"
                             [disabled]="item.required || busy()"
                             (checkedChange)="toggle(item.scope, $event)"
                         >
                             <span class="oauth2__scope">
                                 <span>
-                                    {{ item.known ? ('oauth2.scopes.' + item.scope + '.label' | transloco) : item.scope }}
-                                    <code class="s84-code-sm bia-muted">{{ item.scope }}</code>
+                                    {{
+                                        item.known ? ('oauth2.scopes.' + item.scope + '.label' | transloco) : item.scope
+                                    }}
+                                    <code class="ll-code-sm bia-muted">{{ item.scope }}</code>
                                 </span>
                                 @if (item.known) {
-                                    <span class="s84-body-sm bia-muted">{{
+                                    <span class="ll-body-sm bia-muted">{{
                                         'oauth2.scopes.' + item.scope + '.description' | transloco
                                     }}</span>
                                 }
                             </span>
-                        </s84-checkbox>
+                        </ll-checkbox>
                     </li>
                 }
             </ul>
         }
 
-        <s84-checkbox [(checked)]="remember" [disabled]="busy()">
+        <ll-checkbox [(checked)]="remember" [disabled]="busy()">
             {{ 'oauth2.consent.remember' | transloco }}
-        </s84-checkbox>
+        </ll-checkbox>
 
         @if (error(); as error) {
-            <s84-alert color="error">{{ error }}</s84-alert>
+            <ll-alert color="error">{{ error }}</ll-alert>
         }
 
         <div class="oauth2__actions">
-            <button s84-button="outlined" size="lg" [disabled]="busy()" (click)="reject()">
+            <button ll-button="outlined" size="lg" [disabled]="busy()" (click)="reject()">
                 {{ 'oauth2.consent.reject' | transloco }}
             </button>
-            <button s84-button="filled" size="lg" [disabled]="busy()" (click)="accept()">
+            <button ll-button="filled" size="lg" [loading]="busy()" (click)="accept()">
                 {{ 'oauth2.consent.accept' | transloco }}
             </button>
         </div>
 
-        <ng-container deckActions>
+        <ng-container gateLinks>
             @if (client.clientUri) {
-                <a s84-button="text" size="sm" [href]="client.clientUri" target="_blank" rel="noopener noreferrer">
+                <a ll-button="text" size="sm" [href]="client.clientUri" target="_blank" rel="noopener noreferrer">
                     {{ 'oauth2.consent.client_uri' | transloco }}
                 </a>
             }
             @if (client.policyUri) {
-                <a s84-button="text" size="sm" [href]="client.policyUri" target="_blank" rel="noopener noreferrer">
+                <a ll-button="text" size="sm" [href]="client.policyUri" target="_blank" rel="noopener noreferrer">
                     {{ 'oauth2.consent.policy_uri' | transloco }}
                 </a>
             }
             @if (client.tosUri) {
-                <a s84-button="text" size="sm" [href]="client.tosUri" target="_blank" rel="noopener noreferrer">
+                <a ll-button="text" size="sm" [href]="client.tosUri" target="_blank" rel="noopener noreferrer">
                     {{ 'oauth2.consent.tos_uri' | transloco }}
                 </a>
             }
         </ng-container>
-    </app-deck>
+    </app-gate>
 } @else {
     <app-oauth2-failure [status]="status()" />
 }

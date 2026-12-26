@@ -2,13 +2,13 @@ import { Component, computed, input, model, signal } from '@angular/core';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84Icon } from '@xutyxd/shell-84/icon';
+import { LlButton } from '@litline/design/button';
+import { LlIcon } from '@litline/design/icon';
 
 /** Previous/next for token pagination. Ory only gives the next token, so previous ones are remembered here */
 @Component({
     selector: 'app-pager',
-    imports: [S84Button, S84Icon, TranslocoPipe],
+    imports: [LlButton, LlIcon, TranslocoPipe],
     templateUrl: './pager.html',
     styleUrl: './pager.scss',
 })

@@ -2,13 +2,13 @@
     <header class="app-page-header">
         <p class="app-muted">{{ 'admin.keto.tuples.direct_hint' | transloco }}</p>
         <div class="app-actions">
-            <a s84-button="outlined" routerLink="/admin/keto/graph" [queryParams]="{ subjectId: subjectId() }">
-                <s84-icon>account_tree</s84-icon>
+            <a ll-button routerLink="/admin/keto/graph" [queryParams]="{ subjectId: subjectId() }">
+                <ll-icon>account_tree</ll-icon>
                 {{ 'admin.keto.graph.open' | transloco }}
             </a>
             @if (admin()) {
-                <button s84-button="outlined" (click)="create()">
-                    <s84-icon>add</s84-icon>
+                <button ll-button (click)="create()">
+                    <ll-icon>add</ll-icon>
                     {{ 'admin.keto.tuples.grant' | transloco }}
                 </button>
             }
@@ -20,7 +20,7 @@
     }
 
     @if (tuples.error()) {
-        <p role="alert">{{ 'common.load_error' | transloco }}</p>
+        <p class="app-message app-message--error" role="alert">{{ 'common.load_error' | transloco }}</p>
     } @else if (page(); as page) {
         @if (page.data.length) {
             <div class="app-table-wrapper">
@@ -54,7 +54,7 @@
                                 </td>
                                 <td>
                                     @if (admin()) {
-                                        <button s84-button="text" [disabled]="busy()" (click)="revoke(tuple)">
+                                        <button ll-button="text" size="sm" [disabled]="busy()" (click)="revoke(tuple)">
                                             {{ 'admin.keto.tuples.revoke' | transloco }}
                                         </button>
                                     }
@@ -69,6 +69,6 @@
         }
         <app-pager [(token)]="pageToken" [nextToken]="page.nextPageToken" />
     } @else {
-        <p>{{ 'common.loading' | transloco }}</p>
+        <app-loading />
     }
 </div>

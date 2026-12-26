@@ -1,56 +1,58 @@
 <form novalidate (submit)="save($event)">
-    <s84-dialog-header><span s84DialogTitle>{{ 'admin.hydra.trust.create' | transloco }}</span></s84-dialog-header>
-    <s84-dialog-content>
+    <ll-dialog-header
+        ><span llDialogTitle>{{ 'admin.hydra.trust.create' | transloco }}</span></ll-dialog-header
+    >
+    <ll-dialog-content>
         <div class="trusted-issuer">
-            <s84-form-field>
-                <s84-label>{{ 'admin.hydra.trust.issuer' | transloco }}</s84-label>
+            <ll-form-field>
+                <ll-label>{{ 'admin.hydra.trust.issuer' | transloco }}</ll-label>
                 <input
-                    s84Input
+                    llInput
                     name="issuer"
                     required
                     placeholder="https://idp.example.com"
                     [(ngModel)]="draft.issuer"
                 />
-            </s84-form-field>
-            <s84-button-toggle-group name="subjectMode" [(ngModel)]="draft.subjectMode">
-                <s84-button-toggle value="one">{{ 'admin.hydra.trust.one' | transloco }}</s84-button-toggle>
-                <s84-button-toggle value="any">{{ 'admin.hydra.trust.any' | transloco }}</s84-button-toggle>
-            </s84-button-toggle-group>
+            </ll-form-field>
+            <ll-button-toggle-group name="subjectMode" [(ngModel)]="draft.subjectMode">
+                <ll-button-toggle value="one">{{ 'admin.hydra.trust.one' | transloco }}</ll-button-toggle>
+                <ll-button-toggle value="any">{{ 'admin.hydra.trust.any' | transloco }}</ll-button-toggle>
+            </ll-button-toggle-group>
             @if (draft.subjectMode === 'one') {
-                <s84-form-field>
-                    <s84-label>{{ 'admin.hydra.trust.subject' | transloco }}</s84-label>
-                    <input s84Input name="subject" required [(ngModel)]="draft.subject" />
-                    <s84-hint>{{ 'admin.hydra.trust.subject_hint' | transloco }}</s84-hint>
-                </s84-form-field>
+                <ll-form-field>
+                    <ll-label>{{ 'admin.hydra.trust.subject' | transloco }}</ll-label>
+                    <input llInput name="subject" required [(ngModel)]="draft.subject" />
+                    <ll-hint>{{ 'admin.hydra.trust.subject_hint' | transloco }}</ll-hint>
+                </ll-form-field>
             } @else {
                 <p class="app-message">{{ 'admin.hydra.trust.any_hint' | transloco }}</p>
             }
             <app-tag-input [label]="'admin.hydra.trust.scope' | transloco" [(value)]="draft.scope" />
-            <s84-form-field>
-                <s84-label>{{ 'admin.hydra.trust.expires' | transloco }}</s84-label>
-                <input s84Input type="datetime-local" name="expiresAt" required [(ngModel)]="draft.expiresAt" />
-            </s84-form-field>
-            <s84-form-field>
-                <s84-label>{{ 'admin.hydra.trust.jwk' | transloco }}</s84-label>
+            <ll-form-field>
+                <ll-label>{{ 'admin.hydra.trust.expires' | transloco }}</ll-label>
+                <input llInput type="datetime-local" name="expiresAt" required [(ngModel)]="draft.expiresAt" />
+            </ll-form-field>
+            <ll-form-field>
+                <ll-label>{{ 'admin.hydra.trust.jwk' | transloco }}</ll-label>
                 <textarea
-                    s84Input
+                    llInput
                     class="app-textarea"
                     name="jwk"
                     required
                     placeholder='{ "kty": "RSA", "kid": "…", "alg": "RS256", "use": "sig", "n": "…", "e": "AQAB" }'
                     [(ngModel)]="draft.jwk"
                 ></textarea>
-                <s84-hint>{{ 'admin.hydra.trust.jwk_hint' | transloco }}</s84-hint>
-            </s84-form-field>
+                <ll-hint>{{ 'admin.hydra.trust.jwk_hint' | transloco }}</ll-hint>
+            </ll-form-field>
             @if (error(); as error) {
                 <p class="app-message app-message--error" role="alert">{{ error }}</p>
             }
         </div>
-    </s84-dialog-content>
-    <s84-dialog-actions>
-        <button s84-button type="button" s84DialogClose>{{ 'common.cancel' | transloco }}</button>
-        <button s84-button="filled" type="submit" [disabled]="saving()">
+    </ll-dialog-content>
+    <ll-dialog-actions>
+        <button ll-button type="button" llDialogClose>{{ 'common.cancel' | transloco }}</button>
+        <button ll-button="filled" type="submit" [loading]="saving()">
             {{ 'admin.hydra.trust.submit' | transloco }}
         </button>
-    </s84-dialog-actions>
+    </ll-dialog-actions>
 </form>

@@ -21,7 +21,7 @@
                 [style.left.px]="section.x"
                 [style.width.px]="section.width"
             >
-                <h2>0{{ $index + 1 }} // {{ 'admin.keto.graph.kinds.' + section.kind | transloco }}</h2>
+                <h2>{{ 'admin.keto.graph.kinds.' + section.kind | transloco }}</h2>
             </div>
         }
 
@@ -43,6 +43,12 @@
                     <title>{{ cable.text }}</title>
                     <path class="cable__case" [attr.d]="cable.path" />
                     <path class="cable__line" [attr.d]="cable.path" />
+                    @if (cable.edge.tuples.length > 1) {
+                        <path class="cable__gap" [attr.d]="cable.path" />
+                    }
+                    @if (cable.lit || cable.selected || cable.fresh) {
+                        <path class="cable__light" pathLength="100" [attr.d]="cable.path" />
+                    }
                     <path class="cable__hit" [attr.d]="cable.path" />
                 </g>
             }
@@ -91,13 +97,13 @@
                     <span class="app-code">{{ edge.relation }}</span>
                     @if (graphService.editable() && edge.tuples.length === 1) {
                         <button
-                            s84-button="tonal"
+                            ll-button
                             size="sm"
                             color="error"
                             [disabled]="graphService.busy()"
                             (click)="unplug(edge)"
                         >
-                            <s84-icon [size]="16">link_off</s84-icon>
+                            <ll-icon>link_off</ll-icon>
                             {{ 'admin.keto.graph.unplug' | transloco }}
                         </button>
                     }
@@ -114,7 +120,7 @@
         [class.graph-canvas__hand--dragging]="dragging()"
         [attr.data-kind]="source.kind"
     >
-        <s84-icon [size]="18">{{ refused() ? 'block' : 'cable' }}</s84-icon>
+        <ll-icon>{{ refused() ? 'block' : 'cable' }}</ll-icon>
         <span>
             @if (refused(); as refused) {
                 {{
@@ -125,18 +131,29 @@
                 {{ 'admin.keto.graph.in_hand' | transloco: { source: graphService.title(source) } }}
             }
         </span>
-        <button s84-button="text" size="sm" (click)="cancel()">{{ 'common.cancel' | transloco }}</button>
+        <button ll-button="text" size="sm" (click)="cancel()">{{ 'common.cancel' | transloco }}</button>
     </div>
 }
 
 <div class="graph-canvas__zoom">
-    <button s84-icon-button size="sm" [attr.aria-label]="'admin.keto.graph.zoom_out' | transloco" (click)="scale(1 / 1.2)">
-        <s84-icon [size]="18">remove</s84-icon>
+    <button
+        ll-icon-button
+        size="sm"
+        [attr.aria-label]="'admin.keto.graph.zoom_out' | transloco"
+        (click)="scale(1 / 1.2)"
+    >
+        <ll-icon>remove</ll-icon>
     </button>
-    <button s84-button size="sm" mono [attr.aria-label]="'admin.keto.graph.fit' | transloco" [title]="'admin.keto.graph.fit' | transloco" (click)="fit()">
+    <button
+        ll-button
+        size="sm"
+        [attr.aria-label]="'admin.keto.graph.fit' | transloco"
+        [title]="'admin.keto.graph.fit' | transloco"
+        (click)="fit()"
+    >
         {{ (zoom() * 100).toFixed(0) }}%
     </button>
-    <button s84-icon-button size="sm" [attr.aria-label]="'admin.keto.graph.zoom_in' | transloco" (click)="scale(1.2)">
-        <s84-icon [size]="18">add</s84-icon>
+    <button ll-icon-button size="sm" [attr.aria-label]="'admin.keto.graph.zoom_in' | transloco" (click)="scale(1.2)">
+        <ll-icon>add</ll-icon>
     </button>
 </div>

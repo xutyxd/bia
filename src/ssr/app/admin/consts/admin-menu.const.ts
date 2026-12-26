@@ -12,7 +12,6 @@ interface IAdminMenuItem {
 
 interface IAdminMenuGroup {
     group: string;
-    code: string;
     items: IAdminMenuItem[];
 }
 
@@ -20,7 +19,6 @@ interface IAdminMenuGroup {
 export const ADMIN_MENU: IAdminMenuGroup[] = [
     {
         group: 'kratos',
-        code: 'K',
         items: [
             { path: 'kratos/identities', label: 'identities', icon: 'group', permission: 'identities:view' },
             { path: 'kratos/sessions', label: 'sessions', icon: 'computer', permission: 'sessions:view' },
@@ -29,7 +27,6 @@ export const ADMIN_MENU: IAdminMenuGroup[] = [
     },
     {
         group: 'hydra',
-        code: 'H',
         items: [
             { path: 'hydra/clients', label: 'clients', icon: 'apps', permission: 'clients:view' },
             { path: 'hydra/consents', label: 'consents', icon: 'verified_user', permission: 'consents:view' },
@@ -45,7 +42,6 @@ export const ADMIN_MENU: IAdminMenuGroup[] = [
     },
     {
         group: 'keto',
-        code: 'P',
         items: [
             { path: 'keto/graph', label: 'relation_graph', icon: 'account_tree', permission: 'tuples:view' },
             { path: 'keto/relation-tuples', label: 'relation_tuples', icon: 'list_alt', permission: 'tuples:view' },
@@ -56,7 +52,6 @@ export const ADMIN_MENU: IAdminMenuGroup[] = [
     },
     {
         group: 'bia',
-        code: 'B',
         items: [{ path: 'access', label: 'access', icon: 'admin_panel_settings', permission: GRANT_PERMISSIONS }],
     },
 ];

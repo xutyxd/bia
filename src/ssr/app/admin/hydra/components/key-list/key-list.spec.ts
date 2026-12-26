@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { S84Dialog } from '@xutyxd/shell-84/dialog';
+import { LlDialog } from '@litline/design/dialog';
 
 import { JsonWebKeySet } from '@package';
 
@@ -36,7 +36,7 @@ describe('KeyList', () => {
         await new Promise((resolve) => setTimeout(resolve));
         await fixture.whenStable();
     };
-    const card = (index: number) => element.querySelectorAll('s84-card')[index];
+    const keySet = (index: number) => element.querySelectorAll('section')[index];
 
     beforeEach(() => {
         confirmService.ask.mockReset();
@@ -65,12 +65,12 @@ describe('KeyList', () => {
             ]);
 
             const rows = [...element.querySelectorAll('tbody tr')];
-            expect(card(0).querySelector('h2')?.textContent).toBe('hydra.openid.id-token');
+            expect(keySet(0).querySelector('h2')?.textContent).toBe('hydra.openid.id-token');
             expect(rows[0].textContent).toContain('new');
             expect(rows[0].textContent).toContain('Firma');
             expect(rows[0].textContent).toContain('ES256');
             expect(rows[1].textContent).not.toContain('Firma');
-            expect(card(1).textContent).toContain('Sin claves: Hydra las crea cuando las necesita.');
+            expect(keySet(1).textContent).toContain('Sin claves: Hydra las crea cuando las necesita.');
         });
     });
 
@@ -115,14 +115,14 @@ describe('KeyList', () => {
             confirmService.ask.mockResolvedValue(true);
             await render([getJsonWebKeySet({ keys: [] }), getJsonWebKeySet({ set: 'other' })]);
 
-            await click('Rotar', card(0));
-            card(1).querySelector<HTMLElement>('s84-select')?.click();
+            await click('Rotar', keySet(0));
+            keySet(1).querySelector<HTMLElement>('ll-select')?.click();
             await fixture.whenStable();
-            [...document.querySelectorAll<HTMLElement>('.s84-select__panel s84-option')]
+            [...document.querySelectorAll<HTMLElement>('.ll-select__panel ll-option')]
                 .find((option) => textOf(option) === 'EdDSA')
                 ?.click();
             await fixture.whenStable();
-            await click('Rotar', card(1));
+            await click('Rotar', keySet(1));
 
             expect(keys.create).toHaveBeenNthCalledWith(1, 'hydra.openid.id-token', { alg: 'RS256', use: 'sig' });
             expect(keys.create).toHaveBeenNthCalledWith(2, 'other', { alg: 'EdDSA', use: 'sig' });
@@ -167,7 +167,7 @@ describe('KeyList', () => {
 
     describe('KeyList show', () => {
         it('should show the public key as JSON', async () => {
-            const open = vi.spyOn(TestBed.inject(S84Dialog), 'open').mockReturnValue({} as never);
+            const open = vi.spyOn(TestBed.inject(LlDialog), 'open').mockReturnValue({} as never);
             await render();
 
             await click('Pública');
@@ -189,7 +189,7 @@ describe('KeyList', () => {
 
             const labels = [...element.querySelectorAll('button')].map((button) => textOf(button));
             expect(labels).toHaveLength(1);
-            expect(element.querySelector('s84-select')).toBeNull();
+            expect(element.querySelector('ll-select')).toBeNull();
         });
     });
 });

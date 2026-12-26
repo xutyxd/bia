@@ -1,55 +1,93 @@
+@use '@litline/design' as ll;
+
 :host {
     display: grid;
-    gap: var(--s84-space-xs);
+    gap: 4px;
 }
 
+p {
+    margin: 0;
+}
+
+/* A line to write on, like the fields */
 .tag-input {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--s84-space-xs);
-    min-height: 40px;
-    padding: var(--s84-space-xs) var(--s84-space-sm);
-    border: 1px solid 1px solid var(--s84-outline);
-    border-radius: var(--s84-radius-md);
-    background: var(--s84-surface-container);
+    gap: 6px;
+    min-height: var(--ll-control-height);
+    padding-block: 5px;
+    box-sizing: border-box;
+    border-bottom: 1px solid var(--ll-rule);
+    transition: border-color var(--ll-motion-fast);
+
+    &::after {
+        @include ll.line(var(--ll-app));
+        bottom: -1px;
+    }
+
+    &:hover {
+        border-color: var(--ll-ink);
+    }
 
     &:focus-within {
-        box-shadow: 0 0 0 2px var(--s84-focus);
+        --ll-line: 1;
     }
 
     &__label {
-        font-weight: 700;
+        @include ll.caption;
     }
 
     &__tag {
         display: inline-flex;
         align-items: center;
-        gap: var(--s84-space-xs);
-        padding: 2px var(--s84-space-sm);
-        border-radius: var(--s84-radius-full);
-        background: var(--s84-primary-container);
-        color: var(--s84-primary);
-        font-size: 12px;
+        gap: 4px;
+        padding: 2px 4px 2px 9px;
+        border: 1px solid var(--ll-seam);
+        border-radius: var(--ll-radius);
+        @include ll.type(code-sm);
+        animation: ll-appear var(--ll-motion-fast);
 
         button {
+            @include ll.button-reset;
+            @include ll.focus-ring(0);
             display: inline-flex;
-            padding: 0;
-            border: 0;
-            background: none;
-            color: inherit;
-            cursor: pointer;
+            padding: 2px;
+            color: var(--ll-ink-soft);
+
+            &:hover:not(:disabled) {
+                color: var(--ll-ink);
+                background: var(--ll-hover);
+            }
+
+            &:disabled {
+                cursor: not-allowed;
+            }
         }
     }
 
     &__field {
         flex: 1;
         min-width: 120px;
-        padding: var(--s84-space-xs);
+        padding: 2px 0;
         border: 0;
         outline: 0;
         background: none;
-        color: var(--s84-on-surface);
-        font: inherit;
+        color: var(--ll-ink);
+        /* Below 16px, phones zoom in when the field gets the focus */
+        font: 400 16px/22px var(--ll-font-sans);
+        caret-color: var(--ll-app-text);
+
+        &::placeholder {
+            color: var(--ll-ink-soft);
+            opacity: 1;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tag-input__tag {
+        animation: none;
     }
 }

@@ -2,20 +2,20 @@ import { Component, computed, inject, linkedSignal, resource, signal } from '@an
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84ButtonToggle, S84ButtonToggleGroup } from '@xutyxd/shell-84/button-toggle';
-import { S84_CARD } from '@xutyxd/shell-84/card';
+import { LlButton } from '@litline/design/button';
+import { LlButtonToggle, LlButtonToggleGroup } from '@litline/design/button-toggle';
 
 import { SessionsQuery } from '@package';
 
 import { CommonTokens } from '@common/common.tokens';
+import { Loading } from '@common/components/loading/loading';
 import { Pager } from '@common/components/pager/pager';
 
 import { SessionTable } from '../session-table/session-table';
 
 @Component({
     selector: 'app-session-list',
-    imports: [S84Button, ...S84_CARD, S84ButtonToggle, S84ButtonToggleGroup, Pager, SessionTable, TranslocoPipe],
+    imports: [Loading, LlButton, LlButtonToggle, LlButtonToggleGroup, Pager, SessionTable, TranslocoPipe],
     templateUrl: './session-list.html',
     styleUrl: './session-list.scss',
 })

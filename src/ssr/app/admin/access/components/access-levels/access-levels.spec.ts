@@ -20,7 +20,7 @@ describe('AccessLevels', () => {
         await fixture.whenStable();
     };
     const options = (index: number) =>
-        [...element.querySelectorAll('s84-button-toggle-group')[index].querySelectorAll('button')].map((button) =>
+        [...element.querySelectorAll('ll-button-toggle-group')[index].querySelectorAll('button')].map((button) =>
             textOf(button),
         );
 
@@ -38,7 +38,7 @@ describe('AccessLevels', () => {
             expect(options(1)).toStrictEqual(['Sin acceso', 'Ver', 'Gestionar']);
             // It is shown, but it can not be taken away
             expect(options(0)).toStrictEqual(['Sin acceso', 'Ver', 'Responsable']);
-            const buttons = element.querySelector('s84-button-toggle-group')!.querySelectorAll('button');
+            const buttons = element.querySelector('ll-button-toggle-group')!.querySelectorAll('button');
             expect([...buttons].every(({ disabled }) => disabled)).toBe(true);
         });
 
@@ -59,7 +59,7 @@ describe('AccessLevels', () => {
         it('should change only that area', async () => {
             await render({ levels: { messages: 'view' } });
 
-            element.querySelectorAll('s84-button-toggle-group')[1].querySelectorAll('button')[2].click();
+            element.querySelectorAll('ll-button-toggle-group')[1].querySelectorAll('button')[2].click();
             await fixture.whenStable();
 
             expect(fixture.componentInstance.levels()).toStrictEqual({ messages: 'view', clients: 'manage' });

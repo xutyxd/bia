@@ -1,5 +1,5 @@
 @if (error(); as error) {
-    <p role="alert">{{ error }}</p>
+    <p class="app-message app-message--error" role="alert">{{ error }}</p>
 }
 
 @if (sessions().length) {
@@ -46,18 +46,13 @@
                         <td>{{ session.authenticatedAt | date: 'short' }}</td>
                         <td>{{ session.expiresAt | date: 'short' }}</td>
                         <td>
-                            <s84-badge [color]="session.active ? 'primary' : 'neutral'">
+                            <ll-badge [color]="session.active ? 'success' : 'neutral'">
                                 {{ 'admin.sessions.state.' + (session.active ? 'active' : 'inactive') | transloco }}
-                            </s84-badge>
+                            </ll-badge>
                         </td>
                         <td>
                             @if (canManage() && session.active) {
-                                <button
-                                    s84-button="outlined"
-                                    class="app-nowrap"
-                                    size="sm"
-                                    (click)="revoke(session)"
-                                >
+                                <button ll-button class="app-nowrap" size="sm" (click)="revoke(session)">
                                     {{ 'admin.sessions.revoke' | transloco }}
                                 </button>
                             }

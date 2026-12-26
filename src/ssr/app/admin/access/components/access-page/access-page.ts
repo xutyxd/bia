@@ -3,16 +3,17 @@ import { RouterLink } from '@angular/router';
 
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
-import { S84Badge } from '@xutyxd/shell-84/badge';
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84_CARD } from '@xutyxd/shell-84/card';
-import { S84Dialog } from '@xutyxd/shell-84/dialog';
-import { S84Icon } from '@xutyxd/shell-84/icon';
-import { S84Tab, S84TabGroup } from '@xutyxd/shell-84/tabs';
+import { LlButton } from '@litline/design/button';
+import { LL_CARD } from '@litline/design/card';
+import { LlDialog } from '@litline/design/dialog';
+import { LlIcon } from '@litline/design/icon';
+import { LlTab, LlTabGroup } from '@litline/design/tabs';
+import { LlTag } from '@litline/design/tag';
 
 import { AccessArea, AccessIdentity, AccessLevel, AccessLevels, AccessProfile } from '@package';
 
 import { CommonTokens } from '@common/common.tokens';
+import { Loading } from '@common/components/loading/loading';
 import { ConfirmService } from '@common/services/confirm.service';
 import { ErrorTextService } from '@common/services/error-text.service';
 
@@ -31,14 +32,15 @@ import { IProfileDialogData, ProfileDialog } from '../profile-dialog/profile-dia
 @Component({
     selector: 'app-access-page',
     imports: [
+        LlTag,
+        Loading,
         AccessHolder,
         RouterLink,
-        S84Badge,
-        S84Button,
-        ...S84_CARD,
-        S84Icon,
-        S84Tab,
-        S84TabGroup,
+        LlButton,
+        ...LL_CARD,
+        LlIcon,
+        LlTab,
+        LlTabGroup,
         TranslocoPipe,
     ],
     templateUrl: './access-page.html',
@@ -47,7 +49,7 @@ import { IProfileDialogData, ProfileDialog } from '../profile-dialog/profile-dia
 export class AccessPage {
     private readonly authApi = inject(CommonTokens.AUTH_API);
     private readonly confirmService = inject(ConfirmService);
-    private readonly dialog = inject(S84Dialog);
+    private readonly dialog = inject(LlDialog);
     private readonly errorTextService = inject(ErrorTextService);
     private readonly meService = inject(MeService);
     private readonly transloco = inject(TranslocoService);

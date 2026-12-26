@@ -15,13 +15,12 @@
         "add": "Add",
         "remove_item": "Remove {{ item }}",
         "copy": "Copy",
-        "copied": "Copied",
         "filter": "Filter",
         "clear": "Clear",
         "all": "All",
         "change": "Change",
         "actions": "Actions",
-        "confirm_label": "CONFIRM // ACTION"
+        "confirm_label": "Confirm"
     },
     "traits": {
         "email": "Email",
@@ -118,7 +117,7 @@
         "nav": "Access",
         "or": "or",
         "time_left": "Time left to fill the form",
-        "step": "STEP {{value}} OF {{total}}",
+        "step": "Step {{value}} of {{total}}",
         "step_label": {
             "registration": "Registration",
             "recovery": "Recovery",
@@ -140,8 +139,7 @@
             "reject": "Deny",
             "client_uri": "Application site",
             "policy_uri": "Privacy policy",
-            "tos_uri": "Terms of service",
-            "lead": "ACCESS REQUEST"
+            "tos_uri": "Terms of service"
         },
         "scopes": {
             "openid": {
@@ -206,12 +204,19 @@
             "verified": "Verified",
             "unverified": "Not verified",
             "verify": "Verify now",
-            "sessions": "Open sessions",
-            "other_devices": "This one and others you can close",
-            "only_this_device": "Only on this device",
             "last_login": "Last sign in",
-            "member_since": "Account created on {{date}}",
-            "member_since_label": "Joined"
+            "member_since_label": "Joined",
+            "title": "State of your account",
+            "protection": "Protection",
+            "of": "{{value}} of {{total}}",
+            "second_factor": "Second factor",
+            "lookup_secret": "Backup codes",
+            "passkey": "Passkeys",
+            "webauthn": "Security keys",
+            "session": "This session",
+            "aal1": "One factor",
+            "aal2": "Two factors",
+            "weak": "Add a second factor or a passkey: if someone gets your password, it will not be enough."
         },
         "sessions": {
             "title": "Where you are signed in",
@@ -220,31 +225,19 @@
             "current": "This device",
             "revoke": "Close",
             "revoke_others": "Close the others",
-            "revoke_others_confirm": "You will be signed out on every device but this one.",
-            "active": "ACTIVE",
-            "this_deck": "THIS SESSION",
-            "columns": {
-                "id": "Session",
-                "device": "Device",
-                "issued": "Started",
-                "status": "Status",
-                "action": "Action"
-            }
+            "revoke_others_confirm": "You will be signed out on every device but this one."
         },
-        "label": "CONSOLE // IDENTITY",
         "sections": "Account sections",
-        "aal": "{{aal}} VERIFIED",
         "tabs": {
-            "number": "{{number}}",
             "security": "Security & sessions",
             "profile": "Profile data",
             "passkeys": "Passkeys ({{count}})"
         },
         "state": {
-            "armed": "ARMED",
-            "off": "OFF",
-            "keys": "{{count}} REGISTERED",
-            "linked": "{{count}} LINKED"
+            "armed": "On",
+            "off": "Off",
+            "keys": "{{count}} registered",
+            "linked": "{{count}} linked"
         },
         "descriptions": {
             "profile": "Your contact data and how applications call you.",
@@ -705,8 +698,8 @@
                 "title": "Check permission",
                 "hint": "The same question an application asks: does this subject have this relation or permission on the object?",
                 "submit": "Check",
-                "allowed": "ALLOWED",
-                "denied": "DENIED",
+                "allowed": "Allowed",
+                "denied": "Denied",
                 "took": "{{ ms }} ms",
                 "history": "Latest checks"
             },
@@ -830,10 +823,7 @@
             "profile_delete_confirm": "The profile {{ name }} will be deleted, and who has it ({{ count }}) will lose what it gave."
         }
     },
-    "footer": {
-        "product": "BIA // ORY SELF-SERVICE"
-    },
-    "s84": {
+    "ll": {
         "close": "Close",
         "dismiss": "Dismiss",
         "copy": "Copy",
@@ -866,6 +856,8 @@
         "today": "Today",
         "stepOptional": "Optional",
         "stepCompleted": "Completed",
-        "stepError": "Error"
+        "stepError": "Error",
+        "removeTag": "Remove",
+        "partsLabel": "{{done}} of {{total}} parts"
     }
 }

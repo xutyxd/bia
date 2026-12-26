@@ -1,31 +1,35 @@
+@use '@litline/design' as ll;
+
 .language-switch {
     display: flex;
-    gap: var(--s84-space-xs);
+    gap: 2px;
 
     a {
-        padding: 2px var(--s84-space-xs);
-        border-radius: var(--s84-radius-xs);
-        color: var(--s84-on-surface-variant);
-        font: var(--s84-type-label-mono);
-        letter-spacing: var(--s84-type-label-mono-tracking);
+        @include ll.focus-ring(0);
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        min-height: 30px;
+        padding-inline: 7px;
+        color: var(--ll-ink-soft);
+        @include ll.type(label-sm);
         text-decoration: none;
         text-transform: uppercase;
+        transition: color var(--ll-motion-fast);
 
-        &:hover {
-            color: var(--s84-on-surface);
+        &::after {
+            @include ll.line(var(--ll-app));
+            inset-inline: 7px;
+            bottom: 2px;
         }
 
-        &:focus-visible {
-            outline: 2px solid var(--s84-focus);
-            outline-offset: 2px;
+        &:hover {
+            color: var(--ll-ink);
         }
 
         &[aria-current] {
-            color: var(--s84-on-surface);
-            text-decoration: underline;
-            text-decoration-color: var(--s84-primary);
-            text-decoration-thickness: 2px;
-            text-underline-offset: 6px;
+            --ll-line: 1;
+            color: var(--ll-ink);
         }
     }
 }

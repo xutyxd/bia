@@ -35,6 +35,11 @@
             "type": "string",
             "description": "URL the user came from"
         },
+        "issuedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "With `expiresAt`, how long the form lasts"
+        },
         "expiresAt": {
             "type": "string",
             "format": "date-time",

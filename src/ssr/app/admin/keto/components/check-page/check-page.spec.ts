@@ -64,7 +64,7 @@ describe('CheckPage', () => {
                 subjectId: 'ada',
                 maxDepth: 5,
             });
-            expect(result?.textContent).toContain('PERMITIDO');
+            expect(result?.textContent).toContain('Permitido');
             expect(result?.textContent).toContain('Group:devs#members@ada');
             expect(result?.textContent).toContain('3 ms');
             expect(element.textContent).not.toContain('Últimas comprobaciones');
@@ -81,10 +81,10 @@ describe('CheckPage', () => {
             expect(authApi.admin.keto.check).toHaveBeenLastCalledWith(
                 expect.objectContaining({ subjectId: 'bea', maxDepth: undefined }),
             );
-            expect(element.querySelector('[role=status]')?.textContent).toContain('DENEGADO');
+            expect(element.querySelector('[role=status]')?.textContent).toContain('Denegado');
             expect(element.textContent).toContain('Últimas comprobaciones');
             expect(rows[0]).toContain('Group:devs#members@bea');
-            expect(rows[1]).toContain('PERMITIDO');
+            expect(rows[1]).toContain('Permitido');
         });
     });
 });

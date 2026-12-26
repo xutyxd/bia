@@ -4,75 +4,74 @@
     </header>
     <p class="app-muted">{{ 'admin.keto.check.hint' | transloco }}</p>
 
-    <s84-card>
-<s84-card-content>
-        <form class="app-section" novalidate (submit)="check($event)">
-            <app-tuple-fields [draft]="draft" [permissions]="true" />
-            <s84-form-field class="check-page__depth" appearance="stacked">
-                <s84-label>{{ 'admin.keto.max_depth' | transloco }}</s84-label>
-                <input s84Input type="number" name="maxDepth" min="1" max="100" [(ngModel)]="maxDepth" />
-                <s84-hint>{{ 'admin.keto.max_depth_hint' | transloco }}</s84-hint>
-            </s84-form-field>
-            <div class="app-actions">
-                <button s84-button="filled" type="submit" [disabled]="busy()">
-                    {{ 'admin.keto.check.submit' | transloco }}
-                </button>
-            </div>
-        </form>
-    </s84-card-content>
-</s84-card>
+    <form class="app-section" novalidate (submit)="check($event)">
+        <app-tuple-fields [draft]="draft" [permissions]="true" />
+        <ll-form-field class="check-page__depth">
+            <ll-label>{{ 'admin.keto.max_depth' | transloco }}</ll-label>
+            <input llInput type="number" name="maxDepth" min="1" max="100" [(ngModel)]="maxDepth" />
+            <ll-hint>{{ 'admin.keto.max_depth_hint' | transloco }}</ll-hint>
+        </ll-form-field>
+        <div class="app-actions">
+            <button ll-button="filled" type="submit" [loading]="busy()">
+                {{ 'admin.keto.check.submit' | transloco }}
+            </button>
+        </div>
+    </form>
 
     @if (error(); as error) {
         <p class="app-message app-message--error" role="alert">{{ error }}</p>
     }
 
-    @if (result(); as result) {
+    <!-- A new section for each answer, so its line runs again -->
+    @for (result of results(); track result) {
         <section
             class="check-page__result"
             [class.check-page__result--allowed]="result.allowed"
             role="status"
             aria-live="polite"
         >
-            <s84-icon [size]="32">{{ result.allowed ? 'check_circle' : 'close' }}</s84-icon>
-            <div>
+            <div class="check-page__path" aria-hidden="true">
+                <span class="check-page__end">{{ subjectText(result.tuple) }}</span>
+                <span class="check-page__wire"
+                    ><span>{{ result.tuple.relation }}</span></span
+                >
+                <span class="check-page__end">{{ result.tuple.namespace }}:{{ result.tuple.object }}</span>
+            </div>
+            <div class="check-page__answer">
                 <strong>{{
                     (result.allowed ? 'admin.keto.check.allowed' : 'admin.keto.check.denied') | transloco
                 }}</strong>
-                <div class="app-code">{{ tupleText(result.tuple) }}</div>
+                <span class="app-code">{{ tupleText(result.tuple) }}</span>
+                <span class="check-page__took">{{ 'admin.keto.check.took' | transloco: { ms: result.took } }}</span>
             </div>
-            <span class="check-page__took">{{ 'admin.keto.check.took' | transloco: { ms: result.took } }}</span>
         </section>
     }
 
     @if (history().length > 1) {
-        <s84-card>
-<s84-card-content>
-            <section class="app-section">
-                <h2>{{ 'admin.keto.check.history' | transloco }}</h2>
-                <div class="app-table-wrapper">
-                    <table class="app-table">
-                        <tbody>
-                            @for (check of history(); track $index) {
-                                <tr>
-                                    <td>
-                                        <s84-badge [color]="check.allowed ? 'primary' : 'error'">
-                                            {{
-                                                (check.allowed ? 'admin.keto.check.allowed' : 'admin.keto.check.denied')
-                                                    | transloco
-                                            }}
-                                        </s84-badge>
-                                    </td>
-                                    <td class="app-code">{{ tupleText(check.tuple) }}</td>
-                                    <td class="app-nowrap">
-                                        {{ 'admin.keto.check.took' | transloco: { ms: check.took } }}
-                                    </td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-        </s84-card-content>
-</s84-card>
+        <section class="app-section">
+            <h2>{{ 'admin.keto.check.history' | transloco }}</h2>
+            <div class="app-table-wrapper">
+                <table class="app-table">
+                    <tbody>
+                        @for (check of history(); track $index) {
+                            <tr>
+                                <td>
+                                    <ll-badge [color]="check.allowed ? 'success' : 'error'">
+                                        {{
+                                            (check.allowed ? 'admin.keto.check.allowed' : 'admin.keto.check.denied')
+                                                | transloco
+                                        }}
+                                    </ll-badge>
+                                </td>
+                                <td class="app-code">{{ tupleText(check.tuple) }}</td>
+                                <td class="app-nowrap">
+                                    {{ 'admin.keto.check.took' | transloco: { ms: check.took } }}
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
     }
 </div>

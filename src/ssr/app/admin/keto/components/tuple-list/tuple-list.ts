@@ -4,20 +4,20 @@ import { RouterLink } from '@angular/router';
 
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
-import { S84Button, S84IconButton } from '@xutyxd/shell-84/button';
-import { S84ButtonToggle, S84ButtonToggleGroup } from '@xutyxd/shell-84/button-toggle';
-import { S84_CARD } from '@xutyxd/shell-84/card';
-import { S84Checkbox } from '@xutyxd/shell-84/checkbox';
-import { S84Option } from '@xutyxd/shell-84/core';
-import { S84Dialog } from '@xutyxd/shell-84/dialog';
-import { S84FormField, S84Label } from '@xutyxd/shell-84/form-field';
-import { S84Icon } from '@xutyxd/shell-84/icon';
-import { S84Input } from '@xutyxd/shell-84/input';
-import { S84Select } from '@xutyxd/shell-84/select';
+import { LlButton, LlIconButton } from '@litline/design/button';
+import { LlButtonToggle, LlButtonToggleGroup } from '@litline/design/button-toggle';
+import { LlCheckbox } from '@litline/design/checkbox';
+import { LlOption } from '@litline/design/core';
+import { LlDialog } from '@litline/design/dialog';
+import { LlFormField, LlLabel } from '@litline/design/form-field';
+import { LlIcon } from '@litline/design/icon';
+import { LlInput } from '@litline/design/input';
+import { LlSelect } from '@litline/design/select';
 
 import { RelationTuple, RelationTuplesQuery } from '@package';
 
 import { CommonTokens } from '@common/common.tokens';
+import { Loading } from '@common/components/loading/loading';
 import { Pager } from '@common/components/pager/pager';
 import { ConfirmService } from '@common/services/confirm.service';
 import { ErrorTextService } from '@common/services/error-text.service';
@@ -76,17 +76,17 @@ function toQuery(filters: ITupleFilters): RelationTuplesQuery {
 @Component({
     selector: 'app-tuple-list',
     imports: [
-        S84Button, S84IconButton,
-        ...S84_CARD,
-        S84Checkbox,
-        S84FormField,
-        S84Icon,
-        S84Input,
-        S84Label,
-        S84Option,
-        S84ButtonToggle,
-        S84ButtonToggleGroup,
-        S84Select,
+        Loading,
+        LlButton, LlIconButton,
+        LlCheckbox,
+        LlFormField,
+        LlIcon,
+        LlInput,
+        LlLabel,
+        LlOption,
+        LlButtonToggle,
+        LlButtonToggleGroup,
+        LlSelect,
         FormsModule,
         Pager,
         RouterLink,
@@ -99,7 +99,7 @@ function toQuery(filters: ITupleFilters): RelationTuplesQuery {
 export class TupleList {
     private readonly authApi = inject(CommonTokens.AUTH_API);
     private readonly confirmService = inject(ConfirmService);
-    private readonly dialog = inject(S84Dialog);
+    private readonly dialog = inject(LlDialog);
     private readonly errorTextService = inject(ErrorTextService);
     private readonly transloco = inject(TranslocoService);
     private readonly meService = inject(MeService);

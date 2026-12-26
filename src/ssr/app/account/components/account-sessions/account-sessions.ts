@@ -3,12 +3,11 @@ import { Component, computed, inject, model, signal } from '@angular/core';
 
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
-import { S84Alert } from '@xutyxd/shell-84/alert';
-import { S84Badge } from '@xutyxd/shell-84/badge';
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84_CARD } from '@xutyxd/shell-84/card';
-import { S84Icon } from '@xutyxd/shell-84/icon';
-import { S84_TABLE } from '@xutyxd/shell-84/table';
+import { LlAlert } from '@litline/design/alert';
+import { LlBadge } from '@litline/design/badge';
+import { LlButton } from '@litline/design/button';
+import { LlIcon } from '@litline/design/icon';
+import { LL_LIST } from '@litline/design/list';
 
 import { MeSessions, Session } from '@package';
 
@@ -20,7 +19,7 @@ import { toDevice } from '../../functions/to-device.function';
 /** Where the user is logged in, and how to log out from there */
 @Component({
     selector: 'app-account-sessions',
-    imports: [...S84_CARD, ...S84_TABLE, DatePipe, S84Alert, S84Badge, S84Button, S84Icon, TranslocoPipe],
+    imports: [...LL_LIST, DatePipe, LlAlert, LlBadge, LlButton, LlIcon, TranslocoPipe],
     templateUrl: './account-sessions.html',
     styleUrl: './account-sessions.scss',
 })
@@ -38,9 +37,9 @@ export class AccountSessions {
         return sessions ? [this.toRow(sessions.current, true), ...sessions.others.map((item) => this.toRow(item))] : [];
     });
 
-    protected readonly columns = ['id', 'device', 'issued', 'status', 'action'];
-
     protected readonly busy = signal(false);
+    /** Session that is being closed */
+    protected readonly closing = signal<string | undefined>(undefined);
     protected readonly error = signal<string | undefined>(undefined);
 
     private toRow({ id, devices, authenticatedAt }: Session, current = false) {
@@ -78,7 +77,9 @@ export class AccountSessions {
     }
 
     protected async revoke(id: string) {
+        this.closing.set(id);
         await this.run(() => this.authApi.me.revokeSession(id));
+        this.closing.set(undefined);
     }
 
     protected async revokeOthers() {

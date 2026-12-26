@@ -3,33 +3,35 @@ import { TestBed } from '@angular/core/testing';
 import { Me, MeSessions } from '@package';
 
 import { provideAppTesting } from '@mocks/app-testing.mock';
+import { getFlow, getFlowNode } from '@mocks/flow.mock';
 import { getMe, getSession } from '@mocks/identity.mock';
+import { textOf } from '@mocks/text.mock';
+
+import { settingsCards } from '../../functions/settings-cards.function';
 
 import { AccountSummary } from './account-summary';
 
 describe('AccountSummary', () => {
-    const render = async (me: Me, sessions: MeSessions | null) => {
+    const totp = getFlowNode({ group: 'totp', name: 'totp_code' });
+    const totpArmed = getFlowNode({ group: 'totp', name: 'totp_unlink', inputType: 'submit', value: 'true' });
+
+    const render = async (me: Me | null, sessions: MeSessions | null, nodes = [totp]) => {
         TestBed.configureTestingModule({ providers: provideAppTesting() });
         const fixture = TestBed.createComponent(AccountSummary);
         fixture.componentRef.setInput('me', me);
         fixture.componentRef.setInput('sessions', sessions);
+        fixture.componentRef.setInput('cards', settingsCards(getFlow({ nodes })));
         await fixture.whenStable();
 
         return fixture.nativeElement as HTMLElement;
     };
-    const values = (element: HTMLElement) =>
-        [...element.querySelectorAll('.account-summary__item')].map((item) =>
-            [...item.children]
-                .slice(1)
-                .map((child) => [...child.childNodes].map((node) => node.textContent?.trim()).filter(Boolean).join(' '))
-                .join(' '),
-        );
+    const rows = (element: HTMLElement) => [...element.querySelectorAll('ll-viewer-row')].map((row) => textOf(row));
 
     describe('AccountSummary instance', () => {
         it('should only show what is known', async () => {
-            const element = await render(getMe({ addresses: [] }), null);
+            const element = await render(null, null, []);
 
-            expect(values(element)).toStrictEqual([]);
+            expect(rows(element)).toStrictEqual([]);
         });
 
         it('should ask to verify the address that is not', async () => {
@@ -40,19 +42,30 @@ describe('AccountSummary', () => {
 
             const element = await render(getMe({ addresses }), null);
 
-            expect(values(element)[0]).toBe('Sin verificar new@example.com Verificar ahora');
+            expect(rows(element)[0]).toMatch(/Sin verificar$/);
+            expect(textOf(element.querySelector('.account-summary__note'))).toBe('new@example.comVerificar ahora');
             expect(element.querySelector('a')?.getAttribute('href')).toBe('/verification');
         });
 
         it('should show the state of the account', async () => {
-            const sessions = { current: getSession(), others: [getSession(), getSession()] };
+            const sessions = { current: getSession({ aal: 'aal2' }), others: [getSession()] };
 
-            const element = await render(getMe(), sessions);
+            const element = await render(getMe(), sessions, [totpArmed]);
 
-            expect(values(element)[0]).toBe('Verificado ada@example.com');
-            expect(values(element)[1]).toMatch(/^2026-01-01 \d\d:00$/);
-            expect(values(element)[2]).toBe('2026-01-01');
-            expect(element.querySelector('a')).toBeNull();
+            expect(textOf(element.querySelector('ll-meter'))).toContain('2 de 2');
+            expect(rows(element)[0]).toMatch(/Verificado$/);
+            expect(rows(element)[1]).toMatch(/^Segundo factor/);
+            expect(rows(element)[2]).toContain('Dos factores');
+            expect(rows(element)[3]).toMatch(/1 ene, \d\d:00$/);
+            expect(rows(element)[4]).toMatch(/1 ene 2026$/);
+            expect(element.querySelector('.account-summary__note')).toBeNull();
+        });
+
+        it('should suggest a second factor when only the password protects the account', async () => {
+            const element = await render(getMe(), null);
+
+            expect(textOf(element.querySelector('ll-meter'))).toContain('1 de 2');
+            expect(element.querySelector('.account-summary__note')).not.toBeNull();
         });
     });
 });

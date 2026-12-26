@@ -2,13 +2,13 @@
     <header class="app-page-header">
         <h1>{{ 'admin.keto.graph.title' | transloco }}</h1>
         <div class="app-actions">
-            <button s84-button="outlined" (click)="choose('isolate')">
-                <s84-icon>center_focus_strong</s84-icon>
+            <button ll-button (click)="choose('isolate')">
+                <ll-icon>center_focus_strong</ll-icon>
                 {{ 'admin.keto.graph.isolate' | transloco }}…
             </button>
             @if (graphService.editable()) {
-                <button s84-button="filled" (click)="choose('add')">
-                    <s84-icon>add</s84-icon>
+                <button ll-button="filled" (click)="choose('add')">
+                    <ll-icon>add</ll-icon>
                     {{ 'admin.keto.graph.add' | transloco }}
                 </button>
             }
@@ -38,17 +38,17 @@
                 }
             </form>
             @if (around()) {
-                <s84-badge color="secondary">{{ 'admin.keto.graph.around' | transloco: { name: aroundName() } }}</s84-badge>
-                <a s84-button="text" size="sm" routerLink=".">{{ 'admin.keto.graph.everything' | transloco }}</a>
+                <ll-tag size="sm">{{ 'admin.keto.graph.around' | transloco: { name: aroundName() } }}</ll-tag>
+                <a ll-button="text" size="sm" routerLink=".">{{ 'admin.keto.graph.everything' | transloco }}</a>
             }
             @if (graphService.hasUnfolded()) {
-                <button s84-button="text" size="sm" (click)="graphService.fold()">
-                    <s84-icon [size]="18">unfold_less</s84-icon>
+                <button ll-button="text" size="sm" (click)="graphService.fold()">
+                    <ll-icon>unfold_less</ll-icon>
                     {{ 'admin.keto.graph.fold' | transloco }}
                 </button>
             }
             @if (graphService.hasAreas() && !around()) {
-                <button s84-button="text" size="sm" (click)="graphService.areasShown.set(!graphService.areasShown())">
+                <button ll-button="text" size="sm" (click)="graphService.areasShown.set(!graphService.areasShown())">
                     {{ 'admin.keto.graph.' + (graphService.areasShown() ? 'hide_areas' : 'show_areas') | transloco }}
                 </button>
             }
@@ -56,27 +56,27 @@
             <span class="app-code app-muted">{{
                 'admin.keto.graph.count' | transloco: { count: graphService.count() }
             }}</span>
-            <s84-badge [color]="graphService.failed() ? 'error' : graphService.live() ? 'primary' : 'neutral'" led>{{
+            <ll-badge [color]="graphService.failed() ? 'error' : graphService.live() ? 'success' : 'neutral'">{{
                 'admin.keto.graph.' + (graphService.failed() ? 'offline' : graphService.live() ? 'live' : 'paused')
                     | transloco
-            }}</s84-badge>
+            }}</ll-badge>
             <button
-                s84-icon-button
+                ll-icon-button
                 size="sm"
                 [attr.aria-label]="'admin.keto.graph.' + (graphService.live() ? 'pause' : 'resume') | transloco"
                 [title]="'admin.keto.graph.' + (graphService.live() ? 'pause' : 'resume') | transloco"
                 (click)="graphService.live.set(!graphService.live())"
             >
-                <s84-icon [size]="18">{{ graphService.live() ? 'pause' : 'play_arrow' }}</s84-icon>
+                <ll-icon>{{ graphService.live() ? 'pause' : 'play_arrow' }}</ll-icon>
             </button>
             <button
-                s84-icon-button
+                ll-icon-button
                 size="sm"
                 [attr.aria-label]="'admin.keto.graph.' + (expanded() ? 'collapse' : 'expand') | transloco"
                 [title]="'admin.keto.graph.' + (expanded() ? 'collapse' : 'expand') | transloco"
                 (click)="expand(!expanded())"
             >
-                <s84-icon [size]="18">{{ expanded() ? 'fullscreen_exit' : 'fullscreen' }}</s84-icon>
+                <ll-icon>{{ expanded() ? 'fullscreen_exit' : 'fullscreen' }}</ll-icon>
             </button>
         </div>
 
@@ -92,10 +92,12 @@
             } @else if (graphService.failed()) {
                 <p class="graph-page__empty" role="alert">
                     {{ 'common.load_error' | transloco }}
-                    <button s84-button (click)="graphService.refresh()">{{ 'common.retry' | transloco }}</button>
+                    <button ll-button size="sm" (click)="graphService.refresh()">
+                        {{ 'common.retry' | transloco }}
+                    </button>
                 </p>
             } @else {
-                <p class="graph-page__empty">{{ 'common.loading' | transloco }}</p>
+                <app-loading class="graph-page__loading" />
             }
             <app-graph-panel />
         </div>

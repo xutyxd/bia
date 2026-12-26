@@ -2,24 +2,24 @@ import { Component, input } from '@angular/core';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Button } from '@xutyxd/shell-84/button';
+import { LlButton } from '@litline/design/button';
 
-import { Deck } from '@common/components/deck/deck';
+import { Gate } from '@common/components/gate/gate';
 
 /** The flow expired or belongs to another browser: the only way out is to start a new one */
 @Component({
     selector: 'app-flow-expired',
-    imports: [Deck, S84Button, TranslocoPipe],
+    imports: [Gate, LlButton, TranslocoPipe],
     template: `
-        <app-deck
-            code="ERR-410 // FLOW EXPIRED"
-            led="tertiary"
+        <app-gate
+            code="410"
+            tone="warning"
             [heading]="'flow.expired.title' | transloco"
             [text]="'flow.expired.description' | transloco"
-            [actions]="false"
+            [links]="false"
         >
-            <a s84-button="filled" size="lg" block [href]="'/' + type()">{{ 'flow.expired.action' | transloco }}</a>
-        </app-deck>
+            <a ll-button="filled" size="lg" block [href]="'/' + type()">{{ 'flow.expired.action' | transloco }}</a>
+        </app-gate>
     `,
 })
 export class FlowExpired {

@@ -15,13 +15,12 @@
         "add": "Añadir",
         "remove_item": "Quitar {{ item }}",
         "copy": "Copiar",
-        "copied": "Copiado",
         "filter": "Filtrar",
         "clear": "Limpiar",
         "all": "Todos",
         "change": "Cambiar",
         "actions": "Acciones",
-        "confirm_label": "CONFIRM // ACCIÓN"
+        "confirm_label": "Confirmar"
     },
     "traits": {
         "email": "Correo electrónico",
@@ -118,7 +117,7 @@
         "nav": "Accesos",
         "or": "o",
         "time_left": "Tiempo restante del formulario",
-        "step": "PASO {{value}} DE {{total}}",
+        "step": "Paso {{value}} de {{total}}",
         "step_label": {
             "registration": "Registro",
             "recovery": "Recuperación",
@@ -140,8 +139,7 @@
             "reject": "Denegar",
             "client_uri": "Sitio de la aplicación",
             "policy_uri": "Política de privacidad",
-            "tos_uri": "Condiciones de uso",
-            "lead": "SOLICITUD DE ACCESO"
+            "tos_uri": "Condiciones de uso"
         },
         "scopes": {
             "openid": {
@@ -206,12 +204,19 @@
             "verified": "Verificado",
             "unverified": "Sin verificar",
             "verify": "Verificar ahora",
-            "sessions": "Sesiones abiertas",
-            "other_devices": "Esta y otras que puedes cerrar",
-            "only_this_device": "Solo en este dispositivo",
             "last_login": "Último acceso",
-            "member_since": "Cuenta creada el {{date}}",
-            "member_since_label": "Alta"
+            "member_since_label": "Alta",
+            "title": "Estado de tu cuenta",
+            "protection": "Protección",
+            "of": "{{value}} de {{total}}",
+            "second_factor": "Segundo factor",
+            "lookup_secret": "Códigos de respaldo",
+            "passkey": "Passkeys",
+            "webauthn": "Llaves de seguridad",
+            "session": "Esta sesión",
+            "aal1": "Un factor",
+            "aal2": "Dos factores",
+            "weak": "Añade un segundo factor o una passkey: si alguien consigue tu contraseña, no le bastará."
         },
         "sessions": {
             "title": "Dónde has iniciado sesión",
@@ -220,31 +225,19 @@
             "current": "Este dispositivo",
             "revoke": "Cerrar",
             "revoke_others": "Cerrar las demás",
-            "revoke_others_confirm": "Se cerrará la sesión en todos los dispositivos menos en este.",
-            "active": "ACTIVA",
-            "this_deck": "ESTA SESIÓN",
-            "columns": {
-                "id": "Sesión",
-                "device": "Dispositivo",
-                "issued": "Inicio",
-                "status": "Estado",
-                "action": "Acción"
-            }
+            "revoke_others_confirm": "Se cerrará la sesión en todos los dispositivos menos en este."
         },
-        "label": "CONSOLA // IDENTIDAD",
         "sections": "Secciones de la cuenta",
-        "aal": "{{aal}} VERIFICADO",
         "tabs": {
-            "number": "{{number}}",
             "security": "Seguridad y sesiones",
             "profile": "Datos de perfil",
             "passkeys": "Passkeys ({{count}})"
         },
         "state": {
-            "armed": "ACTIVO",
-            "off": "INACTIVO",
-            "keys": "{{count}} REGISTRADAS",
-            "linked": "{{count}} VINCULADAS"
+            "armed": "Activo",
+            "off": "Inactivo",
+            "keys": "{{count}} registradas",
+            "linked": "{{count}} vinculadas"
         },
         "descriptions": {
             "profile": "Tus datos de contacto y cómo te llaman las aplicaciones.",
@@ -705,8 +698,8 @@
                 "title": "Comprobar permiso",
                 "hint": "La misma pregunta que hace una aplicación: ¿tiene este sujeto esta relación o permiso sobre el objeto?",
                 "submit": "Comprobar",
-                "allowed": "PERMITIDO",
-                "denied": "DENEGADO",
+                "allowed": "Permitido",
+                "denied": "Denegado",
                 "took": "{{ ms }} ms",
                 "history": "Últimas comprobaciones"
             },
@@ -960,10 +953,7 @@
         "4070006": "El código no es válido o ya se ha usado.",
         "5000002": "No hay ningún método de acceso disponible. Contacta con el administrador."
     },
-    "footer": {
-        "product": "BIA // ORY SELF-SERVICE"
-    },
-    "s84": {
+    "ll": {
         "close": "Cerrar",
         "dismiss": "Descartar",
         "copy": "Copiar",
@@ -996,6 +986,8 @@
         "today": "Hoy",
         "stepOptional": "Opcional",
         "stepCompleted": "Completado",
-        "stepError": "Error"
+        "stepError": "Error",
+        "removeTag": "Quitar",
+        "partsLabel": "{{done}} de {{total}} partes"
     }
 }

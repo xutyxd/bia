@@ -1,44 +1,101 @@
+@use '@litline/design' as ll;
+
 .oauth2 {
     &__client {
         display: flex;
         align-items: center;
-        gap: var(--s84-space-md);
+        gap: 14px;
+    }
 
-        span {
-            text-transform: uppercase;
-        }
+    &__app,
+    &__account {
+        display: grid;
+        flex: none;
+        place-items: center;
+        box-sizing: border-box;
+        width: 46px;
+        height: 46px;
+        border: 1px solid var(--ll-seam);
+        border-radius: var(--ll-radius);
+        font: 300 22px/1 var(--ll-font-sans);
+        font-stretch: 118%;
     }
 
     &__logo {
-        flex: none;
-        border-radius: var(--s84-radius-md);
+        border-radius: 1px;
         object-fit: contain;
+    }
+
+    /* What the application would get: a line that reaches the account */
+    &__wire {
+        position: relative;
+        flex: 1;
+        max-width: 132px;
+        height: 1px;
+        background: var(--ll-seam);
+
+        &::before {
+            --ll-line: 1;
+            @include ll.line(var(--ll-app));
+            animation: oauth2-wire 1.1s 300ms cubic-bezier(0.4, 0, 0.2, 1) backwards;
+        }
+
+        &::after {
+            content: '';
+            @include ll.spark;
+            position: absolute;
+            inset-inline-end: -4px;
+            top: -3px;
+            background: var(--ll-app);
+            animation: ll-appear 200ms 1.3s backwards;
+        }
+
+        &--busy::before {
+            animation: oauth2-wire 900ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
     }
 
     &__scopes {
         display: grid;
-        gap: var(--s84-space-sm);
         margin: 0;
-        padding: var(--s84-space-md);
-        border: 1px solid var(--s84-outline-variant);
-        border-radius: var(--s84-radius-sm);
-        background: var(--s84-surface-container-low);
-        box-shadow: var(--s84-elevation-well);
+        padding: 0;
+        border-block: 1px solid var(--ll-seam);
         list-style: none;
 
+        li {
+            padding-block: 11px;
+
+            & + li {
+                border-top: 1px solid var(--ll-seam);
+            }
+        }
+
         code {
-            margin-inline-start: var(--s84-space-xs);
+            margin-inline-start: 6px;
         }
     }
 
     &__scope {
         display: grid;
-        gap: 2px;
+        gap: 1px;
     }
 
     &__actions {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: var(--s84-space-sm);
+        gap: 10px;
+    }
+}
+
+@keyframes oauth2-wire {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oauth2__wire::before,
+    .oauth2__wire::after {
+        animation: none;
     }
 }

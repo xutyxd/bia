@@ -1,17 +1,61 @@
-<div class="bia-page">
-    <app-header [system]="system()" [signOut]="false">
-        <nav class="self-service__flows" [attr.aria-label]="'flow.nav' | transloco">
-            @for (flow of flows; track flow) {
-                <a [href]="'/' + flow" [attr.aria-current]="flow === current() ? 'page' : null">{{
-                    'flow.tabs.' + flow | transloco
-                }}</a>
+<div class="gate">
+    <div class="gate__brand">
+        <a
+            #mark
+            class="gate__mark"
+            href="/"
+            aria-label="Bia"
+            [class.gate__mark--error]="gate.tone() === 'error'"
+            [class.gate__mark--warning]="gate.tone() === 'warning'"
+            [class.gate__mark--warned]="gate.warned()"
+        >
+            <app-living-logo [size]="132" [busy]="gate.busy()" />
+            <span class="gate__name">Bia</span>
+        </a>
+        @if (time(); as time) {
+            <span
+                class="gate__time"
+                aria-hidden="true"
+                [class.gate__time--short]="short()"
+                [style.--time]="time"
+            ></span>
+        }
+    </div>
+
+    <div class="gate__side">
+        <header class="gate__top">
+            <nav ll-tab-nav-bar class="gate__flows" [attr.aria-label]="'flow.nav' | transloco">
+                @for (flow of flows; track flow) {
+                    <a ll-tab-link [active]="flow === current()" [href]="'/' + flow">{{
+                        'flow.tabs.' + flow | transloco
+                    }}</a>
+                }
+            </nav>
+            <span class="gate__tools">
+                <app-language-switch />
+                <app-theme-toggle />
+            </span>
+        </header>
+
+        <main class="gate__main">
+            <router-outlet />
+        </main>
+
+        <footer class="gate__foot ll-tabular">
+            <span
+                >Bia
+                @if (version(); as version) {
+                    v{{ version }}
+                }
+            </span>
+            @if (gate.flow(); as flow) {
+                <span class="gate__left" [class.gate__left--short]="short()">
+                    <span class="gate__id">{{ flow.id.slice(0, 4) }}</span>
+                    @if (left(); as left) {
+                        <span [attr.aria-label]="('flow.time_left' | transloco) + ': ' + left">{{ left }}</span>
+                    }
+                </span>
             }
-        </nav>
-    </app-header>
-
-    <main class="bia-main">
-        <router-outlet />
-    </main>
-
-    <app-footer />
+        </footer>
+    </div>
 </div>

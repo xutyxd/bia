@@ -71,8 +71,7 @@ describe('OAuth2ConsentPage', () => {
             expect(element.querySelector('img')?.getAttribute('src')).toBe('https://portal/logo.png');
             expect(labels).toStrictEqual(['Saber quién eres', 'Ver tu correo electrónico', 'reports:read']);
             expect(element.querySelector<HTMLInputElement>('.oauth2__scopes input')?.disabled).toBe(true);
-            expect(element.querySelector('s84-card-actions a')?.getAttribute('href')).toBe('https://portal/privacy');
-            expect(element.querySelector('s84-card-header')?.textContent).toContain('CONSENT-DECK // CLIENT portal');
+            expect(element.querySelector('.gate__links a')?.getAttribute('href')).toBe('https://portal/privacy');
         });
 
         it('should say when the application asks for nothing, with its id when it has no name', async () => {
@@ -82,7 +81,7 @@ describe('OAuth2ConsentPage', () => {
 
             expect(element.querySelector('h1')?.textContent).toBe('portal quiere acceder a tu cuenta');
             expect(element.querySelector('.oauth2__scopes')).toBeNull();
-            expect(element.querySelector('s84-card-actions')).toBeNull();
+            expect(element.querySelector('.gate__links')).toBeNull();
         });
     });
 
@@ -94,7 +93,7 @@ describe('OAuth2ConsentPage', () => {
             await click(element, 'Permitir');
             await fixture.whenStable();
 
-            expect(textOf(element.querySelector('s84-alert'))).toBe('No se ha podido completar la acción.');
+            expect(textOf(element.querySelector('ll-alert'))).toBe('No se ha podido completar la acción.');
             expect(navigationService.toServer).not.toHaveBeenCalled();
         });
 

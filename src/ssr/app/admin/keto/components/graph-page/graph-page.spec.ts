@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 
 import { of } from 'rxjs';
 
-import { S84Dialog } from '@xutyxd/shell-84/dialog';
+import { LlDialog } from '@litline/design/dialog';
 
 import { MeService } from '@admin/services/me.service';
 
@@ -194,7 +194,7 @@ describe('GraphPage', () => {
 
     describe('GraphPage choose', () => {
         const answer = (ref: unknown) =>
-            vi.spyOn(TestBed.inject(S84Dialog), 'open').mockReturnValue({ closed: of(ref) } as never);
+            vi.spyOn(TestBed.inject(LlDialog), 'open').mockReturnValue({ closed: of(ref) } as never);
 
         it('should do nothing without an answer', async () => {
             const open = answer(undefined);

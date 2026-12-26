@@ -26,14 +26,14 @@ describe('FlowErrorPage', () => {
             const element = await render(null);
 
             expect(element.querySelector('h1')?.textContent).toBe('Algo ha ido mal');
-            expect(element.querySelector('s84-alert')).toBeNull();
-            expect(element.querySelector('s84-card-header')?.textContent).toContain('ERR-500 // FAULT');
+            expect(element.querySelector('ll-alert')).toBeNull();
+            expect(element.querySelector('.gate__code')?.textContent).toContain('500');
         });
 
         it('should show the reason when there is one', async () => {
             const element = await render({ id: 'error', message: 'Forbidden', reason: 'CSRF token is missing' });
 
-            expect(element.querySelector('s84-alert')?.textContent).toContain('CSRF token is missing');
+            expect(element.querySelector('ll-alert')?.textContent).toContain('CSRF token is missing');
         });
     });
 });

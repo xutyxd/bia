@@ -5,7 +5,7 @@
 />
 @if (search()) {
     @if (identities.error()) {
-        <p role="alert">{{ 'common.load_error' | transloco }}</p>
+        <p class="app-message app-message--error" role="alert">{{ 'common.load_error' | transloco }}</p>
     } @else if (results()?.length) {
         <ul class="identity-picker">
             @for (identity of results(); track identity.id) {

@@ -3,32 +3,32 @@ import { ActivatedRoute } from '@angular/router';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Alert } from '@xutyxd/shell-84/alert';
-import { S84Button } from '@xutyxd/shell-84/button';
+import { LlAlert } from '@litline/design/alert';
+import { LlButton } from '@litline/design/button';
 
 import { FlowError } from '@package';
 
-import { Deck } from '@common/components/deck/deck';
+import { Gate } from '@common/components/gate/gate';
 
 import { SelfServiceTokens } from '../../self-service.tokens';
 
 /** Error of Kratos (`ui_url` of the error flow), with its code and reason */
 @Component({
     selector: 'app-flow-error-page',
-    imports: [Deck, S84Alert, S84Button, TranslocoPipe],
+    imports: [Gate, LlAlert, LlButton, TranslocoPipe],
     template: `
-        <app-deck
+        <app-gate
             [code]="code()"
-            led="error"
+            tone="error"
             [heading]="'flow.error.title' | transloco"
             [text]="'flow.error.description' | transloco"
-            [actions]="false"
+            [links]="false"
         >
             @if (flowError(); as error) {
-                <s84-alert color="error" [heading]="error.message">{{ error.reason ?? error.message }}</s84-alert>
+                <ll-alert color="error" [heading]="error.message">{{ error.reason ?? error.message }}</ll-alert>
             }
-            <a s84-button="filled" size="lg" block href="/login">{{ 'flow.error.action' | transloco }}</a>
-        </app-deck>
+            <a ll-button="filled" size="lg" block href="/login">{{ 'flow.error.action' | transloco }}</a>
+        </app-gate>
     `,
 })
 export class FlowErrorPage {
@@ -36,5 +36,5 @@ export class FlowErrorPage {
 
     public readonly flowError = signal<FlowError | null>(this.route.snapshot.data[SelfServiceTokens.FLOW_ERROR]);
 
-    protected readonly code = computed(() => `ERR-${this.flowError()?.code ?? 500} // FAULT`);
+    protected readonly code = computed(() => String(this.flowError()?.code ?? 500));
 }

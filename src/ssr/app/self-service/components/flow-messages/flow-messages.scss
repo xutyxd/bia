@@ -1,8 +1,16 @@
+@use '@litline/design' as ll;
+
 :host {
     display: grid;
-    gap: var(--s84-space-sm);
+    gap: var(--ll-space-sm);
 
     &:empty {
         display: none;
     }
+}
+
+.flow-messages__code {
+    @include ll.type(code-sm);
+    color: var(--ll-ink-soft);
+    white-space: nowrap;
 }

@@ -2,28 +2,44 @@ import { Component, inject } from '@angular/core';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84IconButton } from '@xutyxd/shell-84/button';
-import { S84Theme } from '@xutyxd/shell-84/core';
-import { S84Icon } from '@xutyxd/shell-84/icon';
-import { S84Tooltip } from '@xutyxd/shell-84/tooltip';
+import { LlIconButton } from '@litline/design/button';
+import { LlTheme } from '@litline/design/core';
+import { LlIcon } from '@litline/design/icon';
+import { LlTooltip } from '@litline/design/tooltip';
 
-/** Switches between the light and dark chassis. The choice is kept in the browser */
+/** Switches between day and night. The choice is kept in the browser */
 @Component({
     selector: 'app-theme-toggle',
-    imports: [S84Icon, S84IconButton, S84Tooltip, TranslocoPipe],
+    imports: [LlIcon, LlIconButton, LlTooltip, TranslocoPipe],
     template: `
         <button
-            s84-icon-button="text"
-            size="sm"
+            ll-icon-button="text"
             type="button"
-            [s84Tooltip]="'header.theme' | transloco"
+            [llTooltip]="'header.theme' | transloco"
             [attr.aria-label]="'header.theme' | transloco"
             (click)="theme.toggle()"
         >
-            <s84-icon>{{ theme.scheme() === 'dark' ? 'light_mode' : 'dark_mode' }}</s84-icon>
+            <ll-icon class="theme-toggle" [class.theme-toggle--night]="theme.scheme() === 'dark'">{{
+                theme.scheme() === 'dark' ? 'light_mode' : 'dark_mode'
+            }}</ll-icon>
         </button>
+    `,
+    styles: `
+        .theme-toggle {
+            transition: rotate var(--ll-motion-line);
+
+            &--night {
+                rotate: 90deg;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .theme-toggle {
+                transition: none;
+            }
+        }
     `,
 })
 export class ThemeToggle {
-    protected readonly theme = inject(S84Theme);
+    protected readonly theme = inject(LlTheme);
 }

@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { of } from 'rxjs';
 
-import { S84Dialog } from '@xutyxd/shell-84/dialog';
+import { LlDialog } from '@litline/design/dialog';
 
 import { KetoNamespace, RelationTuple } from '@package';
 
@@ -55,7 +55,7 @@ describe('TupleList', () => {
         input.dispatchEvent(new Event('input'));
     };
     const check = (label: string) =>
-        click(element.querySelector<HTMLInputElement>(`s84-checkbox[aria-label="${label}"] input`));
+        click(element.querySelector<HTMLInputElement>(`ll-checkbox[aria-label="${label}"] input`));
 
     beforeEach(() => {
         confirmService.ask.mockReset();
@@ -108,7 +108,7 @@ describe('TupleList', () => {
         it('should offer the namespaces and relations of the model', async () => {
             await render([], getKetoNamespaces());
 
-            expect(element.querySelector('s84-select[name=namespace]')).not.toBeNull();
+            expect(element.querySelector('ll-select[name=namespace]')).not.toBeNull();
             expect(element.querySelector('input[name=relation]')).not.toBeNull();
         });
     });
@@ -145,17 +145,17 @@ describe('TupleList', () => {
 
         it('should offer the relations of the namespace chosen', async () => {
             await render([], getKetoNamespaces());
-            element.querySelector<HTMLElement>('s84-select[name=namespace]')?.click();
+            element.querySelector<HTMLElement>('ll-select[name=namespace]')?.click();
             await fixture.whenStable();
 
             await click(
-                [...document.querySelectorAll<HTMLElement>('.s84-select__panel s84-option')].find(
+                [...document.querySelectorAll<HTMLElement>('.ll-select__panel ll-option')].find(
                     (option) => textOf(option) === 'Group',
                 ),
             );
             await click(find('Filtrar'));
 
-            expect(element.querySelector('s84-select[name=relation]')).not.toBeNull();
+            expect(element.querySelector('ll-select[name=relation]')).not.toBeNull();
             expect(relationTuples.list).toHaveBeenLastCalledWith({ ...NO_FILTERS, namespace: 'Group' });
         });
     });
@@ -242,7 +242,7 @@ describe('TupleList', () => {
     describe('TupleList create', () => {
         it('should do nothing when nothing is created', async () => {
             const open = vi
-                .spyOn(TestBed.inject(S84Dialog), 'open')
+                .spyOn(TestBed.inject(LlDialog), 'open')
                 .mockReturnValue({ closed: of(undefined) } as never);
             await render();
 
@@ -254,7 +254,7 @@ describe('TupleList', () => {
         });
 
         it('should say what was created and load the list again', async () => {
-            vi.spyOn(TestBed.inject(S84Dialog), 'open').mockReturnValue({ closed: of(BEA) } as never);
+            vi.spyOn(TestBed.inject(LlDialog), 'open').mockReturnValue({ closed: of(BEA) } as never);
             await render();
 
             await click(find('Nueva tupla'));
@@ -267,7 +267,7 @@ describe('TupleList', () => {
     describe('TupleList batch', () => {
         it('should do nothing when nothing is applied', async () => {
             const open = vi
-                .spyOn(TestBed.inject(S84Dialog), 'open')
+                .spyOn(TestBed.inject(LlDialog), 'open')
                 .mockReturnValue({ closed: of(undefined) } as never);
             await render();
 
@@ -278,7 +278,7 @@ describe('TupleList', () => {
         });
 
         it('should say the changes were applied and load the list again', async () => {
-            vi.spyOn(TestBed.inject(S84Dialog), 'open').mockReturnValue({ closed: of(true) } as never);
+            vi.spyOn(TestBed.inject(LlDialog), 'open').mockReturnValue({ closed: of(true) } as never);
             await render();
 
             await click(find('Cambios en lote'));
@@ -297,7 +297,7 @@ describe('TupleList', () => {
             await render();
 
             expect(element.querySelectorAll('tbody tr')).toHaveLength(2);
-            expect(element.querySelector('s84-checkbox')).toBeNull();
+            expect(element.querySelector('ll-checkbox')).toBeNull();
             expect(element.querySelector('tbody button')).toBeNull();
             expect(find('Cambios en lote')).toBeUndefined();
         });

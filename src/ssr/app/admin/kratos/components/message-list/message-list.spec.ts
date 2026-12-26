@@ -59,7 +59,7 @@ describe('MessageList', () => {
                 .mockResolvedValue({ data: [] });
             const { fixture, element } = await render();
 
-            element.querySelectorAll<HTMLElement>('.s84-button-toggle__button')[3].click();
+            element.querySelectorAll<HTMLElement>('.ll-button-toggle__button')[3].click();
             await fixture.whenStable();
 
             expect(authApi.admin.kratos.messages.list).toHaveBeenLastCalledWith({

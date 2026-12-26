@@ -4,17 +4,18 @@ import { FormsModule } from '@angular/forms';
 
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
-import { S84Badge } from '@xutyxd/shell-84/badge';
-import { S84Button } from '@xutyxd/shell-84/button';
-import { S84_CARD } from '@xutyxd/shell-84/card';
-import { S84Dialog } from '@xutyxd/shell-84/dialog';
-import { S84FormField, S84Label } from '@xutyxd/shell-84/form-field';
-import { S84Input } from '@xutyxd/shell-84/input';
+import { LlBadge } from '@litline/design/badge';
+import { LlButton } from '@litline/design/button';
+import { LlDialog } from '@litline/design/dialog';
+import { LlFormField, LlLabel } from '@litline/design/form-field';
+import { LlInput } from '@litline/design/input';
+import { LlTag } from '@litline/design/tag';
 
 import { TrustedJwtIssuer } from '@package';
 
 import { IdentityRef } from '@admin/components/identity-ref/identity-ref';
 import { CommonTokens } from '@common/common.tokens';
+import { Loading } from '@common/components/loading/loading';
 import { Pager } from '@common/components/pager/pager';
 import { ConfirmService } from '@common/services/confirm.service';
 import { ErrorTextService } from '@common/services/error-text.service';
@@ -27,12 +28,13 @@ import { MeService } from '../../../services/me.service';
 @Component({
     selector: 'app-trusted-issuer-list',
     imports: [
-        S84Badge,
-        S84Button,
-        ...S84_CARD,
-        S84FormField,
-        S84Input,
-        S84Label,
+        LlTag,
+        Loading,
+        LlBadge,
+        LlButton,
+        LlFormField,
+        LlInput,
+        LlLabel,
         DatePipe,
         FormsModule,
         IdentityRef,
@@ -44,7 +46,7 @@ import { MeService } from '../../../services/me.service';
 export class TrustedIssuerList {
     private readonly authApi = inject(CommonTokens.AUTH_API);
     private readonly confirmService = inject(ConfirmService);
-    private readonly dialog = inject(S84Dialog);
+    private readonly dialog = inject(LlDialog);
     private readonly errorTextService = inject(ErrorTextService);
     private readonly transloco = inject(TranslocoService);
     private readonly meService = inject(MeService);

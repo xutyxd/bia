@@ -2,25 +2,25 @@ import { Component, input } from '@angular/core';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Badge } from '@xutyxd/shell-84/badge';
-import { S84Color } from '@xutyxd/shell-84/core';
+import { LlBadge } from '@litline/design/badge';
+import { LlColor } from '@litline/design/core';
 
 import { ExpandTree } from '@package';
 
 import { TupleSubject } from '../tuple-subject/tuple-subject';
 
-const TONES: Partial<Record<ExpandTree['type'], S84Color>> = {
-    union: 'primary',
-    intersection: 'secondary',
+/** Who has it is lit; what takes it away, in red */
+const TONES: Partial<Record<ExpandTree['type'], LlColor>> = {
+    intersection: 'info',
     exclusion: 'error',
     not: 'error',
-    leaf: 'tertiary',
+    leaf: 'success',
 };
 
 /** A node of the tree Keto expands, and its children */
 @Component({
     selector: 'app-expand-node',
-    imports: [S84Badge, ExpandNode, TranslocoPipe, TupleSubject],
+    imports: [LlBadge, ExpandNode, TranslocoPipe, TupleSubject],
     templateUrl: './expand-node.html',
     styleUrl: './expand-node.scss',
 })

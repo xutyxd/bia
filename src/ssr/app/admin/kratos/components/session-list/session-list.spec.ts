@@ -66,7 +66,7 @@ describe('SessionList', () => {
             await render([]);
             authApi.admin.kratos.sessions.list.mockResolvedValue({ data: [getSession({ active: false })] });
 
-            element.querySelectorAll<HTMLElement>('.s84-button-toggle__button')[1].click();
+            element.querySelectorAll<HTMLElement>('.ll-button-toggle__button')[1].click();
             await fixture.whenStable();
 
             expect(authApi.admin.kratos.sessions.list).toHaveBeenLastCalledWith({

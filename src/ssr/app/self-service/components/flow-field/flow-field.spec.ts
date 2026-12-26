@@ -40,14 +40,14 @@ describe('FlowField', () => {
                 }),
             );
 
-            expect(element.querySelector('s84-label')?.textContent).toBe(
+            expect(element.querySelector('ll-label')?.textContent).toBe(
                 'Clave secreta, por si no puedes escanear el código QR.',
             );
 
             const input = element.querySelector('input');
             expect(input?.type).toBe('password');
             expect(input?.value).toBe('ABCD');
-            expect(element.querySelector('.s84-copy-button')).not.toBeNull();
+            expect(element.querySelector('.ll-copy-button')).not.toBeNull();
         });
 
         it('should list the backup codes, the used ones struck through', async () => {

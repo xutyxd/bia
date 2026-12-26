@@ -2,7 +2,7 @@ import { Component, computed, input, output } from '@angular/core';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Icon } from '@xutyxd/shell-84/icon';
+import { LlIcon } from '@litline/design/icon';
 
 import { IGraphConnection, IGraphNode } from '../../interfaces/relation-graph.interface';
 import { PermissionLight } from '../../services/relation-graph.service';
@@ -15,7 +15,7 @@ const PREVIEW = 3;
 /** A module of the patch bay: an input per relation, a light per permission and an output to plug it in another */
 @Component({
     selector: 'app-graph-node',
-    imports: [GraphInputs, S84Icon, TranslocoPipe],
+    imports: [GraphInputs, LlIcon, TranslocoPipe],
     templateUrl: './graph-node.html',
     styleUrl: './graph-node.scss',
     host: {

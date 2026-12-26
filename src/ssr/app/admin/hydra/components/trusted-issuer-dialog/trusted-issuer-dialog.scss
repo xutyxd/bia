@@ -1,8 +1,12 @@
 .trusted-issuer {
     display: grid;
-    gap: calc(var(--s84-space-xs) * 3);
+    gap: 20px;
 
-    s84-button-toggle-group {
+    p {
+        margin: 0;
+    }
+
+    ll-button-toggle-group {
         justify-self: start;
     }
 }

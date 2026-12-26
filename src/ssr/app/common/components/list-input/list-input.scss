@@ -1,27 +1,36 @@
+@use '@litline/design' as ll;
+
 .list-input {
     display: grid;
-    gap: var(--s84-space-sm);
+    gap: var(--ll-space-sm);
+    min-width: 0;
     margin: 0;
     padding: 0;
     border: 0;
 
     &__label {
         padding: 0;
-        margin-bottom: var(--s84-space-xs);
-        font-weight: 700;
+        @include ll.type(label-md);
     }
 
     &__row {
         display: flex;
         align-items: center;
-        gap: var(--s84-space-sm);
+        gap: var(--ll-space-sm);
+        animation: ll-appear var(--ll-motion-line);
 
-        s84-form-field {
+        ll-form-field {
             flex: 1;
         }
     }
 
     > button {
         justify-self: start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .list-input__row {
+        animation: none;
     }
 }

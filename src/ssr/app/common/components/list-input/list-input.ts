@@ -2,15 +2,15 @@ import { afterNextRender, Component, ElementRef, inject, Injector, input, model 
 
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { S84Button, S84IconButton } from '@xutyxd/shell-84/button';
-import { S84FormField } from '@xutyxd/shell-84/form-field';
-import { S84Icon } from '@xutyxd/shell-84/icon';
-import { S84Input } from '@xutyxd/shell-84/input';
+import { LlButton, LlIconButton } from '@litline/design/button';
+import { LlFormField } from '@litline/design/form-field';
+import { LlIcon } from '@litline/design/icon';
+import { LlInput } from '@litline/design/input';
 
 /** List of texts that grows and shrinks, one input per item (urls, origins...) */
 @Component({
     selector: 'app-list-input',
-    imports: [S84Button, S84IconButton, S84FormField, S84Icon, S84Input, TranslocoPipe],
+    imports: [LlButton, LlIconButton, LlFormField, LlIcon, LlInput, TranslocoPipe],
     templateUrl: './list-input.html',
     styleUrl: './list-input.scss',
 })

@@ -1,17 +1,18 @@
-<h1 class="message-list__title">{{ 'admin.messages.title' | transloco }}</h1>
+<div class="app-page">
+    <header class="app-page-header">
+        <h1>{{ 'admin.messages.title' | transloco }}</h1>
+    </header>
 
-<s84-card>
-<s84-card-content>
-    <s84-button-toggle-group [(value)]="filter" [attr.aria-label]="'admin.messages.columns.status' | transloco">
+    <ll-button-toggle-group [(value)]="filter" [attr.aria-label]="'admin.messages.columns.status' | transloco">
         @for (option of ['all', 'sent', 'queued', 'abandoned']; track option) {
-            <s84-button-toggle [value]="option">{{ 'admin.messages.filter.' + option | transloco }}</s84-button-toggle>
+            <ll-button-toggle [value]="option">{{ 'admin.messages.filter.' + option | transloco }}</ll-button-toggle>
         }
-    </s84-button-toggle-group>
+    </ll-button-toggle-group>
 
     @if (messages.error()) {
-        <p role="alert">
+        <p class="app-message app-message--error" role="alert">
             {{ 'common.load_error' | transloco }}
-            <button s84-button (click)="messages.reload()">{{ 'common.retry' | transloco }}</button>
+            <button ll-button size="sm" (click)="messages.reload()">{{ 'common.retry' | transloco }}</button>
         </p>
     } @else if (page(); as page) {
         @if (page.data.length) {
@@ -33,9 +34,9 @@
                                     <div class="app-muted">{{ message.template }}</div>
                                 </td>
                                 <td>
-                                    <s84-badge [color]="tones[message.status]">
+                                    <ll-badge [color]="tones[message.status]">
                                         {{ 'admin.messages.status.' + message.status | transloco }}
-                                    </s84-badge>
+                                    </ll-badge>
                                 </td>
                                 <td>{{ message.sendCount }}</td>
                                 <td>{{ message.createdAt | date: 'short' }}</td>
@@ -49,7 +50,6 @@
         }
         <app-pager [(token)]="pageToken" [nextToken]="page.nextPageToken" />
     } @else {
-        <p>{{ 'common.loading' | transloco }}</p>
+        <app-loading />
     }
-</s84-card-content>
-</s84-card>
+</div>

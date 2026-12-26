@@ -1,27 +1,23 @@
 import { Component, inject, input } from '@angular/core';
 
-import { TranslocoPipe } from '@jsverse/transloco';
-
-import { S84_TOOLBAR } from '@xutyxd/shell-84/toolbar';
+import { LL_TOOLBAR } from '@litline/design/toolbar';
 
 import { APP_VERSION } from '../../providers/app-version.provider';
 
-/** Bottom strip of every screen: what it is and the version that runs */
+/** Bottom of every screen: the version that runs */
 @Component({
     selector: 'app-footer',
-    imports: [...S84_TOOLBAR, TranslocoPipe],
+    imports: [...LL_TOOLBAR],
     template: `
-        <s84-toolbar position="bottom" [maxWidth]="maxWidth()">
-            <span class="s84-code-sm bia-muted">{{ 'footer.product' | transloco }}</span>
-            <span s84ToolbarSpacer></span>
-            @if (version(); as version) {
-                <span class="s84-code-sm bia-muted s84-tabular">BIA v{{ version }}</span>
-            }
-        </s84-toolbar>
+        <ll-toolbar position="bottom" [maxWidth]="maxWidth()">
+            <span class="ll-tabular">Bia @if (version(); as version) {v{{ version }}}</span>
+            <span llToolbarSpacer></span>
+            <ng-content />
+        </ll-toolbar>
     `,
 })
 export class AppFooter {
-    public readonly maxWidth = input('1040px');
+    public readonly maxWidth = input('1080px');
 
     protected readonly version = inject(APP_VERSION);
 }

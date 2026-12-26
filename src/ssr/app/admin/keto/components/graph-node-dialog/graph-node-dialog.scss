@@ -1,12 +1,12 @@
 .graph-node-dialog {
     display: grid;
-    gap: var(--s84-space-md);
+    gap: 20px;
 
     p {
         margin: 0;
     }
 
-    s84-button-toggle-group {
+    ll-button-toggle-group {
         justify-self: start;
     }
 }

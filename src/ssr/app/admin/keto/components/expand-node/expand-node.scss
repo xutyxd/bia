@@ -2,30 +2,66 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--s84-space-sm);
-    padding: var(--s84-space-xs) 0;
+    gap: 2px 12px;
+    min-height: 34px;
+    animation: ll-appear 320ms backwards;
 
+    /* Each level hangs from the one before, with a fine line */
     &__children {
-        margin: 0;
-        padding: 0 0 0 var(--space-5, 20px);
-        border-inline-start: 2px solid 1px solid var(--s84-outline);
+        margin: 0 0 0 4px;
+        padding: 0 0 0 22px;
         list-style: none;
 
-        li {
+        > li {
             position: relative;
 
-            &::before {
-                position: absolute;
-                top: 50%;
-                left: calc(-1 * var(--space-5, 20px));
-                width: var(--s84-space-md);
-                border-top: 2px solid 1px solid var(--s84-outline);
+            &::before,
+            &::after {
                 content: '';
+                position: absolute;
+                left: -22px;
+                background: var(--ll-rule);
+            }
+
+            &::before {
+                top: 17px;
+                width: 15px;
+                height: 1px;
+                transform-origin: left;
+                animation: expand-node-line 320ms backwards;
+            }
+
+            &::after {
+                inset-block: 0;
+                width: 1px;
+            }
+
+            &:last-child::after {
+                bottom: auto;
+                height: 17px;
             }
         }
     }
 }
 
-li > :host .expand-node {
-    min-height: 32px;
+/* It unfolds from the root */
+:host(app-expand-node app-expand-node) .expand-node {
+    animation-delay: 70ms;
+}
+
+:host(app-expand-node app-expand-node app-expand-node) .expand-node {
+    animation-delay: 140ms;
+}
+
+@keyframes expand-node-line {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .expand-node,
+    .expand-node__children > li::before {
+        animation: none;
+    }
 }
